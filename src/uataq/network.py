@@ -196,6 +196,9 @@ class Network:
         if not sites:
             raise ValueError("sites cannot be empty.")
         check_group(group)
+        # A site the caller names that gives no data is warned about; with
+        # "all", most sites are expected to drop out
+        self._named = sites != "all"
         if sites == "all":
             sites = _laboratory.laboratory.sites
         elif isinstance(sites, str):  # one site ID, not a sequence of letters
@@ -359,6 +362,10 @@ class Network:
         -----
         EmptyResultWarning
             If the sites have files for the range but the table has no rows.
+        DroppedPollutantWarning
+            If a site you named has no data for the pollutant in the range, so
+            the table leaves it out. It names the site and the reason. A
+            network of ``"all"`` does not warn.
         """
         _logger.info(
             f"Reading {self.pollutant} data from {len(self.site_objects)} sites..."
@@ -366,6 +373,7 @@ class Network:
 
         dataframes = []
         read = []  # the SIDs of the sites that read
+        dropped = {}  # SID -> why the site gave no data
         for site in self.site_objects:
             try:
                 site_data = self._read_site_data(site, time_range, num_processes)
@@ -373,9 +381,20 @@ class Network:
                 read.append(site.SID)
             except errors.ReaderError as e:
                 _logger.warning(f"Error reading data from {site.SID}: {e}")
+                dropped[site.SID] = str(e)
 
         if not dataframes:
             raise errors.ReaderError(f"No data found for {self.pollutant} in any site.")
+
+        if self._named:
+            for SID, reason in dropped.items():
+                warnings.warn(
+                    f"No {self.pollutant} data found at {SID} "
+                    f"({TimeRange(time_range)}), so the table leaves out {SID}: "
+                    f"{reason}",
+                    errors.DroppedPollutantWarning,
+                    stacklevel=2,
+                )
 
         # Concatenate all site dataframes
         _logger.info("Concatenating data from all sites...")
