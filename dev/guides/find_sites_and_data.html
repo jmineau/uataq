@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=fb23365c"></script>
+    <script src="../_static/documentation_options.js?v=d53a2820"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev17+g458fbe5f9" />
+  <meta name="docsearch:version" content="2026.11.2.dev18+g7a7376641" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -614,7 +614,9 @@ time that has data:</p>
 </pre></div>
 </div>
 <p>Each row is one site (<code class="docutils literal notranslate"><span class="pre">SID</span></code>), one data level (<code class="docutils literal notranslate"><span class="pre">lvl</span></code>) and one stretch from
-<code class="docutils literal notranslate"><span class="pre">start</span></code> up to, but not including, <code class="docutils literal notranslate"><span class="pre">stop</span></code>. The times are UTC, like the data.
+<code class="docutils literal notranslate"><span class="pre">start</span></code> up to, but not including, <code class="docutils literal notranslate"><span class="pre">stop</span></code> (a <code class="docutils literal notranslate"><span class="pre">time_range</span></code> includes its stop,
+so read a stretch with <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">stop</span> <span class="pre">-</span> <span class="pre">pd.Timedelta(1,</span> <span class="pre">&quot;ns&quot;)]</span></code>). The times are
+UTC, like the data.
 Between two rows of the same site there is a gap with no data: WBB has none for
 the week starting 2024-11-25, and CSP has none for the two weeks starting
 2024-12-16. HDP’s last row stops on 2025-02-10, and nothing follows it: HDP has

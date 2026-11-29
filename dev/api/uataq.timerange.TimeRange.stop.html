@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=fb23365c"></script>
+    <script src="../_static/documentation_options.js?v=d53a2820"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev17+g458fbe5f9" />
+  <meta name="docsearch:version" content="2026.11.2.dev18+g7a7376641" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -716,11 +716,13 @@
 <dl class="py property">
 <dt class="sig sig-object py" id="uataq.timerange.TimeRange.stop">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">TimeRange.</span></span><span class="sig-name descname"><span class="pre">stop</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><span class="pre">datetime</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#uataq.timerange.TimeRange.stop" title="Link to this definition">#</a></dt>
-<dd><p>End of the range, or None when unbounded.</p>
+<dd><p>End of the range, included in it, or None when unbounded.</p>
 <p>Assigning a string parses it <strong>inclusively</strong>: a date-only string is
-taken as the end of that day, so <code class="docutils literal notranslate"><span class="pre">&quot;2024-01-01&quot;</span></code> stops at
-<code class="docutils literal notranslate"><span class="pre">2024-01-02</span> <span class="pre">00:00</span></code>. A time zone-aware <code class="docutils literal notranslate"><span class="pre">datetime</span></code> is converted to UTC
-and its time zone dropped.</p>
+taken as the last instant of that day, so <code class="docutils literal notranslate"><span class="pre">&quot;2024-01-01&quot;</span></code> stops at
+<code class="docutils literal notranslate"><span class="pre">2024-01-01</span> <span class="pre">23:59:59.999999999</span></code>. A <code class="docutils literal notranslate"><span class="pre">datetime</span></code> is that instant, so a
+sample at exactly <code class="docutils literal notranslate"><span class="pre">2024-01-02</span> <span class="pre">00:00</span></code> is in a range that stops there.
+A time zone-aware <code class="docutils literal notranslate"><span class="pre">datetime</span></code> is converted to UTC and its time zone
+dropped.</p>
 </dd></dl>
 
 </section>

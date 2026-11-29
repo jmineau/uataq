@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=fb23365c"></script>
+    <script src="../_static/documentation_options.js?v=d53a2820"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev17+g458fbe5f9" />
+  <meta name="docsearch:version" content="2026.11.2.dev18+g7a7376641" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -714,6 +714,11 @@
 <dt class="sig sig-object py" id="uataq.timerange.TimeRange">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uataq.timerange.</span></span><span class="sig-name descname"><span class="pre">TimeRange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/timerange.html#TimeRange"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.timerange.TimeRange" title="Link to this definition">#</a></dt>
 <dd><p>TimeRange class to represent a time range with start and stop times.</p>
+<p>The range includes both ends, <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">&lt;=</span> <span class="pre">t</span> <span class="pre">&lt;=</span> <span class="pre">stop</span></code>, so a sample exactly
+at the stop is in it. A string stop is the last instant of the period it
+names: <code class="docutils literal notranslate"><span class="pre">TimeRange(&quot;2024-06&quot;)</span></code> stops at <code class="docutils literal notranslate"><span class="pre">2024-06-30</span> <span class="pre">23:59:59.999999999</span></code>,
+so it holds all of June and nothing of July. Two ranges that meet at an
+instant, <code class="docutils literal notranslate"><span class="pre">[a,</span> <span class="pre">b]</span></code> and <code class="docutils literal notranslate"><span class="pre">[b,</span> <span class="pre">c]</span></code>, both hold a sample at <code class="docutils literal notranslate"><span class="pre">b</span></code>.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="uataq.timerange.TimeRange.__init__">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/timerange.html#TimeRange.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.timerange.TimeRange.__init__" title="Link to this definition">#</a></dt>
@@ -737,7 +742,7 @@
 <td><p>Start of the range, or None when unbounded.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="uataq.timerange.TimeRange.stop.html#uataq.timerange.TimeRange.stop" title="uataq.timerange.TimeRange.stop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stop</span></code></a></p></td>
-<td><p>End of the range, or None when unbounded.</p></td>
+<td><p>End of the range, included in it, or None when unbounded.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="uataq.timerange.TimeRange.total_seconds.html#uataq.timerange.TimeRange.total_seconds" title="uataq.timerange.TimeRange.total_seconds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">total_seconds</span></code></a></p></td>
 <td><p>Length of the range in seconds.</p></td>

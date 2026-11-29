@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=fb23365c"></script>
+    <script src="../_static/documentation_options.js?v=d53a2820"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev17+g458fbe5f9" />
+  <meta name="docsearch:version" content="2026.11.2.dev18+g7a7376641" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -776,14 +776,15 @@ always reads <code class="docutils literal notranslate"><span class="pre">final<
 <section id="time-range">
 <span id="input-time-range"></span><h2>Time range<a class="headerlink" href="#time-range" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">time_range</span></code> is the time to read, in UTC, like the times in the data. A range
-includes its start and stops before its stop. To read in local time, see
-<a class="reference internal" href="../getting_started/first_data.html#first-data-local-month"><span class="std std-ref">A month in local time</span></a>. It takes three forms.</p>
+includes both its start and its stop: a sample at exactly the stop is returned.
+To read in local time, see <a class="reference internal" href="../getting_started/first_data.html#first-data-local-month"><span class="std std-ref">A month in local time</span></a>. It takes three forms.</p>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">None</span></code> (the default)</dt><dd><p>Everything the archive holds.</p>
 </dd>
-<dt>A string</dt><dd><p>One period in ISO 8601, from its start to the start of the next one. It can
-name a year, a month, a day, an hour, a minute or a second, down to
-fractions of a second:</p>
+<dt>A string</dt><dd><p>One period in ISO 8601, from its start through its last instant, one
+nanosecond before the next period starts: <code class="docutils literal notranslate"><span class="pre">&quot;2020-01&quot;</span></code> is all of January
+and nothing of February. It can name a year, a month, a day, an hour, a
+minute or a second, down to fractions of a second:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 40.0%" />
@@ -805,13 +806,13 @@ fractions of a second:</p>
 <td><p>1 January 2020</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;2020-01-01T12&quot;</span></code></p></td>
-<td><p>12:00 to 13:00 on 1 January 2020</p></td>
+<td><p>the hour from 12:00 on 1 January 2020</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;2020-01-01T12:30&quot;</span></code></p></td>
-<td><p>12:30 to 12:31</p></td>
+<td><p>the minute from 12:30</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;2020-01-01T12:30:45.5&quot;</span></code></p></td>
-<td><p>12:30:45.5 to 12:30:45.6 (one unit of the last digit given)</p></td>
+<td><p>the tenth of a second from 12:30:45.5 (one unit of the last digit given)</p></td>
 </tr>
 </tbody>
 </table>
@@ -855,8 +856,9 @@ cutting it.</p>
 </section>
 <section id="where-a-range-ends">
 <h3>Where a range ends<a class="headerlink" href="#where-a-range-ends" title="Link to this heading">#</a></h3>
-<p>An end given as a <code class="docutils literal notranslate"><span class="pre">Timestamp</span></code> stops at that instant, so the same end given as
-a string gives a longer range:</p>
+<p>An end given as a <code class="docutils literal notranslate"><span class="pre">Timestamp</span></code> is that instant, and a sample exactly there is
+returned. The same end given as a string covers the whole period it names, so
+it gives a longer range:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2025-06-02T06"</span><span class="p">,</span> <span class="s2">"2025-06-03T06"</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 <span class="go">Timestamp('2025-06-03 06:59:53')</span>
@@ -869,6 +871,11 @@ a string gives a longer range:</p>
 </div>
 <p>So the string range is an hour longer. When you want an end at an exact time,
 give it as a <code class="docutils literal notranslate"><span class="pre">Timestamp</span></code>.</p>
+<p>Because both ends are included, two ranges that meet at an instant, <code class="docutils literal notranslate"><span class="pre">[a,</span> <span class="pre">b]</span></code>
+and <code class="docutils literal notranslate"><span class="pre">[b,</span> <span class="pre">c]</span></code>, both return a sample at <code class="docutils literal notranslate"><span class="pre">b</span></code>, and joining the two reads repeats
+that row. To cut a long read into pieces that share no row, give each piece as
+a string (<code class="docutils literal notranslate"><span class="pre">&quot;2025-06&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;2025-07&quot;</span></code> share nothing), or stop each piece one
+nanosecond before the next starts: <code class="docutils literal notranslate"><span class="pre">[a,</span> <span class="pre">b</span> <span class="pre">-</span> <span class="pre">pd.Timedelta(1,</span> <span class="pre">&quot;ns&quot;)]</span></code>.</p>
 </section>
 </section>
 <section id="number-of-processes">

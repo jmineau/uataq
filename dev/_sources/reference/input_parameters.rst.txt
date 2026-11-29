@@ -92,16 +92,17 @@ Time range
 ----------
 
 ``time_range`` is the time to read, in UTC, like the times in the data. A range
-includes its start and stops before its stop. To read in local time, see
-:ref:`first-data-local-month`. It takes three forms.
+includes both its start and its stop: a sample at exactly the stop is returned.
+To read in local time, see :ref:`first-data-local-month`. It takes three forms.
 
 ``None`` (the default)
     Everything the archive holds.
 
 A string
-    One period in ISO 8601, from its start to the start of the next one. It can
-    name a year, a month, a day, an hour, a minute or a second, down to
-    fractions of a second:
+    One period in ISO 8601, from its start through its last instant, one
+    nanosecond before the next period starts: ``"2020-01"`` is all of January
+    and nothing of February. It can name a year, a month, a day, an hour, a
+    minute or a second, down to fractions of a second:
 
     .. list-table::
        :header-rows: 1
@@ -116,11 +117,11 @@ A string
        * - ``"2020-01-01"``
          - 1 January 2020
        * - ``"2020-01-01T12"``
-         - 12:00 to 13:00 on 1 January 2020
+         - the hour from 12:00 on 1 January 2020
        * - ``"2020-01-01T12:30"``
-         - 12:30 to 12:31
+         - the minute from 12:30
        * - ``"2020-01-01T12:30:45.5"``
-         - 12:30:45.5 to 12:30:45.6 (one unit of the last digit given)
+         - the tenth of a second from 12:30:45.5 (one unit of the last digit given)
 
     Dashes and colons may be left out (``"20200101"``), and a trailing ``Z`` or
     ``+00:00`` is accepted. Any other offset raises a ``ValueError``.
@@ -169,8 +170,9 @@ cutting it.
 Where a range ends
 ^^^^^^^^^^^^^^^^^^
 
-An end given as a ``Timestamp`` stops at that instant, so the same end given as
-a string gives a longer range:
+An end given as a ``Timestamp`` is that instant, and a sample exactly there is
+returned. The same end given as a string covers the whole period it names, so
+it gives a longer range:
 
 .. code-block:: pycon
 
@@ -185,6 +187,12 @@ a string gives a longer range:
 
 So the string range is an hour longer. When you want an end at an exact time,
 give it as a ``Timestamp``.
+
+Because both ends are included, two ranges that meet at an instant, ``[a, b]``
+and ``[b, c]``, both return a sample at ``b``, and joining the two reads repeats
+that row. To cut a long read into pieces that share no row, give each piece as
+a string (``"2025-06"`` and ``"2025-07"`` share nothing), or stop each piece one
+nanosecond before the next starts: ``[a, b - pd.Timedelta(1, "ns")]``.
 
 .. _input-num-processes:
 

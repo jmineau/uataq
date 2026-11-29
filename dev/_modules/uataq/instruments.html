@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=fb23365c"></script>
+    <script src="../../_static/documentation_options.js?v=d53a2820"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev17+g458fbe5f9" />
+  <meta name="docsearch:version" content="2026.11.2.dev18+g7a7376641" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -465,7 +465,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">uataq</span><span class="w"> </span><span class="kn">import</span> <span class="n">errors</span><span class="p">,</span> <span class="n">filesystem</span><span class="p">,</span> <span class="n">gps</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">uataq.timerange</span><span class="w"> </span><span class="kn">import</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">TimeRangeTypes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">uataq.timerange</span><span class="w"> </span><span class="kn">import</span> <span class="n">_NS</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">TimeRangeTypes</span>
 
 <span class="c1">#: How a caller picks a research group. It is a name, a per-instrument</span>
 <span class="c1">#: mapping, or None for automatic selection. See</span>
@@ -736,9 +736,11 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        list[tuple[str, TimeRange]]</span>
-<span class="sd">            ``(group, portion)`` pairs in time order. The portions are</span>
-<span class="sd">            half-open, do not overlap, and lie within the requested range</span>
-<span class="sd">            clipped to :attr:`active_range`. Usually a single pair.</span>
+<span class="sd">            ``(group, portion)`` pairs in time order. Each portion includes</span>
+<span class="sd">            its stop, as every time range does; one ends the instant before</span>
+<span class="sd">            the next starts, so no two share a sample. They lie within the</span>
+<span class="sd">            requested range clipped to :attr:`active_range`. Usually a single</span>
+<span class="sd">            pair.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
@@ -765,7 +767,10 @@
             <span class="k">return</span> <span class="p">[(</span><span class="bp">self</span><span class="o">.</span><span class="n">resolve_group</span><span class="p">(</span><span class="n">group</span><span class="p">),</span> <span class="n">time_range</span><span class="p">)]</span>
 
         <span class="n">windows</span> <span class="o">=</span> <span class="p">{</span><span class="n">g</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_dates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">())</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">}</span>
+        <span class="c1"># The windows are half-open, [start, stop), and the range includes its</span>
+        <span class="c1"># stop: work half-open, ending the range one step after its stop</span>
         <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="n">time_range</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">stop</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">stop</span><span class="p">)</span> <span class="o">+</span> <span class="n">_NS</span>
         <span class="c1"># Cut the range at every window edge that falls inside it</span>
         <span class="n">cuts</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
             <span class="p">{</span>
@@ -774,12 +779,12 @@
                 <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">window</span>
                 <span class="k">if</span> <span class="n">edge</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
                 <span class="ow">and</span> <span class="p">(</span><span class="n">start</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">edge</span> <span class="o">&gt;</span> <span class="n">start</span><span class="p">)</span>
-                <span class="ow">and</span> <span class="p">(</span><span class="n">stop</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">edge</span> <span class="o">&lt;</span> <span class="n">stop</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="p">(</span><span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">edge</span> <span class="o">&lt;</span> <span class="n">end</span><span class="p">)</span>
             <span class="p">}</span>
         <span class="p">)</span>
 
-        <span class="n">plan</span><span class="p">:</span> <span class="n">ReadPlan</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">pairwise</span><span class="p">([</span><span class="n">start</span><span class="p">,</span> <span class="o">*</span><span class="n">cuts</span><span class="p">,</span> <span class="n">stop</span><span class="p">]):</span>
+        <span class="n">pieces</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># (group, lo, hi), half-open</span>
+        <span class="k">for</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">pairwise</span><span class="p">([</span><span class="n">start</span><span class="p">,</span> <span class="o">*</span><span class="n">cuts</span><span class="p">,</span> <span class="n">end</span><span class="p">]):</span>
             <span class="k">if</span> <span class="n">lo</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">hi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">lo</span> <span class="o">&gt;=</span> <span class="n">hi</span><span class="p">:</span>
                 <span class="k">continue</span>
             <span class="n">chosen</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">g</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">candidates</span> <span class="k">if</span> <span class="n">_covers</span><span class="p">(</span><span class="n">windows</span><span class="p">[</span><span class="n">g</span><span class="p">],</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)),</span> <span class="kc">None</span><span class="p">)</span>
@@ -789,11 +794,16 @@
                     <span class="sa">f</span><span class="s2">"skipping that portion."</span>
                 <span class="p">)</span>
                 <span class="k">continue</span>
-            <span class="k">if</span> <span class="n">plan</span> <span class="ow">and</span> <span class="n">plan</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">chosen</span> <span class="ow">and</span> <span class="n">plan</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">stop</span> <span class="o">==</span> <span class="n">lo</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">pieces</span> <span class="ow">and</span> <span class="n">pieces</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">chosen</span> <span class="ow">and</span> <span class="n">pieces</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">lo</span><span class="p">:</span>
                 <span class="c1"># Adjoins the previous portion from the same group: extend it</span>
-                <span class="n">plan</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">plan</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">hi</span><span class="p">))</span>
+                <span class="n">pieces</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="n">pieces</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">hi</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">plan</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">chosen</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">lo</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">hi</span><span class="p">)))</span>
+                <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">chosen</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">))</span>
+        <span class="c1"># Each portion stops the instant before the next begins</span>
+        <span class="n">plan</span><span class="p">:</span> <span class="n">ReadPlan</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">lo</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">hi</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">hi</span> <span class="o">-</span> <span class="n">_NS</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">pieces</span>
+        <span class="p">]</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">plan</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
@@ -946,7 +956,10 @@
 <span class="sd">        When this instrument was installed at the site and when it was removed.</span>
 
 <span class="sd">        An instrument still installed has no stop. Built from the site</span>
-<span class="sd">        configuration's ``installation_date`` / ``removal_date``.</span>
+<span class="sd">        configuration's ``installation_date`` / ``removal_date``. Unlike a</span>
+<span class="sd">        requested time range this window is half-open: the stop is the</span>
+<span class="sd">        removal instant, which belongs to the replacement, not to this</span>
+<span class="sd">        instrument (:meth:`clip_to_active`).</span>
 <span class="sd">        """</span>
         <span class="n">removal_date</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"removal_date"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">TimeRange</span><span class="p">(</span>
@@ -969,15 +982,16 @@
 <span class="sd">        -------</span>
 <span class="sd">        TimeRange</span>
 <span class="sd">            The requested range intersected with :attr:`active_range`. Never</span>
-<span class="sd">            wider than what was asked for.</span>
+<span class="sd">            wider than what was asked for. A range reaching the removal date</span>
+<span class="sd">            stops one nanosecond before it, the last instant installed.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        InactiveInstrumentError</span>
 <span class="sd">            If the requested range does not overlap the active range at all.</span>
-<span class="sd">            Both are half-open, so a range that only touches it -- stopping at</span>
-<span class="sd">            the installation date, or starting at the removal date -- does</span>
-<span class="sd">            not overlap it.</span>
+<span class="sd">            The request includes its stop and the active range excludes its</span>
+<span class="sd">            removal date, so a range starting at the removal date misses it,</span>
+<span class="sd">            while one stopping at the installation date holds that instant.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
@@ -991,22 +1005,21 @@
         <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="n">time_range</span>
         <span class="n">active_start</span><span class="p">,</span> <span class="n">active_stop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_range</span>
 
-        <span class="c1"># Both ranges are half-open, so [start, stop) and [active_start,</span>
-        <span class="c1"># active_stop) share no instant when one ends where the other begins:</span>
-        <span class="c1"># a request stopping at installation, or starting at removal, misses</span>
-        <span class="c1"># the installation and must not clip to an empty range (#37).</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">stop</span> <span class="o">&lt;=</span> <span class="n">active_start</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
+        <span class="c1"># The request [start, stop] includes its stop; the installation</span>
+        <span class="c1"># [active_start, active_stop) excludes its removal instant, which</span>
+        <span class="c1"># belongs to the replacement. A request starting at removal misses the</span>
+        <span class="c1"># installation and must not clip to an empty range (#37).</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">stop</span> <span class="o">&lt;</span> <span class="n">active_start</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
             <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">start</span> <span class="o">&gt;=</span> <span class="n">active_stop</span>
         <span class="p">):</span>
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">InactiveInstrumentError</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
+        <span class="n">last</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">active_stop</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">active_stop</span><span class="p">)</span> <span class="o">-</span> <span class="n">_NS</span>
         <span class="n">clipped</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span>
             <span class="n">start</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">active_start</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">start</span> <span class="ow">and</span> <span class="n">active_start</span>
             <span class="k">else</span> <span class="p">(</span><span class="n">start</span> <span class="ow">or</span> <span class="n">active_start</span><span class="p">),</span>
-            <span class="n">stop</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">stop</span><span class="p">,</span> <span class="n">active_stop</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">stop</span> <span class="ow">and</span> <span class="n">active_stop</span>
-            <span class="k">else</span> <span class="p">(</span><span class="n">stop</span> <span class="ow">or</span> <span class="n">active_stop</span><span class="p">),</span>
+            <span class="n">stop</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">stop</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span> <span class="k">if</span> <span class="n">stop</span> <span class="ow">and</span> <span class="n">last</span> <span class="k">else</span> <span class="p">(</span><span class="n">stop</span> <span class="ow">or</span> <span class="n">last</span><span class="p">),</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">clipped</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">clipped</span><span class="o">.</span><span class="n">stop</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">):</span>
             <span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
