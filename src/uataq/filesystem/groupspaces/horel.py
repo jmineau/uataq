@@ -230,12 +230,12 @@ column_mapping: dict[str, dict[str, str]] = {
         "ES642_PM2.5_Concentration": "PM2.5_ugm3",
         "FLOW": "Flow_Lpm",
         "ES642_Air_Flow_Rate": "Flow_Lpm",
-        "ITMP": "Ambient_T_F",
-        "ES642_Internal_Air_Temperature": "Ambient_T_C",
+        "ITMP": "Internal_T_F",
+        "ES642_Internal_Air_Temperature": "Internal_T_C",
         "INRH": "Internal_RH_pct",
         "ES642_Internal_Relative_Humidity": "Internal_RH_pct",
-        "PRES": "Ambient_P_hPa",
-        "ES642_Internal_Air_Pressure": "Ambient_P_hPa",
+        "PRES": "Internal_P_hPa",
+        "ES642_Internal_Air_Pressure": "Internal_P_hPa",
         "ERRR": "Status",
         "ES642_Error_Code": "Status",
         "PM2.5_Data_Flagged": "QAQC_Flag",
@@ -680,10 +680,10 @@ class HorelCSVFinalizedFile(HorelCSVFile):
 
         # Drop rows without obs. Time_UTC is always set, so it can't count:
         # a plain dropna(how="all") never dropped anything. An instrument that
-        # measures a concentration keeps a row only with one: the ES642's
-        # Ambient columns (its own temperature and pressure) have values on
-        # rows with no PM2.5. The GPS and the logger have no concentration, so
-        # any of their columns counts.
+        # measures a concentration keeps a row only with one (a particle
+        # monitor reports its temperature and pressure on rows with no PM2.5).
+        # The GPS and the logger have no concentration, so any of their
+        # columns counts.
         obs_columns = [c for c in data.columns if c != "Time_UTC"]
         obs_columns = named("ppb|ugm3") or obs_columns
         return data.dropna(how="all", subset=obs_columns)

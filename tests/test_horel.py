@@ -322,10 +322,10 @@ class TestHorelCSVFinalizedFile:
         data = horel.HorelCSVFinalizedFile(write_trx(tmp_path), "2b_205").parse()
         assert list(data.columns) == ["Time_UTC", "2B_Ozone_Concentration"]
 
-    def test_keeps_ambient_and_concentration_columns(self, tmp_path):
+    def test_es642_keeps_concentration_not_internal_columns(self, tmp_path):
+        """The ES642's own temperature is Internal, as the ES405's, so final drops it."""
         data = parse_final(write_trx(tmp_path), "metone_es642")
-        # The ES642 "internal" temperature is mapped to ambient
-        assert list(data.columns) == ["Time_UTC", "PM2.5_ugm3", "Ambient_T_C"]
+        assert list(data.columns) == ["Time_UTC", "PM2.5_ugm3"]
         assert data["PM2.5_ugm3"].tolist() == [2.0, 1.0]
 
 
@@ -352,7 +352,7 @@ class TestStandardizeData:
 
     @pytest.mark.parametrize(
         "instrument, column",
-        [("metone_es405", "Internal_T_C"), ("metone_es642", "Ambient_T_C")],
+        [("metone_es405", "Internal_T_C"), ("metone_es642", "Internal_T_C")],
     )
     def test_metone_fahrenheit_becomes_celsius(self, instrument, column):
         data = pd.DataFrame({"ITMP": [32.0, 212.0], "PM25": [1.0, 2.0]})
