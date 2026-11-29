@@ -229,14 +229,15 @@ def test_cars(table):
     assert gsv.get_obs("CH4", cars="lone", path=table)["CH4d_ppb"].isna().all()
 
 
-def test_time_range_is_half_open(table):
+def test_time_range_includes_its_stop(table):
+    # a day string stops at the day's last instant, before the next midnight
     day = gsv.get_obs("CH4", time_range="2019-07-16", path=table)
     assert day["CH4d_ppm"].to_list() == [1.93, 2.50, 1.95, 1.92]
 
-    # a row exactly at the stop is left out
+    # a row exactly at a datetime stop is returned (#241)
     stop = dt.datetime(2019, 7, 17)
     pair = gsv.get_obs("CH4", time_range=("2019-07-16 18:00:01", stop), path=table)
-    assert pair["CH4d_ppm"].to_list() == [2.50, 1.95, 1.92]
+    assert pair["CH4d_ppm"].to_list() == [2.50, 1.95, 1.92, 1.91]
 
     later = gsv.get_obs("CH4", time_range=("2019-07-17", None), path=table)
     assert later["CH4d_ppm"].dropna().to_list() == [1.91, 2.10]
@@ -244,6 +245,9 @@ def test_time_range_is_half_open(table):
     # the Picarro's rows follow the range too
     picarro = gsv.get_obs("CH4", time_range=("2019-08-15 16:00:01", None), path=table)
     assert picarro["CH4d_ppb"].dropna().to_list() == [1990.0, 1930.0]
+    upto = (None, dt.datetime(2019, 8, 15, 16, 0, 1))
+    picarro = gsv.get_obs("CH4", time_range=upto, path=table)
+    assert picarro["CH4d_ppb"].dropna().to_list() == [1922.0, 1990.0]
 
 
 def test_good_only_one_pollutant(table):

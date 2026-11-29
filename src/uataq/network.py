@@ -76,7 +76,7 @@ def _datafile_coverage(
     if future := int((times > now).sum()):
         _logger.warning(f"{datafile}: dropping {future} rows stamped after now")
     stop = now if stop is None else min(stop, now)
-    times = times[times < stop]
+    times = times[times <= stop]
 
     return SID, lvl, pd.DatetimeIndex(times).to_period(freq).unique()
 

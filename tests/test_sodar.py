@@ -262,21 +262,21 @@ class TestGetFiles:
         assert names(s.get_files(time_range="2024-03")) == [f"{SID}_2024_03_sodar.h5"]
 
     def test_filters_by_time_range(self, tmp_path):
-        """Months overlapping [start, stop) are kept."""
+        """Months overlapping [start, stop] are kept."""
         write_metadata(tmp_path, "USDR1")
         touch_files(tmp_path, [f"USDR1_2024_{m:02d}_sodar.h5" for m in (1, 4, 6, 8)])
         s = Sodar("USDR1", mesowest_dir=str(tmp_path))
-        # '2024-07' as a stop means "through July" -> stop = 2024-08-01 (exclusive)
+        # '2024-07' as a stop means "through July": its last instant
         files = s.get_files(time_range=("2024-05", "2024-07"))
         assert names(files) == ["USDR1_2024_06_sodar.h5"]
 
-    def test_file_starting_at_stop_is_excluded(self, tmp_path):
-        """A month that begins exactly at the (exclusive) stop is not listed."""
+    def test_file_starting_at_stop_is_listed(self, tmp_path):
+        """A month that begins exactly at the stop holds it, so it is listed (#241)."""
         write_metadata(tmp_path, "USDR1")
         touch_files(tmp_path, ["USDR1_2024_01_sodar.h5", "USDR1_2024_02_sodar.h5"])
         s = Sodar("USDR1", mesowest_dir=str(tmp_path))
         files = s.get_files(time_range=["2024-01-15", dt.datetime(2024, 2, 1)])
-        assert names(files) == ["USDR1_2024_01_sodar.h5"]
+        assert names(files) == ["USDR1_2024_01_sodar.h5", "USDR1_2024_02_sodar.h5"]
 
     @pytest.mark.parametrize(
         ("time_range", "expected"),
@@ -284,7 +284,7 @@ class TestGetFiles:
             ("2024-01", ["2024_01"]),
             ("2023-12", ["2023_12"]),
             (("2023-12-31", "2024-01-01"), ["2023_12", "2024_01"]),
-            ((None, dt.datetime(2024, 1, 1)), ["2023_12"]),
+            ((None, dt.datetime(2024, 1, 1)), ["2023_12", "2024_01"]),  # stop included
         ],
     )
     def test_december_rollover(self, tmp_path, time_range, expected):
@@ -375,15 +375,24 @@ class TestReadData:
         assert times[0] == pd.Timestamp("2024-01-31 12:00")
         assert times[-1] == pd.Timestamp("2024-01-31 23:00")
 
-    def test_datetime_stop_is_exclusive(self, mesowest):
-        """A datetime stop is exclusive, matching uataq.TimeRange semantics."""
+    def test_datetime_stop_is_included(self, mesowest):
+        """A datetime stop is included, matching uataq.TimeRange semantics (#241)."""
         data = Sodar("USDR1", mesowest_dir=str(mesowest)).read_data(
             time_range=[dt.datetime(2024, 2, 1, 1), dt.datetime(2024, 2, 1, 3)]
         )
         assert data.indexes["Time_UTC"].tolist() == [
             pd.Timestamp("2024-02-01 01:00"),
             pd.Timestamp("2024-02-01 02:00"),
+            pd.Timestamp("2024-02-01 03:00"),
         ]
+
+    def test_a_month_read_from_its_stop_shares_only_that_row(self, mesowest):
+        """``[a, b]`` and ``[b, c]`` both hold the row at ``b``, and only it."""
+        s = Sodar("USDR1", mesowest_dir=str(mesowest))
+        b = dt.datetime(2024, 2, 1)
+        first = s.read_data(time_range=["2024-01-31", b]).indexes["Time_UTC"]
+        second = s.read_data(time_range=[b, "2024-02"]).indexes["Time_UTC"]
+        assert set(first) & set(second) == {pd.Timestamp(b)}
 
     def test_aware_range_reads_the_same_as_utc(self, mesowest):
         """A Mountain-time range reads what the equivalent naive UTC range does (#223)."""

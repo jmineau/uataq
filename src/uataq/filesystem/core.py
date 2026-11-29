@@ -239,15 +239,9 @@ def filter_datafiles(
     )
     df = df.set_index("period").sort_index(kind="stable")
 
-    # Filter by time range
+    # Filter by time range; both ends are included, so a file that starts
+    # exactly at the stop is kept for its first instant
     filtered_files = df.loc[time_range.start : time_range.stop, "file"].tolist()
-
-    # Drop the files that start at the end of the time range, which is
-    # exclusive. A period can have more than one file (horel's
-    # prior405upgrade files), so drop each, not only the last.
-    filtered_files = [
-        file for file in filtered_files if file.period.start_time != time_range.stop
-    ]
 
     if len(filtered_files) == 0:
         raise errors.ReaderError(
@@ -445,11 +439,8 @@ def parse_datafiles(
     data = (
         data.dropna(subset="Time_UTC").set_index("Time_UTC").sort_index(kind="stable")
     )
+    # .loc includes both ends, as a time range does
     data = data.loc[time_range.start : time_range.stop]
-    if time_range.stop is not None:
-        # .loc is inclusive, but time ranges are half-open [start, stop):
-        # a sample exactly at stop belongs to the next range (#9)
-        data = data[data.index < time_range.stop]
     _warn_repeated_times(files, datasets, data)
 
     return data

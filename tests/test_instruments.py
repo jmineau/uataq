@@ -257,6 +257,10 @@ class TestResolveGroup:
         assert inst.resolve_group() == "lin"
 
 
+#: One nanosecond: a clipped range stops this much before the removal date
+NS = pd.Timedelta(1, "ns")
+
+
 class TestActiveRangeClipping:
     """Reads are confined to when the instrument was installed (uataq#1)."""
 
@@ -289,13 +293,14 @@ class TestActiveRangeClipping:
         inst = self.make(removal_date="2025-01-03")
         clipped = inst.clip_to_active(None)
         assert clipped.start == pd.Timestamp("2016-02-04")
-        assert clipped.stop == pd.Timestamp("2025-01-03")
+        # the last instant installed: the removal instant is the replacement's
+        assert clipped.stop == pd.Timestamp("2025-01-03") - NS
 
     def test_request_spanning_the_swap_is_truncated(self):
         inst = self.make(removal_date="2025-01-03")
         clipped = inst.clip_to_active(("2024-01-01", "2026-01-01"))
         assert clipped.start == pd.Timestamp("2024-01-01")
-        assert clipped.stop == pd.Timestamp("2025-01-03")
+        assert clipped.stop == pd.Timestamp("2025-01-03") - NS
 
     def test_replacement_instrument_is_clipped_at_its_start(self):
         inst = self.make(installation_date="2025-01-06", name="metone_es405")
@@ -308,13 +313,13 @@ class TestActiveRangeClipping:
         clipped = inst.clip_to_active(("2020-01-01", "2020-06-01"))
         assert clipped.start == pd.Timestamp("2020-01-01")
         # TimeRange parses a date-only stop inclusively, i.e. through that day
-        assert clipped.stop == pd.Timestamp("2020-06-02")
+        assert clipped.stop == pd.Timestamp("2020-06-02") - NS
 
     def test_never_widens_a_request(self):
         inst = self.make(removal_date="2025-01-03")
         clipped = inst.clip_to_active(("2020-01-01", None))
         assert clipped.start == pd.Timestamp("2020-01-01")
-        assert clipped.stop == pd.Timestamp("2025-01-03")
+        assert clipped.stop == pd.Timestamp("2025-01-03") - NS
 
     def test_request_entirely_after_removal_raises(self):
         inst = self.make(removal_date="2025-01-03")
@@ -335,12 +340,13 @@ class TestActiveRangeClipping:
 
 class TestActiveRangeBoundaries:
     """
-    Touching the installed window at a boundary is not overlapping it (#37).
+    Touching the installed window at a boundary (#37).
 
-    Requests and the active range are both half-open, ``[start, stop)``, so a
-    request that stops at the installation date or starts at the removal date
-    shares no instant with the installation and must raise rather than clip to
-    an empty range.
+    A request includes its stop, ``[start, stop]``, and the installed window
+    excludes its removal date, ``[installation, removal)``. So a request that
+    starts at the removal date shares no instant with the installation and must
+    raise rather than clip to an empty range, while one that stops at the
+    installation date holds that one instant.
     """
 
     INSTALL = pd.Timestamp("2016-02-04")
@@ -354,9 +360,13 @@ class TestActiveRangeBoundaries:
             removal_date="2025-01-03" if removal else None,
         )
 
-    def test_stop_at_installation_raises(self):
+    def test_stop_at_installation_holds_that_instant(self):
+        clipped = self.make().clip_to_active(("2016-01-01", self.INSTALL))
+        assert (clipped.start, clipped.stop) == (self.INSTALL, self.INSTALL)
+
+    def test_stop_just_before_installation_raises(self):
         with pytest.raises(errors.InactiveInstrumentError):
-            self.make().clip_to_active(("2016-01-01", self.INSTALL))
+            self.make().clip_to_active(("2016-01-01", self.INSTALL - NS))
 
     def test_inclusive_string_stop_day_before_installation_raises(self):
         """A stop of "2016-02-03" means through that day, i.e. up to install."""
@@ -371,17 +381,17 @@ class TestActiveRangeBoundaries:
         with pytest.raises(errors.InactiveInstrumentError):
             self.make().clip_to_active("2025-01-03")
 
-    def test_open_start_stopping_at_installation_raises(self):
-        with pytest.raises(errors.InactiveInstrumentError):
-            self.make().clip_to_active((None, self.INSTALL))
+    def test_open_start_stopping_at_installation_holds_that_instant(self):
+        clipped = self.make().clip_to_active((None, self.INSTALL))
+        assert (clipped.start, clipped.stop) == (self.INSTALL, self.INSTALL)
 
     def test_open_stop_starting_at_removal_raises(self):
         with pytest.raises(errors.InactiveInstrumentError):
             self.make().clip_to_active((self.REMOVAL, None))
 
-    def test_still_installed_stop_at_installation_raises(self):
+    def test_still_installed_stop_before_installation_raises(self):
         with pytest.raises(errors.InactiveInstrumentError):
-            self.make(removal=False).clip_to_active((None, self.INSTALL))
+            self.make(removal=False).clip_to_active((None, self.INSTALL - NS))
 
     def test_still_installed_has_no_upper_boundary(self):
         """With no removal date, any start at or after installation is active."""
@@ -399,7 +409,7 @@ class TestActiveRangeBoundaries:
     def test_start_one_second_before_removal_clips(self):
         clipped = self.make().clip_to_active((self.REMOVAL - self.ONE_SECOND, None))
         assert clipped.start == self.REMOVAL - self.ONE_SECOND
-        assert clipped.stop == self.REMOVAL
+        assert clipped.stop == self.REMOVAL - NS
 
     def test_open_start_past_installation_clips(self):
         clipped = self.make(removal=False).clip_to_active(
@@ -408,20 +418,20 @@ class TestActiveRangeBoundaries:
         assert clipped.start == self.INSTALL
         assert clipped.stop == self.INSTALL + self.ONE_SECOND
 
-    def test_request_exactly_the_active_range_is_unchanged(self):
+    def test_request_stopping_at_removal_leaves_out_that_instant(self):
         clipped = self.make().clip_to_active((self.INSTALL, self.REMOVAL))
         assert clipped.start == self.INSTALL
-        assert clipped.stop == self.REMOVAL
+        assert clipped.stop == self.REMOVAL - NS
 
     def test_start_at_installation_is_active(self):
         clipped = self.make().clip_to_active("2016-02-04")
         assert clipped.start == self.INSTALL
-        assert clipped.stop == self.INSTALL + pd.Timedelta("1D")
+        assert clipped.stop == self.INSTALL + pd.Timedelta("1D") - NS
 
     def test_last_day_before_removal_is_active(self):
         clipped = self.make().clip_to_active("2025-01-02")
         assert clipped.start == pd.Timestamp("2025-01-02")
-        assert clipped.stop == self.REMOVAL
+        assert clipped.stop == self.REMOVAL - NS
 
     def test_swap_boundary_belongs_to_the_replacement(self):
         """At a shared swap date only the newly installed instrument is active."""

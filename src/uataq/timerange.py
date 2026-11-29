@@ -3,7 +3,7 @@ Time range handling.
 
 :class:`TimeRange` normalizes the several ways a caller can ask for a period
 (a string, a ``(start, stop)`` pair, a list, a slice, or None for everything)
-into a start and a stop.
+into a start and a stop. A range includes both: ``[start, stop]``.
 """
 
 import datetime as dt
@@ -63,9 +63,20 @@ def _scalar_naive_utc(time: dt.datetime) -> dt.datetime:
     return pd.Timestamp(time).tz_convert("UTC").tz_localize(None)
 
 
+#: The finest step pandas times resolve. An included end one step before an
+#: instant takes everything up to, but not including, that instant.
+_NS = pd.Timedelta(1, "ns")
+
+
 class TimeRange:
     """
     TimeRange class to represent a time range with start and stop times.
+
+    The range includes both ends, ``start <= t <= stop``, so a sample exactly
+    at the stop is in it. A string stop is the last instant of the period it
+    names: ``TimeRange("2024-06")`` stops at ``2024-06-30 23:59:59.999999999``,
+    so it holds all of June and nothing of July. Two ranges that meet at an
+    instant, ``[a, b]`` and ``[b, c]``, both hold a sample at ``b``.
 
     Attributes
     ----------
@@ -153,18 +164,16 @@ class TimeRange:
         return iter([self.start, self.stop])
 
     def __contains__(self, item):
-        # Half-open [start, stop): a string range stops at the start of the
-        # next period, so TimeRange("2024") does not contain 2025-01-01 00:00
+        # Both ends included; a string range stops at the last instant of its
+        # period, so TimeRange("2024") does not contain 2025-01-01 00:00
         if not any([self.start, self.stop]):
             # Entire Period - True
             return True
         if not self.start:
-            # Before stop - True if item < stop
-            return item < self.stop
+            return item <= self.stop
         if not self.stop:
-            # After start - True if start <= item
             return self.start <= item
-        return self.start <= item < self.stop
+        return self.start <= item <= self.stop
 
     @property
     def start(self) -> dt.datetime | None:
@@ -193,12 +202,14 @@ class TimeRange:
     @property
     def stop(self) -> dt.datetime | None:
         """
-        End of the range, or None when unbounded.
+        End of the range, included in it, or None when unbounded.
 
         Assigning a string parses it **inclusively**: a date-only string is
-        taken as the end of that day, so ``"2024-01-01"`` stops at
-        ``2024-01-02 00:00``. A time zone-aware ``datetime`` is converted to UTC
-        and its time zone dropped.
+        taken as the last instant of that day, so ``"2024-01-01"`` stops at
+        ``2024-01-01 23:59:59.999999999``. A ``datetime`` is that instant, so a
+        sample at exactly ``2024-01-02 00:00`` is in a range that stops there.
+        A time zone-aware ``datetime`` is converted to UTC and its time zone
+        dropped.
         """
         return self._stop
 
@@ -245,15 +256,18 @@ class TimeRange:
             The ISO 8601 formatted time string.
         inclusive : bool
             If False (default), return the start of the period the string
-            names. If True, return its end: one unit of the finest component
-            given past the start, so ``"2024-01"`` ends at ``2024-02-01``,
-            ``"2024-01-15T12:30"`` at ``12:31``, and ``"12:30:45.5"`` at
-            ``12:30:45.6`` (one unit of the last fractional digit).
+            names. If True, return its last instant, one nanosecond before
+            the next period: ``"2024-01"`` ends at ``2024-01-31
+            23:59:59.999999999``, ``"2024-01-15T12:30"`` at
+            ``12:30:59.999999999``, and ``"12:30:45.5"`` at
+            ``12:30:45.599999999`` (the period is one unit of the last
+            fractional digit).
 
         Returns
         -------
         dt.datetime
-            The parsed datetime.
+            The parsed datetime; with ``inclusive``, a ``pandas.Timestamp``
+            (a ``datetime`` that holds nanoseconds).
 
         Raises
         ------
@@ -282,18 +296,21 @@ class TimeRange:
         if not inclusive:
             return start
 
-        # Widen by one unit of the finest component given
+        # The last instant before the next period, which starts one unit of
+        # the finest component given past the start
         if c["second"]:
             # e.g. 45 -> +1 s, 45.5 -> +0.1 s, 45.123456 -> +1 us
-            return start + dt.timedelta(microseconds=10 ** (6 - len(fraction)))
-        if c["minute"]:
-            return start + dt.timedelta(minutes=1)
-        if c["hour"]:
-            return start + dt.timedelta(hours=1)
-        if c["day"]:
-            return start + dt.timedelta(days=1)
-        if c["month"]:
-            if start.month == 12:
-                return start.replace(year=start.year + 1, month=1)
-            return start.replace(month=start.month + 1)
-        return start.replace(year=start.year + 1)
+            after = start + dt.timedelta(microseconds=10 ** (6 - len(fraction)))
+        elif c["minute"]:
+            after = start + dt.timedelta(minutes=1)
+        elif c["hour"]:
+            after = start + dt.timedelta(hours=1)
+        elif c["day"]:
+            after = start + dt.timedelta(days=1)
+        elif c["month"]:
+            after = start.replace(
+                year=start.year + start.month // 12, month=start.month % 12 + 1
+            )
+        else:
+            after = start.replace(year=start.year + 1)
+        return pd.Timestamp(after) - _NS

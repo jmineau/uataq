@@ -143,7 +143,7 @@ class TestTimeRangeArgument:
             TimeRange(start="2024-06-03", stop="2024-06-01")
 
     def test_a_one_day_range_and_open_ends_are_fine(self):
-        assert TimeRange("2024-06-01").total_seconds == 86400
+        assert TimeRange("2024-06-01").total_seconds == pytest.approx(86400)
         assert TimeRange(["2024-06-01", None]).stop is None
         assert TimeRange(slice(None, "2024-06-01")).start is None
 

@@ -230,8 +230,8 @@ class TestParseDatafiles:
             data = filesystem.parse_datafiles(files, TimeRange("2024"))
         assert len(data) == 2
 
-    def test_rows_are_half_open(self):
-        """A sample exactly at stop is not returned (#9)."""
+    def test_a_string_range_leaves_out_the_next_period(self):
+        """A string range, "2024-01", stops at the last instant of January (#9)."""
 
         class GoodFile(filesystem.DataFile):
             date_slicer = slice(7)
@@ -248,6 +248,36 @@ class TestParseDatafiles:
             pd.Timestamp("2024-01-01"),
             pd.Timestamp("2024-01-15"),
         ]
+
+
+class TestTheStopIsIncluded:
+    """A time range includes its stop: ``[start, stop]`` (#241)."""
+
+    B = pd.Timestamp("2024-02-01")
+
+    def read(self, time_range):
+        """Rows of a January and a February file, rows on the 1st and 2nd."""
+        files = [MonthFile(f"/a/2024_{m:02d}.dat") for m in (1, 2)]
+        picked = filesystem.filter_datafiles(files, time_range)
+        return filesystem.parse_datafiles(picked, time_range).index.tolist()
+
+    def test_a_row_at_the_stop_is_returned(self):
+        """The row at the stop is in the next month's file, which is read too."""
+        rows = self.read(TimeRange(start="2024-01-01", stop=self.B))
+        assert rows == [pd.Timestamp("2024-01-01"), pd.Timestamp("2024-01-02"), self.B]
+
+    def test_adjacent_ranges_share_exactly_the_row_at_their_meeting_point(self):
+        first = self.read(TimeRange(start="2024-01-01", stop=self.B))
+        second = self.read(TimeRange(start=self.B, stop="2024-02"))
+        assert set(first) & set(second) == {self.B}
+
+    def test_no_row_comes_back_twice(self):
+        rows = self.read(TimeRange(start="2024-01-01", stop=self.B))
+        assert len(rows) == len(set(rows))
+
+    def test_a_month_string_is_the_whole_month(self):
+        rows = self.read(TimeRange("2024-01"))
+        assert rows == [pd.Timestamp("2024-01-01"), pd.Timestamp("2024-01-02")]
 
 
 class MonthFile(filesystem.DataFile):
@@ -315,11 +345,21 @@ class TestFilterDatafiles:
         with pytest.raises(errors.ReaderError, match=r"2024-01 to 2024-03\)"):
             filesystem.filter_datafiles(files, TimeRange("2023"))
 
-    def test_every_file_starting_at_the_stop_is_dropped(self):
-        """Two files can cover one month (horel's prior405upgrade files)."""
+    def test_every_file_starting_at_the_stop_is_kept(self):
+        """The stop is in the range, so each file holding it is read (#241)."""
         files = [*self.files, MonthFile("/a/2024_03_prior.dat")]
         stop = pd.Timestamp("2024-03-01")
         out = filesystem.filter_datafiles(files, TimeRange(start=None, stop=stop))
+        assert [f.path for f in out] == [
+            "/a/2024_01_qaqc.dat",
+            "/a/2024_02_final.dat",
+            "/a/2024_03_final.dat",
+            "/a/2024_03_prior.dat",
+        ]
+
+    def test_a_string_stop_leaves_out_the_next_months_files(self):
+        files = [*self.files, MonthFile("/a/2024_03_prior.dat")]
+        out = filesystem.filter_datafiles(files, TimeRange(start=None, stop="2024-02"))
         assert [f.path for f in out] == ["/a/2024_01_qaqc.dat", "/a/2024_02_final.dat"]
 
 
