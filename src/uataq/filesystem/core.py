@@ -44,6 +44,37 @@ def cpu_count() -> int:
     return multiprocessing.cpu_count()
 
 
+def worker_count(num_processes: int | Literal["max"], n_items: int) -> int:
+    """
+    Return the number of worker processes to start for ``n_items`` tasks.
+
+    The request (``"max"`` is every usable CPU) is capped by :func:`cpu_count`
+    and by the number of tasks, and is never less than 1.
+
+    Parameters
+    ----------
+    num_processes : int | 'max'
+        The number of processes requested.
+    n_items : int
+        The number of tasks to share among the processes.
+
+    Returns
+    -------
+    int
+        The number of processes; 1 means run in this process.
+
+    Raises
+    ------
+    ValueError
+        If ``num_processes`` is not 'max' or a positive integer.
+    """
+    cpus = cpu_count()
+    requested = cpus if num_processes == "max" else int(num_processes)
+    if requested < 1:
+        raise ValueError(f"num_processes must be >= 1 or 'max', got {num_processes!r}")
+    return max(1, min(requested, cpus, n_items))
+
+
 def _relpath(path: str, start: str) -> str:
     """
     Return ``path`` relative to ``start``, for log messages.
@@ -377,25 +408,7 @@ def parse_datafiles(
     ReaderError
         If none of the files could be parsed.
     """
-    # Determine the number of processes to use
-    cpus = cpu_count()
-    if num_processes == "max":
-        processes = cpus
-    elif num_processes > cpus:
-        _logger.debug(
-            f"{num_processes} processes requested, "
-            f"but there are only {cpus} CPU(s) available."
-        )
-        processes = cpus
-    else:
-        processes = num_processes
-
-    if processes > len(files):
-        _logger.debug(
-            f"{num_processes} processes requested, "
-            f"but there are only {len(files)} files to parse."
-        )
-        processes = len(files)
+    processes = worker_count(num_processes, len(files))
 
     # If only one process is requested, execute the function sequentially
     if processes == 1:

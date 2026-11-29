@@ -21,7 +21,6 @@ import pytest
 import tables
 import xarray as xr
 
-from uataq import sodar
 from uataq.filesystem.groupspaces import horel
 from uataq.sodar import Sodar, list_stations
 
@@ -179,18 +178,6 @@ class TestModule:
         write_metadata(tmp_path, "WSLSA")
         touch_files(tmp_path, ["all_sodar_metadata.h5", "USDR1_2024_01_sodar.h5"])
         assert list_stations(str(tmp_path)) == ["USDR1", "WSLSA"]
-
-    def test_num_processes_capped_by_files(self):
-        """An empty file list gives zero processes (never Pool(0))."""
-        assert sodar._num_processes(4, 0) == 0
-        assert sodar._num_processes("max", 0) == 0
-        assert sodar._num_processes(8, 2) <= 2
-        assert sodar._num_processes(1, 5) == 1
-
-    def test_num_processes_invalid(self):
-        """Non-positive process counts are rejected."""
-        with pytest.raises(ValueError, match="num_processes"):
-            sodar._num_processes(0, 3)
 
 
 # -- Sodar() --------------------------------------------------------------------

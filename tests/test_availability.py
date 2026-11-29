@@ -2,6 +2,8 @@
 Tests for Network data availability (get_availability / plot_availability).
 """
 
+from unittest.mock import patch
+
 import pandas as pd
 import pytest
 
@@ -136,6 +138,31 @@ def fake_archive(monkeypatch):
 
 class TestGetAvailability:
     """End-to-end over an in-memory archive."""
+
+    def test_processes_capped_by_cpus(self, fake_archive):
+        """More processes than CPUs is capped at the CPUs, not at the file count."""
+        started = []
+
+        class RecordingPool:
+            def __init__(self, processes):
+                started.append(processes)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def map(self, func, iterable, chunksize=None):
+                return [func(item) for item in iterable]
+
+        net = Network(["WBB"], "O3")
+        with (
+            patch("uataq.filesystem.core.cpu_count", return_value=2),
+            patch("uataq.network.multiprocessing.Pool", RecordingPool),
+        ):
+            net.get_availability(["2024-01-01", "2024-01-05"], num_processes=64)
+        assert started == [2]
 
     def test_segments(self, fake_archive):
         net = Network(["WBB"], "O3")
