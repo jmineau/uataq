@@ -1,5 +1,5 @@
 """
-A factory class for creating site objects with instruments from a configuration file.
+A factory class for creating site objects with instruments from the configuration.
 """
 
 import importlib.resources
@@ -13,10 +13,10 @@ from uataq.instruments import InstrumentEnsemble
 
 class Laboratory:
     """
-    Factory class for creating site objects from config file.
+    Factory class for creating site objects from a configuration.
 
-    This class provides methods for creating site objects from a configuration file.
-    The configuration file should contain information about the sites and their instruments.
+    This class provides methods for creating site objects from a configuration.
+    The configuration holds each site and its instruments.
 
     Attributes
     ----------
@@ -32,31 +32,16 @@ class Laboratory:
         get_site(SID): Returns a site object for the specified site ID.
     """
 
-    def __init__(self, config: str | dict):
+    def __init__(self, config: dict):
         """
         Initialize the Laboratory class.
 
         Parameters
         ----------
-        config : str | dict
-            The path to the configuration file or a dictionary containing the configuration data.
-
-        Raises
-        ------
-        ValueError
-            If the configuration data is invalid.
+        config : dict
+            The configuration data, keyed by site ID.
         """
-        if isinstance(config, str):
-            # config is a file path
-            with open(config) as config_file:
-                self.config = json.load(config_file)
-        elif isinstance(config, dict):
-            # config is a dictionary
-            self.config = config
-        else:
-            raise ValueError(
-                "Invalid configuration data. Must be a file path or dictionary."
-            )
+        self.config = config
 
         self.sites = list(self.config.keys())
         self.instruments = list(
