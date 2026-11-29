@@ -361,6 +361,19 @@ class TestStandardizeData:
         assert "ITMP" not in out.columns
         assert "PM2.5_ugm3" in out.columns
 
+    @pytest.mark.parametrize("column", ["PRES", "ES405_Internal_Air_Pressure"])
+    def test_es405_pressure_mmhg_becomes_hpa(self, column):
+        """The ES405 logs mmHg under an hPa label, raw (PRES) and qaqc alike."""
+        data = pd.DataFrame({column: [650.0]})
+        out = horel.HorelGroup.standardize_data("metone_es405", data)
+        assert out["Internal_P_hPa"].tolist() == pytest.approx([866.6], abs=0.1)
+
+    @pytest.mark.parametrize("column", ["PRES", "ES642_Internal_Air_Pressure"])
+    def test_es642_pressure_stays_hpa(self, column):
+        data = pd.DataFrame({column: [869.6]})
+        out = horel.HorelGroup.standardize_data("metone_es642", data)
+        assert out["Internal_P_hPa"].tolist() == [869.6]
+
     def test_renames_the_callers_frame(self):
         """The temperature rename edits the frame passed in, not a copy."""
         data = pd.DataFrame({"ITMP": [32.0], "PM25": [1.0]})
@@ -892,7 +905,10 @@ class TestES405UnderES642Names:
         assert data["Flow_Lpm"].tolist() == [1.9] * 3
         assert data["Internal_T_C"].tolist() == [20.5] * 3
         assert data["Internal_RH_pct"].tolist() == [31.0] * 3
-        assert data["Internal_P_hPa"].tolist() == [850.0] * 3
+        # the ES405 logs mmHg under the ES642's hPa name too
+        assert data["Internal_P_hPa"].tolist() == pytest.approx(
+            [850 * 1.33322387415] * 3
+        )
         assert data["QAQC_Flag"].tolist() == [0] * 3
         assert "PM1_ugm3" not in data.columns  # the ES642's files hold no PM1
 
@@ -922,7 +938,9 @@ class TestES405UnderES642Names:
         assert data["Flow_Lpm"].tolist() == [1.9, 1.9]
         assert data["Internal_T_C"].tolist() == [20.5, 20.5]
         assert data["Internal_RH_pct"].tolist() == [31.0, 31.0]
-        assert data["Internal_P_hPa"].tolist() == [850.0, 850.0]
+        assert data["Internal_P_hPa"].tolist() == pytest.approx(
+            [850 * 1.33322387415] * 2
+        )
         assert data["Status"].tolist() == [0, 0]
         assert data["PM2.5_ugm3"].isna().all()
 

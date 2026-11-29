@@ -871,7 +871,8 @@ class HorelGroup(filesystem.GroupSpace):
         """
         Rename horel columns to UATAQ names and apply per-instrument fixes.
 
-        The fixes: GPS flags, Fahrenheit temperatures. See
+        The fixes: GPS flags, Fahrenheit temperatures, the ES405's pressure from
+        mmHg to hPa. See
         :meth:`~uataq.filesystem.core.GroupSpace.standardize_data`.
         """
         mapping = column_mapping[instrument]
@@ -887,7 +888,11 @@ class HorelGroup(filesystem.GroupSpace):
             # Assigning `columns` renames the caller's `data` itself
             data.columns = [new_col if c == "ITMP" else c for c in data.columns]
 
-        return data.rename(columns=mapping)
+        data = data.rename(columns=mapping)
+        if instrument == "metone_es405" and "Internal_P_hPa" in data.columns:
+            # The ES405 reports pressure (FP) in mmHg, though horel's files say hPa
+            data["Internal_P_hPa"] = data["Internal_P_hPa"] * 1.33322387415
+        return data
 
 
 filesystem.groups["horel"] = HorelGroup()
