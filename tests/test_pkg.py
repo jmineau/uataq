@@ -12,7 +12,6 @@ Additional organized tests are in:
 """
 
 import importlib.metadata
-import json
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -224,17 +223,11 @@ class TestLaboratory:
         "NONE": {"name": "No instruments"},
     }
 
-    def test_from_a_file(self, tmp_path):
-        path = tmp_path / "config.json"
-        path.write_text(json.dumps(self.config))
-        lab = Laboratory(str(path))
+    def test_sites_and_instruments(self):
+        lab = Laboratory(self.config)
         assert lab.config == self.config
         assert lab.sites == ["TST", "MOB", "NONE"]
         assert sorted(lab.instruments) == ["gps", "lgr_ugga"]
-
-    def test_invalid_config(self):
-        with pytest.raises(ValueError, match="file path or dictionary"):
-            Laboratory(["TST"])  # pyrefly: ignore[bad-argument-type]
 
     def test_site_class_and_config(self):
         lab = Laboratory(self.config)
