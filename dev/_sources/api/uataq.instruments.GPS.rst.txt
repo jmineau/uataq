@@ -18,8 +18,6 @@ uataq.instruments.GPS
    :toctree:
    :nosignatures:
 
-   ~GPS.estimate_max_gap
-   ~GPS.estimate_window
    ~GPS.model
 
 

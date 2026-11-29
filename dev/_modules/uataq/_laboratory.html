@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=204f4136"></script>
+    <script src="../../_static/documentation_options.js?v=30101d22"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev23+gd2d8006e0" />
+  <meta name="docsearch:version" content="2026.11.2.dev25+g1e0178733" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -445,7 +445,7 @@
                   
   <h1>Source code for uataq._laboratory</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">A factory class for creating site objects with instruments from a configuration file.</span>
+<span class="sd">A factory class for creating site objects with instruments from the configuration.</span>
 <span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">importlib.resources</span>
@@ -461,10 +461,10 @@
 <a class="viewcode-back" href="../../api/uataq.Laboratory.html#uataq.Laboratory">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Laboratory</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Factory class for creating site objects from config file.</span>
+<span class="sd">    Factory class for creating site objects from a configuration.</span>
 
-<span class="sd">    This class provides methods for creating site objects from a configuration file.</span>
-<span class="sd">    The configuration file should contain information about the sites and their instruments.</span>
+<span class="sd">    This class provides methods for creating site objects from a configuration.</span>
+<span class="sd">    The configuration holds each site and its instruments.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -482,31 +482,16 @@
 
 <div class="viewcode-block" id="Laboratory.__init__">
 <a class="viewcode-back" href="../../api/uataq.Laboratory.html#uataq.Laboratory.__init__">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">dict</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the Laboratory class.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        config : str | dict</span>
-<span class="sd">            The path to the configuration file or a dictionary containing the configuration data.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If the configuration data is invalid.</span>
+<span class="sd">        config : dict</span>
+<span class="sd">            The configuration data, keyed by site ID.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-            <span class="c1"># config is a file path</span>
-            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">config</span><span class="p">)</span> <span class="k">as</span> <span class="n">config_file</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">config_file</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-            <span class="c1"># config is a dictionary</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">config</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="s2">"Invalid configuration data. Must be a file path or dictionary."</span>
-            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">config</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">sites</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">instruments</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span>
