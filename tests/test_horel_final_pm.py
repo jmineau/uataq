@@ -25,8 +25,8 @@ def test_es642_final_drops_rows_with_no_pm25(tmp_path):
     """
     A row with a temperature and no PM2.5 is not a final row (#186).
 
-    ``Ambient_T_C`` is the sampler's own temperature, which the ES642 reports
-    when it has no concentration, so it does not make a row an observation.
+    The sampler's own temperature (``Internal_T_C``), which the ES642 reports
+    when it has no concentration, does not make a row an observation.
     """
     data = es642_final(tmp_path, [2.0, -9999.0, 3.0])
 
@@ -35,8 +35,8 @@ def test_es642_final_drops_rows_with_no_pm25(tmp_path):
         pd.Timestamp("2024-06-01 00:00:04"),
     ]
     assert data["PM2.5_ugm3"].tolist() == [2.0, 3.0]
-    # the ambient columns stay on the rows that are kept
-    assert data["Ambient_T_C"].tolist() == [29.3, 29.5]
+    # final drops the sampler's own temperature and pressure, as for the ES405
+    assert list(data.columns) == ["Time_UTC", "PM2.5_ugm3"]
 
 
 def test_es642_final_without_any_pm25_is_empty(tmp_path):
