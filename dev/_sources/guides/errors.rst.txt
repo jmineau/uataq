@@ -110,8 +110,8 @@ Zero rows, no error
 The month has a file, but there are no rows on that day, at any level (``raw``
 too): the instrument recorded nothing. The read did not fail, so you get an empty
 table and a warning, ``uataq.errors.EmptyResultWarning``. It is a Python warning,
-so it shows without the log. ``get_recent_obs`` and ``get_network_obs`` warn the
-same way when their table has no rows, and so does ``get_obs`` at a mobile site
+so it shows without the log. ``get_recent_obs`` warns the same way, and
+``get_network_obs`` warns for each site whose rows are empty, and so does ``get_obs`` at a mobile site
 whose rows found no GPS fix (see :ref:`mobile-no-gps`). To silence it, for a loop
 over days that may be empty:
 
@@ -338,7 +338,7 @@ Network surprises
 
     >>> uataq.get_network_obs(["HDP"], "CO2", time_range="2025-06")
     WARNING:uataq.sites:Not reading lgr_ugga@HDP: lgr_ugga@HDP is inactive in given time_range
-    WARNING:uataq.network:Error reading data from HDP: No data found for ['lgr_ugga'] at HDP: lgr_ugga not read: lgr_ugga@HDP is inactive in given time_range.
+    WARNING:uataq.network:Error reading data from HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP is inactive in given time_range.
     Traceback (most recent call last):
       ...
     uataq.errors.ReaderError: No data found for CO2 in any site.
@@ -348,7 +348,7 @@ None of the sites had data in the range. The log says why for each site.
 .. code-block:: pycon
 
     >>> uataq.get_network_obs(["WBB", "ROO"], "CO2", time_range="2024-06-01").SID.unique()
-    <stdin>:1: DroppedPollutantWarning: No CO2 data found at ROO (2024-06-01 00:00:00 to 2024-06-01 23:59:59.999999999), so the table leaves out ROO: No data found for ['lgr_ugga'] at ROO: lgr_ugga not read: lgr_ugga@ROO is inactive in given time_range.
+    <stdin>:1: DroppedPollutantWarning: No CO2 data found at ROO (2024-06-01 00:00:00 to 2024-06-01 23:59:59.999999999), so the table leaves out ROO: No final data found for CO2 at ROO: lgr_ugga not read: lgr_ugga@ROO is inactive in given time_range.
     array(['WBB'], dtype=object)
 
 When some of the sites you named have data and one does not, the sites with data

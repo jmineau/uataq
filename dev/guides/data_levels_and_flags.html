@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=8905a5dd"></script>
+    <script src="../_static/documentation_options.js?v=f054c785"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev20+g81ce81910" />
+  <meta name="docsearch:version" content="2026.11.2.dev21+g509c1e71d" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -547,9 +547,9 @@ passes through the hour that repeats when daylight saving ends
 <ul class="simple">
 <li><p><a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> and <a class="reference internal" href="../api/uataq.get_recent_obs.html#uataq.get_recent_obs" title="uataq.get_recent_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_recent_obs()</span></code></a> read <code class="docutils literal notranslate"><span class="pre">final</span></code>. They take no level:
 one given raises an error (see <a class="reference internal" href="errors.html"><span class="doc">When there is nothing to read</span></a>).</p></li>
-<li><p><a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a> reads the highest level each instrument has. That is
-<code class="docutils literal notranslate"><span class="pre">final</span></code> too, except at a horel vehicle with no finalized files at all, which
-is read at <code class="docutils literal notranslate"><span class="pre">raw</span></code>.</p></li>
+<li><p><a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a> reads each site with <a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>, so it reads
+<code class="docutils literal notranslate"><span class="pre">final</span></code> too. A site with no <code class="docutils literal notranslate"><span class="pre">final</span></code> data in the range, such as a horel
+vehicle in a month that is only <code class="docutils literal notranslate"><span class="pre">raw</span></code>, is left out of the table.</p></li>
 <li><p><a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a> reads the level you give as <code class="docutils literal notranslate"><span class="pre">lvl</span></code>. With none, it reads the
 highest level the instrument has, <code class="docutils literal notranslate"><span class="pre">final</span></code> when it has one.</p></li>
 </ul>

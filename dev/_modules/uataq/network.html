@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=8905a5dd"></script>
+    <script src="../../_static/documentation_options.js?v=f054c785"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev20+g81ce81910" />
+  <meta name="docsearch:version" content="2026.11.2.dev21+g509c1e71d" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -762,9 +762,10 @@
 <span class="sd">        Get observations for the network across all sites.</span>
 
 <span class="sd">        Combines data from all sites into a single GeoDataFrame with spatial coordinates,</span>
-<span class="sd">        reading the highest data level each instrument has. That is ``final``, as</span>
-<span class="sd">        :meth:`~uataq.sites.Site.get_obs` reads, except at a horel vehicle with no</span>
-<span class="sd">        finalized files at all, which is read at ``raw`` (see :ref:`which-level`).</span>
+<span class="sd">        reading each site with :meth:`~uataq.sites.Site.get_obs` (``MobileSite``'s</span>
+<span class="sd">        for a vehicle), so every row is ``final`` (see :ref:`which-level`). A</span>
+<span class="sd">        vehicle with no finalized files in the range, such as a horel vehicle in</span>
+<span class="sd">        a month that is only ``raw``, gives no rows and is left out.</span>
 <span class="sd">        For stationary sites, coordinates are repeated for each timestamp.</span>
 <span class="sd">        For mobile sites, coordinates vary with GPS data.</span>
 
@@ -814,7 +815,8 @@
 <span class="sd">        Warns</span>
 <span class="sd">        -----</span>
 <span class="sd">        EmptyResultWarning</span>
-<span class="sd">            If the sites have files for the range but the table has no rows.</span>
+<span class="sd">            From each site whose files hold no rows in the range (see</span>
+<span class="sd">            :meth:`~uataq.sites.Site.get_obs`).</span>
 <span class="sd">        DroppedPollutantWarning</span>
 <span class="sd">            If a site you named has no data for the pollutant in the range, so</span>
 <span class="sd">            the table leaves it out. It names the site and the reason. A</span>
@@ -825,13 +827,11 @@
         <span class="p">)</span>
 
         <span class="n">dataframes</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="n">read</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># the SIDs of the sites that read</span>
         <span class="n">dropped</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># SID -&gt; why the site gave no data</span>
         <span class="k">for</span> <span class="n">site</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">site_objects</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">site_data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_site_data</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">)</span>
                 <span class="n">dataframes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">site_data</span><span class="p">)</span>
-                <span class="n">read</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">site</span><span class="o">.</span><span class="n">SID</span><span class="p">)</span>
             <span class="k">except</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                 <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error reading data from </span><span class="si">{</span><span class="n">site</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                 <span class="n">dropped</span><span class="p">[</span><span class="n">site</span><span class="o">.</span><span class="n">SID</span><span class="p">]</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span>
@@ -852,15 +852,6 @@
         <span class="c1"># Concatenate all site dataframes</span>
         <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Concatenating data from all sites..."</span><span class="p">)</span>
         <span class="n">combined</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">dataframes</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">combined</span><span class="o">.</span><span class="n">empty</span><span class="p">:</span>
-            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"No data found for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">pollutant</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">read</span><span class="p">)</span><span class="si">}</span><span class="s2"> "</span>
-                <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">TimeRange</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span><span class="si">}</span><span class="s2">): files exist for that range, "</span>
-                <span class="s2">"but the table has no rows."</span><span class="p">,</span>
-                <span class="n">errors</span><span class="o">.</span><span class="n">EmptyResultWarning</span><span class="p">,</span>
-                <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
-            <span class="p">)</span>
 
         <span class="c1"># Convert to GeoDataFrame</span>
         <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Creating GeoDataFrame with spatial geometry..."</span><span class="p">)</span>
@@ -1096,7 +1087,7 @@
         <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Read and prepare data for a single site.</span>
+<span class="sd">        Read one site's final-level rows with its coordinates and height.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1110,103 +1101,39 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        pd.DataFrame</span>
-<span class="sd">            DataFrame with SID, coordinates, and pollutant data.</span>
+<span class="sd">            :meth:`~uataq.sites.Site.get_obs` with ``SID``, ``Latitude_deg``,</span>
+<span class="sd">            ``Longitude_deg`` (from the GPS at a mobile site) and ``zagl`` added.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ReaderError</span>
 <span class="sd">            If no data is found for the site.</span>
 <span class="sd">        """</span>
-        <span class="c1"># Find instruments that measure this pollutant</span>
-        <span class="n">instruments_to_read</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="n">instrument</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">instrument</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pollutant_instruments</span><span class="p">(</span><span class="n">site</span><span class="p">)</span>
-        <span class="p">]</span>
-
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">instruments_to_read</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"No instruments at </span><span class="si">{</span><span class="n">site</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2"> measure </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">pollutant</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">latitude</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"latitude"</span><span class="p">)</span>
+        <span class="n">longitude</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"longitude"</span><span class="p">)</span>
+        <span class="n">mobile</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">sites</span><span class="o">.</span><span class="n">MobileSite</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">mobile</span> <span class="ow">and</span> <span class="p">(</span><span class="n">latitude</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">longitude</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Site </span><span class="si">{</span><span class="n">site</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2"> is missing latitude or longitude in config"</span>
             <span class="p">)</span>
 
-        <span class="c1"># Read raw instrument data at the highest/final level. A None group is</span>
-        <span class="c1"># passed through so each instrument resolves its own: a site's</span>
-        <span class="c1"># instruments are not all operated by the same research group.</span>
         <span class="n">group</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">group</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
-            <span class="c1"># Site.read_data rejects the keys that are another site's instruments</span>
+            <span class="c1"># Site.get_obs rejects the keys that are another site's instruments</span>
             <span class="n">group</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">g</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">site</span><span class="o">.</span><span class="n">instruments</span><span class="p">}</span>
-        <span class="n">data_dict</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span>
-            <span class="n">instruments</span><span class="o">=</span><span class="n">instruments_to_read</span><span class="p">,</span>
+        <span class="n">obs</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pollutant</span><span class="p">,</span>
             <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">,</span>
-            <span class="n">lvl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># Gets highest available level</span>
             <span class="n">time_range</span><span class="o">=</span><span class="n">time_range</span><span class="p">,</span>
             <span class="n">num_processes</span><span class="o">=</span><span class="n">num_processes</span><span class="p">,</span>
         <span class="p">)</span>
 
-        <span class="c1"># Extract pollutant columns from each instrument, kept apart so a</span>
-        <span class="c1"># mobile site can locate each one's rows with the GPS on its clock</span>
-        <span class="n">frames</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">instrument_name</span><span class="p">,</span> <span class="n">df</span> <span class="ow">in</span> <span class="n">data_dict</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="k">if</span> <span class="n">instrument_name</span> <span class="o">==</span> <span class="s2">"gps"</span><span class="p">:</span>
-                <span class="k">continue</span>  <span class="c1"># Skip GPS; we'll handle separately</span>
-
-            <span class="c1"># Concentrations only: no diagnostics, and "NO" must not pick up</span>
-            <span class="c1"># NO2/NOx. Keep _raw, the only populated column for TRX01's</span>
-            <span class="c1"># lgr_ugga_manual_cal (see get_obs).</span>
-            <span class="n">pollutant_columns</span> <span class="o">=</span> <span class="n">concentration_columns</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">pollutant</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">raw</span><span class="o">=</span><span class="kc">True</span>
-            <span class="p">)</span>
-
-            <span class="k">if</span> <span class="n">pollutant_columns</span><span class="p">:</span>
-                <span class="n">df_filtered</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">pollutant_columns</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
-                <span class="n">df_filtered</span><span class="p">[</span><span class="s2">"instrument"</span><span class="p">]</span> <span class="o">=</span> <span class="n">instrument_name</span>
-                <span class="n">df_filtered</span><span class="p">[</span><span class="s2">"SID"</span><span class="p">]</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">SID</span>
-                <span class="n">frames</span><span class="p">[</span><span class="n">instrument_name</span><span class="p">]</span> <span class="o">=</span> <span class="n">df_filtered</span>
-
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">frames</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"No data columns found for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">pollutant</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="n">site</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2">"</span>
-            <span class="p">)</span>
-
-        <span class="c1"># Handle coordinate information</span>
-        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="n">sites</span><span class="o">.</span><span class="n">MobileSite</span><span class="p">):</span>
-            <span class="c1"># Mobile site: each instrument's rows join the GPS of the group</span>
-            <span class="c1"># they were read from, on that group's clock (uataq#42)</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="n">site_data</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">locate</span><span class="p">(</span>
-                    <span class="n">frames</span><span class="p">,</span>
-                    <span class="n">group</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">group</span><span class="p">,</span>
-                    <span class="n">time_range</span><span class="o">=</span><span class="n">time_range</span><span class="p">,</span>
-                    <span class="n">lvl</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>  <span class="c1"># GPS typically only has final level</span>
-                    <span class="n">num_processes</span><span class="o">=</span><span class="n">num_processes</span><span class="p">,</span>
-                <span class="p">)</span>
-            <span class="k">except</span> <span class="p">(</span><span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"Could not read GPS data for mobile site </span><span class="si">{</span><span class="n">site</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
-                <span class="p">)</span>
-                <span class="k">raise</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># Stack a site's instruments as rows. Joining them as columns gave</span>
-            <span class="c1"># duplicate names when two instruments measure the pollutant</span>
-            <span class="c1"># (TRX01's lgr_ugga and lgr_ugga_manual_cal both write CO2d_ppm_cal).</span>
-            <span class="n">site_data</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">frames</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-
-            <span class="c1"># Stationary site: use fixed coordinates from config</span>
-            <span class="n">latitude</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"latitude"</span><span class="p">)</span>
-            <span class="n">longitude</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"longitude"</span><span class="p">)</span>
-
-            <span class="k">if</span> <span class="n">latitude</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">longitude</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"Site </span><span class="si">{</span><span class="n">site</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2"> is missing latitude or longitude in config"</span>
-                <span class="p">)</span>
-
-            <span class="n">site_data</span><span class="p">[</span><span class="s2">"Latitude_deg"</span><span class="p">]</span> <span class="o">=</span> <span class="n">latitude</span>
-            <span class="n">site_data</span><span class="p">[</span><span class="s2">"Longitude_deg"</span><span class="p">]</span> <span class="o">=</span> <span class="n">longitude</span>
-
-        <span class="c1"># Add height above ground level</span>
-        <span class="n">zagl</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"zagl"</span><span class="p">)</span>
-        <span class="n">site_data</span><span class="p">[</span><span class="s2">"zagl"</span><span class="p">]</span> <span class="o">=</span> <span class="n">zagl</span>
-
-        <span class="k">return</span> <span class="n">site_data</span></div>
+        <span class="n">obs</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">obs</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"instrument"</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"SID"</span><span class="p">,</span> <span class="n">site</span><span class="o">.</span><span class="n">SID</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">mobile</span><span class="p">:</span>
+            <span class="n">obs</span><span class="p">[</span><span class="s2">"Latitude_deg"</span><span class="p">]</span> <span class="o">=</span> <span class="n">latitude</span>
+            <span class="n">obs</span><span class="p">[</span><span class="s2">"Longitude_deg"</span><span class="p">]</span> <span class="o">=</span> <span class="n">longitude</span>
+        <span class="n">obs</span><span class="p">[</span><span class="s2">"zagl"</span><span class="p">]</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"zagl"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">obs</span></div>
 
 </pre></div>
 

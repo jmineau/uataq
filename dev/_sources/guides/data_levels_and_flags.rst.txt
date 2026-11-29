@@ -75,9 +75,9 @@ Which level a read gives
 
 - :func:`get_obs` and :func:`get_recent_obs` read ``final``. They take no level:
   one given raises an error (see :doc:`/guides/errors`).
-- :func:`get_network_obs` reads the highest level each instrument has. That is
-  ``final`` too, except at a horel vehicle with no finalized files at all, which
-  is read at ``raw``.
+- :func:`get_network_obs` reads each site with :func:`get_obs`, so it reads
+  ``final`` too. A site with no ``final`` data in the range, such as a horel
+  vehicle in a month that is only ``raw``, is left out of the table.
 - :func:`read_data` reads the level you give as ``lvl``. With none, it reads the
   highest level the instrument has, ``final`` when it has one.
 

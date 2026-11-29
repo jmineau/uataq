@@ -131,7 +131,8 @@ Months that are only raw
 ------------------------
 
 Some of the horel group's data are only at the ``raw`` level, so
-:func:`get_obs`, which reads ``final``, has nothing for them (see
+:func:`get_obs` and :func:`get_network_obs`, which read ``final``, have nothing
+for them (see
 :doc:`/guides/data_levels_and_flags`):
 
 - **The trains' ozone and particles before 19 November 2018**, from horel's
