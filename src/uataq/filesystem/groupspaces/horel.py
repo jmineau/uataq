@@ -108,7 +108,7 @@ def __dir__() -> list[str]:
 
 
 #: Pilot phase time ranges for UUTRAX data. A raw file of the pilot archive is
-#: read only before the stop: in 2018-11, the month the pilot ended, the pilot
+#: read only through the stop: in 2018-11, the month the pilot ended, the pilot
 #: file runs on to the end of the month with a once-a-minute copy of the main
 #: archive's rows.
 PILOT_PHASE: dict[str, TimeRange] = {
@@ -118,7 +118,7 @@ PILOT_PHASE: dict[str, TimeRange] = {
 
 
 def _pilot_stop(path: str) -> pd.Timestamp | None:
-    """Return the end of the pilot phase if ``path`` is a pilot-archive file, else None."""
+    """Return the pilot phase's last instant if ``path`` is a pilot-archive file, else None."""
     pilot_dir = os.path.abspath(_uutrax_pilot_dir())
     if os.path.dirname(os.path.dirname(os.path.abspath(path))) != pilot_dir:
         return None
@@ -458,7 +458,7 @@ class HorelH5File(HorelFile):
         # also holds (see PILOT_PHASE): keep only the pilot's own
         pilot_stop = _pilot_stop(self.path)
         if pilot_stop is not None:
-            data = data[data.Time_UTC < pilot_stop]
+            data = data[data.Time_UTC <= pilot_stop]
 
         # Convert horel-group NoData to None
         data = HorelFile.convert_nodata(data)
@@ -836,7 +836,7 @@ class HorelGroup(filesystem.GroupSpace):
         if (
             lvl != "raw"
             and pilot_stop is not None
-            and (time_range.start is None or time_range.start < pilot_stop)
+            and (time_range.start is None or time_range.start <= pilot_stop)
         ):
             # info, not warning: this fires on every unbounded read of the site
             _logger.info(

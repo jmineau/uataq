@@ -95,13 +95,13 @@ def _num_processes(num_processes: int | Literal["max"], n_files: int) -> int:
 
 
 def _slice_time(data: xr.Dataset, time_range: TimeRange) -> xr.Dataset:
-    """Subset to ``start <= Time_UTC < stop`` (uataq's half-open time range)."""
+    """Subset to ``start <= Time_UTC <= stop`` (uataq's time range includes both ends)."""
     times = data.indexes["Time_UTC"]
     keep = np.ones(len(times), dtype=bool)
     if time_range.start is not None:
         keep &= np.asarray(times >= pd.Timestamp(time_range.start))
     if time_range.stop is not None:
-        keep &= np.asarray(times < pd.Timestamp(time_range.stop))
+        keep &= np.asarray(times <= pd.Timestamp(time_range.stop))
     return data.isel(Time_UTC=keep)
 
 
@@ -195,7 +195,7 @@ class Sodar:
         lvl : str, optional
             Data level. Only ``'raw'`` is available.
         time_range : TimeRange | TimeRangeTypes, optional
-            Keep files whose month overlaps ``[start, stop)``. Default is None
+            Keep files whose month overlaps ``[start, stop]``. Default is None
             which lists all files.
 
         Returns
@@ -216,10 +216,10 @@ class Sodar:
             year, month = int(match["year"]), int(match["month"])
             month_start = dt.datetime(year, month, 1)
             month_stop = dt.datetime(year + month // 12, month % 12 + 1, 1)
-            # Keep months overlapping [start, stop)
+            # Keep months [month_start, month_stop) overlapping [start, stop]
             if start is not None and month_stop <= start:
                 continue
-            if stop is not None and month_start >= stop:
+            if stop is not None and month_start > stop:
                 continue
             files.append(os.path.join(self.archive_dir, name))
         return files
@@ -297,7 +297,7 @@ class Sodar:
         lvl : str, optional
             Data level. Only ``'raw'`` is available.
         time_range : TimeRange | TimeRangeTypes, optional
-            Time range to read, ``start <= Time_UTC < stop`` (see
+            Time range to read, ``start <= Time_UTC <= stop`` (see
             :class:`uataq.timerange.TimeRange`). A date string as the stop
             includes that whole day. Default is None which reads all data.
         num_processes : int | 'max', optional

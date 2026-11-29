@@ -578,13 +578,14 @@ def _day_in_range(day: dt.datetime, time_range: TimeRange) -> bool:
     """
     Return whether the day, given as its midnight, overlaps the time range.
 
-    The range is ``[start, stop)`` with either end open: a day that ends at or
-    before the start, or begins at or after the stop, does not overlap it.
+    The range is ``[start, stop]`` with either end open: a day that ends at or
+    before the start, or begins after the stop, does not overlap it. A day is
+    ``[midnight, next midnight)``, so one beginning exactly at the stop does.
     """
     start, stop = time_range.start, time_range.stop
     return not (
         (start is not None and day + dt.timedelta(days=1) <= start)
-        or (stop is not None and day >= stop)
+        or (stop is not None and day > stop)
     )
 
 

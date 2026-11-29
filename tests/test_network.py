@@ -490,7 +490,7 @@ class TestNetworkEmptyResult:
         assert len(obs) == 0
         assert [str(w.message) for w in caught] == [
             "No data found for CO2 at WBB, SUG "
-            "(2024-03-04 00:00:00 to 2024-03-05 00:00:00): "
+            "(2024-03-04 00:00:00 to 2024-03-04 23:59:59.999999999): "
             "files exist for that range, but the table has no rows."
         ]
         assert caught[0].filename == __file__
@@ -652,6 +652,25 @@ def test_coverage_drops_rows_stamped_in_the_future(caplog):
     assert (SID, lvl) == ("WBB", "raw")
     assert list(bins) == [pd.Period("2024-06-01", freq="D")]
     assert "after now" in caplog.text
+
+
+@pytest.mark.parametrize(
+    ("time_range", "days"),
+    [
+        # a row at a datetime stop is in the range, so its day is a bin (#241)
+        (TimeRange(start="2024-06-01", stop=pd.Timestamp("2024-06-02")), 2),
+        # a day string stops before the next midnight: one bin
+        (TimeRange("2024-06-01"), 1),
+    ],
+)
+def test_coverage_counts_a_row_at_the_stop(time_range, days):
+    times = pd.to_datetime(["2024-06-01 12:00", "2024-06-02 00:00"])
+    datafile = MagicMock()
+    datafile.parse.return_value = pd.DataFrame({"Time_UTC": times, "O3_ppb": 40.0})
+    instrument = MagicMock()
+    instrument.standardize_data.side_effect = lambda group, data: data
+    task = ("WBB", instrument, "lin", "raw", datafile, "O3", "D", time_range)
+    assert len(_datafile_coverage(task)[2]) == days
 
 
 if __name__ == "__main__":

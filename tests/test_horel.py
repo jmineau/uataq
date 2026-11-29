@@ -634,7 +634,7 @@ class TestPrior405UpgradeFiles:
         start, _, _, _ = swap
         before = (start.to_period("M") - 1).start_time
         es642 = get_site(SID).instruments["metone_es642"]
-        data = es642.read_data("horel", "raw", (before, start))
+        data = es642.read_data("horel", "raw", f"{before:%Y-%m}")
         assert data.index.tolist() == [before, before + pd.Timedelta("2s")]
 
 
@@ -671,7 +671,8 @@ class TestPilotFileEnd:
     main file's rows once a minute, so a read would get those rows twice.
     """
 
-    STOP = pd.Timestamp(horel.PILOT_PHASE["TRX01"].stop)
+    # The pilot's last second (the phase stops at its last instant)
+    STOP = pd.Timestamp(horel.PILOT_PHASE["TRX01"].stop).floor("s")
 
     @pytest.fixture
     def archive(self, tmp_path, monkeypatch):
@@ -1057,7 +1058,8 @@ class TestTRX01PilotPM:
     def test_bench_rows_before_it_are_not(self, archive):
         es642 = get_site("TRX01").instruments["metone_es642"]
         with pytest.raises(InactiveInstrumentError):
-            es642.read_data("horel", "raw", ("2014-11-01", pd.Timestamp("2014-12-05")))
+            stop = pd.Timestamp("2014-12-05") - pd.Timedelta("1s")
+            es642.read_data("horel", "raw", ("2014-11-01", stop))
         data = es642.read_data("horel", "raw", ("2014-11-01", "2015-01-01"))
         assert data.index.min() == pd.Timestamp("2014-12-05 18:58")
 

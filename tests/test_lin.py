@@ -585,13 +585,14 @@ class TestLGRUGGAFile:
             ("2024-06-03", "2024-06-04", True),
             ("2024-06-04", None, False),  # the day ends where the range starts
             ("2024-06-03 23:59:59.999999999", None, True),
-            (None, "2024-06-03", False),  # the day starts where the range stops
+            (None, "2024-06-03", True),  # the day starts at the stop, in the range
+            (None, "2024-06-02 23:59:59.999999999", False),
             (None, "2024-06-03 00:00:00.000000001", True),
             ("2024-06-01", "2024-06-02", False),
             ("2024-06-05", "2024-06-06", False),
         ],
     )
-    def test_day_in_range_is_half_open(self, start, stop, overlaps):
+    def test_day_in_range_includes_the_stop(self, start, stop, overlaps):
         time_range = TimeRange(
             [
                 pd.Timestamp(start) if start else None,
@@ -1118,9 +1119,12 @@ class TestLinGroup:
             ("2024-06-02", ["2024-06-02"]),
             (["2024-06-01 12:00", "2024-06-02 06:00"], ["2024-06-01", "2024-06-02"]),
             # a string stop is the end of its period, so use instants to show
-            # that a day that starts at the stop is skipped
-            ([pd.Timestamp("2024-05-31"), pd.Timestamp("2024-06-01")], ["31May2024"]),
-            ([None, pd.Timestamp("2024-05-30")], ["29May2024"]),
+            # that a day that starts at the stop is listed: the stop is in it
+            (
+                [pd.Timestamp("2024-05-31"), pd.Timestamp("2024-06-01")],
+                ["31May2024", "2024-06-01"],
+            ),
+            ([None, pd.Timestamp("2024-05-30")], ["29May2024", "30May2024"]),
             (["2024-06-03", None], ["2024-06-03"]),
             ("2024-07", []),
             ("2024-06", ["2024-06-01", "2024-06-02", "2024-06-03"]),

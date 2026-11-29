@@ -1,8 +1,8 @@
 """
 Tests of the dates in the packaged config.json.
 
-A ``removal_date`` is an instant and reads are half-open, so a removal date on
-a day that still has data hides that day's rows. Each removal date is the
+A ``removal_date`` is an instant, and the installed window stops just before
+it, so a removal date on a day that still has data hides that day's rows. Each removal date is the
 midnight after the instrument's last sample (the evidence is in its
 ``notes``), except where an earlier date is kept on purpose, and at a MetOne
 swap, where it is the replacement's first raw row.
@@ -85,7 +85,8 @@ class TestLastDayIsRead:
         inst = instrument(SID, name)
         day = pd.Timestamp(LAST_SAMPLES[SID, name]).normalize()
         clipped = inst.clip_to_active(f"{day:%Y-%m-%d}")
-        assert (clipped.start, clipped.stop) == (day, day + pd.Timedelta(days=1))
+        end = day + pd.Timedelta(days=1) - pd.Timedelta(1, "ns")
+        assert (clipped.start, clipped.stop) == (day, end)
 
     def test_last_day_rows_come_back(self, SID, name):
         """The row slice that read_data applies keeps the whole last day."""

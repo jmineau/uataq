@@ -286,7 +286,7 @@ def _read_picarro(
     if start is not None:
         obs = obs[obs["time"] >= pd.Timestamp(start)]
     if stop is not None:
-        obs = obs[obs["time"] < pd.Timestamp(stop)]
+        obs = obs[obs["time"] <= pd.Timestamp(stop)]
     return obs.reset_index(drop=True)
 
 
@@ -309,7 +309,7 @@ def get_obs(
     cars : str | Iterable[str]
         ``'lone'``, ``'star'`` or both. Default ``'all'``.
     time_range : TimeRange | TimeRangeTypes
-        The time range to read, in UTC, ``start <= Time_UTC < stop`` (see
+        The time range to read, in UTC, ``start <= Time_UTC <= stop`` (see
         :ref:`input-time-range`). Default None reads the whole campaign.
     good_only : bool
         Keep only good data. Rows whose position flag ``qc_gps`` is not 0 are
@@ -439,7 +439,7 @@ def get_obs(
             if start is not None:
                 rows = rows[rows["time"] >= pd.Timestamp(start)]
             if stop is not None:
-                rows = rows[rows["time"] < pd.Timestamp(stop)]
+                rows = rows[rows["time"] <= pd.Timestamp(stop)]
             if picarro is not None:
                 rows = rows.merge(picarro, on=["time", "system_id"], how="left")
             if good_only:

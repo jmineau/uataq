@@ -104,7 +104,7 @@ Zero rows, no error
     >>> print(len(wbb_obs))
     206114
     >>> print(len(wbb.get_obs("CO2", time_range="2024-03-04")))
-    <stdin>:1: EmptyResultWarning: No final data found for CO2 at WBB (2024-03-04 00:00:00 to 2024-03-05 00:00:00): the files for lgr_ugga exist but hold no data in that range.
+    <stdin>:1: EmptyResultWarning: No final data found for CO2 at WBB (2024-03-04 00:00:00 to 2024-03-04 23:59:59.999999999): the files for lgr_ugga exist but hold no data in that range.
     0
 
 The month has a file, but there are no rows on that day, at any level (``raw``
@@ -145,7 +145,7 @@ One of several pollutants missing
 
     >>> both = wbb.get_obs(["CO2", "O3"], time_range="2021-08")
     WARNING:uataq.sites:Error reading lgr_ugga@WBB data from lin groupspace: No files found within the specified time range (files run from 2014-02 to 2026-10, with gaps).
-    <stdin>:1: DroppedPollutantWarning: No final data found for CO2 at WBB (2021-08-01 00:00:00 to 2021-09-01 00:00:00): lgr_ugga gave none, so the table leaves out CO2.
+    <stdin>:1: DroppedPollutantWarning: No final data found for CO2 at WBB (2021-08-01 00:00:00 to 2021-08-31 23:59:59.999999999): lgr_ugga gave none, so the table leaves out CO2.
     >>> both.columns.tolist()
     ['O3_ppb', 'instrument']
 
@@ -348,7 +348,7 @@ None of the sites had data in the range. The log says why for each site.
 .. code-block:: pycon
 
     >>> uataq.get_network_obs(["WBB", "ROO"], "CO2", time_range="2024-06-01").SID.unique()
-    <stdin>:1: DroppedPollutantWarning: No CO2 data found at ROO (2024-06-01 00:00:00 to 2024-06-02 00:00:00), so the table leaves out ROO: No data found for ['lgr_ugga'] at ROO: lgr_ugga not read: lgr_ugga@ROO is inactive in given time_range.
+    <stdin>:1: DroppedPollutantWarning: No CO2 data found at ROO (2024-06-01 00:00:00 to 2024-06-01 23:59:59.999999999), so the table leaves out ROO: No data found for ['lgr_ugga'] at ROO: lgr_ugga not read: lgr_ugga@ROO is inactive in given time_range.
     array(['WBB'], dtype=object)
 
 When some of the sites you named have data and one does not, the sites with data

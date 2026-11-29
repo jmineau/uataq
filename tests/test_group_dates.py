@@ -16,7 +16,7 @@ from uataq.timerange import TimeRange
 
 LIN_STOP = datetime(2017, 10, 28)
 # A week either side of lin's stop. Datetimes, not strings: a stop string
-# parses inclusively ("2017-10-30" would stop at 2017-10-31 00:00).
+# parses inclusively ("2017-10-30" would stop at the end of 2017-10-30).
 SPAN = (datetime(2017, 10, 20), datetime(2017, 10, 30))
 
 
@@ -38,6 +38,10 @@ def make(groups=("horel", "lin"), name="2b_205", **config):
 def trx_like(**config):
     """Like TRX01 2b_205: both groups log it, lin's archive stops in 2017."""
     return make(group_dates={"lin": ["2015-05-13", "2017-10-28"]}, **config)
+
+
+#: One nanosecond: a portion stops this much before the next one starts
+NS = pd.Timedelta(1, "ns")
 
 
 def as_tuples(plan):
@@ -116,26 +120,34 @@ class TestPlanReads:
     def test_inside_lin_window_reads_lin_only(self):
         plan = trx_like().plan_reads(None, "2016-06")
         assert as_tuples(plan) == [
-            ("lin", datetime(2016, 6, 1), datetime(2016, 7, 1)),
+            ("lin", datetime(2016, 6, 1), pd.Timestamp("2016-07-01") - NS),
         ]
 
     def test_after_lin_window_reads_horel_only(self):
         plan = trx_like().plan_reads(None, "2024-06-01")
         assert as_tuples(plan) == [
-            ("horel", datetime(2024, 6, 1), datetime(2024, 6, 2)),
+            ("horel", datetime(2024, 6, 1), pd.Timestamp("2024-06-02") - NS),
         ]
 
     def test_spanning_lin_stop_splits_exactly_there(self):
         plan = trx_like().plan_reads(None, SPAN)
         assert as_tuples(plan) == [
-            ("lin", datetime(2017, 10, 20), LIN_STOP),
+            ("lin", datetime(2017, 10, 20), pd.Timestamp(LIN_STOP) - NS),
             ("horel", LIN_STOP, datetime(2017, 10, 30)),
+        ]
+
+    def test_stopping_at_lin_stop_reads_that_instant_from_horel(self):
+        """The range includes its stop; lin's window does not include its own."""
+        plan = trx_like().plan_reads(None, (SPAN[0], LIN_STOP))
+        assert as_tuples(plan) == [
+            ("lin", datetime(2017, 10, 20), pd.Timestamp(LIN_STOP) - NS),
+            ("horel", LIN_STOP, LIN_STOP),
         ]
 
     def test_none_range_reads_lin_from_installation_then_horel(self):
         plan = trx_like().plan_reads()
         assert as_tuples(plan) == [
-            ("lin", datetime(2015, 5, 13), LIN_STOP),
+            ("lin", datetime(2015, 5, 13), pd.Timestamp(LIN_STOP) - NS),
             ("horel", LIN_STOP, None),
         ]
 
@@ -151,8 +163,8 @@ class TestPlanReads:
             removal_date="2025-01-03",
         )
         assert as_tuples(inst.plan_reads()) == [
-            ("lin", datetime(2016, 2, 4), datetime(2017, 6, 21)),
-            ("horel", datetime(2017, 6, 21), datetime(2025, 1, 3)),
+            ("lin", datetime(2016, 2, 4), pd.Timestamp("2017-06-21") - NS),
+            ("horel", datetime(2017, 6, 21), pd.Timestamp("2025-01-03") - NS),
         ]
 
     def test_portions_are_a_partition_of_the_clipped_range(self):
@@ -162,7 +174,7 @@ class TestPlanReads:
         assert plan[0][1].start == clipped.start
         assert plan[-1][1].stop == clipped.stop
         for (_, a), (_, b) in zip(plan, plan[1:], strict=False):
-            assert a.stop == b.start
+            assert a.stop + NS == b.start  # no instant in two portions
 
     def test_default_group_preferred_where_windows_overlap(self):
         """Both cover 2016: lin, the default, wins although horel is listed first."""
@@ -171,8 +183,8 @@ class TestPlanReads:
         )
         assert filesystem.DEFAULT_GROUP == "lin"
         assert as_tuples(inst.plan_reads(None, ("2016-06", "2017-05"))) == [
-            ("lin", datetime(2016, 6, 1), datetime(2017, 1, 1)),
-            ("horel", datetime(2017, 1, 1), datetime(2017, 6, 1)),
+            ("lin", datetime(2016, 6, 1), pd.Timestamp("2017-01-01") - NS),
+            ("horel", datetime(2017, 1, 1), pd.Timestamp("2017-06-01") - NS),
         ]
 
     def test_configured_order_breaks_ties_without_the_default(self):
@@ -189,8 +201,8 @@ class TestPlanReads:
         with caplog.at_level(logging.DEBUG, logger="uataq.instruments"):
             plan = inst.plan_reads(None, ("2015-06", "2017-05"))
         assert as_tuples(plan) == [
-            ("lin", datetime(2015, 6, 1), datetime(2016, 1, 1)),
-            ("horel", datetime(2017, 1, 1), datetime(2017, 6, 1)),
+            ("lin", datetime(2015, 6, 1), pd.Timestamp("2016-01-01") - NS),
+            ("horel", datetime(2017, 1, 1), pd.Timestamp("2017-06-01") - NS),
         ]
         assert "skipping" in caplog.text
 
@@ -261,7 +273,10 @@ class TestSiteReadsSplitPlan:
 
         assert [c.args[0] for c in rd.call_args_list] == ["lin", "horel"]
         portions = [c.args[2] for c in rd.call_args_list]
-        assert (portions[0].stop, portions[1].start) == (LIN_STOP, LIN_STOP)
+        assert (portions[0].stop, portions[1].start) == (
+            pd.Timestamp(LIN_STOP) - NS,
+            LIN_STOP,
+        )
 
         df = data["2b_205"]
         assert df.index.is_monotonic_increasing

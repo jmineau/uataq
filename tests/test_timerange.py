@@ -10,6 +10,9 @@ import pytest
 
 from uataq.timerange import TimeRange
 
+#: One nanosecond: a string stop is this much before the next period
+NS = pd.Timedelta(1, "ns")
+
 
 class TestTimeRangeInitialization:
     """Test TimeRange initialization with various input formats."""
@@ -208,8 +211,8 @@ class TestTimeRangeMembership:
         tr = TimeRange(stop=dt.datetime(2024, 1, 31))
         assert dt.datetime(2024, 1, 15) in tr
         assert dt.datetime(2024, 1, 30, 23, 59, 59) in tr
-        assert dt.datetime(2024, 1, 31) not in tr  # stop is exclusive
-        assert dt.datetime(2024, 2, 1) not in tr
+        assert dt.datetime(2024, 1, 31) in tr  # stop is included (#241)
+        assert dt.datetime(2024, 1, 31, 0, 0, 1) not in tr
 
     def test_contains_after_start_only(self):
         """Test containment for range with only start."""
@@ -223,14 +226,19 @@ class TestTimeRangeMembership:
         tr = TimeRange(start=dt.datetime(2024, 1, 1), stop=dt.datetime(2024, 1, 31))
         assert dt.datetime(2024, 1, 15) in tr
         assert dt.datetime(2024, 1, 1) in tr
-        assert dt.datetime(2024, 1, 31) not in tr  # stop is exclusive
+        assert dt.datetime(2024, 1, 31) in tr  # stop is included (#241)
         assert dt.datetime(2024, 2, 1) not in tr
         assert dt.datetime(2023, 12, 31) not in tr
 
-    def test_string_stop_is_exclusive(self):
-        """A string range's stop is the start of the next period (#15)."""
-        assert dt.datetime(2024, 12, 31, 23, 59) in TimeRange("2024")
+    def test_string_stop_is_the_last_instant_of_its_period(self):
+        """A string range holds its whole period and nothing after (#15, #241)."""
+        assert TimeRange("2024").stop == pd.Timestamp("2025-01-01") - NS
+        assert pd.Timestamp("2024-12-31 23:59:59.999999999") in TimeRange("2024")
         assert dt.datetime(2025, 1, 1) not in TimeRange("2024")
+        assert TimeRange("2024-06").stop == pd.Timestamp(
+            "2024-06-30 23:59:59.999999999"
+        )
+        assert dt.datetime(2024, 7, 1) not in TimeRange("2024-06")
         assert dt.datetime(2024, 1, 16) not in TimeRange("2024-01-15")
         assert dt.datetime(2024, 1, 1) not in TimeRange(stop="2023")
         assert dt.datetime(2023, 12, 31, 23) in TimeRange(stop="2023")
@@ -267,8 +275,8 @@ class TestTimeRangeParsing:
 
         # Exclusive should be start of day
         assert result_exclusive.hour == 0
-        # Inclusive should be end of day
-        assert result_inclusive.hour == 23 or result_inclusive.day != 15
+        # Inclusive should be the day's last instant
+        assert result_inclusive == pd.Timestamp("2024-01-15 23:59:59.999999999")
 
     @pytest.mark.parametrize(
         "string, start, stop",
@@ -309,15 +317,15 @@ class TestTimeRangeParsing:
         ],
     )
     def test_parse_iso_resolution(self, string, start, stop):
-        """The inclusive end widens by one unit of the finest component (#15)."""
+        """The inclusive end is the instant before the next period (#15, #241)."""
         assert TimeRange.parse_iso(string) == start
-        assert TimeRange.parse_iso(string, inclusive=True) == stop
+        assert TimeRange.parse_iso(string, inclusive=True) == pd.Timestamp(stop) - NS
 
     def test_minutes_are_kept_in_a_range(self):
         """Minutes used to be dropped, widening this to 12:00-13:00 (#15)."""
         tr = TimeRange(("2024-01-01 12:30", "2024-01-01 12:45"))
         assert tr.start == dt.datetime(2024, 1, 1, 12, 30)
-        assert tr.stop == dt.datetime(2024, 1, 1, 12, 46)
+        assert tr.stop == pd.Timestamp("2024-01-01 12:46") - NS
 
     @pytest.mark.parametrize(
         "string",
@@ -417,4 +425,4 @@ class TestTimeRangeAware:
         naive = dt.datetime(2024, 6, 1, 6)
         assert TimeRange(start=naive).start == naive
         assert TimeRange("2024-06").start == dt.datetime(2024, 6, 1)
-        assert TimeRange(stop="2024-06-01Z").stop == dt.datetime(2024, 6, 2)
+        assert TimeRange(stop="2024-06-01Z").stop == pd.Timestamp("2024-06-02") - NS

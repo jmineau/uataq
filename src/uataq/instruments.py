@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 
 from uataq import errors, filesystem, gps
-from uataq.timerange import TimeRange, TimeRangeTypes
+from uataq.timerange import _NS, TimeRange, TimeRangeTypes
 
 #: How a caller picks a research group. It is a name, a per-instrument
 #: mapping, or None for automatic selection. See
@@ -277,9 +277,11 @@ class Instrument(metaclass=ABCMeta):
         Returns
         -------
         list[tuple[str, TimeRange]]
-            ``(group, portion)`` pairs in time order. The portions are
-            half-open, do not overlap, and lie within the requested range
-            clipped to :attr:`active_range`. Usually a single pair.
+            ``(group, portion)`` pairs in time order. Each portion includes
+            its stop, as every time range does; one ends the instant before
+            the next starts, so no two share a sample. They lie within the
+            requested range clipped to :attr:`active_range`. Usually a single
+            pair.
 
         Raises
         ------
@@ -306,7 +308,10 @@ class Instrument(metaclass=ABCMeta):
             return [(self.resolve_group(group), time_range)]
 
         windows = {g: self.group_dates.get(g, TimeRange()) for g in candidates}
+        # The windows are half-open, [start, stop), and the range includes its
+        # stop: work half-open, ending the range one step after its stop
         start, stop = time_range
+        end = None if stop is None else pd.Timestamp(stop) + _NS
         # Cut the range at every window edge that falls inside it
         cuts = sorted(
             {
@@ -315,12 +320,12 @@ class Instrument(metaclass=ABCMeta):
                 for edge in window
                 if edge is not None
                 and (start is None or edge > start)
-                and (stop is None or edge < stop)
+                and (end is None or edge < end)
             }
         )
 
-        plan: ReadPlan = []
-        for lo, hi in pairwise([start, *cuts, stop]):
+        pieces = []  # (group, lo, hi), half-open
+        for lo, hi in pairwise([start, *cuts, end]):
             if lo is not None and hi is not None and lo >= hi:
                 continue
             chosen = next((g for g in candidates if _covers(windows[g], lo, hi)), None)
@@ -330,11 +335,16 @@ class Instrument(metaclass=ABCMeta):
                     f"skipping that portion."
                 )
                 continue
-            if plan and plan[-1][0] == chosen and plan[-1][1].stop == lo:
+            if pieces and pieces[-1][0] == chosen and pieces[-1][2] == lo:
                 # Adjoins the previous portion from the same group: extend it
-                plan[-1] = (chosen, TimeRange(start=plan[-1][1].start, stop=hi))
+                pieces[-1] = (chosen, pieces[-1][1], hi)
             else:
-                plan.append((chosen, TimeRange(start=lo, stop=hi)))
+                pieces.append((chosen, lo, hi))
+        # Each portion stops the instant before the next begins
+        plan: ReadPlan = [
+            (g, TimeRange(start=lo, stop=None if hi is None else hi - _NS))
+            for g, lo, hi in pieces
+        ]
 
         if not plan:
             raise errors.ReaderError(
@@ -477,7 +487,10 @@ class Instrument(metaclass=ABCMeta):
         When this instrument was installed at the site and when it was removed.
 
         An instrument still installed has no stop. Built from the site
-        configuration's ``installation_date`` / ``removal_date``.
+        configuration's ``installation_date`` / ``removal_date``. Unlike a
+        requested time range this window is half-open: the stop is the
+        removal instant, which belongs to the replacement, not to this
+        instrument (:meth:`clip_to_active`).
         """
         removal_date = self.config.get("removal_date")
         return TimeRange(
@@ -498,15 +511,16 @@ class Instrument(metaclass=ABCMeta):
         -------
         TimeRange
             The requested range intersected with :attr:`active_range`. Never
-            wider than what was asked for.
+            wider than what was asked for. A range reaching the removal date
+            stops one nanosecond before it, the last instant installed.
 
         Raises
         ------
         InactiveInstrumentError
             If the requested range does not overlap the active range at all.
-            Both are half-open, so a range that only touches it -- stopping at
-            the installation date, or starting at the removal date -- does
-            not overlap it.
+            The request includes its stop and the active range excludes its
+            removal date, so a range starting at the removal date misses it,
+            while one stopping at the installation date holds that instant.
 
         Notes
         -----
@@ -520,22 +534,21 @@ class Instrument(metaclass=ABCMeta):
         start, stop = time_range
         active_start, active_stop = self.active_range
 
-        # Both ranges are half-open, so [start, stop) and [active_start,
-        # active_stop) share no instant when one ends where the other begins:
-        # a request stopping at installation, or starting at removal, misses
-        # the installation and must not clip to an empty range (#37).
-        if (stop is not None and active_start is not None and stop <= active_start) or (
+        # The request [start, stop] includes its stop; the installation
+        # [active_start, active_stop) excludes its removal instant, which
+        # belongs to the replacement. A request starting at removal misses the
+        # installation and must not clip to an empty range (#37).
+        if (stop is not None and active_start is not None and stop < active_start) or (
             start is not None and active_stop is not None and start >= active_stop
         ):
             raise errors.InactiveInstrumentError(self)
 
+        last = None if active_stop is None else pd.Timestamp(active_stop) - _NS
         clipped = TimeRange(
             start=max(start, active_start)
             if start and active_start
             else (start or active_start),
-            stop=min(stop, active_stop)
-            if stop and active_stop
-            else (stop or active_stop),
+            stop=min(stop, last) if stop and last else (stop or last),
         )
         if (clipped.start, clipped.stop) != (start, stop):
             _logger.debug(

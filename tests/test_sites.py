@@ -773,11 +773,13 @@ class TestMobileSiteLocate:
         calls = []
         self.get_obs(calls)
 
-        # lin's GPS reaches a margin further, for the Pi's clock (#94)
+        # lin's GPS reaches a margin further, for the Pi's clock (#94); lin's
+        # portion stops the instant before horel's begins
         margin = sites._PI_CLOCK_MARGIN
+        lin_stop = pd.Timestamp(self.LIN_STOP) - pd.Timedelta(1, "ns")
         spans = {group: (tr.start, tr.stop) for group, tr in calls}
         assert spans == {
-            "lin": (self.SPAN[0] - margin, self.LIN_STOP + margin),
+            "lin": (self.SPAN[0] - margin, lin_stop + margin),
             "horel": (self.LIN_STOP, self.SPAN[1]),
         }
 
@@ -864,11 +866,11 @@ class TestLocateWithPiClockOff:
         gps = self.gps()
 
         def read_data(instruments, group=None, lvl=None, time_range=None, *a, **k):
-            # Select fixes by GPS time, half-open, as a real read does
+            # Select fixes by GPS time, both ends included, as a real read does
             start, stop = TimeRange(time_range)
             calls.append((start, stop))
             index = pd.DatetimeIndex(gps.index)
-            return {"gps": gps[(index >= start) & (index < stop)]}
+            return {"gps": gps[(index >= start) & (index <= stop)]}
 
         # Rows on the Pi's clock, one every 10 minutes across the range
         pi = pd.date_range(*self.SPAN, freq="10min", inclusive="left")
@@ -1457,7 +1459,7 @@ class TestEmptyResultWarning:
         assert len(obs) == 0
         assert [str(w.message) for w in caught] == [
             "No final data found for O3 at WBB "
-            "(2024-03-04 00:00:00 to 2024-03-05 00:00:00): "
+            "(2024-03-04 00:00:00 to 2024-03-04 23:59:59.999999999): "
             "the files for teledyne_t400 exist but hold no data in that range."
         ]
 
@@ -1620,7 +1622,7 @@ class TestEmptyResultWarning:
         assert len(empty) == 0
         assert [str(w.message) for w in caught] == [
             "No final data found for O3 at WBB "
-            "(2024-06-04 00:00:00 to 2024-06-05 00:00:00): "
+            "(2024-06-04 00:00:00 to 2024-06-04 23:59:59.999999999): "
             "the files for teledyne_t400 exist but hold no data in that range."
         ]
 
@@ -1637,7 +1639,7 @@ class TestEmptyResultWarning:
 class TestDroppedPollutantWarning:
     """A pollutant with no data is left out of a read of several, and the warning says so (#63)."""
 
-    RANGE = "(2024-03-04 00:00:00 to 2024-03-05 00:00:00)"
+    RANGE = "(2024-03-04 00:00:00 to 2024-03-04 23:59:59.999999999)"
 
     @pytest.fixture
     def wbb(self):
@@ -1858,7 +1860,7 @@ class TestDroppedPollutantWarning:
         assert obs["O3_ppb"].tolist() == [47.2, 47.1]
         assert [str(w.message) for w in caught] == [
             "No final data found for CO2 at WBB "
-            "(2024-06-04 00:00:00 to 2024-06-05 00:00:00): "
+            "(2024-06-04 00:00:00 to 2024-06-04 23:59:59.999999999): "
             "lgr_ugga gave none, so the table leaves out CO2."
         ]
 

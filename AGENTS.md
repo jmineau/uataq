@@ -27,7 +27,7 @@ SODAR, the Street View tables) are in [docs/contributing.rst](docs/contributing.
   site or instrument is a config entry (plus a parser if the model is new),
   never a hard-coded case. `docs/reference/config.rst` documents its keys.
 - **`installation_date`, `removal_date` and `group_dates` are instants**
-  (`pd.to_datetime`; a date alone is midnight UTC) and windows are half-open.
+  (`pd.to_datetime`; a date alone is midnight UTC) and their windows are half-open.
   So a `removal_date` is **the midnight after the last sample** at any level;
   a date on a day that still has data hides that day. Take the last sample
   from the data (the last row with a value in the instrument's own columns:
@@ -39,8 +39,8 @@ SODAR, the Street View tables) are in [docs/contributing.rst](docs/contributing.
 - **Reads are clipped to the installed window.** `Instrument.clip_to_active`
   intersects the request with `active_range`, and the clipped range drives
   both file selection and the row slice (why both: `docs/contributing.rst`,
-  "The MetOne swap files"). A request that misses or only touches the window
-  raises `InactiveInstrumentError`.
+  "The MetOne swap files"). A request that misses the window or starts at its
+  removal raises `InactiveInstrumentError`.
 - **Every read goes through a `GroupSpace`.** No raw filesystem walks outside
   `filesystem/`.
 - **`DEFAULT_GROUP = "lin"` is a tie-breaker, not a default for everything.**
@@ -56,20 +56,20 @@ SODAR, the Street View tables) are in [docs/contributing.rst](docs/contributing.
   the most preferred group covering it (default group, then `loggers` order).
   `Site.read_data` reads each portion and concatenates them; a failing portion
   is logged and skipped, and all failing raises `ReaderError`.
-- **A period can have two raw files** (the month of each MetOne swap; see
-  `docs/contributing.rst`), so `filter_datafiles` drops every file that starts at
-  the range's stop, not only the last one.
 - **One group's mobile rows are located only with that group's own GPS**,
   because each group's instruments share their GPS's logger clock.
   `MobileSite._gps_group` raises `ValueError` rather than borrow another
   group's GPS. Every located row carries `GPS_Group`, which says which clock
   its `Time_UTC` is on.
-- **Time ranges are half-open `[start, stop)`** everywhere: `TimeRange`
-  (including `__contains__`), `filesystem.parse_datafiles` and `uataq.sodar`
-  exclude a sample exactly at `stop` (`.loc[start:stop]` alone is inclusive).
-  A string stop is the end of the period it names (`"2024"` stops at
-  2025-01-01). If time semantics change, change `timerange.py` and every
-  public docstring that describes them (`docs/reference/input_parameters.rst` too).
+- **Time ranges include both ends, `[start, stop]`**, everywhere: `TimeRange`
+  (including `__contains__`), `filesystem.parse_datafiles`, `uataq.sodar` and
+  `uataq.gsv` return a sample exactly at `stop`, and a file starting at `stop`
+  is read. A string stop is the last instant of its period (`"2024-06"` stops
+  at 2024-06-30 23:59:59.999999999). Two ranges meeting at an instant both hold
+  its sample. The config's windows stay half-open: `clip_to_active` and
+  `plan_reads` end a range one nanosecond (`timerange._NS`) before a window's
+  stop. If time semantics change, change `timerange.py` and every public
+  docstring that describes them (`docs/reference/input_parameters.rst` too).
 - **Never write to the data archives.** uataq only reads.
 - **`laboratory` is shared**: don't mutate `laboratory.sites`.
 - **`import uataq` stays light.** `uataq.sodar` (the only xarray user) is not
