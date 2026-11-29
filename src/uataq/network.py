@@ -309,9 +309,10 @@ class Network:
         Get observations for the network across all sites.
 
         Combines data from all sites into a single GeoDataFrame with spatial coordinates,
-        reading the highest data level each instrument has. That is ``final``, as
-        :meth:`~uataq.sites.Site.get_obs` reads, except at a horel vehicle with no
-        finalized files at all, which is read at ``raw`` (see :ref:`which-level`).
+        reading each site with :meth:`~uataq.sites.Site.get_obs` (``MobileSite``'s
+        for a vehicle), so every row is ``final`` (see :ref:`which-level`). A
+        vehicle with no finalized files in the range, such as a horel vehicle in
+        a month that is only ``raw``, gives no rows and is left out.
         For stationary sites, coordinates are repeated for each timestamp.
         For mobile sites, coordinates vary with GPS data.
 
@@ -361,7 +362,8 @@ class Network:
         Warns
         -----
         EmptyResultWarning
-            If the sites have files for the range but the table has no rows.
+            From each site whose files hold no rows in the range (see
+            :meth:`~uataq.sites.Site.get_obs`).
         DroppedPollutantWarning
             If a site you named has no data for the pollutant in the range, so
             the table leaves it out. It names the site and the reason. A
@@ -372,13 +374,11 @@ class Network:
         )
 
         dataframes = []
-        read = []  # the SIDs of the sites that read
         dropped = {}  # SID -> why the site gave no data
         for site in self.site_objects:
             try:
                 site_data = self._read_site_data(site, time_range, num_processes)
                 dataframes.append(site_data)
-                read.append(site.SID)
             except errors.ReaderError as e:
                 _logger.warning(f"Error reading data from {site.SID}: {e}")
                 dropped[site.SID] = str(e)
@@ -399,15 +399,6 @@ class Network:
         # Concatenate all site dataframes
         _logger.info("Concatenating data from all sites...")
         combined = pd.concat(dataframes, axis=0, sort=False)
-
-        if combined.empty:
-            warnings.warn(
-                f"No data found for {self.pollutant} at {', '.join(read)} "
-                f"({TimeRange(time_range)}): files exist for that range, "
-                "but the table has no rows.",
-                errors.EmptyResultWarning,
-                stacklevel=2,
-            )
 
         # Convert to GeoDataFrame
         _logger.info("Creating GeoDataFrame with spatial geometry...")
@@ -636,7 +627,7 @@ class Network:
         num_processes: int | Literal["max"] = 1,
     ) -> pd.DataFrame:
         """
-        Read and prepare data for a single site.
+        Read one site's final-level rows with its coordinates and height.
 
         Parameters
         ----------
@@ -650,100 +641,36 @@ class Network:
         Returns
         -------
         pd.DataFrame
-            DataFrame with SID, coordinates, and pollutant data.
+            :meth:`~uataq.sites.Site.get_obs` with ``SID``, ``Latitude_deg``,
+            ``Longitude_deg`` (from the GPS at a mobile site) and ``zagl`` added.
 
         Raises
         ------
         ReaderError
             If no data is found for the site.
         """
-        # Find instruments that measure this pollutant
-        instruments_to_read = [
-            instrument.name for instrument in self._pollutant_instruments(site)
-        ]
-
-        if not instruments_to_read:
-            raise errors.ReaderError(
-                f"No instruments at {site.SID} measure {self.pollutant}"
+        latitude = site.config.get("latitude")
+        longitude = site.config.get("longitude")
+        mobile = isinstance(site, sites.MobileSite)
+        if not mobile and (latitude is None or longitude is None):
+            raise ValueError(
+                f"Site {site.SID} is missing latitude or longitude in config"
             )
 
-        # Read raw instrument data at the highest/final level. A None group is
-        # passed through so each instrument resolves its own: a site's
-        # instruments are not all operated by the same research group.
         group = self.group
         if isinstance(group, Mapping):
-            # Site.read_data rejects the keys that are another site's instruments
+            # Site.get_obs rejects the keys that are another site's instruments
             group = {name: g for name, g in group.items() if name in site.instruments}
-        data_dict = site.read_data(
-            instruments=instruments_to_read,
+        obs = site.get_obs(
+            self.pollutant,
             group=group,
-            lvl=None,  # Gets highest available level
             time_range=time_range,
             num_processes=num_processes,
         )
 
-        # Extract pollutant columns from each instrument, kept apart so a
-        # mobile site can locate each one's rows with the GPS on its clock
-        frames = {}
-        for instrument_name, df in data_dict.items():
-            if instrument_name == "gps":
-                continue  # Skip GPS; we'll handle separately
-
-            # Concentrations only: no diagnostics, and "NO" must not pick up
-            # NO2/NOx. Keep _raw, the only populated column for TRX01's
-            # lgr_ugga_manual_cal (see get_obs).
-            pollutant_columns = concentration_columns(
-                self.pollutant, df.columns, raw=True
-            )
-
-            if pollutant_columns:
-                df_filtered = df[pollutant_columns].copy()
-                df_filtered["instrument"] = instrument_name
-                df_filtered["SID"] = site.SID
-                frames[instrument_name] = df_filtered
-
-        if not frames:
-            raise errors.ReaderError(
-                f"No data columns found for {self.pollutant} at {site.SID}"
-            )
-
-        # Handle coordinate information
-        if isinstance(site, sites.MobileSite):
-            # Mobile site: each instrument's rows join the GPS of the group
-            # they were read from, on that group's clock (uataq#42)
-            try:
-                site_data = site.locate(
-                    frames,
-                    group=self.group,
-                    time_range=time_range,
-                    lvl=None,  # GPS typically only has final level
-                    num_processes=num_processes,
-                )
-            except (errors.ReaderError, KeyError) as e:
-                _logger.warning(
-                    f"Could not read GPS data for mobile site {site.SID}: {e}"
-                )
-                raise
-        else:
-            # Stack a site's instruments as rows. Joining them as columns gave
-            # duplicate names when two instruments measure the pollutant
-            # (TRX01's lgr_ugga and lgr_ugga_manual_cal both write CO2d_ppm_cal).
-            site_data = pd.concat(frames.values(), axis=0)
-
-            # Stationary site: use fixed coordinates from config
-            latitude = site.config.get("latitude")
-            longitude = site.config.get("longitude")
-
-            if latitude is None or longitude is None:
-                raise ValueError(
-                    f"Site {site.SID} is missing latitude or longitude in config"
-                )
-
-            site_data["Latitude_deg"] = latitude
-            site_data["Longitude_deg"] = longitude
-
-        # Add height above ground level
-        zagl = site.config.get("zagl")
-        site_data["zagl"] = zagl
-
-        return site_data
+        obs.insert(list(obs.columns).index("instrument") + 1, "SID", site.SID)
+        if not mobile:
+            obs["Latitude_deg"] = latitude
+            obs["Longitude_deg"] = longitude
+        obs["zagl"] = site.config.get("zagl")
+        return obs

@@ -14,6 +14,8 @@ from uataq import Network, errors, get_site, instruments, laboratory, sites
 from uataq.network import _datafile_coverage
 from uataq.timerange import TimeRange
 
+from .test_horel import JUNE, write_h5
+
 
 class TestNetworkInitialization:
     """Test Network initialization and validation."""
@@ -408,7 +410,7 @@ class TestNetworkGetObsErrors:
             net.get_obs("2021-08")
 
         assert (
-            "Error reading data from WBB: No data found for ['lgr_ugga'] at WBB: "
+            "Error reading data from WBB: No final data found for CO2 at WBB: "
             f"lgr_ugga in lin groupspace: {message[:-1]}."
         ) in caplog.text
 
@@ -470,7 +472,7 @@ class TestNetworkEmptyResult:
     def read_data(rows_at=()):
         """Stand in for Site.read_data: rows at the sites named, none elsewhere."""
 
-        def read_data(self, instruments, **kwargs):
+        def read_data(self, instruments, *args, **kwargs):
             times = pd.date_range("2024-03-04", periods=2 * (self.SID in rows_at))
             frame = pd.DataFrame(
                 {"CO2d_ppm_cal": [420.0, 421.0][: len(times)]}, index=times
@@ -479,7 +481,8 @@ class TestNetworkEmptyResult:
 
         return read_data
 
-    def test_every_site_empty_warns(self):
+    def test_every_empty_site_warns_once(self):
+        """The warning is Site.get_obs's: the network adds none of its own."""
         net = Network(["WBB", "SUG"], "CO2")
         with (
             patch.object(sites.Site, "read_data", self.read_data()),
@@ -488,24 +491,26 @@ class TestNetworkEmptyResult:
             obs = net.get_obs("2024-03-04")
 
         assert len(obs) == 0
-        assert [str(w.message) for w in caught] == [
-            "No data found for CO2 at WBB, SUG "
-            "(2024-03-04 00:00:00 to 2024-03-04 23:59:59.999999999): "
-            "files exist for that range, but the table has no rows."
+        messages = [str(w.message) for w in caught]
+        assert [m.split(" (")[0] for m in messages] == [
+            "No final data found for CO2 at WBB",
+            "No final data found for CO2 at SUG",
         ]
-        assert caught[0].filename == __file__
+        assert "(2024-03-04 00:00:00 to 2024-03-04 23:59:59.999999999)" in messages[0]
+        assert "exist but hold no data in that range" in messages[0]
 
-    def test_one_site_with_rows_does_not_warn(self):
+    def test_only_the_empty_site_warns(self):
         net = Network(["WBB", "SUG"], "CO2")
         with (
             patch.object(sites.Site, "read_data", self.read_data(rows_at={"SUG"})),
-            warnings.catch_warnings(record=True) as caught,
+            pytest.warns(errors.EmptyResultWarning) as caught,
         ):
-            warnings.simplefilter("always")
             obs = net.get_obs("2024-03-04")
 
         assert set(obs["SID"]) == {"SUG"}
-        assert caught == []
+        assert [str(w.message).split(" (")[0] for w in caught] == [
+            "No final data found for CO2 at WBB"
+        ]
 
 
 class TestNetworkRowOrder:
@@ -554,21 +559,6 @@ class TestReadSiteData:
         assert (obs["SID"] == "WBB").all()
         assert obs["CO2d_ppm_cal"].tolist() == [420.0, 421.0]
 
-    def test_site_without_the_pollutant(self):
-        """BUS01 measures no CO2."""
-        net = Network(["WBB"], "CO2")
-        with pytest.raises(errors.ReaderError, match="No instruments at BUS01"):
-            net._read_site_data(get_site("BUS01"))
-
-    def test_instrument_data_without_concentrations(self):
-        net = Network(["WBB"], "CO2")
-        data = {"lgr_ugga": pd.DataFrame({"Cavity_P_torr": [140.0, 140.0]}, self.times)}
-        with (
-            patch.object(sites.Site, "read_data", return_value=data),
-            pytest.raises(errors.ReaderError, match="No data columns found"),
-        ):
-            net._read_site_data(net.site_objects[0])
-
     def test_stationary_site_without_coordinates(self):
         net = Network(["WBB"], "CO2")
         site = net.site_objects[0]
@@ -579,6 +569,98 @@ class TestReadSiteData:
             pytest.raises(ValueError, match="missing latitude or longitude"),
         ):
             net._read_site_data(site)
+
+
+class TestReadsThroughGetObs:
+    """A network table is Site.get_obs's rows, plus SID, coordinates and zagl (#225)."""
+
+    times = pd.date_range("2024-06-01", periods=3, freq="s", name="Time_UTC")
+
+    def test_fixed_site_rows_equal_get_obs(self):
+        site = get_site("WBB")
+        frame = pd.DataFrame(
+            {"CO2d_ppm_cal": [420.0, 421.0, 422.0], "Cavity_P_torr": 140.0},
+            self.times,
+        )
+        with patch.object(sites.Site, "read_data", return_value={"lgr_ugga": frame}):
+            rows = site.get_obs("CO2", time_range="2024-06-01")
+            obs = Network(["WBB"], "CO2").get_obs("2024-06-01")
+
+        assert list(obs.columns) == [
+            *rows.columns,
+            "SID",
+            "Latitude_deg",
+            "Longitude_deg",
+            "zagl",
+            "geometry",
+        ]
+        pd.testing.assert_frame_equal(obs[list(rows.columns)], rows)
+        assert (obs["SID"] == "WBB").all()
+        assert (obs["Latitude_deg"] == site.config["latitude"]).all()
+        assert (obs["zagl"] == site.config["zagl"]).all()
+
+    def test_mobile_site_rows_equal_get_obs(self):
+        site = get_site("BUS01")
+
+        def read_data(self, instruments, *args, **kwargs):
+            instruments = [instruments] if isinstance(instruments, str) else instruments
+            return {
+                name: pd.DataFrame(
+                    {"Latitude_deg": 40.7, "Longitude_deg": -111.9}
+                    if name == "gps"
+                    else {"O3_ppb": 40.0},
+                    index=TestReadsThroughGetObs.times,
+                )
+                for name in instruments
+            }
+
+        with patch.object(sites.Site, "read_data", read_data):
+            rows = site.get_obs("O3", time_range="2024-06-01")
+            obs = Network(["BUS01"], "O3").get_obs("2024-06-01")
+
+        assert len(rows) == len(obs) == len(self.times)
+        assert (obs["SID"] == "BUS01").all()
+        assert obs["zagl"].isna().all()  # BUS01 has no zagl in the config
+        # SID sits after instrument, before the GPS columns, as it always did
+        columns = list(obs.columns)
+        assert columns.index("SID") == columns.index("instrument") + 1
+        pd.testing.assert_frame_equal(
+            obs.drop(columns=["SID", "zagl", "geometry"]),
+            rows.drop(columns="geometry"),
+        )
+
+    def test_vehicle_with_only_raw_files_is_left_out(self, horel_dir):
+        """BUS01's PM2.5 in a month with a raw esampler file and no finalized one."""
+        write_h5(
+            horel_dir / "uutrax" / "esampler" / "BUS01_2024_06_esampler.h5",
+            {"EPOCHTIME": [JUNE, JUNE + 5], "PM25": [5.0, 6.0]},
+        )
+        with pytest.raises(errors.ReaderError, match="No data found for PM2.5 in any"):
+            Network(["BUS01"], "PM2.5").get_obs("2024-06-01")
+
+    def test_named_vehicle_with_only_raw_files_warns(self, horel_dir):
+        write_h5(
+            horel_dir / "uutrax" / "esampler" / "BUS01_2024_06_esampler.h5",
+            {"EPOCHTIME": [JUNE, JUNE + 5], "PM25": [5.0, 6.0]},
+        )
+        real = sites.Site.read_data
+
+        def read_data(self, instruments, *args, **kwargs):
+            if self.SID == "BUS01":
+                return real(self, instruments, *args, **kwargs)
+            frame = pd.DataFrame(
+                {"PM2.5_ugm3": [7.0]}, pd.DatetimeIndex(["2024-06-01"])
+            )
+            return {name: frame.rename_axis("Time_UTC") for name in instruments}
+
+        net = Network(["SUG", "BUS01"], "PM2.5")
+        with (
+            patch.object(sites.Site, "read_data", read_data),
+            pytest.warns(errors.DroppedPollutantWarning, match="leaves out BUS01"),
+        ):
+            obs = net.get_obs("2024-06-01")
+
+        assert set(obs["SID"]) == {"SUG"}
 
 
 class TestAvailabilityGroups:
