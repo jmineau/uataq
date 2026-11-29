@@ -232,6 +232,8 @@ def get_network_obs(
 
     Convenience wrapper around Network.get_obs() that combines measurements
     from multiple sites (stationary and/or mobile) into a single GeoDataFrame.
+    Each site is read as :func:`get_obs` reads it, at the ``final`` level: a
+    site with no final data in the range is left out.
 
     Parameters
     ----------
@@ -278,7 +280,7 @@ def get_network_obs(
     Warns
     -----
     EmptyResultWarning
-        If the sites have files for the range but the table has no rows.
+        From each site whose files hold no rows in the range.
     DroppedPollutantWarning
         If a site you named has no data for the pollutant in the range, so
         the table leaves it out. ``sites="all"`` does not warn.
