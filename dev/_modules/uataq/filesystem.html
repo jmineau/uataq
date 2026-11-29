@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=f054c785"></script>
+    <script src="../../_static/documentation_options.js?v=7d0a1d71"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev21+g509c1e71d" />
+  <meta name="docsearch:version" content="2026.11.2.dev22+gccadb24c3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -446,6 +446,9 @@
   <h1>Source code for uataq.filesystem</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
 <span class="sd">Access to the UATAQ filesystem through ``DataFile`` and ``GroupSpace`` objects.</span>
+
+<span class="sd">This module is internal: it is not in ``uataq.__all__`` and can change in any</span>
+<span class="sd">release. Read data through :func:`uataq.read_data` and :func:`uataq.get_obs`.</span>
 
 <span class="sd">The UATAQ subpackage operates on the idea that instrument data is collected</span>
 <span class="sd">differently by each research group, despite potentially being from the same</span>
