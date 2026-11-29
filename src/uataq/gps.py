@@ -13,7 +13,7 @@ a spherical Earth, which is well under GPS noise at these distances.
 Validated against a day of recorded 1 Hz speed and course from the TRAX
 platform: correlation 0.995, median speed difference 0.00 m/s and median course
 error 0.4 degrees while moving. Position noise becomes speed noise, so widen
-:attr:`~uataq.instruments.GPS.estimate_window` before thresholding a stationary
+``window`` of :func:`estimate_speed_course` before thresholding a stationary
 platform.
 
 Examples

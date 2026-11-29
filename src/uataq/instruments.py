@@ -811,13 +811,6 @@ class GPS(Instrument):
 
     model = "gps"
 
-    #: Samples on each side of the centered difference used to estimate speed
-    #: and course from positions. See :func:`uataq.gps.estimate_speed_course`.
-    estimate_window: int = 1
-
-    #: Longest interval between consecutive fixes that an estimate may span.
-    estimate_max_gap: str = "60s"
-
     def get_datafiles(
         self,
         group: str,
@@ -950,8 +943,8 @@ class GPS(Instrument):
 
         return data
 
-    @classmethod
-    def estimate_motion(cls, data: pd.DataFrame) -> pd.DataFrame:
+    @staticmethod
+    def estimate_motion(data: pd.DataFrame) -> pd.DataFrame:
         """
         Fill missing ``Speed_m_s`` / ``Course_deg`` from the positions.
 
@@ -969,8 +962,6 @@ class GPS(Instrument):
             data.Latitude_deg,
             data.Longitude_deg,
             time=data.index,
-            window=cls.estimate_window,
-            max_gap=cls.estimate_max_gap,
         )
         for col in ("Speed_m_s", "Course_deg"):
             if col not in data.columns:
