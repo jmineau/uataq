@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=a4c299c7"></script>
+    <script src="../../_static/documentation_options.js?v=8905a5dd"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev19+g7fb8e1b37" />
+  <meta name="docsearch:version" content="2026.11.2.dev20+g81ce81910" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -625,26 +625,14 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"Sodar('</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2">')"</span>
 
-    <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">_check_lvl</span><span class="p">(</span><span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Only raw SODAR data is archived."""</span>
-        <span class="k">if</span> <span class="n">lvl</span> <span class="o">!=</span> <span class="s2">"raw"</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"Invalid SODAR data level '</span><span class="si">{</span><span class="n">lvl</span><span class="si">}</span><span class="s2">'. Only 'raw' is available."</span>
-            <span class="p">)</span>
-
 <div class="viewcode-block" id="Sodar.get_files">
 <a class="viewcode-back" href="../../api/uataq.sodar.Sodar.get_files.html#uataq.sodar.Sodar.get_files">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_files</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raw"</span><span class="p">,</span> <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        List archived SODAR HDF5 files for this station within a time range.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        lvl : str, optional</span>
-<span class="sd">            Data level. Only ``'raw'`` is available.</span>
 <span class="sd">        time_range : TimeRange | TimeRangeTypes, optional</span>
 <span class="sd">            Keep files whose month overlaps ``[start, stop]``. Default is None</span>
 <span class="sd">            which lists all files.</span>
@@ -654,7 +642,6 @@
 <span class="sd">        list[str]</span>
 <span class="sd">            Matching file paths, sorted by month.</span>
 <span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_lvl</span><span class="p">(</span><span class="n">lvl</span><span class="p">)</span>
         <span class="n">time_range</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
         <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="n">time_range</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">time_range</span><span class="o">.</span><span class="n">stop</span>
 
@@ -742,7 +729,6 @@
 <a class="viewcode-back" href="../../api/uataq.sodar.Sodar.read_data.html#uataq.sodar.Sodar.read_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read_data</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raw"</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
@@ -751,8 +737,6 @@
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        lvl : str, optional</span>
-<span class="sd">            Data level. Only ``'raw'`` is available.</span>
 <span class="sd">        time_range : TimeRange | TimeRangeTypes, optional</span>
 <span class="sd">            Time range to read, ``start &lt;= Time_UTC &lt;= stop`` (see</span>
 <span class="sd">            :class:`uataq.timerange.TimeRange`). A date string as the stop</span>
@@ -771,10 +755,10 @@
 <span class="sd">            If no files overlap ``time_range``.</span>
 <span class="sd">        """</span>
         <span class="n">time_range</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
-        <span class="n">files</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_files</span><span class="p">(</span><span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">)</span>
+        <span class="n">files</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_files</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">files</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">lvl</span><span class="si">}</span><span class="s2"> SODAR files for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">archive_dir</span><span class="si">}</span><span class="s2"> "</span>
+                <span class="sa">f</span><span class="s2">"No SODAR files for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">archive_dir</span><span class="si">}</span><span class="s2"> "</span>
                 <span class="sa">f</span><span class="s2">"overlapping </span><span class="si">{</span><span class="n">time_range</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
 
