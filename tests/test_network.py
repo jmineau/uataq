@@ -540,6 +540,34 @@ class TestNetworkRowOrder:
         assert obs.index.is_monotonic_increasing
         assert obs["SID"].tolist() == ["WBB", "SUG"] * 1000
 
+    def test_get_obs_builds_the_geodataframe(self):
+        """Geometry is longitude, latitude in EPSG:4326, sorted by time."""
+
+        def read_site_data(site, time_range=None, num_processes=1):
+            lon = {"WBB": -111.85, "SUG": -111.9}[site.SID]
+            times = pd.to_datetime(["2024-06-01 00:02", "2024-06-01 00:01"])
+            return pd.DataFrame(
+                {
+                    "SID": site.SID,
+                    "Latitude_deg": [40.7, 40.8],
+                    "Longitude_deg": [lon, lon + 0.1],
+                    "zagl": 1.0,
+                    "instrument": "lgr_ugga",
+                    "CO2d_ppm_cal": 420.0,
+                },
+                index=pd.Index(times, name="Time_UTC"),
+            )
+
+        net = Network(["WBB", "SUG"], "CO2")
+        with patch.object(Network, "_read_site_data", side_effect=read_site_data):
+            obs = net.get_obs()
+
+        assert isinstance(obs, gpd.GeoDataFrame)
+        assert obs.crs == "EPSG:4326"
+        assert obs.index.is_monotonic_increasing
+        assert obs.geometry.x.tolist() == obs["Longitude_deg"].tolist()
+        assert obs.geometry.y.tolist() == obs["Latitude_deg"].tolist()
+
 
 class TestReadSiteData:
     """One site's rows: concentrations, coordinates and height."""

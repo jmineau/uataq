@@ -980,6 +980,29 @@ class TestES405UnderES642Names:
         assert data["ES405_PM2.5_Concentration"].isna().tolist() == [False, True]
         assert not any(c.startswith("ES642_") for c in data.columns)
 
+    def test_a_value_under_the_es405_name_wins_over_the_es642_name(self, tmp_path):
+        """A file with both names: the ES405's own value stays, the other fills a gap."""
+        header = [*ES405_NAMED[:-1], "ES642_PM2.5_Concentration", ES405_NAMED[-1]]
+        units = [*ES405_UNITS[:-1], "ug/m3", ES405_UNITS[-1]]
+        rows = [
+            ["2026-03-02T00:00:00", 1.0, 5.0, 3.0, 4.0, 1.9, 20.5, 31.0, 850.0, 0, 7.0, 0],
+            ["2026-03-02T00:01:00", 1.0, "", 3.0, 4.0, 1.9, 20.5, 31.0, 850.0, 0, 8.0, 0],
+        ]  # fmt: skip
+        path = write_csv_gz(
+            tmp_path / "csv_finalized_ebus" / "BUS01_2026_03.csv.gz",
+            header,
+            units,
+            rows,
+        )
+        es405 = horel.HorelCSVFile(path, "metone_es405")
+        es405.es642_column_dates = TimeRange(
+            start=pd.Timestamp("2026-02-01"), stop=pd.Timestamp("2026-04-01")
+        )
+        data = es405.parse()
+
+        assert data["ES405_PM2.5_Concentration"].tolist() == [5.0, 8.0]
+        assert data.columns.is_unique
+
     def test_a_file_with_no_dates_takes_none(self, tmp_path):
         path = write_csv_gz(
             tmp_path / "csv_finalized_ebus" / "BUS01_2026_03.csv.gz",
