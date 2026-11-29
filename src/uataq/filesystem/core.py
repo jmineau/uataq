@@ -318,9 +318,10 @@ def _parse_datafile(
         warnings.simplefilter("always")
         try:
             data = datafile.parse()
-        except (errors.ParserError, OSError, EOFError) as e:
+        except (errors.ParserError, OSError, EOFError, UnicodeDecodeError) as e:
             # OSError and EOFError: a file that cannot be opened or was cut off
-            # mid-write (a .csv.gz being rewritten) is skipped too (#206)
+            # mid-write (a .csv.gz being rewritten) is skipped too (#206), and
+            # so is one with a byte that is not UTF-8
             _logger.warning(f"Error parsing {datafile}: {e}")
             data = None
             reason = f"{datafile}: {e}"
