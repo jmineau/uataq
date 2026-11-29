@@ -516,8 +516,7 @@ class Network:
             f"Checking {len(tasks)} files for {self.pollutant} "
             f"at {len(self.site_objects)} sites..."
         )
-        processes = filesystem.cpu_count() if num_processes == "max" else num_processes
-        processes = max(1, min(processes, len(tasks)))
+        processes = filesystem.worker_count(num_processes, len(tasks))
         if processes == 1:
             results = [_datafile_coverage(task) for task in tasks]
         else:

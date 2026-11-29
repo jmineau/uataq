@@ -40,6 +40,7 @@ from .core import (
     list_files,
     lvls,
     parse_datafiles,
+    worker_count,
 )
 
 #: Default group to read data from.
@@ -81,4 +82,5 @@ __all__ = [
     "list_files",
     "filter_datafiles",
     "parse_datafiles",
+    "worker_count",
 ]

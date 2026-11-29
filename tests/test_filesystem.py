@@ -389,6 +389,19 @@ def test_cpu_count_without_affinity(monkeypatch):
         assert filesystem.cpu_count() == 3
 
 
+def test_worker_count():
+    """Capped by CPUs and tasks, never below 1; a bad request is an error."""
+    with patch("uataq.filesystem.core.cpu_count", return_value=4):
+        assert filesystem.worker_count(64, 100) == 4
+        assert filesystem.worker_count("max", 100) == 4
+        assert filesystem.worker_count(8, 2) == 2
+        assert filesystem.worker_count(3, 100) == 3
+        assert filesystem.worker_count(4, 0) == 1  # nothing to do: never Pool(0)
+        for bad in (0, -1):
+            with pytest.raises(ValueError, match="num_processes"):
+                filesystem.worker_count(bad, 3)
+
+
 def test_groupspace_str():
     assert str(filesystem.groups["horel"]) == "Horel GroupSpace"
     assert repr(filesystem.groups["lin"]) == "LinGroup()"

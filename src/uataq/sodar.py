@@ -85,15 +85,6 @@ def list_stations(mesowest_dir: str | None = None) -> list[str]:
     )
 
 
-def _num_processes(num_processes: int | Literal["max"], n_files: int) -> int:
-    """Return the number of worker processes: capped by CPUs and number of files."""
-    cpu_count = filesystem.cpu_count()
-    requested = cpu_count if num_processes == "max" else int(num_processes)
-    if requested < 1:
-        raise ValueError(f"num_processes must be >= 1 or 'max', got {num_processes!r}")
-    return min(requested, cpu_count, n_files)
-
-
 def _slice_time(data: xr.Dataset, time_range: TimeRange) -> xr.Dataset:
     """Subset to ``start <= Time_UTC <= stop`` (uataq's time range includes both ends)."""
     times = data.indexes["Time_UTC"]
@@ -300,7 +291,7 @@ class Sodar:
                 f"overlapping {time_range}"
             )
 
-        processes = _num_processes(num_processes, len(files))
+        processes = filesystem.worker_count(num_processes, len(files))
         if processes > 1:
             _logger.debug(f"Parsing {len(files)} files with {processes} processes...")
             with multiprocessing.Pool(processes=processes) as pool:
