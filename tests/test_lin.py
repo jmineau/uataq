@@ -694,6 +694,15 @@ class TestAirTrendFile:
 
         assert data["Time_UTC"].tolist() == [pd.Timestamp(t) for t in times]
 
+    def test_unknown_suffix_is_a_parser_error(self, tmp_path):
+        """A suffix the config lacks is skipped like any bad file, not a KeyError (#221)."""
+        path = self.write(tmp_path, "gps", "2026-10-03_gpzzz.csv", "time\n")
+        with (
+            patch.dict(lin.DATA_CONFIG, {"gps": GPS_CONFIG}),
+            pytest.raises(errors.ParserError, match="no columns for gps"),
+        ):
+            lin.AirTrendFile(path).parse()
+
     def test_variant_instrument_uses_its_base_config(self, tmp_path):
         """lgr_ugga_manual_cal files have the lgr_ugga layout."""
         path = self.write(tmp_path, "lgr_ugga_manual_cal", "2024-08-27.csv", "")

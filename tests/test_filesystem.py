@@ -194,6 +194,24 @@ class TestParseDatafiles:
             data = filesystem.parse_datafiles(files, TimeRange("2024"))
         assert data["x"].tolist() == [1.0, 2.0]  # January's rows
 
+    def test_a_file_with_a_non_utf8_byte_is_skipped(self, tmp_path):
+        """A stray byte in one file does not lose the others (#221)."""
+        bad = tmp_path / "2024_02.dat"
+        bad.write_bytes(b"Time_UTC,x\n2024-02-01 00:00:00,1\n\xff\xfe,1\n")
+
+        class ByteFile(filesystem.DataFile):
+            date_slicer = slice(7)
+            file_freq = "M"
+            ext = "dat"
+
+            def parse(self):
+                return pd.read_csv(self.path)
+
+        files = [MonthFile("2024_01.dat"), ByteFile(str(bad))]
+        with pytest.warns(errors.DataFileWarning, match="Skipped .*2024_02.dat"):
+            data = filesystem.parse_datafiles(files, TimeRange("2024"))
+        assert data["x"].tolist() == [1.0, 2.0]  # January's rows
+
     def test_a_folder_given_as_a_file_is_skipped(self, tmp_path):
         """IsADirectoryError is an OSError: skipped, not raised (#206)."""
         folder = tmp_path / "2024_02.dat"

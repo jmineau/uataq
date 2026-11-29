@@ -1018,7 +1018,13 @@ class AirTrendFile(filesystem.DataFile):
         """
         _logger.debug(f"Parsing {filesystem._relpath(self.path, _data_dir())}")
 
-        data_config = DATA_CONFIG[self.config["instrument"]][self.config["lvl"]]
+        try:
+            data_config = DATA_CONFIG[self.config["instrument"]][self.config["lvl"]]
+        except KeyError:
+            raise ParserError(
+                f"the pipeline config has no columns for {self.config['instrument']} "
+                f"{self.config['lvl']}"
+            ) from None
 
         col_names = data_config["col_names"]
         col_types = data_config["col_types"]
