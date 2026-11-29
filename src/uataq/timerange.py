@@ -15,8 +15,8 @@ import pandas as pd
 
 # Type Aliases for TimeRange inputs
 
-#: One end of a time range. It is a string, a ``datetime``, a
-#: ``numpy.datetime64``, or None for no bound.
+#: One end of a time range. It is a string, a ``datetime`` (time zone-aware
+#: ones are converted to UTC), a ``numpy.datetime64``, or None for no bound.
 TimeObject: TypeAlias = str | dt.datetime | np.datetime64 | None
 
 #: A ``(start, stop)`` tuple of two time objects.
@@ -54,6 +54,13 @@ def _naive_utc(values: pd.Series, **kwargs) -> pd.Series:
     go to :func:`pandas.to_datetime` (``format``, ``unit``, ``errors``).
     """
     return pd.to_datetime(values, utc=True, **kwargs).dt.tz_localize(None)
+
+
+def _scalar_naive_utc(time: dt.datetime) -> dt.datetime:
+    """Convert a time zone-aware datetime to naive UTC; leave a naive one alone."""
+    if time.tzinfo is None:
+        return time
+    return pd.Timestamp(time).tz_convert("UTC").tz_localize(None)
 
 
 class TimeRange:
@@ -165,14 +172,17 @@ class TimeRange:
         Start of the range, or None when unbounded.
 
         Assigning a string parses it; a date-only string is taken as the
-        beginning of that day.
+        beginning of that day. A time zone-aware ``datetime`` is converted to
+        UTC and its time zone dropped.
         """
         return self._start
 
     @start.setter
     def start(self, start):
-        if start is None or isinstance(start, dt.datetime):
-            self._start = start
+        if start is None:
+            self._start = None
+        elif isinstance(start, dt.datetime):
+            self._start = _scalar_naive_utc(start)
         elif isinstance(start, str):
             self._start = TimeRange.parse_iso(start)
         elif isinstance(start, np.datetime64):
@@ -187,14 +197,17 @@ class TimeRange:
 
         Assigning a string parses it **inclusively**: a date-only string is
         taken as the end of that day, so ``"2024-01-01"`` stops at
-        ``2024-01-02 00:00``.
+        ``2024-01-02 00:00``. A time zone-aware ``datetime`` is converted to UTC
+        and its time zone dropped.
         """
         return self._stop
 
     @stop.setter
     def stop(self, stop):
-        if stop is None or isinstance(stop, dt.datetime):
-            self._stop = stop
+        if stop is None:
+            self._stop = None
+        elif isinstance(stop, dt.datetime):
+            self._stop = _scalar_naive_utc(stop)
         elif isinstance(stop, str):
             self._stop = TimeRange.parse_iso(stop, inclusive=True)
         elif isinstance(stop, np.datetime64):

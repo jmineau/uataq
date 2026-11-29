@@ -385,6 +385,19 @@ class TestReadData:
             pd.Timestamp("2024-02-01 02:00"),
         ]
 
+    def test_aware_range_reads_the_same_as_utc(self, mesowest):
+        """A Mountain-time range reads what the equivalent naive UTC range does (#223)."""
+        s = Sodar("USDR1", mesowest_dir=str(mesowest))
+        mountain = [
+            pd.Timestamp("2024-01-31 18:00", tz="America/Denver"),
+            pd.Timestamp("2024-01-31 21:00", tz="America/Denver"),
+        ]
+        utc = s.read_data(
+            time_range=[dt.datetime(2024, 2, 1, 1), dt.datetime(2024, 2, 1, 4)]
+        )
+        assert utc.sizes["Time_UTC"] > 0
+        xr.testing.assert_identical(s.read_data(time_range=mountain), utc)
+
     def test_no_files(self, mesowest):
         """No overlapping files raises FileNotFoundError before any parsing."""
         s = Sodar("USDR1", mesowest_dir=str(mesowest))
