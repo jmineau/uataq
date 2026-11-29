@@ -347,6 +347,16 @@ None of the sites had data in the range. The log says why for each site.
 
 .. code-block:: pycon
 
+    >>> uataq.get_network_obs(["WBB", "ROO"], "CO2", time_range="2024-06-01").SID.unique()
+    <stdin>:1: DroppedPollutantWarning: No CO2 data found at ROO (2024-06-01 00:00:00 to 2024-06-02 00:00:00), so the table leaves out ROO: No data found for ['lgr_ugga'] at ROO: lgr_ugga not read: lgr_ugga@ROO is inactive in given time_range.
+    array(['WBB'], dtype=object)
+
+When some of the sites you named have data and one does not, the sites with data
+come back and a ``DroppedPollutantWarning`` names the one that does not and why.
+``sites="all"`` does not warn: most sites are expected to drop out.
+
+.. code-block:: pycon
+
     >>> Network(["WBB", "WBBB"], "CO2")
     Traceback (most recent call last):
       ...

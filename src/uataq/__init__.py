@@ -279,6 +279,9 @@ def get_network_obs(
     -----
     EmptyResultWarning
         If the sites have files for the range but the table has no rows.
+    DroppedPollutantWarning
+        If a site you named has no data for the pollutant in the range, so
+        the table leaves it out. ``sites="all"`` does not warn.
 
     Examples
     --------

@@ -87,13 +87,15 @@ class EmptyResultWarning(UserWarning):
 
 class DroppedPollutantWarning(UserWarning):
     """
-    Warned when a read of several pollutants leaves one out for want of data.
+    Warned when a read leaves a pollutant or a site out for want of data.
 
     ``get_obs`` and ``get_recent_obs`` issue it when none of the instruments
     that measure a pollutant you asked for gave data (no files for the range,
     or not installed then), so the table has no column for it. The read did not
     fail: the other pollutants are returned. ``uataq.gsv.get_obs`` issues it when
-    the Picarro's CH4 table is missing. Silence it with
+    the Picarro's CH4 table is missing. ``get_network_obs`` and
+    ``Network.get_obs`` issue it for a site you named that has no data (a
+    network of ``"all"`` does not), naming the site and why. Silence it with
     ``warnings.filterwarnings("ignore", category=uataq.errors.DroppedPollutantWarning)``.
     """
 

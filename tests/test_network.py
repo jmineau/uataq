@@ -381,6 +381,7 @@ class TestNetworkGetObsErrors:
         with (
             patch.object(Network, "_read_site_data", read),
             caplog.at_level(logging.WARNING, logger="uataq"),
+            pytest.warns(errors.DroppedPollutantWarning, match="at SUG"),
         ):
             obs = net.get_obs()
 
@@ -410,6 +411,46 @@ class TestNetworkGetObsErrors:
             "Error reading data from WBB: No data found for ['lgr_ugga'] at WBB: "
             f"lgr_ugga in lin groupspace: {message[:-1]}."
         ) in caplog.text
+
+    @pytest.mark.parametrize("sites", [["WBB", "SUG"], "all"])
+    def test_a_site_with_no_data_warns_only_when_named(self, sites):
+        def read(self, site, time_range=None, num_processes=1):
+            if site.SID != "WBB":
+                raise errors.ReaderError("no files")
+            return TestNetworkGetObsErrors.frame(420.0).assign(SID=site.SID)
+
+        net = Network(sites, "CO2")
+        with (
+            patch.object(Network, "_read_site_data", read),
+            warnings.catch_warnings(record=True) as caught,
+        ):
+            warnings.simplefilter("always")
+            obs = net.get_obs("2024-06-01")
+
+        assert set(obs["SID"]) == {"WBB"}
+        messages = [str(w.message) for w in caught]
+        if sites == "all":
+            assert messages == []
+        else:
+            assert len(messages) == 1
+            assert "at SUG" in messages[0] and "no files" in messages[0]
+            assert caught[0].category is errors.DroppedPollutantWarning
+            assert caught[0].filename == __file__
+
+    def test_named_sites_with_data_do_not_warn(self):
+        net = Network(["WBB", "SUG"], "CO2")
+        with (
+            patch.object(
+                Network,
+                "_read_site_data",
+                lambda self, site, time_range=None, num_processes=1: (
+                    TestNetworkGetObsErrors.frame(420.0).assign(SID=site.SID)
+                ),
+            ),
+            warnings.catch_warnings(),
+        ):
+            warnings.simplefilter("error")
+            net.get_obs("2024-06-01")
 
     def test_no_readable_site(self):
         net = Network(["WBB", "SUG"], "CO2")
