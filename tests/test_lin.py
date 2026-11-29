@@ -795,34 +795,38 @@ class TestLinGroup:
         )
         assert [os.path.basename(d.path) for d in datafiles] == ["2024-06-01_gprmc.csv"]
 
-    def test_raw_gps_pattern_narrows_one_sentence(self, data_dir):
-        """A pattern narrows the files of one sentence, never adds the other's."""
+    def test_gps_sentence_and_pattern(self, data_dir):
+        """A pattern narrows one sentence's files; ``sentence`` picks the sentence."""
+        import uataq
+
         raw = data_dir / "trx01" / "gps" / "raw"
         raw.mkdir(parents=True)
         for day in ["2024-06-01", "2024-06-02"]:
             for sentence in ["gpgga", "gprmc"]:
                 (raw / f"{day}_{sentence}.csv").touch()
+        gps = uataq.get_site("TRX01").instruments["gps"]
 
-        def names(pattern, start="2024-06-01", stop="2024-06-03"):
-            datafiles = lin.LinGroup().get_datafiles(
-                "TRX01",
-                "gps",
+        def names(pattern=None, **kwargs):
+            datafiles = gps.get_datafiles(
+                "lin",
                 "raw",
-                "air-trend",
-                TimeRange(start=start, stop=stop),
+                TimeRange(start="2024-06-01", stop="2024-06-03"),
                 pattern,
+                **kwargs,
             )
             return [os.path.basename(d.path) for d in datafiles]
 
+        assert names() == ["2024-06-01_gpgga.csv", "2024-06-02_gpgga.csv"]
         assert names("2024-06-01") == ["2024-06-01_gpgga.csv"]
-        assert names("2024-06-02") == ["2024-06-02_gpgga.csv"]
-        assert names("gpgga") == ["2024-06-01_gpgga.csv", "2024-06-02_gpgga.csv"]
-        assert names("gprmc") == ["2024-06-01_gprmc.csv", "2024-06-02_gprmc.csv"]
-        assert names("2024-06-01_gprmc") == ["2024-06-01_gprmc.csv"]
-        with pytest.raises(
-            errors.ReaderError, match="match the pattern 'no-such-text'"
-        ):
-            names("no-such-text")
+        assert names(sentence="gprmc") == [
+            "2024-06-01_gprmc.csv",
+            "2024-06-02_gprmc.csv",
+        ]
+        assert names("2024-06-02", sentence="gprmc") == ["2024-06-02_gprmc.csv"]
+        with pytest.raises(errors.ReaderError, match="match the pattern 'nope'"):
+            names("nope")
+        with pytest.raises(ValueError, match="sentence must be"):
+            names(sentence="gpgsv")
 
     def test_raw_ugga_range_is_widened_a_day(self, data_dir):
         """

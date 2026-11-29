@@ -1193,9 +1193,7 @@ class LinGroup(filesystem.GroupSpace):
         :attr:`LGR_UGGA_File.utc_clock_switch` starts earlier still, by
         :attr:`LGR_UGGA_File.max_utc_shift`: converted to UTC, a file of
         Mountain times can hold rows of the day after the next. GPS defaults
-        to the ``gpgga`` sentence files; a pattern narrows them and never
-        admits the ``gprmc`` files, unless it names ``gprmc``, which reads
-        those files instead.
+        to the ``gpgga`` sentence files.
         """
         # Custom handling for raw Lin files
         if lvl == "raw":
@@ -1229,19 +1227,8 @@ class LinGroup(filesystem.GroupSpace):
                     # its message.
                     pass
             elif instrument == "gps":
-                # The sentence is gprmc if the pattern names it, else gpgga; the
-                # pattern then narrows that sentence's files, never adds the other's.
-                sentence = "gprmc" if pattern and "gprmc" in pattern else "gpgga"
-                datafiles = super().get_datafiles(
-                    SID, instrument, lvl, logger, time_range, sentence
-                )
-                if pattern:
-                    datafiles = [f for f in datafiles if pattern in f.path]
-                    if not datafiles:
-                        raise ReaderError(
-                            f"No {sentence} files match the pattern {pattern!r}."
-                        )
-                return datafiles
+                # Set default file pattern for raw lin gps data
+                pattern = pattern or "gpgga"
 
         return super().get_datafiles(SID, instrument, lvl, logger, time_range, pattern)
 

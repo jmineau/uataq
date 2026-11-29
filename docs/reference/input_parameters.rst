@@ -230,27 +230,25 @@ this text. It is a plain substring of the whole path, not a glob or a regular
 expression, so ``"*gprmc*"`` matches nothing and the read finds no files. The
 default, ``None``, keeps every file.
 
-Its main use is to pick the NMEA sentence type of the lin group's raw GPS
-files, which have a file for each (``2024-06-01_gprmc.csv`` and
-``2024-06-01_gpgga.csv``). The ``gprmc`` file has the date, status, speed and
-course, and the ``gpgga`` file has the altitude, fix quality and number of
-satellites. By default only the ``gpgga`` files are read. A pattern narrows
-them, so ``"2024-06-01"`` keeps the ``gpgga`` file of that day and never adds
-the ``gprmc`` file. A pattern that names ``gprmc`` reads the ``gprmc`` files
-instead (the output is from a run on CHPC on 30 October 2026):
+The lin group's raw GPS files have one file a day for each NMEA sentence
+(``2024-06-01_gpgga.csv`` and ``2024-06-01_gprmc.csv``). Only the ``gpgga``
+files (altitude, fix quality, number of satellites) are read, whatever the
+pattern: ``"2024-06-01"`` keeps the ``gpgga`` file of that day. To read the
+``gprmc`` files (date, status, speed, course) instead, pass ``sentence="gprmc"``
+to ``GPS.read_data``, which only the instrument object takes (the output is
+from a run on CHPC on 30 October 2026):
 
 .. code-block:: pycon
 
     >>> import uataq
-    >>> gps = uataq.read_data("TRX01", "gps", lvl="raw", time_range="2024-06-01")["gps"]
-    >>> gps.shape
+    >>> gps = uataq.get_site("TRX01").instruments["gps"]
+    >>> gga = gps.read_data("lin", lvl="raw", time_range="2024-06-01")
+    >>> gga.shape
     (86400, 10)
-    >>> rmc = uataq.read_data(
-    ...     "TRX01", "gps", lvl="raw", time_range="2024-06-01", file_pattern="gprmc"
-    ... )["gps"]
+    >>> rmc = gps.read_data("lin", lvl="raw", time_range="2024-06-01", sentence="gprmc")
     >>> rmc.shape
     (86400, 9)
-    >>> sorted(set(gps.columns) - set(rmc.columns))
+    >>> sorted(set(gga.columns) - set(rmc.columns))
     ['Altitude_msl', 'Fix_Quality', 'N_Satellites']
 
 .. _input-include-gps:

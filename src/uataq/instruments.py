@@ -13,7 +13,7 @@ import logging
 from abc import ABCMeta
 from collections.abc import Iterator, Mapping
 from itertools import pairwise
-from typing import Literal
+from typing import Any, Literal
 
 import numpy as np
 import pandas as pd
@@ -604,6 +604,18 @@ class Instrument(metaclass=ABCMeta):
             If the group has no such level for the instrument (the message
             says which levels it has), or no file is in the time range.
         """
+        return self._read_data(group, lvl, time_range, num_processes, file_pattern)
+
+    def _read_data(
+        self,
+        group: str,
+        lvl: str | None,
+        time_range: TimeRange | TimeRangeTypes,
+        num_processes: int | Literal["max"],
+        file_pattern: str | None,
+        **get_datafiles_kwargs: Any,
+    ) -> pd.DataFrame:
+        """Read and parse the files; the options go on to ``get_datafiles``."""
         _logger.info(f"Reading data for {self} from the {group} groupspace...")
 
         # Format lvl & time_range
@@ -618,7 +630,9 @@ class Instrument(metaclass=ABCMeta):
         time_range = self.clip_to_active(time_range)
 
         _logger.info(f"Getting {lvl} files...")
-        datafiles = self.get_datafiles(group, lvl, time_range, file_pattern)
+        datafiles = self.get_datafiles(
+            group, lvl, time_range, file_pattern, **get_datafiles_kwargs
+        )
         data = filesystem.parse_datafiles(datafiles, time_range, num_processes)
         _logger.info("Mapping columns to UATAQ names...")
         data = self.standardize_data(group, data)
@@ -822,6 +836,60 @@ class GPS(Instrument):
     #: Longest interval between consecutive fixes that an estimate may span.
     estimate_max_gap: str = "60s"
 
+    def get_datafiles(
+        self,
+        group: str,
+        lvl: str,
+        time_range: TimeRange | TimeRangeTypes,
+        pattern: str | None = None,
+        sentence: Literal["gpgga", "gprmc"] = "gpgga",
+    ) -> list[filesystem.DataFile]:
+        """
+        Get data files, taking the lin group's raw files of one NMEA sentence.
+
+        As :meth:`Instrument.get_datafiles`. For lin's raw level the files are
+        those of ``sentence``, and ``pattern`` narrows them; elsewhere
+        ``sentence`` is ignored.
+
+        Parameters
+        ----------
+        group : str
+            The research group whose data to retrieve.
+        lvl : str
+            The level of the data to retrieve.
+        time_range : TimeRange | TimeRangeTypes
+            The time range of the data to retrieve.
+        pattern : str
+            A string pattern to filter the file paths.
+        sentence : {'gpgga', 'gprmc'}
+            The NMEA sentence of lin's raw files.
+
+        Returns
+        -------
+        list[DataFile]
+            A list of data files.
+
+        Raises
+        ------
+        ValueError
+            If ``sentence`` is not ``'gpgga'`` or ``'gprmc'``.
+        ReaderError
+            If no file is in the time range, or none matches ``pattern``.
+        """
+        if sentence not in ("gpgga", "gprmc"):
+            raise ValueError(f"sentence must be 'gpgga' or 'gprmc', not {sentence!r}.")
+        if group != "lin" or lvl != "raw":
+            return super().get_datafiles(group, lvl, time_range, pattern)
+        # The groupspace's pattern slot picks the sentence; ours narrows after.
+        datafiles = super().get_datafiles(group, lvl, time_range, sentence)
+        if pattern:
+            datafiles = [f for f in datafiles if pattern in f.path]
+            if not datafiles:
+                raise errors.ReaderError(
+                    f"No {sentence} files match the pattern {pattern!r}."
+                )
+        return datafiles
+
     def read_data(
         self,
         group: str,
@@ -830,6 +898,7 @@ class GPS(Instrument):
         num_processes: int | Literal["max"] = 1,
         file_pattern: str | None = None,
         estimate_motion: bool = True,
+        sentence: Literal["gpgga", "gprmc"] = "gpgga",
     ) -> pd.DataFrame:
         """
         Read GPS data, with speed in m/s and course in degrees.
@@ -857,13 +926,21 @@ class GPS(Instrument):
             Fill missing speed and course from the positions. Default True.
             Only reachable through the instrument object --
             :func:`uataq.read_data` does not forward it.
+        sentence : {'gpgga', 'gprmc'}
+            The NMEA sentence files of the lin group's raw GPS: ``gpgga``
+            (position, altitude, fix quality; the default) or ``gprmc`` (date,
+            status, speed, course). ``file_pattern`` then narrows that
+            sentence's files. Other groups and levels ignore it. Only
+            reachable through the instrument object, like ``estimate_motion``.
 
         See Also
         --------
         Instrument.read_data : Describes the other parameters.
         """
         # Read GPS data
-        data = super().read_data(group, lvl, time_range, num_processes, file_pattern)
+        data = self._read_data(
+            group, lvl, time_range, num_processes, file_pattern, sentence=sentence
+        )
 
         if "Speed_kt" in data.columns:
             # convert knots to m/s
