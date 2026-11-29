@@ -322,7 +322,7 @@ class TestGPSReadDataGpsTime:
     @staticmethod
     def read(monkeypatch, group, frame):
         monkeypatch.setattr(
-            instruments.Instrument, "read_data", lambda self, *a, **k: frame.copy()
+            instruments.Instrument, "_read_data", lambda self, *a, **k: frame.copy()
         )
         gps_instrument = object.__new__(instruments.GPS)
         return gps_instrument.read_data(group, estimate_motion=False)
