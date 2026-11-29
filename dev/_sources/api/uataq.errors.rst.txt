@@ -25,7 +25,6 @@
    InstrumentNotFoundError
    InvalidGroupError
    ParserError
-   PollutantNotMeasured
    ReaderError
 
 

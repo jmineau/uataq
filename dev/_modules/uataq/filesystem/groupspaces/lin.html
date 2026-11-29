@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../../../_static/documentation_options.js?v=d53a2820"></script>
+    <script src="../../../../_static/documentation_options.js?v=a4c299c7"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev18+g7a7376641" />
+  <meta name="docsearch:version" content="2026.11.2.dev19+g7fb8e1b37" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -476,8 +476,6 @@
 
 <span class="n">_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
-<span class="c1"># TODO: check for reprocessing</span>
-
 <span class="c1"># The Lin group's measurements root. ``LINGROUP_MEASUREMENTS_DIR`` overrides the</span>
 <span class="c1"># default, and is read each time a path is needed (not at import), so setting it</span>
 <span class="c1"># after ``import uataq`` works. MEASUREMENTS_DIR, CONFIG_DIR and DATA_DIR are</span>
@@ -576,11 +574,6 @@
     <span class="s2">"lgr_ugga"</span>
 <span class="p">]</span>  <span class="c1"># manual cal has same format</span>
 
-<span class="c1">#: Site configuration.</span>
-<span class="n">SITE_CONFIG</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span>
-    <span class="n">_read_config</span><span class="p">(</span><span class="s2">"site_config.csv"</span><span class="p">),</span> <span class="n">skipinitialspace</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">index_col</span><span class="o">=</span><span class="s2">"stid"</span>
-<span class="p">)</span>
-
 <span class="c1">#: Lin to UATAQ column mapping</span>
 <span class="n">column_mapping</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"2b_205"</span><span class="p">:</span> <span class="p">{</span>
@@ -589,8 +582,6 @@
         <span class="s2">"Cavity_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
         <span class="s2">"p_hpa"</span><span class="p">:</span> <span class="s2">"Internal_P_hPa"</span><span class="p">,</span>
         <span class="s2">"Cavity_P_hPa"</span><span class="p">:</span> <span class="s2">"Internal_P_hPa"</span><span class="p">,</span>
-        <span class="s2">"flow_ccpm"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
-        <span class="s2">"Flow_CCmin"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
     <span class="p">},</span>
     <span class="s2">"gps"</span><span class="p">:</span> <span class="p">{</span>
         <span class="s2">"inst_date"</span><span class="p">:</span> <span class="s2">"Instrument_Date"</span><span class="p">,</span>
@@ -633,7 +624,6 @@
         <span class="s2">"inst_time"</span><span class="p">:</span> <span class="s2">"Instrument_Time"</span><span class="p">,</span>
         <span class="s2">"Pressure_torr"</span><span class="p">:</span> <span class="s2">"Internal_P_torr"</span><span class="p">,</span>
         <span class="s2">"Cavity_P_torr"</span><span class="p">:</span> <span class="s2">"Internal_P_torr"</span><span class="p">,</span>
-        <span class="c1"># do i want to drop the -1</span>
     <span class="p">},</span>
     <span class="s2">"lgr_ugga"</span><span class="p">:</span> <span class="p">{</span>
         <span class="s2">"GasP_torr"</span><span class="p">:</span> <span class="s2">"Internal_P_torr"</span><span class="p">,</span>
@@ -644,7 +634,7 @@
         <span class="s2">"Cavity_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
         <span class="s2">"GasT_C_sd"</span><span class="p">:</span> <span class="s2">"Internal_T_C_sd"</span><span class="p">,</span>
         <span class="s2">"Cavity_T_C_sd"</span><span class="p">:</span> <span class="s2">"Internal_T_C_sd"</span><span class="p">,</span>
-        <span class="s2">"AmbT_C"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>  <span class="c1"># FIXME should this actually be called ambient??</span>
+        <span class="s2">"AmbT_C"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>
         <span class="s2">"AmbT_C_sd"</span><span class="p">:</span> <span class="s2">"Ambient_T_C_sd"</span><span class="p">,</span>
         <span class="s2">"RD0_us"</span><span class="p">:</span> <span class="s2">"RingDown0_us"</span><span class="p">,</span>
         <span class="s2">"RD0_us_sd"</span><span class="p">:</span> <span class="s2">"RingDown0_us_sd"</span><span class="p">,</span>
@@ -677,7 +667,6 @@
         <span class="s2">"batt_volt_Min"</span><span class="p">:</span> <span class="s2">"Battery_Voltage_V"</span><span class="p">,</span>
         <span class="s2">"PTemp_Avg"</span><span class="p">:</span> <span class="s2">"Logger_T_C"</span><span class="p">,</span>
         <span class="s2">"PM_25_Avg"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3"</span><span class="p">,</span>
-        <span class="s2">"pm25_mgm3"</span><span class="p">:</span> <span class="s2">"PM2.5_mgm3"</span><span class="p">,</span>
         <span class="s2">"Flow_Avg"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
         <span class="s2">"flow_lpm"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
         <span class="s2">"Flow_Lmin"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
@@ -1082,8 +1071,6 @@
 <span class="sd">    -------</span>
 <span class="sd">    get_meta(path)</span>
 <span class="sd">        Get meta data from UGGA file.</span>
-<span class="sd">    get_serial(path)</span>
-<span class="sd">        Get serial number of UGGA from file.</span>
 <span class="sd">    get_files(SID, instrument='lgr_ugga', lvl='raw', time_range=None)</span>
 <span class="sd">        Get list of UGGA files for a given site.</span>
 <span class="sd">    parse()</span>
@@ -1198,26 +1185,6 @@
                 <span class="sa">f</span><span class="s2">"Failed to read meta data from </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
         <span class="k">return</span> <span class="n">meta</span></div>
-
-
-<div class="viewcode-block" id="LGR_UGGA_File.get_serial">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LGR_UGGA_File.get_serial.html#uataq.filesystem.groupspaces.lin.LGR_UGGA_File.get_serial">[docs]</a>
-    <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_serial</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Get serial number of UGGA from file.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        path : str</span>
-<span class="sd">            The path to the UGGA file.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        str</span>
-<span class="sd">            The serial number.</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">LGR_UGGA_File</span><span class="o">.</span><span class="n">get_meta</span><span class="p">(</span><span class="n">path</span><span class="p">)[</span><span class="s2">"SN"</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="LGR_UGGA_File.get_files">

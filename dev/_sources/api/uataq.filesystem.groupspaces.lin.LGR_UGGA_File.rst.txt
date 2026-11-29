@@ -34,7 +34,6 @@ uataq.filesystem.groupspaces.lin.LGR\_UGGA\_File
 
    ~LGR_UGGA_File.get_files
    ~LGR_UGGA_File.get_meta
-   ~LGR_UGGA_File.get_serial
    ~LGR_UGGA_File.parse
 
 

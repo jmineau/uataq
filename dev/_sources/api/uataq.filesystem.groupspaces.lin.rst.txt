@@ -17,7 +17,6 @@ uataq.filesystem.groupspaces.lin
    CONFIG_URL
    CONFIG_FETCH_TIMEOUT
    DATA_CONFIG
-   SITE_CONFIG
    column_mapping
 
 

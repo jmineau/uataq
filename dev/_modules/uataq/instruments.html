@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=d53a2820"></script>
+    <script src="../../_static/documentation_options.js?v=a4c299c7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev18+g7a7376641" />
+  <meta name="docsearch:version" content="2026.11.2.dev19+g7fb8e1b37" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -515,10 +515,6 @@
     <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">head</span><span class="p">)</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">head</span> <span class="k">else</span> <span class="n">last</span>
 
 
-<span class="c1"># TODO</span>
-<span class="c1"># TRX01 aeth &amp; no2 from horel-group</span>
-
-
 <div class="viewcode-block" id="Instrument">
 <a class="viewcode-back" href="../../api/uataq.instruments.Instrument.html#uataq.instruments.Instrument">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Instrument</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">ABCMeta</span><span class="p">):</span>
@@ -875,36 +871,6 @@
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> has no </span><span class="si">{</span><span class="n">lvl</span><span class="si">}</span><span class="s2"> level (it has </span><span class="si">{</span><span class="n">_in_prose</span><span class="p">(</span><span class="n">have</span><span class="p">)</span><span class="si">}</span><span class="s2">)."</span>
             <span class="p">)</span>
-
-<div class="viewcode-block" id="Instrument.get_files">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.get_files.html#uataq.instruments.Instrument.get_files">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Get list of file paths for a given level.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        group : str</span>
-<span class="sd">            The research group whose data to retrieve.</span>
-<span class="sd">        lvl : str</span>
-<span class="sd">            The level of the data to retrieve.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        list[str]</span>
-<span class="sd">            A list of file paths.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ReaderError</span>
-<span class="sd">            If the group has no such level for the instrument. The message</span>
-<span class="sd">            says which levels it has.</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_lvl</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">)</span>
-        <span class="n">groupspace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_groupspace</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
-        <span class="n">logger</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loggers</span><span class="p">[</span><span class="n">group</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">groupspace</span><span class="o">.</span><span class="n">get_files</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span></div>
-
 
 <div class="viewcode-block" id="Instrument.get_datafiles">
 <a class="viewcode-back" href="../../api/uataq.instruments.Instrument.get_datafiles.html#uataq.instruments.Instrument.get_datafiles">[docs]</a>

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=d53a2820"></script>
+    <script src="../_static/documentation_options.js?v=a4c299c7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev18+g7a7376641" />
+  <meta name="docsearch:version" content="2026.11.2.dev19+g7fb8e1b37" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -663,10 +663,10 @@ holds <code class="docutils literal notranslate"><span class="pre">data</span></
 </div>
 <p>uataq looks the variable up each time it needs a path, so setting it in Python
 after <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">uataq</span></code> works too (<code class="docutils literal notranslate"><span class="pre">os.environ[&quot;LINGROUP_MEASUREMENTS_DIR&quot;]</span> <span class="pre">=</span> <span class="pre">...</span></code>),
-with one exception: the pipeline’s configuration files (<code class="docutils literal notranslate"><span class="pre">data_config.json</span></code> and
-<code class="docutils literal notranslate"><span class="pre">site_config.csv</span></code>) are read once, when uataq is imported, so set the variable
-before the import if the copy’s configuration differs. A value that is not a
-directory raises <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> naming the variable.</p>
+with one exception: uataq reads the pipeline’s <code class="docutils literal notranslate"><span class="pre">data_config.json</span></code> once at
+import, so set the variable before importing if the copy’s configuration
+differs. A value that is not a directory raises <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> naming
+the variable.</p>
 <p>The Horel group’s root works the same way, through <code class="docutils literal notranslate"><span class="pre">UATAQ_HOREL_DIR</span></code>: unset or
 empty, it means the group’s own space; set, it is read each time a path is
 needed, and a value that is not a directory raises <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> naming

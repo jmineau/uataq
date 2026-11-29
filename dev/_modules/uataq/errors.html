@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=d53a2820"></script>
+    <script src="../../_static/documentation_options.js?v=a4c299c7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev18+g7a7376641" />
+  <meta name="docsearch:version" content="2026.11.2.dev19+g7fb8e1b37" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -529,20 +529,6 @@
 <a class="viewcode-back" href="../../api/uataq.errors.InstrumentNotFoundError.html#uataq.errors.InstrumentNotFoundError.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">ensemble</span><span class="p">):</span>
         <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> not found in </span><span class="si">{</span><span class="n">ensemble</span><span class="si">}</span><span class="s2">"</span>
-        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
-</div>
-
-
-
-<div class="viewcode-block" id="PollutantNotMeasured">
-<a class="viewcode-back" href="../../api/uataq.errors.PollutantNotMeasured.html#uataq.errors.PollutantNotMeasured">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">PollutantNotMeasured</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Raised when a site measures none of the requested pollutants."""</span>
-
-<div class="viewcode-block" id="PollutantNotMeasured.__init__">
-<a class="viewcode-back" href="../../api/uataq.errors.PollutantNotMeasured.html#uataq.errors.PollutantNotMeasured.__init__">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">,</span> <span class="n">pollutant</span><span class="p">):</span>
-        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pollutant</span><span class="si">}</span><span class="s2"> not measured at </span><span class="si">{</span><span class="n">SID</span><span class="si">}</span><span class="s2">"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
 </div>
 
