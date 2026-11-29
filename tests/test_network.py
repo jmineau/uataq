@@ -512,6 +512,19 @@ class TestNetworkEmptyResult:
             "No final data found for CO2 at WBB"
         ]
 
+    def test_mobile_only_network_returns_an_empty_table(self):
+        """BUS01's files hold no rows in the range: no KeyError on its location (#250)."""
+        with (
+            patch.object(sites.Site, "read_data", self.read_data()),
+            pytest.warns(errors.EmptyResultWarning),
+        ):
+            obs = Network(["BUS01"], "O3").get_obs("2024-03-04")
+
+        assert len(obs) == 0
+        assert {"SID", "Latitude_deg", "Longitude_deg", "zagl", "geometry"} <= set(
+            obs.columns
+        )
+
 
 class TestNetworkRowOrder:
     """Rows on one timestamp keep the site order in every session, as Site.get_obs does (#74)."""
