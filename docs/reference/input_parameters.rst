@@ -141,8 +141,8 @@ Time zones
 The output of the examples below is from runs on CHPC on 12 October 2026
 (:ref:`why it is recorded <recorded-examples>`).
 
-Times have no time zone attached. A string with an offset other than ``Z`` or
-``+00:00`` is an error that says so:
+Times are UTC with no time zone attached. A string with an offset other than
+``Z`` or ``+00:00`` is an error that says so:
 
 .. code-block:: pycon
 
@@ -152,32 +152,19 @@ Times have no time zone attached. A string with an offset other than ``Z`` or
       ...
     ValueError: Invalid time string '2025-06-01T00:00-06:00'. Expected ISO 8601 in UTC, e.g. '2024', '2024-01', '2024-01-15', '2024-01-15T12:30:45'.
 
-A pandas ``Timestamp`` must not carry a time zone either. One that does gives
-an error that does not say what to do:
+A ``datetime`` or pandas ``Timestamp`` with a time zone is converted to UTC, so
+June in Mountain time is one call:
 
 .. code-block:: pycon
 
     >>> import pandas as pd
     >>> start = pd.Timestamp("2025-06-01", tz="America/Denver")
     >>> stop = pd.Timestamp("2025-07-01", tz="America/Denver")
-    >>> uataq.get_obs("WBB", "CO2", time_range=[start, stop])
-    Traceback (most recent call last):
-      ...
-    TypeError: Cannot compare tz-naive and tz-aware timestamps
-
-The same happens with ``tz="UTC"``. Convert the times to UTC and take the time
-zone off:
-
-.. code-block:: pycon
-
-    >>> utc = [t.tz_convert("UTC").tz_localize(None) for t in (start, stop)]
-    >>> utc
-    [Timestamp('2025-06-01 06:00:00'), Timestamp('2025-07-01 06:00:00')]
-    >>> len(uataq.get_obs("WBB", "CO2", time_range=utc))
+    >>> len(uataq.get_obs("WBB", "CO2", time_range=[start, stop]))
     250685
 
-That is June in Mountain time. :ref:`first-data-local-month` gets the same
-rows by converting a longer read and cutting it.
+:ref:`first-data-local-month` gets the same rows by converting a longer read and
+cutting it.
 
 Where a range ends
 ^^^^^^^^^^^^^^^^^^

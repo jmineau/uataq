@@ -5,6 +5,7 @@ Tests for the TimeRange class.
 import datetime as dt
 
 import numpy as np
+import pandas as pd
 import pytest
 
 from uataq.timerange import TimeRange
@@ -360,3 +361,60 @@ class TestTimeRangeEdgeCases:
         stop = dt.datetime(2024, 1, 1)
         with pytest.raises(ValueError, match="is after the stop"):
             TimeRange(start=start, stop=stop)
+
+
+class TestTimeRangeAware:
+    """A time zone-aware time is converted to naive UTC (#223)."""
+
+    @pytest.mark.parametrize(
+        "make",
+        [
+            lambda s, tz: pd.Timestamp(s, tz=tz),
+            lambda s, tz: pd.Timestamp(s, tz=tz).to_pydatetime(),
+        ],
+        ids=["Timestamp", "datetime"],
+    )
+    def test_mountain_range_equals_utc_range(self, make):
+        """An aware America/Denver range is the equivalent naive UTC range."""
+        tr = TimeRange(
+            [make("2024-06-01", "America/Denver"), make("2024-07-01", "America/Denver")]
+        )
+        assert tr.start == pd.Timestamp("2024-06-01 06:00")
+        assert tr.stop == pd.Timestamp("2024-07-01 06:00")
+        assert tr.start.tzinfo is None and tr.stop.tzinfo is None
+        assert tr.start < pd.Timestamp("2024-06-15")  # compares with naive data
+
+    def test_utc_aware(self):
+        tr = TimeRange(
+            start=pd.Timestamp("2024-06-01", tz="UTC"),
+            stop=dt.datetime(2024, 6, 2, tzinfo=dt.UTC),
+        )
+        assert (tr.start, tr.stop) == (
+            pd.Timestamp("2024-06-01"),
+            pd.Timestamp("2024-06-02"),
+        )
+        assert tr.start.tzinfo is None and tr.stop.tzinfo is None
+
+    def test_fixed_offset_tzinfo(self):
+        mst = dt.timezone(dt.timedelta(hours=-7))
+        tr = TimeRange(start=dt.datetime(2024, 6, 1, tzinfo=mst))
+        assert tr.start == pd.Timestamp("2024-06-01 07:00")
+
+    def test_across_dst_change(self):
+        """Mountain time is UTC-7 before 2024-03-10 02:00 and UTC-6 after."""
+        tz = "America/Denver"
+        tr = TimeRange(
+            [
+                pd.Timestamp("2024-03-09 12:00", tz=tz),
+                pd.Timestamp("2024-03-10 12:00", tz=tz),
+            ]
+        )
+        assert tr.start == pd.Timestamp("2024-03-09 19:00")
+        assert tr.stop == pd.Timestamp("2024-03-10 18:00")
+        assert tr.total_seconds == 23 * 3600
+
+    def test_naive_and_strings_unchanged(self):
+        naive = dt.datetime(2024, 6, 1, 6)
+        assert TimeRange(start=naive).start == naive
+        assert TimeRange("2024-06").start == dt.datetime(2024, 6, 1)
+        assert TimeRange(stop="2024-06-01Z").stop == dt.datetime(2024, 6, 2)
