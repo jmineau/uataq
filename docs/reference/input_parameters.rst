@@ -234,8 +234,10 @@ Its main use is to pick the NMEA sentence type of the lin group's raw GPS
 files, which have a file for each (``2024-06-01_gprmc.csv`` and
 ``2024-06-01_gpgga.csv``). The ``gprmc`` file has the date, status, speed and
 course, and the ``gpgga`` file has the altitude, fix quality and number of
-satellites. By default both are read and joined (the output is from a run on
-CHPC on 30 October 2026):
+satellites. By default only the ``gpgga`` files are read. A pattern narrows
+them, so ``"2024-06-01"`` keeps the ``gpgga`` file of that day and never adds
+the ``gprmc`` file. A pattern that names ``gprmc`` reads the ``gprmc`` files
+instead (the output is from a run on CHPC on 30 October 2026):
 
 .. code-block:: pycon
 

@@ -795,6 +795,35 @@ class TestLinGroup:
         )
         assert [os.path.basename(d.path) for d in datafiles] == ["2024-06-01_gprmc.csv"]
 
+    def test_raw_gps_pattern_narrows_one_sentence(self, data_dir):
+        """A pattern narrows the files of one sentence, never adds the other's."""
+        raw = data_dir / "trx01" / "gps" / "raw"
+        raw.mkdir(parents=True)
+        for day in ["2024-06-01", "2024-06-02"]:
+            for sentence in ["gpgga", "gprmc"]:
+                (raw / f"{day}_{sentence}.csv").touch()
+
+        def names(pattern, start="2024-06-01", stop="2024-06-03"):
+            datafiles = lin.LinGroup().get_datafiles(
+                "TRX01",
+                "gps",
+                "raw",
+                "air-trend",
+                TimeRange(start=start, stop=stop),
+                pattern,
+            )
+            return [os.path.basename(d.path) for d in datafiles]
+
+        assert names("2024-06-01") == ["2024-06-01_gpgga.csv"]
+        assert names("2024-06-02") == ["2024-06-02_gpgga.csv"]
+        assert names("gpgga") == ["2024-06-01_gpgga.csv", "2024-06-02_gpgga.csv"]
+        assert names("gprmc") == ["2024-06-01_gprmc.csv", "2024-06-02_gprmc.csv"]
+        assert names("2024-06-01_gprmc") == ["2024-06-01_gprmc.csv"]
+        with pytest.raises(
+            errors.ReaderError, match="match the pattern 'no-such-text'"
+        ):
+            names("no-such-text")
+
     def test_raw_ugga_range_is_widened_a_day(self, data_dir):
         """
         LGR file names need not match their contents.
