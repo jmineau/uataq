@@ -1,0 +1,6 @@
+uataq.filesystem.core.worker\_count
+===================================
+
+.. currentmodule:: uataq.filesystem.core
+
+.. autofunction:: worker_count

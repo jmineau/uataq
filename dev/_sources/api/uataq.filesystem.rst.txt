@@ -43,6 +43,7 @@
    ~core.list_files
    ~core.filter_datafiles
    ~core.parse_datafiles
+   ~core.worker_count
 
 
 

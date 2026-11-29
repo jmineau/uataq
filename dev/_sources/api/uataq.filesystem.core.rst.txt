@@ -17,6 +17,7 @@ uataq.filesystem.core
    filter_datafiles
    list_files
    parse_datafiles
+   worker_count
 
 
 
