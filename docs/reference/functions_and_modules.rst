@@ -23,18 +23,16 @@ What each argument means is written once, on :doc:`/reference/input_parameters`.
    get_site
    Network
 
-Sites, columns and errors
--------------------------
+Time ranges, errors and warnings
+--------------------------------
 
-The site objects :func:`get_site` returns, the functions that pick and parse
-column names, the errors and warnings a read raises, and the time range.
+The time range every reading function takes, and the errors and warnings a read
+raises (the warning classes are what you filter).
 
 .. autosummary::
    :toctree: ../api
    :recursive:
 
-   sites
-   pollutants
    errors
    timerange
 
@@ -65,9 +63,12 @@ campaign and not UATAQ sites, read on their own.
 Internals
 ---------
 
-How uataq finds and parses the files: the configuration it builds the sites
-from, the instrument classes, each research group's archive, and the GPS
-helpers. You need these only to change uataq.
+These are not part of the public API (``uataq.__all__`` leaves them out): they
+stay importable, but they can change in any release. They are how uataq finds
+and parses the files: the site objects :func:`get_site` returns, the functions
+that pick and parse column names, the configuration the sites are built from,
+the instrument classes, each research group's archive (``uataq.filesystem``,
+which is internal), and the GPS helpers. You need these only to change uataq.
 
 .. autosummary::
    :toctree: ../api
@@ -80,6 +81,8 @@ helpers. You need these only to change uataq.
    :toctree: ../api
    :recursive:
 
+   sites
+   pollutants
    instruments
    filesystem
    gps
