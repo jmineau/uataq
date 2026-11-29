@@ -86,6 +86,33 @@ class TestPackageStructure:
 class TestPublicAPI:
     """Test public API functions."""
 
+    def test_all_is_the_public_surface(self):
+        """__all__ names the readers, TimeRange and the public modules only."""
+        assert sorted(uataq.__all__) == sorted(
+            [
+                "get_site",
+                "read_data",
+                "get_obs",
+                "get_recent_obs",
+                "Network",
+                "get_network_obs",
+                "TimeRange",
+                "errors",
+                "gsv",
+                "sodar",
+            ]
+        )
+
+    def test_every_name_in_all_resolves(self):
+        """`from uataq import *` binds every name in __all__."""
+        namespace: dict = {}
+        exec("from uataq import *", namespace)
+        assert set(uataq.__all__) <= set(namespace)
+
+    def test_internal_modules_stay_importable(self):
+        """Names that left __all__ are still importable."""
+        from uataq import filesystem, instruments, pollutants, sites  # noqa: F401
+
     def test_read_data_exists(self):
         """Test read_data function exists."""
         assert hasattr(uataq, "read_data")

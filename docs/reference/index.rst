@@ -12,8 +12,8 @@ other pages.
   instruments, pollutants, format, group, level, time range, processes, how
   far back to read, file pattern and GPS
 - :doc:`config`: the keys of uataq's configuration file
-- :doc:`functions_and_modules`: every function, class and module, from their
-  docstrings
+- :doc:`functions_and_modules`: the public functions, classes and modules, then
+  the internals, from their docstrings
 
 .. toctree::
    :maxdepth: 1

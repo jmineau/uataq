@@ -1,6 +1,9 @@
 """
 Access to the UATAQ filesystem through ``DataFile`` and ``GroupSpace`` objects.
 
+This module is internal: it is not in ``uataq.__all__`` and can change in any
+release. Read data through :func:`uataq.read_data` and :func:`uataq.get_obs`.
+
 The UATAQ subpackage operates on the idea that instrument data is collected
 differently by each research group, despite potentially being from the same
 site or instrument. Furthermore, the format in which data is written, and
