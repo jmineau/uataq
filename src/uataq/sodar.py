@@ -171,24 +171,12 @@ class Sodar:
     def __repr__(self) -> str:
         return f"Sodar('{self.SID}')"
 
-    @staticmethod
-    def _check_lvl(lvl: str) -> None:
-        """Only raw SODAR data is archived."""
-        if lvl != "raw":
-            raise ValueError(
-                f"Invalid SODAR data level '{lvl}'. Only 'raw' is available."
-            )
-
-    def get_files(
-        self, lvl: str = "raw", time_range: TimeRange | TimeRangeTypes = None
-    ) -> list[str]:
+    def get_files(self, time_range: TimeRange | TimeRangeTypes = None) -> list[str]:
         """
         List archived SODAR HDF5 files for this station within a time range.
 
         Parameters
         ----------
-        lvl : str, optional
-            Data level. Only ``'raw'`` is available.
         time_range : TimeRange | TimeRangeTypes, optional
             Keep files whose month overlaps ``[start, stop]``. Default is None
             which lists all files.
@@ -198,7 +186,6 @@ class Sodar:
         list[str]
             Matching file paths, sorted by month.
         """
-        self._check_lvl(lvl)
         time_range = TimeRange(time_range)
         start, stop = time_range.start, time_range.stop
 
@@ -280,7 +267,6 @@ class Sodar:
 
     def read_data(
         self,
-        lvl: str = "raw",
         time_range: TimeRange | TimeRangeTypes = None,
         num_processes: int | Literal["max"] = 1,
     ) -> xr.Dataset:
@@ -289,8 +275,6 @@ class Sodar:
 
         Parameters
         ----------
-        lvl : str, optional
-            Data level. Only ``'raw'`` is available.
         time_range : TimeRange | TimeRangeTypes, optional
             Time range to read, ``start <= Time_UTC <= stop`` (see
             :class:`uataq.timerange.TimeRange`). A date string as the stop
@@ -309,10 +293,10 @@ class Sodar:
             If no files overlap ``time_range``.
         """
         time_range = TimeRange(time_range)
-        files = self.get_files(lvl, time_range)
+        files = self.get_files(time_range)
         if not files:
             raise FileNotFoundError(
-                f"No {lvl} SODAR files for {self.SID} in {self.archive_dir} "
+                f"No SODAR files for {self.SID} in {self.archive_dir} "
                 f"overlapping {time_range}"
             )
 

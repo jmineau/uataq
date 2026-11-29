@@ -12,6 +12,7 @@ Tests against the real CHPC archive are skipped when it is not mounted.
 """
 
 import datetime as dt
+import inspect
 import os
 
 import numpy as np
@@ -295,11 +296,10 @@ class TestGetFiles:
         files = s.get_files(time_range=time_range)
         assert names(files) == [f"USDR1_{e}_sodar.h5" for e in expected]
 
-    def test_invalid_lvl(self, tmp_path):
-        """Only raw data is archived."""
-        write_metadata(tmp_path, "USDR1")
-        with pytest.raises(ValueError, match="Only 'raw'"):
-            Sodar("USDR1", mesowest_dir=str(tmp_path)).get_files(lvl="qaqc")
+    def test_no_lvl(self):
+        """Only raw data is archived, so the methods take no level."""
+        for method in (Sodar.get_files, Sodar.read_data):
+            assert "lvl" not in inspect.signature(method).parameters
 
 
 # -- parse ----------------------------------------------------------------------
@@ -410,7 +410,7 @@ class TestReadData:
     def test_no_files(self, mesowest):
         """No overlapping files raises FileNotFoundError before any parsing."""
         s = Sodar("USDR1", mesowest_dir=str(mesowest))
-        with pytest.raises(FileNotFoundError, match="No raw SODAR files for USDR1"):
+        with pytest.raises(FileNotFoundError, match="No SODAR files for USDR1"):
             s.read_data(time_range="2023")
 
     def test_parallel_matches_serial(self, mesowest):
