@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=363a4d64"></script>
+    <script src="../../_static/documentation_options.js?v=1c22010a"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev13+g6970b4d67" />
+  <meta name="docsearch:version" content="2026.11.2.dev14+g3d74de430" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -568,13 +568,15 @@
 <a class="viewcode-back" href="../../api/uataq.errors.DroppedPollutantWarning.html#uataq.errors.DroppedPollutantWarning">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DroppedPollutantWarning</span><span class="p">(</span><span class="ne">UserWarning</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Warned when a read of several pollutants leaves one out for want of data.</span>
+<span class="sd">    Warned when a read leaves a pollutant or a site out for want of data.</span>
 
 <span class="sd">    ``get_obs`` and ``get_recent_obs`` issue it when none of the instruments</span>
 <span class="sd">    that measure a pollutant you asked for gave data (no files for the range,</span>
 <span class="sd">    or not installed then), so the table has no column for it. The read did not</span>
 <span class="sd">    fail: the other pollutants are returned. ``uataq.gsv.get_obs`` issues it when</span>
-<span class="sd">    the Picarro's CH4 table is missing. Silence it with</span>
+<span class="sd">    the Picarro's CH4 table is missing. ``get_network_obs`` and</span>
+<span class="sd">    ``Network.get_obs`` issue it for a site you named that has no data (a</span>
+<span class="sd">    network of ``"all"`` does not), naming the site and why. Silence it with</span>
 <span class="sd">    ``warnings.filterwarnings("ignore", category=uataq.errors.DroppedPollutantWarning)``.</span>
 <span class="sd">    """</span></div>
 
