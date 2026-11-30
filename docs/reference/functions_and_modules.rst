@@ -21,6 +21,7 @@ What each argument means is written once, on :doc:`/reference/input_parameters`.
    get_recent_obs
    get_network_obs
    get_site
+   laboratory
    Network
 
 Time ranges, errors and warnings
@@ -74,7 +75,6 @@ which is internal), and the GPS helpers. You need these only to change uataq.
    :toctree: ../api
    :nosignatures:
 
-   laboratory
    Laboratory
 
 .. autosummary::
