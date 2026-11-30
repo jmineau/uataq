@@ -278,7 +278,7 @@ rather than the functions on this page; its page has an example.
 
 :mod:`uataq.gsv` reads the two Google Street View cars that measured CH4, CO2,
 O3, black carbon, CO, NO, NO2 and PM2.5 on the valley's roads from May 2019 to
-June 2020. They were a campaign, not UATAQ sites, so :func:`uataq.gsv.get_obs`
+March 2020. They were a campaign, not UATAQ sites, so :func:`uataq.gsv.get_obs`
 reads them: one table with each car's position, the pollutants you ask for and
 their QC flags. CH4 comes from both analyzers the cars carried, the LGR's in
 ppm and, from 14 to 29 August 2019, the Picarro's in ppb. Its page says what

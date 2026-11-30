@@ -144,15 +144,6 @@ class Network:
     group : str | Mapping[str, str] | None
         The research group to read data from, or None to select each
         instrument's group automatically.
-
-    Methods
-    -------
-    get_obs(time_range=None, num_processes=1)
-        Get observations for the network across all sites.
-    get_availability(time_range=None, freq='D', levels=None, num_processes=1)
-        When each site has data for the pollutant, and at what level.
-    plot_availability(availability=None, ax=None, **kwargs)
-        Plot data availability per site, colored by level.
     """
 
     def __init__(
@@ -178,7 +169,7 @@ class Network:
             The research group to read data from. A name applies to every
             instrument; a mapping of instrument name to group name sets it per
             instrument. Default None selects each instrument's group
-            automatically (see :meth:`uataq.instruments.Instrument.resolve_group`).
+            automatically (see :ref:`input-group`).
 
         Raises
         ------

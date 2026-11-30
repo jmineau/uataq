@@ -232,15 +232,6 @@ class Site:
     pollutant_instruments : dict[str, list[Instrument]]
         The instruments that measure each pollutant, keyed by the pollutant's
         upper-case name, as in ``pollutants``.
-
-    Methods
-    -------
-    read_data(instruments='all', group=None, level=None, time_range=None, num_processes=1, file_pattern=None)
-        Read data for each instrument for specified level.
-    get_obs(pollutants='all', format='wide', group=None, time_range=None, num_processes=1)
-        Get observations for each pollutant, combining instruments by pollutants.
-    get_recent_obs(recent=dt.timedelta(days=10), pollutants='all', format='wide', group=None)
-        Get recent observations from site instruments.
     """
 
     def __init__(
@@ -254,27 +245,7 @@ class Site:
         SID : str
             The site identifier.
         config : dict
-            A dictionary containing configuration information for the site:
-
-            .. code-block:: python
-
-                {
-                    name: str,
-                    is_active: bool,
-                    is_mobile: bool,
-                    latitude: float,
-                    longitude: float,
-                    zagl: float,
-                    loggers: dict,
-                    instruments: {
-                        instrument: {
-                            loggers: dict
-                            installation_date: str,
-                            removal_date: str,
-                        }
-                    }
-                }
-
+            The site's entry in ``config.json`` (see :doc:`/reference/config`).
         instruments : InstrumentEnsemble
             An instance of the InstrumentEnsemble class representing the instruments at the site.
         """
@@ -454,12 +425,16 @@ class Site:
             The research group to read data from. A name applies to every
             instrument; a mapping of instrument name to group name sets it per
             instrument. Default None selects each instrument's group
-            automatically (see :meth:`~uataq.instruments.Instrument.resolve_group`).
+            automatically (see :ref:`input-group`).
         time_range : TimeRange | TimeRangeTypes
             The time range to read data, in UTC (see :ref:`input-time-range`).
             Default is None which reads all available data.
         num_processes : int, optional
             Number of processes to use for reading data. Default is 1.
+        **kwargs
+            Only ``include_gps`` is accepted, and a fixed site ignores it (it
+            has no GPS); :meth:`MobileSite.get_obs` uses it. Any other keyword
+            raises a ``TypeError``.
 
         Returns
         -------
@@ -486,15 +461,13 @@ class Site:
             If a pollutant is not measured at the site. The message says
             which pollutants the site does measure, and tells a pollutant
             uataq reads at other sites (``Not measured at ...``) from a name
-            it does not know (``Invalid pollutant(s)``).
+            it does not know (``Invalid pollutant(s)``). Also if ``group`` is a
+            mapping with a key that is not an instrument at the site.
         TypeError
             If you pass ``lvl`` or ``level`` (``get_obs`` always reads the
             ``final`` level; use :func:`uataq.read_data` to read another), or
             any other keyword it does not take (a misspelled ``time_range``,
             say), or a ``group`` that is not a str, a mapping or None.
-        ValueError
-            If ``group`` is a mapping with a key that is not an instrument at
-            the site.
 
         Warns
         -----
@@ -653,8 +626,11 @@ class Site:
             Pollutants to read. If 'all', read all pollutants. Default is 'all'.
         format : str, optional
             Format of the data to return. Default is 'wide'.
-        group : str, optional
-            Research group to read data from. Defaults to None which uses the default group.
+        group : str | Mapping[str, str] | None
+            The research group to read data from. A name applies to every
+            instrument; a mapping of instrument name to group name sets it per
+            instrument. Default None selects each instrument's group
+            automatically (see :ref:`input-group`).
 
         Returns
         -------
@@ -706,21 +682,28 @@ class MobileSite(Site):
         on: str | None = None,
         obs_on: str | None = None,
         gps_on: str | None = None,
-    ) -> pd.DataFrame:
+    ) -> gpd.GeoDataFrame:
         """
         Merge observation data with location data from GPS.
 
         Parameters
         ----------
-        obs (pd.DataFrame): The observation data.
-        gps (pd.DataFrame): The GPS location data.
-        on (str, optional): The column name to merge on. Defaults to 'Time_UTC'.
-        obs_on (str, optional): The column name in the observation data to merge on. If not specified, it will use the value of 'on'.
-        gps_on (str, optional): The column name in the GPS data to merge on. If not specified, it will use the value of 'on'.
+        obs : pandas.DataFrame
+            The observation data.
+        gps : pandas.DataFrame
+            The GPS location data.
+        on : str, optional
+            The column name to merge on. Default is ``'Time_UTC'``.
+        obs_on : str, optional
+            The column in ``obs`` to merge on. Default is the value of ``on``.
+        gps_on : str, optional
+            The column in ``gps`` to merge on. Default is the value of ``on``.
 
         Returns
         -------
-        pd.DataFrame: The merged data with added location information.
+        geopandas.GeoDataFrame
+            The observations that found a fix, with the GPS columns added and a
+            point geometry (EPSG:4326), indexed by ``Time_UTC``.
 
         Notes
         -----
@@ -820,7 +803,7 @@ class MobileSite(Site):
             The research group to read data from. A name applies to every
             instrument; a mapping of instrument name to group name sets it per
             instrument. Default None selects each instrument's group
-            automatically (see :meth:`~uataq.instruments.Instrument.resolve_group`).
+            automatically (see :ref:`input-group`).
         time_range : TimeRange | TimeRangeTypes, optional
             Time range to read data, in UTC (see :ref:`input-time-range`). Default is None.
         num_processes : int, optional

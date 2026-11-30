@@ -86,11 +86,6 @@ class TimeRange:
         The stop time of the time range.
     total_seconds : float
         The total number of seconds in the time range.
-
-    Methods
-    -------
-    parse_iso(string: str, inclusive: bool = False) -> dt.datetime
-        Parse an ISO 8601 time string into a datetime.
     """
 
     def __init__(
