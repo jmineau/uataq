@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=d6c5533d"></script>
+    <script src="../_static/documentation_options.js?v=b2766051"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev29+gdaa52869a" />
+  <meta name="docsearch:version" content="2026.11.2.dev30+g8bead7cd8" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -601,12 +601,12 @@ says which sites measure a pollutant.</p>
 rows in time, with the site and instrument of each row and where it was
 measured:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_network_obs</span><span class="p">([</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CSP"</span><span class="p">,</span> <span class="s2">"HPL"</span><span class="p">],</span> <span class="s2">"CH4"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06-02"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="p">[[</span><span class="s2">"SID"</span><span class="p">,</span> <span class="s2">"instrument"</span><span class="p">,</span> <span class="s2">"CH4d_ppm_cal"</span><span class="p">,</span> <span class="s2">"zagl"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
-<span class="go">                     SID instrument  CH4d_ppm_cal  zagl</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="p">[[</span><span class="s2">"SID"</span><span class="p">,</span> <span class="s2">"instrument"</span><span class="p">,</span> <span class="s2">"CH4d_ppm_cal"</span><span class="p">,</span> <span class="s2">"zagl_m"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="go">                     SID instrument  CH4d_ppm_cal  zagl_m</span>
 <span class="go">Time_UTC</span>
-<span class="go">2025-06-02 00:00:01  WBB   lgr_ugga      1.981142    35</span>
-<span class="go">2025-06-02 00:00:07  HPL   lgr_ugga      1.967279     4</span>
-<span class="go">2025-06-02 00:00:11  WBB   lgr_ugga      1.980728    35</span>
+<span class="go">2025-06-02 00:00:01  WBB   lgr_ugga      1.981142      35</span>
+<span class="go">2025-06-02 00:00:07  HPL   lgr_ugga      1.967279       4</span>
+<span class="go">2025-06-02 00:00:11  WBB   lgr_ugga      1.980728      35</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"SID"</span><span class="p">)</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
 <span class="go">SID</span>
 <span class="go">CSP    6226</span>
@@ -617,7 +617,7 @@ measured:</p>
 </div>
 <p>The table is a <code class="docutils literal notranslate"><span class="pre">geopandas.GeoDataFrame</span></code>. Besides the concentration columns
 (<a class="reference internal" href="../reference/columns.html#column-names"><span class="std std-ref">Column names</span></a>), each row has its <code class="docutils literal notranslate"><span class="pre">SID</span></code>, its <code class="docutils literal notranslate"><span class="pre">instrument</span></code>, its
-position (<code class="docutils literal notranslate"><span class="pre">Latitude_deg</span></code>, <code class="docutils literal notranslate"><span class="pre">Longitude_deg</span></code> and <code class="docutils literal notranslate"><span class="pre">geometry</span></code>) and <code class="docutils literal notranslate"><span class="pre">zagl</span></code>,
+position (<code class="docutils literal notranslate"><span class="pre">Latitude_deg</span></code>, <code class="docutils literal notranslate"><span class="pre">Longitude_deg</span></code> and <code class="docutils literal notranslate"><span class="pre">geometry</span></code>) and <code class="docutils literal notranslate"><span class="pre">zagl_m</span></code>,
 the height of the measurements above ground level. It takes one pollutant per call:
 several pollutants at sites with different instruments have no common shape.
 <a class="reference internal" href="../api/uataq.Network.get_obs.html#uataq.Network.get_obs" title="uataq.Network.get_obs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_obs()</span></code></a> does the same from a <a class="reference internal" href="../api/uataq.Network.html#uataq.Network" title="uataq.Network"><code class="xref py py-class docutils literal notranslate"><span class="pre">Network</span></code></a> you already made.</p>
@@ -656,7 +656,7 @@ is how you tell <code class="docutils literal notranslate"><span class="pre">lgr
 <p><a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a> reads instruments by name and gives a dictionary with one
 table for each, at the level you ask for (see
 <a class="reference internal" href="data_levels_and_flags.html"><span class="doc">Data levels and flags</span></a>):</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"lgr_ugga"</span><span class="p">,</span> <span class="n">lvl</span><span class="o">=</span><span class="s2">"qaqc"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06-02"</span><span class="p">)</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"lgr_ugga"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"qaqc"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06-02"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 <span class="go">['lgr_ugga']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">data</span><span class="p">[</span><span class="s2">"lgr_ugga"</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span>
@@ -664,7 +664,7 @@ table for each, at the level you ask for (see
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">qaqc</span></code> table has every row the analyzer logged and all 25 of its columns
-(<a class="reference internal" href="../reference/columns.html"><span class="doc">Columns</span></a> says what they are). With no <code class="docutils literal notranslate"><span class="pre">lvl</span></code>, each instrument
+(<a class="reference internal" href="../reference/columns.html"><span class="doc">Columns</span></a> says what they are). With no <code class="docutils literal notranslate"><span class="pre">level</span></code>, each instrument
 is read at the highest level it has. With no instrument named, it reads every
 instrument at the site; the ones with nothing in the range are left out, and
 the log says why (see <a class="reference internal" href="errors.html"><span class="doc">When there is nothing to read</span></a>):</p>

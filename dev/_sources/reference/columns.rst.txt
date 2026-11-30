@@ -134,7 +134,7 @@ Calibrated
 
 .. code-block:: pycon
 
-    >>> cal = uataq.read_data("WBB", "lgr_ugga", lvl="calibrated", time_range="2025-06-02")["lgr_ugga"]
+    >>> cal = uataq.read_data("WBB", "lgr_ugga", level="calibrated", time_range="2025-06-02")["lgr_ugga"]
     >>> cal.columns.tolist()
     ['CO2d_ppm_cal', 'CO2d_ppm_raw', 'CO2d_m', 'CO2d_b', 'CO2d_n', 'CO2d_rsq', 'CO2d_rmse', 'ID_CO2', 'CH4d_ppm_cal', 'CH4d_ppm_raw', 'CH4d_m', 'CH4d_b', 'CH4d_n', 'CH4d_rsq', 'CH4d_rmse', 'ID_CH4', 'QAQC_Flag']
     >>> cal[["CO2d_ppm_cal", "CO2d_ppm_raw", "CO2d_m", "CO2d_b", "CO2d_n", "CO2d_rsq", "CO2d_rmse"]].head(3)
@@ -189,7 +189,7 @@ QAQC
 
 .. code-block:: pycon
 
-    >>> qaqc = uataq.read_data("WBB", "lgr_ugga", lvl="qaqc", time_range="2025-06-02")["lgr_ugga"]
+    >>> qaqc = uataq.read_data("WBB", "lgr_ugga", level="qaqc", time_range="2025-06-02")["lgr_ugga"]
     >>> qaqc.columns.tolist()
     ['CH4_ppm', 'CH4_ppm_sd', 'H2O_ppm', 'H2O_ppm_sd', 'CO2_ppm', 'CO2_ppm_sd', 'CH4d_ppm', 'CH4d_ppm_sd', 'CO2d_ppm', 'CO2d_ppm_sd', 'Internal_P_torr', 'Internal_P_torr_sd', 'Internal_T_C', 'Internal_T_C_sd', 'Ambient_T_C', 'Ambient_T_C_sd', 'RingDown0_us', 'RingDown0_us_sd', 'RingDown1_us', 'RingDown1_us_sd', 'Fit_Flag', 'ID', 'ID_CO2', 'ID_CH4', 'QAQC_Flag']
 
@@ -239,7 +239,7 @@ WBB on 2 June 2025:
 
 .. code-block:: pycon
 
-    >>> ozone = uataq.read_data("WBB", "teledyne_t400", lvl="qaqc", time_range="2025-06-02")["teledyne_t400"]
+    >>> ozone = uataq.read_data("WBB", "teledyne_t400", level="qaqc", time_range="2025-06-02")["teledyne_t400"]
     >>> ozone.columns.tolist()
     ['O3_ppb_std', 'O3_Meas_mV', 'O3_Ref_mV', 'O3_Gen_mV', 'O3_Drive_mV', 'Photo_Power_mV', 'Internal_P_inHgA', 'Flow_mLpm', 'Internal_T_C', 'Photo_Lamp_T_C', 'O3_Scrub_T_C', 'O3_Gen_T_C', 'Instrument_T_C', 'Slope', 'Offset', 'O3_ppb', 'Test_mV', 'QAQC_Flag']
     >>> uataq.read_data("WBB", "teledyne_t400", time_range="2025-06-02")["teledyne_t400"].columns.tolist()
@@ -260,7 +260,7 @@ group's. The ``qaqc`` level of the ozone monitor (``2b_205``) on TRX01 on 1 June
 
 .. code-block:: pycon
 
-    >>> o3 = uataq.read_data("TRX01", "2b_205", lvl="qaqc", group="horel", time_range="2024-06-01")["2b_205"]
+    >>> o3 = uataq.read_data("TRX01", "2b_205", level="qaqc", group="horel", time_range="2024-06-01")["2b_205"]
     >>> o3.columns.tolist()
     ['O3_ppb', 'Flow_Lpm', 'Internal_T_C', 'Internal_P_hPa', 'QAQC_Flag']
 

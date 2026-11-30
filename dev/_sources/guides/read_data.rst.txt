@@ -143,12 +143,12 @@ measured:
 .. code-block:: pycon
 
     >>> net = uataq.get_network_obs(["WBB", "CSP", "HPL"], "CH4", time_range="2025-06-02")
-    >>> net[["SID", "instrument", "CH4d_ppm_cal", "zagl"]].head(3)
-                         SID instrument  CH4d_ppm_cal  zagl
+    >>> net[["SID", "instrument", "CH4d_ppm_cal", "zagl_m"]].head(3)
+                         SID instrument  CH4d_ppm_cal  zagl_m
     Time_UTC
-    2025-06-02 00:00:01  WBB   lgr_ugga      1.981142    35
-    2025-06-02 00:00:07  HPL   lgr_ugga      1.967279     4
-    2025-06-02 00:00:11  WBB   lgr_ugga      1.980728    35
+    2025-06-02 00:00:01  WBB   lgr_ugga      1.981142      35
+    2025-06-02 00:00:07  HPL   lgr_ugga      1.967279       4
+    2025-06-02 00:00:11  WBB   lgr_ugga      1.980728      35
     >>> net.groupby("SID").size()
     SID
     CSP    6226
@@ -158,7 +158,7 @@ measured:
 
 The table is a ``geopandas.GeoDataFrame``. Besides the concentration columns
 (:ref:`column-names`), each row has its ``SID``, its ``instrument``, its
-position (``Latitude_deg``, ``Longitude_deg`` and ``geometry``) and ``zagl``,
+position (``Latitude_deg``, ``Longitude_deg`` and ``geometry``) and ``zagl_m``,
 the height of the measurements above ground level. It takes one pollutant per call:
 several pollutants at sites with different instruments have no common shape.
 :meth:`Network.get_obs` does the same from a :class:`Network` you already made.
@@ -207,14 +207,14 @@ table for each, at the level you ask for (see
 
 .. code-block:: pycon
 
-    >>> data = uataq.read_data("WBB", "lgr_ugga", lvl="qaqc", time_range="2025-06-02")
+    >>> data = uataq.read_data("WBB", "lgr_ugga", level="qaqc", time_range="2025-06-02")
     >>> list(data)
     ['lgr_ugga']
     >>> data["lgr_ugga"].shape
     (8845, 25)
 
 The ``qaqc`` table has every row the analyzer logged and all 25 of its columns
-(:doc:`/reference/columns` says what they are). With no ``lvl``, each instrument
+(:doc:`/reference/columns` says what they are). With no ``level``, each instrument
 is read at the highest level it has. With no instrument named, it reads every
 instrument at the site; the ones with nothing in the range are left out, and
 the log says why (see :doc:`/guides/errors`):

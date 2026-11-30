@@ -78,7 +78,7 @@ Which level a read gives
 - :func:`get_network_obs` reads each site with :func:`get_obs`, so it reads
   ``final`` too. A site with no ``final`` data in the range, such as a horel
   vehicle in a month that is only ``raw``, is left out of the table.
-- :func:`read_data` reads the level you give as ``lvl``. With none, it reads the
+- :func:`read_data` reads the level you give as ``level``. With none, it reads the
   highest level the instrument has, ``final`` when it has one.
 
 Not every instrument has every level. Only the lin group's CO2 and CH4
@@ -92,7 +92,7 @@ The same day at two levels
 --------------------------
 
 The examples below read the ``lgr_ugga`` at WBB on 2 June 2025. ``final`` is
-its highest level, so :func:`read_data` reads it with no ``lvl``:
+its highest level, so :func:`read_data` reads it with no ``level``:
 
 .. code-block:: pycon
 
@@ -109,7 +109,7 @@ columns that say what each row is:
 
 .. code-block:: pycon
 
-    >>> qaqc = uataq.read_data("WBB", "lgr_ugga", lvl="qaqc", time_range="2025-06-02")["lgr_ugga"]
+    >>> qaqc = uataq.read_data("WBB", "lgr_ugga", level="qaqc", time_range="2025-06-02")["lgr_ugga"]
     >>> len(qaqc)
     8845
     >>> qaqc["QAQC_Flag"].value_counts()
@@ -117,7 +117,7 @@ columns that say what each row is:
      0    8586
     -2     259
     Name: count, dtype: int64
-    >>> cal = uataq.read_data("WBB", "lgr_ugga", lvl="calibrated", time_range="2025-06-02")["lgr_ugga"]
+    >>> cal = uataq.read_data("WBB", "lgr_ugga", level="calibrated", time_range="2025-06-02")["lgr_ugga"]
 
 The 8,845 rows are the 8,390 final ones, 259 rows flagged ``-2`` (`Flags`_) and
 196 rows that measured calibration tanks (`What the analyzer was sampling`_).
@@ -169,7 +169,7 @@ same codes, and ``ID_CO2`` is equal to it. They have no ``ID_CH4``:
 
 .. code-block:: pycon
 
-    >>> licor = uataq.read_data("SUG", "licor_7000", lvl="qaqc", time_range="2025-06-02")["licor_7000"]
+    >>> licor = uataq.read_data("SUG", "licor_7000", level="qaqc", time_range="2025-06-02")["licor_7000"]
     >>> licor["ID"].value_counts()
     ID
     -10.00     7992
@@ -250,7 +250,7 @@ For the ``2b_205`` on TRX01 on 1 June 2024:
 
 .. code-block:: pycon
 
-    >>> o3 = uataq.read_data("TRX01", "2b_205", lvl="qaqc", group="horel", time_range="2024-06-01")["2b_205"]
+    >>> o3 = uataq.read_data("TRX01", "2b_205", level="qaqc", group="horel", time_range="2024-06-01")["2b_205"]
     >>> o3.columns.tolist()
     ['O3_ppb', 'Flow_Lpm', 'Internal_T_C', 'Internal_P_hPa', 'QAQC_Flag']
     >>> o3["QAQC_Flag"].value_counts()
@@ -308,7 +308,7 @@ three tanks, one after another. Here is the first row with each value of
 
 .. code-block:: pycon
 
-    >>> cal = uataq.read_data("WBB", "lgr_ugga", lvl="calibrated", time_range="2025-01-01T02")["lgr_ugga"]
+    >>> cal = uataq.read_data("WBB", "lgr_ugga", level="calibrated", time_range="2025-01-01T02")["lgr_ugga"]
     >>> cols = ["CO2d_ppm_raw", "CO2d_ppm_cal", "CO2d_n", "CO2d_b", "CO2d_rsq", "ID_CO2"]
     >>> cal.drop_duplicates("CO2d_n")[cols]
                          CO2d_ppm_raw  CO2d_ppm_cal  CO2d_n    CO2d_b  CO2d_rsq  ID_CO2

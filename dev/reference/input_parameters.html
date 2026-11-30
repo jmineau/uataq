@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=d6c5533d"></script>
+    <script src="../_static/documentation_options.js?v=b2766051"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev29+gdaa52869a" />
+  <meta name="docsearch:version" content="2026.11.2.dev30+g8bead7cd8" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -708,7 +708,7 @@ here. <a class="reference internal" href="../api/uataq.read_data.html#uataq.read
 list.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">read_data</span></code></a>(SID[, instruments, group, lvl, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">read_data</span></code></a>(SID[, instruments, group, level, ...])</p></td>
 <td><p>Read data from an instrument at a site.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_obs</span></code></a>(SID[, pollutants, format, group, ...])</p></td>
@@ -765,7 +765,7 @@ Naming a group reads the whole range from that group.</p>
 </section>
 <section id="data-level">
 <span id="input-level"></span><h2>Data level<a class="headerlink" href="#data-level" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">lvl</span></code> (<a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a>) is the data level: <code class="docutils literal notranslate"><span class="pre">&quot;raw&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;qaqc&quot;</span></code>,
+<p><code class="docutils literal notranslate"><span class="pre">level</span></code> (<a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a>) is the data level: <code class="docutils literal notranslate"><span class="pre">&quot;raw&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;qaqc&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;calibrated&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;final&quot;</span></code>. With none (the default), <a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a>
 reads the highest level the instrument has. <a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> takes no level: it
 always reads <code class="docutils literal notranslate"><span class="pre">final</span></code>. What each level holds, and how to choose one, is on
@@ -906,10 +906,10 @@ to <code class="docutils literal notranslate"><span class="pre">GPS.read_data</s
 from a run on CHPC on 30 October 2026):</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">uataq</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">gps</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_site</span><span class="p">(</span><span class="s2">"TRX01"</span><span class="p">)</span><span class="o">.</span><span class="n">instruments</span><span class="p">[</span><span class="s2">"gps"</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">gga</span> <span class="o">=</span> <span class="n">gps</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"lin"</span><span class="p">,</span> <span class="n">lvl</span><span class="o">=</span><span class="s2">"raw"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">gga</span> <span class="o">=</span> <span class="n">gps</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"lin"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"raw"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">gga</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">(86400, 10)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">rmc</span> <span class="o">=</span> <span class="n">gps</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"lin"</span><span class="p">,</span> <span class="n">lvl</span><span class="o">=</span><span class="s2">"raw"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">,</span> <span class="n">sentence</span><span class="o">=</span><span class="s2">"gprmc"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rmc</span> <span class="o">=</span> <span class="n">gps</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"lin"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"raw"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">,</span> <span class="n">sentence</span><span class="o">=</span><span class="s2">"gprmc"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">rmc</span><span class="o">.</span><span class="n">shape</span>
 <span class="go">(86400, 9)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">gga</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">rmc</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
