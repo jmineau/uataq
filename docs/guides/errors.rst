@@ -82,9 +82,8 @@ Instrument inactive
       ...
     uataq.errors.ReaderError: No final data found for CO2 at WBB: lgr_ugga not read: lgr_ugga@WBB is inactive in given time_range.
 
-The instrument was not installed at the site in that range. Its window is its
-``active_range`` (see :ref:`sites-in-code`; :doc:`/reference/sites_and_instruments`
-lists every instrument's dates). A range that only touches the window, such
+The instrument was not installed at the site in that range
+(:doc:`/reference/sites_and_instruments` lists every instrument's dates). A range that only touches the window, such
 as one that ends the day the instrument was installed, counts as outside it. A
 range that overlaps the window only in part is cut down to it, with no error.
 
@@ -279,11 +278,9 @@ A level the instrument does not have
     uataq.errors.ReaderError: No calibrated data found for ['teledyne_t400'] at WBB: teledyne_t400 in lin groupspace: teledyne_t400@WBB has no calibrated level (it has raw, qaqc and final).
 
 Not every instrument has every level, and the message lists the ones this
-instrument has, from least to most processed. Only the lin group's CO2 and CH4
-analyzers have a ``calibrated`` level, and not TRX01's ``lgr_ugga_manual_cal``
-(see :ref:`when-cal-is-empty`), so every other instrument, and every instrument in the
-horel archive, gives this error for it. Leave ``level`` out to read the highest
-level the instrument has.
+instrument has, from least to most processed. Only some instruments have
+``calibrated`` (:ref:`which-level`), so the others give this error for it.
+Leave ``level`` out to read the highest level the instrument has.
 
 When ``read_data`` names several instruments, one without the level is logged
 and left out, and the others are returned. The error is raised only when none
@@ -330,6 +327,15 @@ level:
 Like the empty-result warning, a ``DataFileWarning`` shows without the log, and
 silences with ``warnings.filterwarnings("ignore",
 category=uataq.errors.DataFileWarning)``.
+
+A file that is not the table it should be
+------------------------------------------
+
+:func:`uataq.gsv.get_obs` and :class:`uataq.sodar.Sodar` raise
+``uataq.errors.ParserError`` for a file that is not the table they read: a Street
+View table without the columns :func:`~uataq.gsv.get_obs` needs, or a SODAR file
+whose ``/obsdata/observations`` is not a table. Unlike a file of the lin or horel
+archive (above), it is not skipped with a warning: the error ends the read.
 
 Network surprises
 -----------------

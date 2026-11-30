@@ -28,7 +28,7 @@ From least to most processed:
     kept.
 ``calibrated``
     The ``qaqc`` rows calibrated against reference tanks, with the calibration
-    fit. Only the lin group's CO2 and CH4 analyzers have this level.
+    fit.
 ``final``
     The rows that pass, with the pipeline's default flags applied: flagged rows
     are dropped, and for the CO2 and CH4 analyzers so are the rows that measured
@@ -40,33 +40,8 @@ clean the data need to be for what you are doing, and on how much control you
 want over the QAQC. The pipeline describes the levels too, in its
 `README <https://github.com/uataq/data-pipeline#processing-levels>`_.
 
-For the CO2 and CH4 analyzers (the ``lgr_ugga``, ``licor_6262`` and
-``licor_7000``), each level holds:
-
-.. list-table::
-   :header-rows: 1
-   :widths: 15 85
-
-   * - Level
-     - What it has
-   * - ``final``
-     - The concentrations and ``H2O_ppm``, for the outside-air rows that passed
-       QAQC. No ``ID`` or flag columns.
-   * - ``calibrated``
-     - Every row, with the calibrated and uncalibrated concentrations, the
-       calibration fit, the ``ID_CO2`` (and ``ID_CH4``) columns and
-       ``QAQC_Flag``.
-   * - ``qaqc``
-     - Every row, with all of the analyzer's columns, ``ID``, ``ID_CO2`` (and
-       ``ID_CH4``), and ``QAQC_Flag``. Not calibrated.
-   * - ``raw``
-     - The analyzer's columns as they were logged, with ``ID`` but without
-       ``ID_CO2``, ``ID_CH4`` or ``QAQC_Flag``. The ``lgr_ugga`` clocks ran on
-       Mountain time until 29 December 2015, when they were switched to UTC:
-       uataq converts the times logged before that day to UTC and leaves out
-       the rows of the day itself, as the pipeline does for ``qaqc``. Both
-       passes through the hour that repeats when daylight saving ends
-       (1 to 2 a.m.) are taken as daylight time, as in the pipeline.
+The columns each level has, for the CO2 and CH4 analyzers and the other
+instruments, are on :doc:`/reference/columns`.
 
 .. _which-level:
 
@@ -275,20 +250,8 @@ Some rows of the ``final`` level have a ``_raw`` value and an empty ``_cal``.
 There are two causes you can see in the data.
 
 **The instrument has no calibrated level.** The pipeline then fills only the
-``_raw`` columns. This is the case for TRX01's :term:`lgr_ugga_manual_cal`,
-whose ``_raw`` columns hold the value the LGR software calibrated, not an
-uncalibrated one:
-
-.. code-block:: pycon
-
-    >>> trax = uataq.read_data("TRX01", "lgr_ugga_manual_cal", time_range="2024-09-01")["lgr_ugga_manual_cal"]
-    >>> trax.notna().sum()
-    CO2d_ppm_cal       0
-    CO2d_ppm_raw    7200
-    CH4d_ppm_cal       0
-    CH4d_ppm_raw    7200
-    H2O_ppm         7200
-    dtype: int64
+``_raw`` columns. TRX01's second LGR name is the case: see
+:ref:`mobile-trx01-lgr`.
 
 **There was no calibration fit at that time** (``CO2d_n`` is 0). These rows are
 not flagged, so they are in the ``final`` level. A row gets a fit only after

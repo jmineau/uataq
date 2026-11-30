@@ -156,23 +156,25 @@ change that moves a fact, or renames or retitles a page, updates its row here.
      - :doc:`/getting_started/first_data`
    * - Why the examples show recorded output: they read the archive and are not run in the build
      - :doc:`/getting_started/first_data`
-   * - Which sites measure what, when a site has data, the newest data
+   * - Which sites measure what, sites as objects, when a site has data, the newest data
      - :doc:`/guides/find_sites_and_data`
    * - Several pollutants and sites, ``get_network_obs``, ``read_data``, large reads
      - :doc:`/guides/read_data`
+   * - The SODAR wind profiles and the Street View cars: what they are and how to read them
+     - the :mod:`uataq.sodar` and :mod:`uataq.gsv` module pages
    * - The data levels, which level a read gives, ``ID``, what ``final`` keeps, flags, empty ``_cal``
      - :doc:`/guides/data_levels_and_flags`
    * - Mobile sites: positions, the two clocks, TRX01's two LGR names, raw-only months
      - :doc:`/guides/mobile_sites`
-   * - Errors and empty results
+   * - Errors, warnings, the log and empty results
      - :doc:`/guides/errors`
    * - Sites, instruments, their dates, glossary
      - :doc:`/reference/sites_and_instruments`
-   * - Columns of each instrument and level, column names
+   * - Columns of each instrument and level, column names, the ``instrument`` column
      - :doc:`/reference/columns`
    * - Arguments: site, instruments, pollutants, format, group, level, time range (every form), processes
      - :doc:`/reference/input_parameters`
-   * - Config keys
+   * - Config keys, environment variables
      - :doc:`/reference/config`
    * - Development setup: clone, ``uv sync``, pre-commit hooks, the checks, branches and pull requests
      - CONTRIBUTING.md
@@ -180,11 +182,6 @@ change that moves a fact, or renames or retitles a page, updates its row here.
      - Contributing (this page)
    * - Function and class details, what a module is for
      - the docstrings, on the generated API pages (:doc:`/reference/functions_and_modules`)
-
-The front page (``docs/index.rst``) lists four sections, which are the navbar:
-Getting started, Guides and Reference (each a folder of ``docs/`` with an
-``index.rst`` that lists its pages, in the left sidebar) and this page. A new page
-goes in the folder of its section and on that section's ``index.rst``.
 
 **Examples that run in the build.** In an ``.. ipython:: python`` block, ``@savefig
 name.png`` above a plot keeps the figure, and ``:okexcept:`` or ``:okwarning:``
@@ -233,18 +230,16 @@ the rows with no lin GPS record at their second.
 ``locate`` replays each instrument's ``plan_reads`` to split its frame by group, and
 ``_gps_group`` raises ``ValueError`` rather than borrow another group's GPS.
 
-The Pi's clock has itself been hours to days off GPS time (on TRX01 about 70
-minutes behind all of 2016-11-09 and 10, and up to 5 days in 2022-11). A GPS read
+The Pi's clock has itself been hours to days off GPS time (:ref:`mobile-clocks`). A GPS read
 selects fixes by ``Time_UTC``, GPS time, while lin's rows were selected by the Pi's
 clock, so ``locate`` reads lin's GPS a week past the rows' range on each side
 (``_PI_CLOCK_MARGIN`` in ``sites.py``); otherwise the rows near the ends of a range
 would find no fix and be dropped. A located lin row's ``Time_UTC`` can then fall
 outside the requested range by as much as the Pi was off.
 
-Each located row carries ``GPS_Group`` (``"lin"`` or ``"horel"``): which GPS located
-it, and so which clock its ``Time_UTC`` is on. A TRAX read with no group can mix
-the two groups' GPS, which log at different rates and with different columns, so
-filter or compare by it. A GPS group that cannot be read leaves only its own rows
+Each located row carries ``GPS_Group`` (:ref:`mobile-clocks`). A TRAX read with no
+group can mix the two groups' GPS, which log at different rates and with different
+columns, so filter or compare by it. A GPS group that cannot be read leaves only its own rows
 unlocated, with a warning; if none can be read, ``locate`` raises
 ``ReaderError``.
 

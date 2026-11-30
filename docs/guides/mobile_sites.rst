@@ -61,8 +61,10 @@ is on:
 So two rows of different groups with the same ``Time_UTC`` can be seconds apart
 in truth. Each row's position is right for its own time; to compare the two
 groups' measurements, average over a period longer than that, such as a minute.
-On a few days the lin computer's clock was hours or days off, and then a lin row
-can have a ``Time_UTC`` outside the range you asked for.
+On a few days the lin computer's clock (a Raspberry Pi's) was hours or days
+off GPS time (on TRX01 about 70 minutes behind on 9 and 10 November 2016, and up
+to 5 days in November 2022), and then a lin row can have a ``Time_UTC`` outside
+the range you asked for.
 
 To read one group only, name it. Both groups' GPS record the altitude, so the
 table has ``Altitude_msl`` either way (this output is from a run on 30 October
@@ -73,6 +75,8 @@ table has ``Altitude_msl`` either way (this output is from a run on 30 October
     >>> o3 = trx01.get_obs("O3", group="horel", time_range="2024-06-01")
     >>> o3.columns.tolist()
     ['O3_ppb', 'instrument', 'Latitude_deg', 'Longitude_deg', 'Altitude_msl', 'Speed_m_s', 'Speed_Estimated', 'Course_deg', 'Course_Estimated', 'geometry', 'GPS_Group']
+
+.. _mobile-trx01-lgr:
 
 TRX01's CO2 and CH4
 -------------------

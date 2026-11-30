@@ -82,9 +82,9 @@ Data level
 
 ``level`` (:func:`read_data`) is the data level: ``"raw"``, ``"qaqc"``,
 ``"calibrated"`` or ``"final"``. With none (the default), :func:`read_data`
-reads the highest level the instrument has. :func:`get_obs` takes no level: it
-always reads ``final``. What each level holds, and how to choose one, is on
-:doc:`/guides/data_levels_and_flags`.
+reads the highest level the instrument has. Which level each function reads, and
+what each level holds, is on :doc:`/guides/data_levels_and_flags`
+(:ref:`which-level`).
 
 .. _input-time-range:
 
@@ -153,19 +153,7 @@ Times are UTC with no time zone attached. A string with an offset other than
       ...
     ValueError: Invalid time string '2025-06-01T00:00-06:00'. Expected ISO 8601 in UTC, e.g. '2024', '2024-01', '2024-01-15', '2024-01-15T12:30:45'.
 
-A ``datetime`` or pandas ``Timestamp`` with a time zone is converted to UTC, so
-June in Mountain time is one call:
-
-.. code-block:: pycon
-
-    >>> import pandas as pd
-    >>> start = pd.Timestamp("2025-06-01", tz="America/Denver")
-    >>> stop = pd.Timestamp("2025-07-01", tz="America/Denver")
-    >>> len(uataq.get_obs("WBB", "CO2", time_range=[start, stop]))
-    250685
-
-:ref:`first-data-local-month` gets the same rows by converting a longer read and
-cutting it.
+A ``datetime`` or pandas ``Timestamp`` with a time zone is converted to UTC.
 
 Where a range ends
 ^^^^^^^^^^^^^^^^^^
@@ -176,6 +164,7 @@ it gives a longer range:
 
 .. code-block:: pycon
 
+    >>> import pandas as pd
     >>> a = uataq.get_obs("WBB", "CO2", time_range=["2025-06-02T06", "2025-06-03T06"])
     >>> a.index[-1]
     Timestamp('2025-06-03 06:59:53')

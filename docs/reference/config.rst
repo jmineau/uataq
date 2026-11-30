@@ -6,7 +6,8 @@ uataq's configuration is one JSON file,
 with an entry for each site: its name and location, the research groups that log
 it, and its instruments with their dates. uataq reads it when it is imported, and
 :doc:`/reference/sites_and_instruments` shows it as tables. A change at a site is
-written in this file (see :doc:`/contributing`). This page lists its keys.
+written in this file (see :doc:`/contributing`). This page lists its keys, then
+the environment variables that point uataq at the archives.
 
 Site keys
 ---------
@@ -88,3 +89,32 @@ Each entry under a site's ``instruments`` accepts:
     The instrument class to use when it differs from the instrument's name.
 ``notes`` (optional)
     Free text; not read by the code.
+
+.. _env-vars:
+
+Environment variables
+---------------------
+
+uataq finds the archives on CHPC without any setup. To read a copy instead (a
+snapshot kept for a paper, or a test tree), set the variable of the group whose
+archive you copied. Unset or empty, each means the archive itself. A value that
+is not a directory raises ``FileNotFoundError`` naming the variable; ``unset`` it
+to read the archive again.
+
+``LINGROUP_MEASUREMENTS_DIR``
+    The lin group's ``measurements`` folder, the one that holds ``data`` and
+    ``pipeline``.
+
+``UATAQ_HOREL_DIR``
+    The horel group's root.
+
+.. code-block:: bash
+
+   export LINGROUP_MEASUREMENTS_DIR=/path/to/measurements
+   export UATAQ_HOREL_DIR=/path/to/horel-group
+
+uataq looks each variable up every time it needs a path, so setting it in Python
+after ``import uataq`` works too (``os.environ["LINGROUP_MEASUREMENTS_DIR"] = ...``),
+with one exception: uataq reads the pipeline's ``data_config.json`` once at
+import, so set ``LINGROUP_MEASUREMENTS_DIR`` before importing if the copy's
+configuration differs.
