@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=68b84bb1"></script>
+    <script src="../_static/documentation_options.js?v=e3532f88"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev32+g07c1357b9" />
+  <meta name="docsearch:version" content="2026.11.2.dev33+ge519088e2" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -611,6 +611,17 @@ and enter these two lines in the environment setup box:</p>
 are CHPC’s instructions for a custom environment; the environment itself was
 tested up to a Jupyter kernel that imports uataq.)</p>
 </section>
+<section id="plotting">
+<span id="install-extras"></span><h2>Plotting<a class="headerlink" href="#plotting" title="Link to this heading">#</a></h2>
+<p>uataq itself does not draw anything except <code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.plot_availability()</span></code>,
+which needs matplotlib. Install uataq with the <code class="docutils literal notranslate"><span class="pre">viz</span></code> extra to get it (<code class="docutils literal notranslate"><span class="pre">pip</span></code>
+needs the quotes around the name):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"uataq[viz] @ git+https://github.com/jmineau/uataq.git@v2026.11.1"</span>
+</pre></div>
+</div>
+<p>Without it, <code class="docutils literal notranslate"><span class="pre">plot_availability</span></code> raises an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> that says so. If
+uataq is already installed, <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">matplotlib</span></code> is enough.</p>
+</section>
 <section id="update-uataq-or-pin-a-version">
 <span id="install-update"></span><h2>Update uataq, or pin a version<a class="headerlink" href="#update-uataq-or-pin-a-version" title="Link to this heading">#</a></h2>
 <p>The install above names a release by its tag, <code class="docutils literal notranslate"><span class="pre">&#64;v2026.11.1</span></code>. Each release
@@ -751,6 +762,7 @@ node.</p>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#each-time-you-log-in">Each time you log in</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-uataq-in-jupyter">Use uataq in Jupyter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting">Plotting</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#update-uataq-or-pin-a-version">Update uataq, or pin a version</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-uataq-in-a-slurm-job">Use uataq in a Slurm job</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-a-copy-of-the-archive">Reading a copy of the archive</a></li>

@@ -265,7 +265,7 @@ A picture
 
 :meth:`Network.plot_availability` draws the table: a row for each site, time
 along the bottom, and a bar wherever there is data, shaded by level. It needs
-matplotlib. Pass it the table you already have, so a change of style does not
+matplotlib (:ref:`install-extras`). Pass it the table you already have, so a change of style does not
 read the archive again.
 
 .. figure:: /_static/co2_availability.png
