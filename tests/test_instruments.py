@@ -155,6 +155,12 @@ class TestInstrumentEnsemble:
     def test_an_instrument_by_attribute(self, ensemble):
         assert ensemble.lgr_ugga is ensemble["lgr_ugga"]
 
+    def test_names_contains_and_repr(self, ensemble):
+        assert "lgr_ugga" in ensemble.names
+        assert "lgr_ugga" in ensemble and "nope" not in ensemble
+        assert [i.name for i in ensemble] == ensemble.names
+        assert '"lgr_ugga"' in repr(ensemble)
+
     def test_a_missing_instrument_is_an_attribute_error(self, ensemble):
         """Not KeyError, so hasattr and getattr with a default work (#210)."""
         assert not hasattr(ensemble, "nope")

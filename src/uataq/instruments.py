@@ -680,8 +680,6 @@ class InstrumentEnsemble:
     ----------
     SID : str
         Site ID of the ensemble.
-    configs : dict[str, dict]
-        Dictionary of configuration settings for each instrument.
     names : list[str]
         List of instrument names in the ensemble.
     loggers : set[str]
@@ -708,10 +706,7 @@ class InstrumentEnsemble:
             by group name.
         """
         self.SID = SID
-        self.configs = configs
         self._loggers = loggers
-
-        self.names = list(configs.keys())
 
         # Configure instruments
         self._instruments = {
@@ -732,8 +727,15 @@ class InstrumentEnsemble:
             if pollutants:
                 self.pollutants.update(p.upper() for p in pollutants)
 
+    @property
+    def names(self) -> list[str]:
+        """The names of the instruments in the ensemble."""
+        return list(self._instruments)
+
     def __repr__(self):
-        configs = json.dumps(self.configs, indent=4)
+        configs = json.dumps(
+            {n: i.config for n, i in self._instruments.items()}, indent=4
+        )
         loggers = f", loggers={self._loggers}" if self._loggers else ""
         return f'InstrumentEnsemble("{self.SID}", configs={configs}{loggers})'
 
@@ -752,7 +754,7 @@ class InstrumentEnsemble:
         return self._instruments[name]
 
     def __contains__(self, name: str) -> bool:
-        return name in self.names
+        return name in self._instruments
 
     def __iter__(self) -> Iterator[Instrument]:
         return iter(self._instruments.values())
