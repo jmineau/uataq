@@ -211,7 +211,7 @@ shaded, for both gases. Save it as ``daily_cycle.py``:
     axes[1].set_xlabel("Hour of the day, Mountain Daylight Time (UTC-6)")
     fig.savefig("wbb_daily_cycle.png", dpi=100, bbox_inches="tight")
 
-It needs matplotlib (``pip install matplotlib``). Run it with ``python
+It needs matplotlib (see :ref:`install-extras`). Run it with ``python
 daily_cycle.py``. It took 11 seconds and 0.2 GB of memory, which is fine on a
 login node; for more data (a year, several sites), run it in a job (see
 :ref:`install-slurm`). It drew:

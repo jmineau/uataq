@@ -546,7 +546,7 @@ class Network:
 
         Time runs along x and each site gets a row, with a bar wherever it has
         data, shaded light (raw) to dark (final) by :data:`LEVEL_COLORS`.
-        Requires the optional matplotlib dependency.
+        Requires matplotlib: ``pip install "uataq[viz]"``.
 
         Parameters
         ----------
@@ -564,9 +564,14 @@ class Network:
         matplotlib.axes.Axes
             The axes drawn on.
         """
-        import matplotlib.dates as mdates  # optional plotting extra
-        import matplotlib.patches as mpatches  # optional plotting extra
-        import matplotlib.pyplot as plt  # optional plotting extra
+        try:
+            import matplotlib.dates as mdates
+            import matplotlib.patches as mpatches
+            import matplotlib.pyplot as plt
+        except ImportError as exc:
+            raise ImportError(
+                'plot_availability needs matplotlib; install it with `pip install "uataq[viz]"`.'
+            ) from exc
 
         if availability is None:
             availability = self.get_availability(**kwargs)
