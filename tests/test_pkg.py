@@ -142,7 +142,7 @@ class TestTopLevelHelpers:
             "WBB",
             instruments="lgr_ugga",
             group="lin",
-            lvl="final",
+            level="final",
             time_range="2024-06",
             num_processes=2,
             file_pattern="2024_06",

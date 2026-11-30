@@ -50,7 +50,7 @@ def read_data(
     SID: str,
     instruments: _all_or_mult_strs = "all",
     group: instruments.GroupSelection = None,
-    lvl: str | None = None,
+    level: str | None = None,
     time_range: TimeRange | TimeRangeTypes = None,
     num_processes: int | Literal["max"] = 1,
     file_pattern: str | None = None,
@@ -69,7 +69,7 @@ def read_data(
         instrument; a mapping of instrument name to group name sets it per
         instrument. Default None selects each instrument's group
         automatically (see :meth:`uataq.instruments.Instrument.resolve_group`).
-    lvl : str | None
+    level : str | None
         The data level: ``'raw'``, ``'qaqc'``, ``'calibrated'`` or ``'final'``.
         ``'final'`` is the ready-to-share level, with the pipeline's default
         flags applied; the lower levels are for finer control. Which to use
@@ -93,7 +93,7 @@ def read_data(
     """
     site = get_site(SID)
     data = site.read_data(
-        instruments, group, lvl, time_range, num_processes, file_pattern
+        instruments, group, level, time_range, num_processes, file_pattern
     )
 
     return data
@@ -265,7 +265,7 @@ def get_network_obs(
 
         - Index: Time_UTC (datetime)
         - Columns: SID, instrument, [pollutant columns], Latitude_deg,
-          Longitude_deg, zagl, geometry; mobile sites also have their speed,
+          Longitude_deg, zagl_m, geometry; mobile sites also have their speed,
           course and ``GPS_Group`` (see :doc:`/guides/mobile_sites`)
         - CRS: EPSG:4326
 

@@ -80,7 +80,7 @@ Naming a group reads the whole range from that group.
 Data level
 ----------
 
-``lvl`` (:func:`read_data`) is the data level: ``"raw"``, ``"qaqc"``,
+``level`` (:func:`read_data`) is the data level: ``"raw"``, ``"qaqc"``,
 ``"calibrated"`` or ``"final"``. With none (the default), :func:`read_data`
 reads the highest level the instrument has. :func:`get_obs` takes no level: it
 always reads ``final``. What each level holds, and how to choose one, is on
@@ -237,10 +237,10 @@ from a run on CHPC on 30 October 2026):
 
     >>> import uataq
     >>> gps = uataq.get_site("TRX01").instruments["gps"]
-    >>> gga = gps.read_data("lin", lvl="raw", time_range="2024-06-01")
+    >>> gga = gps.read_data("lin", level="raw", time_range="2024-06-01")
     >>> gga.shape
     (86400, 10)
-    >>> rmc = gps.read_data("lin", lvl="raw", time_range="2024-06-01", sentence="gprmc")
+    >>> rmc = gps.read_data("lin", level="raw", time_range="2024-06-01", sentence="gprmc")
     >>> rmc.shape
     (86400, 9)
     >>> sorted(set(gga.columns) - set(rmc.columns))

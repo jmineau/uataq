@@ -286,8 +286,8 @@ class TestSiteReadsSplitPlan:
         assert df["O3_ppb"].tolist() == [1.0, 1.0, 2.0, 2.0]
         assert df.index[2] == LIN_STOP
 
-    def test_lvl_is_passed_to_every_portion(self, trx01):
-        _, rd = self.read(trx01, lvl="final", time_range=("2017-10-20", "2017-11"))
+    def test_level_is_passed_to_every_portion(self, trx01):
+        _, rd = self.read(trx01, level="final", time_range=("2017-10-20", "2017-11"))
         assert [c.args[1] for c in rd.call_args_list] == ["final", "final"]
 
     def test_explicit_group_is_one_read(self, trx01):
@@ -364,7 +364,7 @@ class TestSplitReadOnRealFiles:
         with patch.dict(lin.DATA_CONFIG, {"2b_205": config}):
             data = site.read_data(
                 "2b_205",
-                lvl="final",
+                level="final",
                 time_range=(datetime(2017, 10, 27, 12), datetime(2017, 10, 28, 12)),
             )["2b_205"]
 

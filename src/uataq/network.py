@@ -40,16 +40,16 @@ def _datafile_coverage(
     Parameters
     ----------
     task : tuple
-        ``(SID, instrument, group, lvl, datafile, pollutant, freq, time_range)``.
+        ``(SID, instrument, group, level, datafile, pollutant, freq, time_range)``.
         ``time_range`` is already clipped to when the instrument was installed.
 
     Returns
     -------
     tuple[str, str, pd.PeriodIndex | None]
-        ``(SID, lvl, bins)``: the bins holding at least one non-null
+        ``(SID, level, bins)``: the bins holding at least one non-null
         concentration, or None if the file could not be read.
     """
-    SID, instrument, group, lvl, datafile, pollutant, freq, time_range = task
+    SID, instrument, group, level, datafile, pollutant, freq, time_range = task
     try:
         data = datafile.parse()
         # Stray header rows inside a file parse to NaT; drop them before
@@ -59,7 +59,7 @@ def _datafile_coverage(
     except Exception as e:
         # A survey of thousands of files should report a bad one, not stop on it.
         _logger.warning(f"Skipping {datafile} ({type(e).__name__}: {e})")
-        return SID, lvl, None
+        return SID, level, None
 
     # _raw counts: where an instrument is calibrated by hand (TRX01's
     # lgr_ugga_manual_cal) it is the only column with a value, as in get_obs
@@ -78,7 +78,7 @@ def _datafile_coverage(
     stop = now if stop is None else min(stop, now)
     times = times[times <= stop]
 
-    return SID, lvl, pd.DatetimeIndex(times).to_period(freq).unique()
+    return SID, level, pd.DatetimeIndex(times).to_period(freq).unique()
 
 
 def _coverage_to_segments(SID: str, coverage: dict[str, set[pd.Period]]) -> list[dict]:
@@ -95,32 +95,32 @@ def _coverage_to_segments(SID: str, coverage: dict[str, set[pd.Period]]) -> list
     Returns
     -------
     list[dict]
-        Segments with keys ``SID``, ``lvl``, ``start``, ``stop``. Each bin
+        Segments with keys ``SID``, ``level``, ``start``, ``stop``. Each bin
         takes the highest level that covers it; consecutive bins sharing a
         level merge into one half-open ``[start, stop)`` segment.
     """
     best: dict[pd.Period, str] = {}
-    for lvl, bins in coverage.items():
+    for level, bins in coverage.items():
         for b in bins:
-            if b not in best or filesystem.lvls[lvl] > filesystem.lvls[best[b]]:
-                best[b] = lvl
+            if b not in best or filesystem.lvls[level] > filesystem.lvls[best[b]]:
+                best[b] = level
 
-    runs: list[list] = []  # [lvl, first bin, last bin]
+    runs: list[list] = []  # [level, first bin, last bin]
     for b in sorted(best, key=lambda b: b.ordinal):
-        lvl = best[b]
-        if runs and runs[-1][0] == lvl and runs[-1][2] + 1 == b:
+        level = best[b]
+        if runs and runs[-1][0] == level and runs[-1][2] + 1 == b:
             runs[-1][2] = b
         else:
-            runs.append([lvl, b, b])
+            runs.append([level, b, b])
 
     return [
         {
             "SID": SID,
-            "lvl": lvl,
+            "level": level,
             "start": first.start_time,
             "stop": (last + 1).start_time,
         }
-        for lvl, first, last in runs
+        for level, first, last in runs
     ]
 
 
@@ -149,7 +149,7 @@ class Network:
     -------
     get_obs(time_range=None, num_processes=1)
         Get observations for the network across all sites.
-    get_availability(time_range=None, freq='D', lvls=None, num_processes=1)
+    get_availability(time_range=None, freq='D', levels=None, num_processes=1)
         When each site has data for the pollutant, and at what level.
     plot_availability(availability=None, ax=None, **kwargs)
         Plot data availability per site, colored by level.
@@ -337,7 +337,7 @@ class Network:
 
             - Index: Time_UTC (datetime)
             - Columns: SID, instrument, [pollutant columns], Latitude_deg,
-              Longitude_deg, zagl, geometry (mobile sites also carry the GPS
+              Longitude_deg, zagl_m, geometry (mobile sites also carry the GPS
               motion columns)
             - CRS: EPSG:4326
 
@@ -426,7 +426,7 @@ class Network:
         self,
         time_range: TimeRange | TimeRangeTypes | None = None,
         freq: str = "D",
-        lvls: str | list[str] | None = None,
+        levels: str | list[str] | None = None,
         num_processes: int | Literal["max"] = 1,
     ) -> pd.DataFrame:
         """
@@ -447,7 +447,7 @@ class Network:
         freq : str, optional
             The size of a time bin, as a pandas period alias: 'h', 'D', 'W',
             'M', ... Default is 'D'.
-        lvls : str | list[str], optional
+        levels : str | list[str], optional
             The data levels to check; one level may be given as a string.
             Default is None, every level in :data:`uataq.filesystem.lvls`.
             Checking fewer is faster.
@@ -458,7 +458,7 @@ class Network:
         Returns
         -------
         pandas.DataFrame
-            One row per segment, with columns ``SID``, ``lvl``, ``start`` and
+            One row per segment, with columns ``SID``, ``level``, ``start`` and
             ``stop``. Segments are half-open ``[start, stop)``. Sites with no
             data have no rows.
 
@@ -468,10 +468,10 @@ class Network:
         an instrument is checked (TRX01 ozone, for instance, is in both the
         lin and horel archives), not only the one ``get_obs`` would read.
         """
-        if isinstance(lvls, str):  # one level, not a sequence of letters
-            lvls = [lvls]
-        lvls = lvls or list(filesystem.lvls)
-        if invalid := set(lvls) - set(filesystem.lvls):
+        if isinstance(levels, str):  # one level, not a sequence of letters
+            levels = [levels]
+        levels = levels or list(filesystem.lvls)
+        if invalid := set(levels) - set(filesystem.lvls):
             raise ValueError(
                 f"Invalid level(s) {invalid}. Must be in {list(filesystem.lvls)}."
             )
@@ -487,15 +487,15 @@ class Network:
                 else:
                     groups = [g for g in instrument.groups if g in filesystem.groups]
                 for group in groups:
-                    for lvl in lvls:
+                    for level in levels:
                         try:
                             clipped = instrument.clip_to_active(time_range)
-                            datafiles = instrument.get_datafiles(group, lvl, clipped)
+                            datafiles = instrument.get_datafiles(group, level, clipped)
                         except (errors.ReaderError, FileNotFoundError, ValueError) as e:
                             # This group doesn't keep this level, or has no files
                             # in range.
                             _logger.debug(
-                                f"No {lvl} files for {instrument} in {group}: {e}"
+                                f"No {level} files for {instrument} in {group}: {e}"
                             )
                             continue
                         tasks.extend(
@@ -503,7 +503,7 @@ class Network:
                                 site.SID,
                                 instrument,
                                 group,
-                                lvl,
+                                level,
                                 datafile,
                                 self.pollutant,
                                 freq,
@@ -527,11 +527,11 @@ class Network:
             lambda: defaultdict(set)
         )
         skipped = 0
-        for SID, lvl, bins in results:
+        for SID, level, bins in results:
             if bins is None:
                 skipped += 1
             else:
-                coverage[SID][lvl].update(bins)
+                coverage[SID][level].update(bins)
         if skipped:
             _logger.warning(f"{skipped} of {len(tasks)} files could not be read.")
 
@@ -540,7 +540,9 @@ class Network:
             for site in self.site_objects
             for segment in _coverage_to_segments(site.SID, coverage[site.SID])
         ]
-        return pd.DataFrame(segments, columns=pd.Index(["SID", "lvl", "start", "stop"]))
+        return pd.DataFrame(
+            segments, columns=pd.Index(["SID", "level", "start", "stop"])
+        )
 
     def plot_availability(
         self,
@@ -587,13 +589,13 @@ class Network:
         height = 0.6
         for row, SID in enumerate(SIDs):
             site_segments = availability[availability["SID"] == SID]
-            for lvl, segments in site_segments.groupby("lvl"):
+            for level, segments in site_segments.groupby("level"):
                 start = mdates.date2num(segments["start"])
                 stop = mdates.date2num(segments["stop"])
                 ax.broken_barh(
                     list(zip(start, stop - start, strict=True)),
                     (row - height / 2, height),
-                    facecolors=LEVEL_COLORS[str(lvl)],
+                    facecolors=LEVEL_COLORS[str(level)],
                     linewidth=0,
                 )
 
@@ -606,10 +608,13 @@ class Network:
         for side in ("top", "right", "left"):
             ax.spines[side].set_visible(False)
 
-        present = [lvl for lvl in filesystem.lvls if lvl in set(availability["lvl"])]
+        present = [
+            level for level in filesystem.lvls if level in set(availability["level"])
+        ]
         ax.legend(
             handles=[
-                mpatches.Patch(color=LEVEL_COLORS[lvl], label=lvl) for lvl in present
+                mpatches.Patch(color=LEVEL_COLORS[level], label=level)
+                for level in present
             ],
             loc="lower left",
             bbox_to_anchor=(0, 1),
@@ -641,7 +646,7 @@ class Network:
         -------
         pd.DataFrame
             :meth:`~uataq.sites.Site.get_obs` with ``SID``, ``Latitude_deg``,
-            ``Longitude_deg`` (from the GPS at a mobile site) and ``zagl`` added.
+            ``Longitude_deg`` (from the GPS at a mobile site) and ``zagl_m`` added.
 
         Raises
         ------
@@ -671,5 +676,5 @@ class Network:
         if not mobile:
             obs["Latitude_deg"] = latitude
             obs["Longitude_deg"] = longitude
-        obs["zagl"] = site.config.get("zagl")
+        obs["zagl_m"] = site.config.get("zagl")
         return obs
