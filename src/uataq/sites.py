@@ -920,7 +920,9 @@ class MobileSite(Site):
         Returns
         -------
         geopandas.GeoDataFrame
-            The rows that found a location, indexed by ``Time_UTC`` (EPSG:4326).
+            The rows that found a location, indexed by ``Time_UTC`` (EPSG:4326);
+            with no rows at all, an empty table that still has ``Latitude_deg``
+            and ``Longitude_deg``.
             ``GPS_Group`` names the group whose GPS located each row, and so
             the clock its ``Time_UTC`` is on (lin: GPS time; horel: CR1000).
 
@@ -996,6 +998,11 @@ class MobileSite(Site):
             )
         if not located:  # every frame was empty: nothing to locate
             empty = pd.concat(list(frames.values())) if frames else pd.DataFrame()
+            # the columns a located table has, so callers can read them
+            empty = empty.assign(
+                Latitude_deg=pd.Series(dtype=float),
+                Longitude_deg=pd.Series(dtype=float),
+            )
             return gpd.GeoDataFrame(
                 empty, geometry=gpd.points_from_xy([], []), crs="EPSG:4326"
             )
