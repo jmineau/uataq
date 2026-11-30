@@ -144,7 +144,7 @@ for them (see
   December 2024, BUS02 in March 2025, and TRX01, TRX02 and TRX03 in January 2025
   (with the trains' ozone too).
 
-Read them with ``uataq.read_data(..., lvl="raw")``.
+Read them with ``uataq.read_data(..., level="raw")``.
 
 .. _mobile-no-gps:
 

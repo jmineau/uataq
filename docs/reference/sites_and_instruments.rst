@@ -82,7 +82,7 @@ Glossary
     zagl
         The height above ground level of a fixed site's measurements, in
         meters, from the site's configuration. :func:`get_network_obs` gives
-        it in a column of the same name. Mobile sites have none.
+        it in its ``zagl_m`` column. Mobile sites have none.
 
     group
         The research group whose archive holds an instrument's data: ``lin``

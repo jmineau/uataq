@@ -61,7 +61,7 @@ class TestCoverageToSegments:
             "final": {day("2024-01-02"), day("2024-01-03")},
         }
         segments = _coverage_to_segments("WBB", coverage)
-        assert [(s["lvl"], s["start"], s["stop"]) for s in segments] == [
+        assert [(s["level"], s["start"], s["stop"]) for s in segments] == [
             ("raw", pd.Timestamp("2024-01-01"), pd.Timestamp("2024-01-02")),
             ("final", pd.Timestamp("2024-01-02"), pd.Timestamp("2024-01-04")),
         ]
@@ -167,8 +167,8 @@ class TestGetAvailability:
     def test_segments(self, fake_archive):
         net = Network(["WBB"], "O3")
         availability = net.get_availability(["2024-01-01", "2024-01-05"])
-        assert list(availability.columns) == ["SID", "lvl", "start", "stop"]
-        assert [(r.lvl, r.start, r.stop) for r in availability.itertuples()] == [
+        assert list(availability.columns) == ["SID", "level", "start", "stop"]
+        assert [(r.level, r.start, r.stop) for r in availability.itertuples()] == [
             ("raw", pd.Timestamp("2024-01-01"), pd.Timestamp("2024-01-02")),
             ("final", pd.Timestamp("2024-01-02"), pd.Timestamp("2024-01-03")),
         ]
@@ -176,16 +176,16 @@ class TestGetAvailability:
     def test_time_range_clips_rows(self, fake_archive):
         net = Network(["WBB"], "O3")
         availability = net.get_availability(["2024-01-02", "2024-01-05"])
-        assert list(availability["lvl"]) == ["final"]
+        assert list(availability["level"]) == ["final"]
 
     def test_level_subset(self, fake_archive):
         net = Network(["WBB"], "O3")
-        availability = net.get_availability(lvls=["raw"])
-        assert set(availability["lvl"]) == {"raw"}
+        availability = net.get_availability(levels=["raw"])
+        assert set(availability["level"]) == {"raw"}
 
     def test_invalid_level(self):
         with pytest.raises(ValueError, match="Invalid level"):
-            Network(["WBB"], "O3").get_availability(lvls=["gold"])
+            Network(["WBB"], "O3").get_availability(levels=["gold"])
 
     def test_plot(self, fake_archive):
         pytest.importorskip("matplotlib")
@@ -239,7 +239,7 @@ class TestRawOnlyConcentration:
         net = Network(["WBB"], "CO2")
         availability = net.get_availability(["2024-01-01", "2024-01-05"])
 
-        assert [(r.lvl, r.start, r.stop) for r in availability.itertuples()] == [
+        assert [(r.level, r.start, r.stop) for r in availability.itertuples()] == [
             ("final", pd.Timestamp("2024-01-01"), pd.Timestamp("2024-01-03")),
         ]
 
@@ -284,4 +284,4 @@ def test_availability_real_archive():
     net = Network(["WBB"], "O3")
     availability = net.get_availability(["2023-07-01", "2023-07-03"])
     assert not availability.empty
-    assert set(availability["lvl"]) <= {"raw", "qaqc", "calibrated", "final"}
+    assert set(availability["level"]) <= {"raw", "qaqc", "calibrated", "final"}

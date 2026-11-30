@@ -64,7 +64,7 @@ def _reject_kwargs(kwargs: Mapping[str, object]) -> None:
             raise TypeError(
                 f"get_obs() got an unexpected keyword argument '{name}'. get_obs "
                 "always reads the final level; to read another, call "
-                f"read_data(..., lvl={kwargs[name]!r})."
+                f"read_data(..., level={kwargs[name]!r})."
             )
     unknown = [name for name in kwargs if name != "include_gps"]
     if unknown:
@@ -235,7 +235,7 @@ class Site:
 
     Methods
     -------
-    read_data(instruments='all', group=None, lvl=None, time_range=None, num_processes=1, file_pattern=None)
+    read_data(instruments='all', group=None, level=None, time_range=None, num_processes=1, file_pattern=None)
         Read data for each instrument for specified level.
     get_obs(pollutants='all', format='wide', group=None, time_range=None, num_processes=1)
         Get observations for each pollutant, combining instruments by pollutants.
@@ -323,7 +323,7 @@ class Site:
         self,
         instruments: _all_or_mult_strs = "all",
         group: instruments.GroupSelection = None,
-        lvl: str | None = None,
+        level: str | None = None,
         time_range: TimeRange | TimeRangeTypes = None,
         num_processes: int | Literal["max"] = 1,
         file_pattern: str | None = None,
@@ -344,7 +344,7 @@ class Site:
             periods: a range crossing a ``group_dates`` boundary is read from
             each group in turn and concatenated (see
             :meth:`~uataq.instruments.Instrument.plan_reads`).
-        lvl : str, optional
+        level : str, optional
             The data level to read: ``'raw'``, ``'qaqc'``, ``'calibrated'`` or
             ``'final'``. ``'final'`` is the ready-to-share level, with the
             pipeline's default flags applied; the lower levels are for finer
@@ -373,7 +373,7 @@ class Site:
             If no data is found for the specified instruments. The message
             says, for each, why it gave none: the files it looked for, and the
             first and last period it has files for, or the levels it has when
-            it has none at ``lvl``.
+            it has none at ``level``.
         TypeError
             If ``group`` is not a str, a mapping or None.
         ValueError
@@ -417,7 +417,7 @@ class Site:
 
                 try:
                     data[name] = _read_plan(
-                        instrument, plan, lvl, num_processes, file_pattern
+                        instrument, plan, level, num_processes, file_pattern
                     )
                 except errors.ReaderError as e:
                     _logger.warning(
@@ -428,7 +428,7 @@ class Site:
                     )
 
         if not data:
-            raise _no_data(f"{instruments}", lvl, self.SID, "; ".join(notes))
+            raise _no_data(f"{instruments}", level, self.SID, "; ".join(notes))
 
         return data
 
@@ -894,7 +894,7 @@ class MobileSite(Site):
         frames: Mapping[str, pd.DataFrame],
         group: instruments.GroupSelection = None,
         time_range: TimeRange | TimeRangeTypes = None,
-        lvl: str | None = "final",
+        level: str | None = "final",
         num_processes: int | Literal["max"] = 1,
     ) -> gpd.GeoDataFrame:
         """
@@ -911,7 +911,7 @@ class MobileSite(Site):
             replay each instrument's read plan, so it must be the same one.
         time_range : TimeRange | TimeRangeTypes
             The time range the frames were read with.
-        lvl : str or None, optional
+        level : str or None, optional
             The GPS data level to read. Default 'final'; None reads the
             highest level available.
         num_processes : int or 'max', optional
@@ -980,7 +980,9 @@ class MobileSite(Site):
                 # reach far enough for the fixes of rows near the ends
                 span = _widen(span, _PI_CLOCK_MARGIN)
             try:
-                gps = self.read_data("gps", gps_group, lvl, span, num_processes)["gps"]
+                gps = self.read_data("gps", gps_group, level, span, num_processes)[
+                    "gps"
+                ]
             except errors.ReaderError as e:
                 n_rows = sum(len(rows) for _, rows, _ in group_pieces)
                 _logger.warning(

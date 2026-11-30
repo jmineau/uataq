@@ -93,7 +93,7 @@ class Instrument(metaclass=ABCMeta):
     -------
     get_files(group: str, lvl: str) -> list[str]
         Get list of file paths for a given level.
-    read_data(group: str, lvl: str, time_range: TimeRange, num_processes: int, file_pattern: str) -> pd.DataFrame
+    read_data(group: str, level: str, time_range: TimeRange, num_processes: int, file_pattern: str) -> pd.DataFrame
         Read and parse group data files for the given level and time range using multiple processes.
     """
 
@@ -549,7 +549,7 @@ class Instrument(metaclass=ABCMeta):
     def read_data(
         self,
         group: str,
-        lvl: str | None = None,
+        level: str | None = None,
         time_range: TimeRange | TimeRangeTypes = None,
         num_processes: int | Literal["max"] = 1,
         file_pattern: str | None = None,
@@ -563,7 +563,7 @@ class Instrument(metaclass=ABCMeta):
         ----------
         group : str
             The research group whose data to read.
-        lvl : str
+        level : str
             The level of the data to read.
         time_range : TimeRange | TimeRangeTypes
             The time range to read data. Default is None which reads all available data.
@@ -580,13 +580,13 @@ class Instrument(metaclass=ABCMeta):
         Raises
         ------
         ValueError
-            If ``lvl`` is not one of the data levels in
+            If ``level`` is not one of the data levels in
             :data:`uataq.filesystem.lvls`.
         ReaderError
             If the group has no such level for the instrument (the message
             says which levels it has), or no file is in the time range.
         """
-        return self._read_data(group, lvl, time_range, num_processes, file_pattern)
+        return self._read_data(group, level, time_range, num_processes, file_pattern)
 
     def _read_data(
         self,
@@ -870,7 +870,7 @@ class GPS(Instrument):
     def read_data(
         self,
         group: str,
-        lvl: str | None = None,
+        level: str | None = None,
         time_range: TimeRange | TimeRangeTypes = None,
         num_processes: int | Literal["max"] = 1,
         file_pattern: str | None = None,
@@ -916,7 +916,7 @@ class GPS(Instrument):
         """
         # Read GPS data
         data = self._read_data(
-            group, lvl, time_range, num_processes, file_pattern, sentence=sentence
+            group, level, time_range, num_processes, file_pattern, sentence=sentence
         )
 
         if "Speed_kt" in data.columns:

@@ -347,7 +347,7 @@ SODAR is standalone, outside ``config.json``, ``Instrument`` and ``GroupSpace``,
 because its stations are MesoWest stations rather than UATAQ sites, its output is
 two-dimensional ``(Time_UTC, level)``, which the pandas ``DataFile`` pipeline
 cannot carry, and its scale factors live in a per-station file outside the data
-file. Only ``lvl="raw"`` exists; any other level raises ``ValueError``.
+file. It reads the raw files only and takes no level.
 
 The Street View tables
 ----------------------

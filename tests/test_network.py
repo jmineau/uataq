@@ -282,7 +282,13 @@ class TestNetworkDataRetrieval:
         net = Network(sites=["WBB"], pollutant="CO2")
         obs = net.get_obs(time_range="2024-01-01")
 
-        required_columns = {"SID", "Latitude_deg", "Longitude_deg", "zagl", "geometry"}
+        required_columns = {
+            "SID",
+            "Latitude_deg",
+            "Longitude_deg",
+            "zagl_m",
+            "geometry",
+        }
         assert required_columns.issubset(set(obs.columns))
 
     def test_geodataframe_has_correct_crs(self):
@@ -521,7 +527,7 @@ class TestNetworkEmptyResult:
             obs = Network(["BUS01"], "O3").get_obs("2024-03-04")
 
         assert len(obs) == 0
-        assert {"SID", "Latitude_deg", "Longitude_deg", "zagl", "geometry"} <= set(
+        assert {"SID", "Latitude_deg", "Longitude_deg", "zagl_m", "geometry"} <= set(
             obs.columns
         )
 
@@ -596,7 +602,7 @@ class TestReadSiteData:
 
         assert (obs["Latitude_deg"] == site.config["latitude"]).all()
         assert (obs["Longitude_deg"] == site.config["longitude"]).all()
-        assert (obs["zagl"] == site.config["zagl"]).all()
+        assert (obs["zagl_m"] == site.config["zagl"]).all()
         assert (obs["SID"] == "WBB").all()
         assert obs["CO2d_ppm_cal"].tolist() == [420.0, 421.0]
 
@@ -613,7 +619,7 @@ class TestReadSiteData:
 
 
 class TestReadsThroughGetObs:
-    """A network table is Site.get_obs's rows, plus SID, coordinates and zagl (#225)."""
+    """A network table is Site.get_obs's rows, plus SID, coordinates and zagl_m (#225)."""
 
     times = pd.date_range("2024-06-01", periods=3, freq="s", name="Time_UTC")
 
@@ -632,13 +638,13 @@ class TestReadsThroughGetObs:
             "SID",
             "Latitude_deg",
             "Longitude_deg",
-            "zagl",
+            "zagl_m",
             "geometry",
         ]
         pd.testing.assert_frame_equal(obs[list(rows.columns)], rows)
         assert (obs["SID"] == "WBB").all()
         assert (obs["Latitude_deg"] == site.config["latitude"]).all()
-        assert (obs["zagl"] == site.config["zagl"]).all()
+        assert (obs["zagl_m"] == site.config["zagl"]).all()
 
     def test_mobile_site_rows_equal_get_obs(self):
         site = get_site("BUS01")
@@ -661,12 +667,12 @@ class TestReadsThroughGetObs:
 
         assert len(rows) == len(obs) == len(self.times)
         assert (obs["SID"] == "BUS01").all()
-        assert obs["zagl"].isna().all()  # BUS01 has no zagl in the config
+        assert obs["zagl_m"].isna().all()  # BUS01 has no zagl in the config
         # SID sits after instrument, before the GPS columns, as it always did
         columns = list(obs.columns)
         assert columns.index("SID") == columns.index("instrument") + 1
         pd.testing.assert_frame_equal(
-            obs.drop(columns=["SID", "zagl", "geometry"]),
+            obs.drop(columns=["SID", "zagl_m", "geometry"]),
             rows.drop(columns="geometry"),
         )
 
@@ -716,7 +722,7 @@ class TestAvailabilityGroups:
 
         monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)
         Network(["TRX01"], "O3", **network_kwargs).get_availability(
-            ["2016-01-01", "2016-01-02"], lvls=["raw"]
+            ["2016-01-01", "2016-01-02"], levels=["raw"]
         )
         return set(calls)
 
@@ -740,7 +746,7 @@ class TestAvailabilityLevels:
 
         monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)
         Network(["WBB"], "CO2").get_availability(
-            ["2024-06-01", "2024-06-02"], lvls=lvls
+            ["2024-06-01", "2024-06-02"], levels=lvls
         )
         return set(calls)
 
@@ -751,7 +757,7 @@ class TestAvailabilityLevels:
 
     def test_an_unknown_level_string_is_named_whole(self):
         with pytest.raises(ValueError, match=r"Invalid level\(s\) \{'finl'\}"):
-            Network(["WBB"], "CO2").get_availability(lvls="finl")
+            Network(["WBB"], "CO2").get_availability(levels="finl")
 
 
 def test_coverage_drops_rows_stamped_in_the_future(caplog):

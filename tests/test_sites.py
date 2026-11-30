@@ -1345,7 +1345,7 @@ class TestNoDataMessage:
 
     def test_read_data_names_the_instruments_and_the_level_asked_for(self, site):
         with self.no_files(site, "2b_205")[0], pytest.raises(errors.ReaderError) as e:
-            site.read_data("2b_205", lvl="Final", time_range="2023-01")
+            site.read_data("2b_205", level="Final", time_range="2023-01")
 
         assert str(e.value).startswith(
             "No final data found for ['2b_205'] at BUS01: 2b_205 in horel groupspace: "
@@ -1905,7 +1905,7 @@ class TestLevelTheInstrumentLacks:
 
     def test_the_error_names_the_levels_it_has(self, archive, wbb):
         with pytest.raises(errors.ReaderError) as e:
-            wbb.read_data("teledyne_t200", lvl="calibrated", time_range="2024-06")
+            wbb.read_data("teledyne_t200", level="calibrated", time_range="2024-06")
 
         assert str(e.value) == (
             "No calibrated data found for ['teledyne_t200'] at WBB: "
@@ -1918,7 +1918,7 @@ class TestLevelTheInstrumentLacks:
             caplog.at_level(logging.WARNING, logger="uataq"),
             pytest.raises(errors.ReaderError),
         ):
-            wbb.read_data("teledyne_t200", lvl="calibrated", time_range="2024-06")
+            wbb.read_data("teledyne_t200", level="calibrated", time_range="2024-06")
 
         assert (
             "Error reading teledyne_t200@WBB data from lin groupspace: "
@@ -1928,14 +1928,14 @@ class TestLevelTheInstrumentLacks:
     def test_an_instrument_that_has_the_level_is_still_read(self, archive, wbb):
         """One instrument lacking the level no longer ends the read of the others."""
         data = wbb.read_data(
-            ["teledyne_t200", "teledyne_t400"], lvl="calibrated", time_range="2024-06"
+            ["teledyne_t200", "teledyne_t400"], level="calibrated", time_range="2024-06"
         )
 
         assert list(data) == ["teledyne_t400"]
         assert data["teledyne_t400"]["O3_ppb"].tolist() == [47.2, 47.1]
 
     def test_the_level_is_read_whatever_its_case(self, archive, wbb):
-        data = wbb.read_data("teledyne_t400", lvl="Calibrated", time_range="2024-06")
+        data = wbb.read_data("teledyne_t400", level="Calibrated", time_range="2024-06")
 
         assert len(data["teledyne_t400"]) == 2
 
@@ -1944,7 +1944,7 @@ class TestLevelTheInstrumentLacks:
 
         with pytest.raises(errors.ReaderError, match="has no calibrated level"):
             uataq.read_data(
-                "WBB", "teledyne_t200", lvl="calibrated", time_range="2024-06"
+                "WBB", "teledyne_t200", level="calibrated", time_range="2024-06"
             )
 
     def test_each_group_of_a_split_read_is_named(self):
@@ -1965,7 +1965,7 @@ class TestLevelTheInstrumentLacks:
             pytest.raises(errors.ReaderError) as e,
         ):
             trx.read_data(
-                "2b_205", lvl="calibrated", time_range=["2017-10-01", "2017-12-01"]
+                "2b_205", level="calibrated", time_range=["2017-10-01", "2017-12-01"]
             )
 
         message = str(e.value)
@@ -1992,7 +1992,7 @@ class TestGetObsLevelKeyword:
         assert str(excinfo.value) == (
             f"get_obs() got an unexpected keyword argument '{name}'. get_obs "
             "always reads the final level; to read another, call "
-            "read_data(..., lvl='qaqc')."
+            "read_data(..., level='qaqc')."
         )
 
     @pytest.mark.parametrize("include_gps", [True, False])
@@ -2022,7 +2022,7 @@ class TestGetObsLevelKeyword:
     def test_the_value_given_is_in_the_hint(self):
         import uataq
 
-        with pytest.raises(TypeError, match=r"read_data\(\.\.\., lvl='raw'\)"):
+        with pytest.raises(TypeError, match=r"read_data\(\.\.\., level='raw'\)"):
             uataq.get_site("WBB").get_obs("CO2", lvl="raw")
 
 

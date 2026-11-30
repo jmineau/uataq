@@ -111,16 +111,16 @@ time that has data:
 .. code-block:: pycon
 
     >>> net = Network(["WBB", "CSP", "HDP"], "CH4")
-    >>> avail = net.get_availability(["2024-01-01", None], freq="W", lvls=["final"])
+    >>> avail = net.get_availability(["2024-01-01", None], freq="W", levels=["final"])
     >>> avail
-       SID    lvl      start       stop
+       SID  level      start       stop
     0  WBB  final 2024-01-01 2024-11-25
     1  WBB  final 2024-12-02 2026-10-19
     2  CSP  final 2024-01-01 2024-12-16
     3  CSP  final 2024-12-30 2026-10-12
     4  HDP  final 2024-01-01 2025-02-10
 
-Each row is one site (``SID``), one data level (``lvl``) and one stretch from
+Each row is one site (``SID``), one data level (``level``) and one stretch from
 ``start`` up to, but not including, ``stop`` (a ``time_range`` includes its stop,
 so read a stretch with ``[start, stop - pd.Timedelta(1, "ns")]``). The times are
 UTC, like the data.
@@ -160,13 +160,13 @@ hides a short gap. WBB logged no CO2 at all on 4 March 2024. Daily bins
 .. code-block:: pycon
 
     >>> co2 = Network(["WBB"], "CO2")
-    >>> co2.get_availability("2024-03", lvls=["final"])
-       SID    lvl      start       stop
+    >>> co2.get_availability("2024-03", levels=["final"])
+       SID  level      start       stop
     0  WBB  final 2024-03-01 2024-03-04
     1  WBB  final 2024-03-05 2024-03-24
     2  WBB  final 2024-03-25 2024-04-01
-    >>> co2.get_availability("2024-03", freq="W", lvls=["final"])
-       SID    lvl      start       stop
+    >>> co2.get_availability("2024-03", freq="W", levels=["final"])
+       SID  level      start       stop
     0  WBB  final 2024-02-26 2024-04-01
 
 The weekly row starts on 2024-02-26 because weeks start on Monday. A bin at
@@ -184,8 +184,8 @@ has no final CO2 for August 2021:
 
 .. code-block:: pycon
 
-    >>> co2.get_availability("2021", freq="M", lvls=["qaqc", "final"])
-       SID    lvl      start       stop
+    >>> co2.get_availability("2021", freq="M", levels=["qaqc", "final"])
+       SID  level      start       stop
     0  WBB  final 2021-01-01 2021-08-01
     1  WBB   qaqc 2021-08-01 2021-09-01
     2  WBB  final 2021-09-01 2022-01-01
@@ -215,9 +215,9 @@ compute node on 26 October 2026:
      - Time
    * - Two years (2024 and 2025), all four levels, daily bins (the defaults)
      - 146 s
-   * - The same, with ``lvls=["final"]``
+   * - The same, with ``levels=["final"]``
      - 8.3 s
-   * - The same, with ``lvls=["final"]`` and ``freq="W"``
+   * - The same, with ``levels=["final"]`` and ``freq="W"``
      - 8.3 s
    * - The year 2025 alone, one level: ``final``, ``calibrated``, ``qaqc``, ``raw``
      - 4 s, 10 s, 13 s, 31 s
@@ -226,7 +226,7 @@ compute node on 26 October 2026:
 
 So:
 
-- **Ask for the levels you need** with ``lvls``. The ``raw`` level has far more
+- **Ask for the levels you need** with ``levels``. The ``raw`` level has far more
   files than the others and takes about seven times as long as ``final``.
 - **Give a time range.** With no ``time_range`` the call covers every year the
   site has data.
@@ -247,7 +247,7 @@ guard (see :ref:`large-reads`). Save it as ``availability.py``:
 
     def main():
         net = uataq.Network("all", "CO2")
-        avail = net.get_availability(freq="M", lvls=["qaqc", "final"], num_processes=8)
+        avail = net.get_availability(freq="M", levels=["qaqc", "final"], num_processes=8)
         ax = net.plot_availability(avail)
         ax.figure.savefig("co2_availability.png", dpi=100, bbox_inches="tight")
 

@@ -68,7 +68,7 @@ was looked for and not found, and ``name not read: ...`` means it was skipped,
 with the reason.
 
 A file can hold no rows, so the periods are not the days with data. To see those,
-use :meth:`Network.get_availability`, and add ``"qaqc"`` to ``lvls`` to see
+use :meth:`Network.get_availability`, and add ``"qaqc"`` to ``levels`` to see
 whether the instrument measured at all.
 
 Instrument inactive
@@ -225,15 +225,15 @@ A level asked of get_obs
 
 .. code-block:: pycon
 
-    >>> uataq.get_obs("WBB", "CO2", lvl="qaqc", time_range="2025-06")
+    >>> uataq.get_obs("WBB", "CO2", level="qaqc", time_range="2025-06")
     Traceback (most recent call last):
       ...
-    TypeError: get_obs() got an unexpected keyword argument 'lvl'. get_obs always reads the final level; to read another, call read_data(..., lvl='qaqc').
+    TypeError: get_obs() got an unexpected keyword argument 'level'. get_obs always reads the final level; to read another, call read_data(..., level='qaqc').
 
-``get_obs`` takes no level: it always reads ``final``. ``level=`` raises the same
+``get_obs`` takes no level: it always reads ``final``. ``lvl=`` raises the same
 error. To read another level, call ``read_data``, which gives a dictionary with
 one table for each instrument:
-``uataq.read_data("WBB", "lgr_ugga", lvl="qaqc", time_range="2025-06")``.
+``uataq.read_data("WBB", "lgr_ugga", level="qaqc", time_range="2025-06")``.
 :ref:`data-levels` says what each level is for.
 
 Any other keyword ``get_obs`` does not take raises a ``TypeError`` that lists the
@@ -272,7 +272,7 @@ A level the instrument does not have
 
 .. code-block:: pycon
 
-    >>> uataq.read_data("WBB", "teledyne_t400", lvl="calibrated", time_range="2025-06")
+    >>> uataq.read_data("WBB", "teledyne_t400", level="calibrated", time_range="2025-06")
     WARNING:uataq.sites:Error reading teledyne_t400@WBB data from lin groupspace: teledyne_t400@WBB has no calibrated level (it has raw, qaqc and final).
     Traceback (most recent call last):
       ...
@@ -282,7 +282,7 @@ Not every instrument has every level, and the message lists the ones this
 instrument has, from least to most processed. Only the lin group's CO2 and CH4
 analyzers have a ``calibrated`` level, and not TRX01's ``lgr_ugga_manual_cal``
 (see :ref:`when-cal-is-empty`), so every other instrument, and every instrument in the
-horel archive, gives this error for it. Leave ``lvl`` out to read the highest
+horel archive, gives this error for it. Leave ``level`` out to read the highest
 level the instrument has.
 
 When ``read_data`` names several instruments, one without the level is logged
@@ -291,7 +291,7 @@ has it:
 
 .. code-block:: pycon
 
-    >>> data = uataq.read_data("WBB", ["lgr_ugga", "teledyne_t400"], lvl="calibrated", time_range="2025-06")
+    >>> data = uataq.read_data("WBB", ["lgr_ugga", "teledyne_t400"], level="calibrated", time_range="2025-06")
     WARNING:uataq.sites:Error reading teledyne_t400@WBB data from lin groupspace: teledyne_t400@WBB has no calibrated level (it has raw, qaqc and final).
     >>> list(data)
     ['lgr_ugga']

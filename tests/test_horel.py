@@ -740,7 +740,7 @@ class TestParseOnce:
         return get_site("TRX01").read_data(
             instruments or TestParseOnce.INSTRUMENTS,
             group="horel",
-            lvl=lvl,
+            level=lvl,
             time_range=time_range,
             num_processes=num_processes,
         )
