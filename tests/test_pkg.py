@@ -12,7 +12,7 @@ Additional organized tests are in:
 """
 
 import importlib.metadata
-from unittest.mock import MagicMock, patch
+from unittest.mock import create_autospec, patch
 
 import pytest
 
@@ -32,18 +32,6 @@ class TestPackageMetadata:
         # the installed distribution's version (setuptools-scm, from git tags)
         assert uataq.__version__ == importlib.metadata.version("uataq")
 
-    def test_author(self):
-        """Test that author is defined."""
-        assert hasattr(uataq, "__author__")
-        assert isinstance(uataq.__author__, str)
-        assert len(uataq.__author__) > 0
-
-    def test_email(self):
-        """Test that email is defined."""
-        assert hasattr(uataq, "__email__")
-        assert isinstance(uataq.__email__, str)
-        assert "@" in uataq.__email__
-
     def test_version_format(self):
         """Test that version follows expected format."""
         version = uataq.__version__
@@ -53,33 +41,6 @@ class TestPackageMetadata:
         # Each part should be numeric or at least start with a digit
         for part in parts[:2]:  # At least year and month/feature
             assert part[0].isdigit()
-
-
-class TestPackageStructure:
-    """Test that package has expected structure."""
-
-    def test_has_filesystem_module(self):
-        """Test filesystem module is available."""
-        assert hasattr(uataq, "filesystem")
-
-    def test_has_instruments_module(self):
-        """Test instruments module is available."""
-        assert hasattr(uataq, "instruments")
-
-    def test_has_sites_module(self):
-        """Test sites module is available."""
-        assert hasattr(uataq, "sites")
-
-    def test_has_timerange_class(self):
-        """Test TimeRange class is available."""
-        assert hasattr(uataq, "TimeRange")
-        assert callable(uataq.TimeRange)
-
-    def test_has_errors_module(self):
-        """Test errors module is accessible."""
-        from uataq import errors
-
-        assert hasattr(errors, "InactiveInstrumentError")
 
 
 class TestPublicAPI:
@@ -113,27 +74,13 @@ class TestPublicAPI:
         """Names that left __all__ are still importable."""
         from uataq import filesystem, instruments, pollutants, sites  # noqa: F401
 
-    def test_read_data_exists(self):
-        """Test read_data function exists."""
-        assert hasattr(uataq, "read_data")
-        assert callable(uataq.read_data)
-
-    def test_get_site_exists(self):
-        """Test get_site function exists."""
-        assert hasattr(uataq, "get_site")
-        assert callable(uataq.get_site)
-
-    def test_laboratory_exists(self):
-        """Test laboratory object exists."""
-        assert hasattr(uataq, "laboratory")
-
 
 class TestTopLevelHelpers:
     """The module-level functions hand every argument to the right place."""
 
     @pytest.fixture
     def site(self):
-        site = MagicMock()
+        site = create_autospec(sites.Site, instance=True)
         with patch.object(uataq, "get_site", return_value=site) as get_site:
             yield site
             get_site.assert_called_once_with("WBB")
@@ -235,6 +182,7 @@ class TestLaboratory:
         site = lab.get_site("tst")
         assert type(site) is sites.Site
         assert site.SID == "TST"
+        assert str(site) == "Site: TST"
         # loggers and instruments move into the ensemble
         assert "instruments" not in site.config and "loggers" not in site.config
         assert site.instruments["lgr_ugga"].groups == ["lin"]

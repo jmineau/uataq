@@ -96,17 +96,6 @@ def mock_instrument():
 
 
 @pytest.fixture
-def mock_instrument_ensemble():
-    """Return a mock instrument ensemble."""
-    mock = MagicMock()
-    mock.groups = {"horel", "lin"}
-    mock.loggers = {"horel-group", "lin-group"}
-    mock.pollutants = {"CO2", "CH4", "N2O"}
-    mock.__iter__ = lambda self: iter([])  # Empty ensemble
-    return mock
-
-
-@pytest.fixture
 def sample_files():
     """Return a list of sample file paths."""
     return [

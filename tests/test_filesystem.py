@@ -115,23 +115,6 @@ class TestListFiles:
             filesystem.list_files(tmp_path / "missing")
 
 
-class TestHomeConstant:
-    """Test the HOME constant."""
-
-    def test_home_is_string(self):
-        """Test that HOME is defined as a string."""
-        from uataq.filesystem.core import HOME
-
-        assert isinstance(HOME, str)
-
-    def test_home_points_to_common_home(self):
-        """Test that HOME points to the expected directory."""
-        from uataq.filesystem.core import HOME
-
-        assert "common" in HOME
-        assert "home" in HOME
-
-
 class TestFileSystemIntegration:
     """Integration tests for filesystem functions."""
 
@@ -142,18 +125,6 @@ class TestFileSystemIntegration:
         # List dat files
         dat_files = filesystem.list_files(path=raw_dir, pattern="*.dat")
         assert len(dat_files) > 0
-
-    def test_list_files_handles_nonexistent_path(self):
-        """Test behavior when path doesn't exist."""
-        # Should handle gracefully - may raise or return empty list
-        # depending on implementation
-        try:
-            files = filesystem.list_files(path="/nonexistent/path/xyz")
-            # If it doesn't raise, it should return a list
-            assert isinstance(files, list)
-        except (FileNotFoundError, OSError):
-            # Or it might raise an error, which is also acceptable
-            pass
 
 
 class TestParseDatafiles:

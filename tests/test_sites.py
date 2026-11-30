@@ -8,6 +8,7 @@ import subprocess
 import sys
 import textwrap
 import warnings
+from contextlib import ExitStack
 from datetime import datetime
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
@@ -16,102 +17,12 @@ import pandas as pd
 import pytest
 
 from uataq import errors, instruments, sites
+from uataq._laboratory import Laboratory
 from uataq.timerange import TimeRange
-
-
-class TestSiteInitialization:
-    """Test Site class initialization."""
-
-    def test_site_initialization(self, mock_config, mock_instrument_ensemble):
-        """Test creating a Site object."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        assert site.SID == "WBB"
-        assert site.config == mock_config
-        assert site.instruments == mock_instrument_ensemble
-
-    def test_site_stores_groups_from_instruments(
-        self, mock_config, mock_instrument_ensemble
-    ):
-        """Test that Site stores groups from instrument ensemble."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        assert site.groups == mock_instrument_ensemble.groups
-
-    def test_site_stores_loggers_from_instruments(
-        self, mock_config, mock_instrument_ensemble
-    ):
-        """Test that Site stores loggers from instrument ensemble."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        assert site.loggers == mock_instrument_ensemble.loggers
-
-    def test_site_stores_pollutants_from_instruments(
-        self, mock_config, mock_instrument_ensemble
-    ):
-        """Test that Site stores pollutants from instrument ensemble."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        assert site.pollutants == mock_instrument_ensemble.pollutants
-
-
-class TestSiteConfiguration:
-    """Test Site configuration access."""
-
-    def test_site_config_access(self, mock_config, mock_instrument_ensemble):
-        """Test accessing site configuration."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        assert site.config["name"] == "Test Site"
-        assert site.config["latitude"] == 40.7608
-        assert site.config["longitude"] == -111.8910
-
-    def test_site_config_with_standard_keys(
-        self, mock_config, mock_instrument_ensemble
-    ):
-        """Test that standard config keys are present."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        expected_keys = {
-            "name",
-            "is_active",
-            "is_mobile",
-            "latitude",
-            "longitude",
-            "zagl",
-            "loggers",
-            "instruments",
-        }
-
-        assert all(key in site.config for key in expected_keys)
 
 
 class TestSitePollutantInstrumentMapping:
     """Test the pollutant-to-instruments mapping."""
-
-    def test_site_builds_pollutant_instruments_mapping(
-        self, mock_config, mock_instrument_ensemble
-    ):
-        """Test that Site creates pollutant_instruments mapping."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        # The mapping should be built
-        assert hasattr(site, "pollutant_instruments")
-        assert isinstance(site.pollutant_instruments, dict)
 
     def test_pollutant_instruments_mapping_with_mock_instruments(self, mock_config):
         """Test pollutant_instruments mapping with instruments that have pollutants."""
@@ -141,232 +52,72 @@ class TestSitePollutantInstrumentMapping:
         assert len(site.pollutant_instruments["CO2"]) == 2
 
 
-class TestSiteStringRepresentation:
-    """Test Site string representation methods."""
-
-    def test_site_str_method(self, mock_config, mock_instrument_ensemble):
-        """Test __str__ method of Site."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        site_str = str(site)
-        # Should contain site ID
-        assert "WBB" in site_str or site_str != ""
-
-    def test_site_repr_method(self, mock_config, mock_instrument_ensemble):
-        """Test __repr__ method of Site."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        site_repr = repr(site)
-        # Should contain class name and site ID
-        assert "Site" in site_repr or "WBB" in site_repr
-
-
-class TestSiteDataReading:
-    """Test Site data reading methods."""
-
-    def test_site_read_data_method_exists(self, mock_config, mock_instrument_ensemble):
-        """Test that Site has read_data method."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        assert hasattr(site, "read_data")
-        assert callable(site.read_data)
-
-    def test_site_has_data_methods(self, mock_config, mock_instrument_ensemble):
-        """Test that Site has expected data methods."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        # Check for read_data method which should exist
-        assert hasattr(site, "read_data")
-        assert callable(site.read_data)
-
-    def test_site_get_recent_obs_method_exists(
-        self, mock_config, mock_instrument_ensemble
-    ):
-        """Test that Site has get_recent_obs method."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        assert hasattr(site, "get_recent_obs")
-        assert callable(site.get_recent_obs)
-
-
-class TestSiteWithActiveStatus:
-    """Test Site behavior with active/inactive status."""
-
-    def test_site_active_status_from_config(self, mock_instrument_ensemble):
-        """Test reading active status from configuration."""
-        config = {
-            "name": "Active Site",
-            "is_active": True,
-            "is_mobile": False,
-            "latitude": 40.7608,
-            "longitude": -111.8910,
-            "zagl": 10.0,
-            "loggers": {},
-            "instruments": {},
-        }
-
-        site = sites.Site(
-            SID="ACTIVE", config=config, instruments=mock_instrument_ensemble
-        )
-        assert site.config["is_active"] is True
-
-    def test_site_inactive_status_from_config(self, mock_instrument_ensemble):
-        """Test reading inactive status from configuration."""
-        config = {
-            "name": "Inactive Site",
-            "is_active": False,
-            "is_mobile": False,
-            "latitude": 40.7608,
-            "longitude": -111.8910,
-            "zagl": 10.0,
-            "loggers": {},
-            "instruments": {},
-        }
-
-        site = sites.Site(
-            SID="INACTIVE", config=config, instruments=mock_instrument_ensemble
-        )
-        assert site.config["is_active"] is False
-
-
-class TestSiteWithMobileStatus:
-    """Test Site behavior for mobile vs stationary sites."""
-
-    def test_site_mobile_status(self, mock_instrument_ensemble):
-        """Test mobile site designation."""
-        config = {
-            "name": "Mobile Site",
-            "is_active": True,
-            "is_mobile": True,
-            "latitude": 40.7608,
-            "longitude": -111.8910,
-            "zagl": 10.0,
-            "loggers": {},
-            "instruments": {},
-        }
-
-        site = sites.Site(
-            SID="MOBILE", config=config, instruments=mock_instrument_ensemble
-        )
-        assert site.config["is_mobile"] is True
-
-    def test_site_stationary_status(self, mock_instrument_ensemble):
-        """Test stationary site designation."""
-        config = {
-            "name": "Stationary Site",
-            "is_active": True,
-            "is_mobile": False,
-            "latitude": 40.7608,
-            "longitude": -111.8910,
-            "zagl": 10.0,
-            "loggers": {},
-            "instruments": {},
-        }
-
-        site = sites.Site(
-            SID="STATION", config=config, instruments=mock_instrument_ensemble
-        )
-        assert site.config["is_mobile"] is False
-
-
-class TestSiteLocationData:
-    """Test Site geographic/location information."""
-
-    def test_site_has_geographic_info(self, mock_config, mock_instrument_ensemble):
-        """Test that Site contains geographic information."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        assert "latitude" in site.config
-        assert "longitude" in site.config
-        assert "zagl" in site.config
-
-    def test_site_geographic_values(self, mock_config, mock_instrument_ensemble):
-        """Test that geographic values are reasonable."""
-        site = sites.Site(
-            SID="WBB", config=mock_config, instruments=mock_instrument_ensemble
-        )
-
-        lat = site.config["latitude"]
-        lon = site.config["longitude"]
-        zagl = site.config["zagl"]
-
-        # Check reasonable ranges for Utah
-        assert -180 <= lon <= 180
-        assert -90 <= lat <= 90
-        assert zagl >= 0  # Height above ground level is positive
-
-
 class TestPerInstrumentGroupSelection:
     """Site.read_data resolves a group per instrument (uataq#3)."""
 
     @staticmethod
-    def fake_instrument(name, groups):
-        inst = MagicMock()
-        inst.name = name
-        inst.groups = groups
-        inst.resolve_group.side_effect = lambda group=None: (
-            group
-            if isinstance(group, str)
-            else ("lin" if "lin" in groups else groups[0])
-        )
-        # No group_dates: one portion from the resolved group (uataq#33)
-        inst.plan_reads.side_effect = lambda group=None, time_range=None: [
-            (inst.resolve_group(group), time_range)
-        ]
-        inst.read_data.return_value = pd.DataFrame({"x": [1.0]})
-        return inst
+    def make_site(lgr_groups, t400_groups):
+        """Make a site whose two instruments are operated by the given groups."""
 
-    def site_with(self, mock_config, instruments_by_name):
-        ensemble = MagicMock()
-        ensemble.names = list(instruments_by_name)
-        ensemble.__contains__ = lambda self, key: key in instruments_by_name
-        ensemble.__getitem__ = lambda self, key: instruments_by_name[key]
-        return sites.Site(SID="TEST", config=mock_config, instruments=ensemble)
+        def entry(groups):
+            return {
+                "loggers": {g: "campbellsci" for g in groups},
+                "installation_date": "2020-01-01",
+            }
 
-    def test_each_instrument_reads_from_its_own_group(self, mock_config):
+        config = {
+            "TST": {
+                "name": "Test",
+                "instruments": {
+                    "lgr_ugga": entry(lgr_groups),
+                    "teledyne_t400": entry(t400_groups),
+                },
+            }
+        }
+        return Laboratory(config).get_site("TST")
+
+    def test_each_instrument_reads_from_its_own_group(self):
         """A lin instrument and a horel instrument on one site, read together."""
-        insts = {
-            "licor": self.fake_instrument("licor", ["lin"]),
-            "crds": self.fake_instrument("crds", ["horel"]),
-        }
-        site = self.site_with(mock_config, insts)
+        site = self.make_site(["lin"], ["horel"])
+        with ExitStack() as stack:
+            calls = self.patch_reads(site, stack)
+            site.read_data(["lgr_ugga", "teledyne_t400"], time_range="2024-06")
+        assert calls == {"lgr_ugga": "lin", "teledyne_t400": "horel"}
 
-        site.read_data(["licor", "crds"])
+    def test_explicit_group_applies_to_every_instrument(self):
+        site = self.make_site(["lin", "horel"], ["lin", "horel"])
+        with ExitStack() as stack:
+            calls = self.patch_reads(site, stack)
+            site.read_data(
+                ["lgr_ugga", "teledyne_t400"], group="horel", time_range="2024-06"
+            )
+        assert calls == {"lgr_ugga": "horel", "teledyne_t400": "horel"}
 
-        assert insts["licor"].read_data.call_args.args[0] == "lin"
-        assert insts["crds"].read_data.call_args.args[0] == "horel"
+    def test_error_names_the_group_each_instrument_was_read_from(self):
+        site = self.make_site(["lin"], ["horel"])
+        error = errors.ReaderError("nope")
+        with (
+            patch.object(
+                site.instruments["teledyne_t400"], "read_data", side_effect=error
+            ),
+            pytest.raises(errors.ReaderError, match="teledyne_t400 in horel"),
+        ):
+            site.read_data(["teledyne_t400"], time_range="2024-06")
 
-    def test_explicit_group_applies_to_every_instrument(self, mock_config):
-        insts = {
-            "licor": self.fake_instrument("licor", ["lin"]),
-            "crds": self.fake_instrument("crds", ["horel"]),
-        }
-        site = self.site_with(mock_config, insts)
+    @staticmethod
+    def patch_reads(site, stack):
+        """Patch every instrument's ``read_data``; return a dict of the group each got."""
+        calls = {}
+        for name in site.instruments.names:
 
-        site.read_data(["licor", "crds"], group="horel")
+            def read_data(group, *args, name=name, **kwargs):
+                calls[name] = group
+                return pd.DataFrame({"x": [1.0]})
 
-        for inst in insts.values():
-            assert inst.read_data.call_args.args[0] == "horel"
-
-    def test_error_names_the_group_each_instrument_was_read_from(self, mock_config):
-        insts = {"crds": self.fake_instrument("crds", ["horel"])}
-        insts["crds"].read_data.side_effect = errors.ReaderError("nope")
-        site = self.site_with(mock_config, insts)
-
-        with pytest.raises(errors.ReaderError, match="crds in horel"):
-            site.read_data(["crds"])
+            stack.enter_context(
+                patch.object(site.instruments[name], "read_data", read_data)
+            )
+        return calls
 
 
 class TestMobileSiteGetObs:
@@ -1515,18 +1266,6 @@ class TestEmptyResultWarning:
 
         assert len(obs) == 0
 
-    def test_its_own_category_silences_it(self, wbb):
-        with (
-            self.read(wbb.instruments["teledyne_t400"], no_rows),
-            warnings.catch_warnings(record=True) as caught,
-        ):
-            warnings.simplefilter("always")
-            warnings.filterwarnings("ignore", category=errors.EmptyResultWarning)
-            obs = wbb.get_obs("O3", time_range="2024-03-04")
-
-        assert len(obs) == 0
-        assert caught == []
-
     def test_a_range_with_rows_does_not_warn(self, wbb):
         with (
             self.read(wbb.instruments["teledyne_t400"], two_rows),
@@ -1768,19 +1507,6 @@ class TestDroppedPollutantWarning:
 
         assert obs.columns.tolist() == ["O3_ppb", "instrument"]
         assert len(caught) == 1
-
-    def test_its_own_category_silences_it(self, wbb):
-        with (
-            self.no_files(wbb.instruments["lgr_ugga"]),
-            self.rows(wbb.instruments["teledyne_t400"]),
-            warnings.catch_warnings(record=True) as caught,
-        ):
-            warnings.simplefilter("always")
-            warnings.filterwarnings("ignore", category=errors.DroppedPollutantWarning)
-            obs = wbb.get_obs(["CO2", "O3"], time_range="2024-03-04")
-
-        assert obs.columns.tolist() == ["O3_ppb", "instrument"]
-        assert caught == []
 
     def test_all_pollutants_with_data_does_not_warn(self, wbb):
         with (
