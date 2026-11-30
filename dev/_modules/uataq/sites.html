@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=8c478380"></script>
+    <script src="../../_static/documentation_options.js?v=68b84bb1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev31+gb0b84b9b4" />
+  <meta name="docsearch:version" content="2026.11.2.dev32+g07c1357b9" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -680,15 +680,6 @@
 <span class="sd">    pollutant_instruments : dict[str, list[Instrument]]</span>
 <span class="sd">        The instruments that measure each pollutant, keyed by the pollutant's</span>
 <span class="sd">        upper-case name, as in ``pollutants``.</span>
-
-<span class="sd">    Methods</span>
-<span class="sd">    -------</span>
-<span class="sd">    read_data(instruments='all', group=None, level=None, time_range=None, num_processes=1, file_pattern=None)</span>
-<span class="sd">        Read data for each instrument for specified level.</span>
-<span class="sd">    get_obs(pollutants='all', format='wide', group=None, time_range=None, num_processes=1)</span>
-<span class="sd">        Get observations for each pollutant, combining instruments by pollutants.</span>
-<span class="sd">    get_recent_obs(recent=dt.timedelta(days=10), pollutants='all', format='wide', group=None)</span>
-<span class="sd">        Get recent observations from site instruments.</span>
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="Site.__init__">
@@ -704,27 +695,7 @@
 <span class="sd">        SID : str</span>
 <span class="sd">            The site identifier.</span>
 <span class="sd">        config : dict</span>
-<span class="sd">            A dictionary containing configuration information for the site:</span>
-
-<span class="sd">            .. code-block:: python</span>
-
-<span class="sd">                {</span>
-<span class="sd">                    name: str,</span>
-<span class="sd">                    is_active: bool,</span>
-<span class="sd">                    is_mobile: bool,</span>
-<span class="sd">                    latitude: float,</span>
-<span class="sd">                    longitude: float,</span>
-<span class="sd">                    zagl: float,</span>
-<span class="sd">                    loggers: dict,</span>
-<span class="sd">                    instruments: {</span>
-<span class="sd">                        instrument: {</span>
-<span class="sd">                            loggers: dict</span>
-<span class="sd">                            installation_date: str,</span>
-<span class="sd">                            removal_date: str,</span>
-<span class="sd">                        }</span>
-<span class="sd">                    }</span>
-<span class="sd">                }</span>
-
+<span class="sd">            The site's entry in ``config.json`` (see :doc:`/reference/config`).</span>
 <span class="sd">        instruments : InstrumentEnsemble</span>
 <span class="sd">            An instance of the InstrumentEnsemble class representing the instruments at the site.</span>
 <span class="sd">        """</span>
@@ -910,12 +881,16 @@
 <span class="sd">            The research group to read data from. A name applies to every</span>
 <span class="sd">            instrument; a mapping of instrument name to group name sets it per</span>
 <span class="sd">            instrument. Default None selects each instrument's group</span>
-<span class="sd">            automatically (see :meth:`~uataq.instruments.Instrument.resolve_group`).</span>
+<span class="sd">            automatically (see :ref:`input-group`).</span>
 <span class="sd">        time_range : TimeRange | TimeRangeTypes</span>
 <span class="sd">            The time range to read data, in UTC (see :ref:`input-time-range`).</span>
 <span class="sd">            Default is None which reads all available data.</span>
 <span class="sd">        num_processes : int, optional</span>
 <span class="sd">            Number of processes to use for reading data. Default is 1.</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">            Only ``include_gps`` is accepted, and a fixed site ignores it (it</span>
+<span class="sd">            has no GPS); :meth:`MobileSite.get_obs` uses it. Any other keyword</span>
+<span class="sd">            raises a ``TypeError``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -942,15 +917,13 @@
 <span class="sd">            If a pollutant is not measured at the site. The message says</span>
 <span class="sd">            which pollutants the site does measure, and tells a pollutant</span>
 <span class="sd">            uataq reads at other sites (``Not measured at ...``) from a name</span>
-<span class="sd">            it does not know (``Invalid pollutant(s)``).</span>
+<span class="sd">            it does not know (``Invalid pollutant(s)``). Also if ``group`` is a</span>
+<span class="sd">            mapping with a key that is not an instrument at the site.</span>
 <span class="sd">        TypeError</span>
 <span class="sd">            If you pass ``lvl`` or ``level`` (``get_obs`` always reads the</span>
 <span class="sd">            ``final`` level; use :func:`uataq.read_data` to read another), or</span>
 <span class="sd">            any other keyword it does not take (a misspelled ``time_range``,</span>
 <span class="sd">            say), or a ``group`` that is not a str, a mapping or None.</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If ``group`` is a mapping with a key that is not an instrument at</span>
-<span class="sd">            the site.</span>
 
 <span class="sd">        Warns</span>
 <span class="sd">        -----</span>
@@ -1112,8 +1085,11 @@
 <span class="sd">            Pollutants to read. If 'all', read all pollutants. Default is 'all'.</span>
 <span class="sd">        format : str, optional</span>
 <span class="sd">            Format of the data to return. Default is 'wide'.</span>
-<span class="sd">        group : str, optional</span>
-<span class="sd">            Research group to read data from. Defaults to None which uses the default group.</span>
+<span class="sd">        group : str | Mapping[str, str] | None</span>
+<span class="sd">            The research group to read data from. A name applies to every</span>
+<span class="sd">            instrument; a mapping of instrument name to group name sets it per</span>
+<span class="sd">            instrument. Default None selects each instrument's group</span>
+<span class="sd">            automatically (see :ref:`input-group`).</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -1171,21 +1147,28 @@
         <span class="n">on</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">obs_on</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">gps_on</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Merge observation data with location data from GPS.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        obs (pd.DataFrame): The observation data.</span>
-<span class="sd">        gps (pd.DataFrame): The GPS location data.</span>
-<span class="sd">        on (str, optional): The column name to merge on. Defaults to 'Time_UTC'.</span>
-<span class="sd">        obs_on (str, optional): The column name in the observation data to merge on. If not specified, it will use the value of 'on'.</span>
-<span class="sd">        gps_on (str, optional): The column name in the GPS data to merge on. If not specified, it will use the value of 'on'.</span>
+<span class="sd">        obs : pandas.DataFrame</span>
+<span class="sd">            The observation data.</span>
+<span class="sd">        gps : pandas.DataFrame</span>
+<span class="sd">            The GPS location data.</span>
+<span class="sd">        on : str, optional</span>
+<span class="sd">            The column name to merge on. Default is ``'Time_UTC'``.</span>
+<span class="sd">        obs_on : str, optional</span>
+<span class="sd">            The column in ``obs`` to merge on. Default is the value of ``on``.</span>
+<span class="sd">        gps_on : str, optional</span>
+<span class="sd">            The column in ``gps`` to merge on. Default is the value of ``on``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        pd.DataFrame: The merged data with added location information.</span>
+<span class="sd">        geopandas.GeoDataFrame</span>
+<span class="sd">            The observations that found a fix, with the GPS columns added and a</span>
+<span class="sd">            point geometry (EPSG:4326), indexed by ``Time_UTC``.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
@@ -1288,7 +1271,7 @@
 <span class="sd">            The research group to read data from. A name applies to every</span>
 <span class="sd">            instrument; a mapping of instrument name to group name sets it per</span>
 <span class="sd">            instrument. Default None selects each instrument's group</span>
-<span class="sd">            automatically (see :meth:`~uataq.instruments.Instrument.resolve_group`).</span>
+<span class="sd">            automatically (see :ref:`input-group`).</span>
 <span class="sd">        time_range : TimeRange | TimeRangeTypes, optional</span>
 <span class="sd">            Time range to read data, in UTC (see :ref:`input-time-range`). Default is None.</span>
 <span class="sd">        num_processes : int, optional</span>
