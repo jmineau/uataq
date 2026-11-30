@@ -235,6 +235,54 @@ class TimeRange:
             raise ValueError("Both start and stop times must be specified")
         return (self.stop - self.start).total_seconds()
 
+    def mask(self, times: pd.Index | pd.Series) -> np.ndarray:
+        """
+        Return a boolean array that is True where a time is in the range.
+
+        Parameters
+        ----------
+        times : pandas.Index | pandas.Series
+            Naive UTC times.
+
+        Returns
+        -------
+        numpy.ndarray
+            ``start <= time <= stop`` for each time, an unbounded end always met.
+
+        Examples
+        --------
+        >>> times = pd.DatetimeIndex(["2024-06-30 12:00", "2024-07-01 00:00"])
+        >>> TimeRange("2024-06").mask(times).tolist()
+        [True, False]
+        """
+        times = pd.DatetimeIndex(times)
+        keep = np.ones(len(times), dtype=bool)
+        if self.start is not None:
+            keep &= np.asarray(times >= pd.Timestamp(self.start))
+        if self.stop is not None:
+            keep &= np.asarray(times <= pd.Timestamp(self.stop))
+        return keep
+
+    def overlaps(self, start: dt.datetime, stop: dt.datetime) -> bool:
+        """
+        Return whether the span ``[start, stop)`` has a moment in the range.
+
+        The span is half-open, as a day or a month of files is, while the range
+        includes its stop: a span beginning exactly at the stop overlaps it, one
+        ending exactly at the range's start does not.
+
+        Examples
+        --------
+        >>> import datetime as dt
+        >>> june = TimeRange("2024-06")
+        >>> june.overlaps(dt.datetime(2024, 7, 1), dt.datetime(2024, 7, 2))
+        False
+        """
+        return not (
+            (self.start is not None and stop <= self.start)
+            or (self.stop is not None and start > self.stop)
+        )
+
     @staticmethod
     def parse_iso(string: str, inclusive: bool = False) -> dt.datetime:
         """
