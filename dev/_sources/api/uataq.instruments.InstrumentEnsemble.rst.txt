@@ -11,6 +11,14 @@ uataq.instruments.InstrumentEnsemble
 
 
 
+.. rubric:: Attributes
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~InstrumentEnsemble.names
+
 
 
 
