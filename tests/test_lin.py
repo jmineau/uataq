@@ -715,6 +715,28 @@ class TestAirTrendFile:
 
         assert data["Time_UTC"].tolist() == [pd.Timestamp(t) for t in times]
 
+    def test_gprmc_speed_is_read_in_knots_and_returned_in_m_s(self, lin_data_dir):
+        """GPS.read_data converts the receiver's knots: 10 kt is 5.14444 m/s."""
+        import uataq
+
+        raw = lin_data_dir / "trx01" / "gps" / "raw"
+        raw.mkdir(parents=True)
+        (raw / "2024-06-01_gprmc.csv").write_text(
+            "time,inst_time,status,latitude_dm,n_s,longitude_dm,e_w,speed_kt,"
+            "true_course,inst_date\n"
+            "2024-06-01T00:00:00.1,000000.000,A,4045.0000,N,11155.0000,W,10.0,90.0,010624\n"
+            "2024-06-01T00:00:01.1,000001.000,A,4045.0000,N,11155.0000,W,0.0,91.0,010624\n"
+        )
+        gps = uataq.get_site("TRX01").instruments["gps"]
+        with patch.dict(lin.DATA_CONFIG, {"gps": GPS_CONFIG}):
+            data = gps.read_data(
+                "lin", "raw", "2024-06-01", sentence="gprmc", estimate_motion=False
+            )
+
+        assert "Speed_kt" not in data.columns
+        assert data["Speed_m_s"].tolist() == pytest.approx([5.14444, 0.0])
+        assert data["Course_deg"].tolist() == [90.0, 91.0]
+
     def test_unknown_suffix_is_a_parser_error(self, tmp_path):
         """A suffix the config lacks is skipped like any bad file, not a KeyError (#221)."""
         path = self.write(tmp_path, "gps", "2026-10-03_gpzzz.csv", "time\n")

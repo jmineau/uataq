@@ -11,8 +11,11 @@ from unittest.mock import patch
 import pandas as pd
 import pytest
 
-from uataq import errors, filesystem, instruments, sites
+from uataq import errors, filesystem, get_site, instruments, sites
+from uataq.filesystem.groupspaces import lin
 from uataq.timerange import TimeRange
+
+from .test_horel import TRX_HEADER, TRX_UNITS, write_csv_gz
 
 LIN_STOP = datetime(2017, 10, 28)
 # A week either side of lin's stop. Datetimes, not strings: a stop string
@@ -318,3 +321,53 @@ class TestSiteReadsSplitPlan:
         """Outside its installation an instrument is skipped, as before."""
         with pytest.raises(errors.ReaderError, match="2b_205 not read"):
             trx01.read_data("2b_205", time_range="2014")
+
+
+class TestSplitReadOnRealFiles:
+    """TRX01's ozone across lin's 2017-10-28 stop, read from files of both groups."""
+
+    def test_the_cut_repeats_and_loses_no_row(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("LINGROUP_MEASUREMENTS_DIR", str(tmp_path / "lin"))
+        monkeypatch.setenv("UATAQ_HOREL_DIR", str(tmp_path / "horel"))
+        # Each archive holds the month, rows on both sides of the stop; only
+        # lin's before it and horel's from it are read
+        dat = (
+            tmp_path
+            / "lin"
+            / "data"
+            / "trx01"
+            / "2b_205"
+            / "final"
+            / "2017_10_final.dat"
+        )
+        dat.parent.mkdir(parents=True)
+        dat.write_text(
+            "Time_UTC,o3_ppb\n"
+            "2017-10-27 23:59:56,1\n"
+            "2017-10-27 23:59:58,2\n"
+            "2017-10-28 00:00:00,9\n"
+        )
+        rows = [
+            ["2017-10-27T23:59:59", 40.7, -111.9, 1300, 13, 1, 20, 8, 1.9, 850, 0, 0],
+            ["2017-10-28T00:00:00", 40.7, -111.9, 1300, 13, 1, 20, 3, 1.9, 850, 0, 0],
+            ["2017-10-28T00:00:02", 40.7, -111.9, 1300, 13, 1, 20, 4, 1.9, 850, 0, 0],
+        ]  # fmt: skip
+        write_csv_gz(
+            tmp_path / "horel" / "uutrax" / "csv_finalized" / "TRX01_2017_10.csv.gz",
+            TRX_HEADER,
+            TRX_UNITS,
+            rows,
+        )
+        config = {"final": {"col_names": ["Time_UTC", "o3_ppb"], "col_types": "Td"}}
+
+        site = get_site("TRX01")
+        with patch.dict(lin.DATA_CONFIG, {"2b_205": config}):
+            data = site.read_data(
+                "2b_205",
+                lvl="final",
+                time_range=(datetime(2017, 10, 27, 12), datetime(2017, 10, 28, 12)),
+            )["2b_205"]
+
+        assert data["O3_ppb"].tolist() == [1, 2, 3, 4]
+        assert data.index.is_unique
+        assert data.index.is_monotonic_increasing
