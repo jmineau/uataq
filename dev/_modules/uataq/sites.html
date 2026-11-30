@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=0aec25e7"></script>
+    <script src="../../_static/documentation_options.js?v=82b259b4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev26+gf4d412189" />
+  <meta name="docsearch:version" content="2026.11.2.dev27+gbe438d41a" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1391,7 +1391,9 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        geopandas.GeoDataFrame</span>
-<span class="sd">            The rows that found a location, indexed by ``Time_UTC`` (EPSG:4326).</span>
+<span class="sd">            The rows that found a location, indexed by ``Time_UTC`` (EPSG:4326);</span>
+<span class="sd">            with no rows at all, an empty table that still has ``Latitude_deg``</span>
+<span class="sd">            and ``Longitude_deg``.</span>
 <span class="sd">            ``GPS_Group`` names the group whose GPS located each row, and so</span>
 <span class="sd">            the clock its ``Time_UTC`` is on (lin: GPS time; horel: CR1000).</span>
 
@@ -1467,6 +1469,11 @@
             <span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">located</span><span class="p">:</span>  <span class="c1"># every frame was empty: nothing to locate</span>
             <span class="n">empty</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">frames</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span> <span class="k">if</span> <span class="n">frames</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">()</span>
+            <span class="c1"># the columns a located table has, so callers can read them</span>
+            <span class="n">empty</span> <span class="o">=</span> <span class="n">empty</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span>
+                <span class="n">Latitude_deg</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+                <span class="n">Longitude_deg</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+            <span class="p">)</span>
             <span class="k">return</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">(</span>
                 <span class="n">empty</span><span class="p">,</span> <span class="n">geometry</span><span class="o">=</span><span class="n">gpd</span><span class="o">.</span><span class="n">points_from_xy</span><span class="p">([],</span> <span class="p">[]),</span> <span class="n">crs</span><span class="o">=</span><span class="s2">"EPSG:4326"</span>
             <span class="p">)</span>
