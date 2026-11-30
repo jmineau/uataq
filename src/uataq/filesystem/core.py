@@ -15,7 +15,7 @@ from typing import Literal
 
 import pandas as pd
 
-import uataq.errors as errors
+from uataq import errors
 from uataq.timerange import TimeRange
 
 _logger = logging.getLogger(__name__)
@@ -385,7 +385,7 @@ def parse_datafiles(
     files: list[DataFile],
     time_range: TimeRange,
     num_processes: int | Literal["max"] = 1,
-):
+) -> pd.DataFrame:
     """
     Read and parse data files, in parallel, using multiple processes.
 

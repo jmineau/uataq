@@ -28,8 +28,6 @@ The example reads the archive, so neither the docs build nor the tests run it
 >>> moving = gps[gps.Speed_m_s > 1.0]  # doctest: +SKIP
 """
 
-from __future__ import annotations
-
 import logging
 
 import numpy as np
