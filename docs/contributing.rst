@@ -314,7 +314,7 @@ a month while the raw 2B file is full).
   to bins at once, so memory is one file per worker. A file that cannot be read is
   logged and skipped, and the count is reported. Rows with a NaT ``Time_UTC`` are
   dropped before ``standardize_data``.
-- :meth:`~uataq.Network.plot_availability` (matplotlib, an optional import)
+- :meth:`~uataq.Network.plot_availability` (matplotlib, the ``viz`` extra)
   colors levels by ``uataq.network.LEVEL_COLORS``, one hue from light (raw) to
   dark (final). Compute the availability once and pass it in to restyle.
 - ``Network("all", pollutant)`` is every configured site that measures it. Ozone at

@@ -2,6 +2,7 @@
 Tests for Network data availability (get_availability / plot_availability).
 """
 
+import sys
 from unittest.mock import patch
 
 import pandas as pd
@@ -196,6 +197,12 @@ class TestGetAvailability:
         ax = net.plot_availability(net.get_availability())
         assert [t.get_text() for t in ax.get_yticklabels()] == ["WBB"]
         assert {t.get_text() for t in ax.get_legend().get_texts()} == {"raw", "final"}
+
+    def test_plot_without_matplotlib(self, fake_archive, monkeypatch):
+        monkeypatch.setitem(sys.modules, "matplotlib.pyplot", None)
+        net = Network(["WBB"], "O3")
+        with pytest.raises(ImportError, match=r"uataq\[viz\]"):
+            net.plot_availability(net.get_availability())
 
 
 class TestRawOnlyConcentration:

@@ -170,6 +170,22 @@ Your notebooks then run the environment's Python, with uataq. (The two lines
 are CHPC's instructions for a custom environment; the environment itself was
 tested up to a Jupyter kernel that imports uataq.)
 
+.. _install-extras:
+
+Plotting
+--------
+
+uataq itself does not draw anything except :meth:`Network.plot_availability`,
+which needs matplotlib. Install uataq with the ``viz`` extra to get it (``pip``
+needs the quotes around the name):
+
+.. code-block:: bash
+
+   pip install "uataq[viz] @ git+https://github.com/jmineau/uataq.git@v2026.11.1"
+
+Without it, ``plot_availability`` raises an ``ImportError`` that says so. If
+uataq is already installed, ``pip install matplotlib`` is enough.
+
 .. _install-update:
 
 Update uataq, or pin a version
