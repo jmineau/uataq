@@ -89,6 +89,7 @@ class TestPublicAPI:
         """__all__ names the readers, TimeRange and the public modules only."""
         assert sorted(uataq.__all__) == sorted(
             [
+                "laboratory",
                 "get_site",
                 "read_data",
                 "get_obs",

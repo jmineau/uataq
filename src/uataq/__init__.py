@@ -26,9 +26,7 @@ logging.getLogger(__name__).addHandler(logging.NullHandler())
 # E402: these must follow the NullHandler above -- importing the submodules
 # builds the `laboratory` singleton, which logs while it reads config.json.
 from . import instruments  # noqa: E402
-
-# F401: `laboratory` is not in __all__ but stays importable from here.
-from ._laboratory import Laboratory, get_site, laboratory  # noqa: E402, F401
+from ._laboratory import Laboratory, get_site, laboratory  # noqa: E402
 from .network import Network  # noqa: E402
 from .timerange import TimeRange, TimeRangeTypes  # noqa: E402
 
@@ -306,8 +304,9 @@ def get_network_obs(
 
 
 # The public API. Other submodules (filesystem, instruments, sites, pollutants,
-# gps, ...) and `laboratory` stay importable, but uataq may change them freely.
+# gps, ...) and `Laboratory` stay importable, but uataq may change them freely.
 __all__ = [
+    "laboratory",
     "get_site",
     "read_data",
     "get_obs",
