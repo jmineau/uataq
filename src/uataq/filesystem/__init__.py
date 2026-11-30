@@ -24,10 +24,6 @@ the group uses.
 
 All :class:`~uataq.filesystem.core.GroupSpace` objects are stored in the
 :data:`~uataq.filesystem.groups` dictionary with the group name as the key.
-
-The default research group can be changed at runtime via
-:data:`uataq.filesystem.DEFAULT_GROUP` or *permanently* (until the next update)
-by changing its line in ``uataq/filesystem/__init__.py``.
 """
 
 from . import groupspaces
@@ -43,7 +39,8 @@ from .core import (
     worker_count,
 )
 
-#: Default group to read data from.
+#: The group a read prefers when it is not told which to use and the instrument
+#: has several (see :meth:`uataq.instruments.Instrument.resolve_group`).
 DEFAULT_GROUP: str = "lin"
 
 #: Groups dictionary to store GroupSpace objects.

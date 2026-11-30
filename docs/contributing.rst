@@ -353,7 +353,7 @@ The Street View tables
 ----------------------
 
 :mod:`uataq.gsv` reads the Google Street View campaign (two cars, ``lone`` and
-``star``, May 2019 to June 2020; Lin et al., 2023), whose tables are CSV files in
+``star``, May 2019 to March 2020; Lin et al., 2023), whose tables are CSV files in
 ``gsv/tables/`` under :data:`uataq.filesystem.groupspaces.lin.DATA_DIR`. They were
 pulled once from the project's database in 2021 and do not change:
 

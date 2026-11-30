@@ -66,7 +66,7 @@ def read_data(
         The research group to read data from. A name applies to every
         instrument; a mapping of instrument name to group name sets it per
         instrument. Default None selects each instrument's group
-        automatically (see :meth:`uataq.instruments.Instrument.resolve_group`).
+        automatically (see :ref:`input-group`).
     level : str | None
         The data level: ``'raw'``, ``'qaqc'``, ``'calibrated'`` or ``'final'``.
         ``'final'`` is the ready-to-share level, with the pipeline's default
@@ -121,7 +121,7 @@ def get_obs(
         The research group to read data from. A name applies to every
         instrument; a mapping of instrument name to group name sets it per
         instrument. Default None selects each instrument's group
-        automatically (see :meth:`uataq.instruments.Instrument.resolve_group`).
+        automatically (see :ref:`input-group`).
     time_range : str | list[Union[str, dt.datetime, None]] | tuple[Union[str, dt.datetime, None], Union[str, dt.datetime, None]] | slice | None
         The time range to get observations, in UTC (see :ref:`input-time-range`).
         Default is None which gets all available data.
@@ -197,7 +197,7 @@ def get_recent_obs(
         The research group to read data from. A name applies to every
         instrument; a mapping of instrument name to group name sets it per
         instrument. Default None selects each instrument's group
-        automatically (see :meth:`uataq.instruments.Instrument.resolve_group`).
+        automatically (see :ref:`input-group`).
 
     Returns
     -------
@@ -252,7 +252,7 @@ def get_network_obs(
         The research group to read data from. A name applies to every
         instrument; a mapping of instrument name to group name sets it per
         instrument. Default None selects each instrument's group
-        automatically (see :meth:`uataq.instruments.Instrument.resolve_group`).
+        automatically (see :ref:`input-group`).
     num_processes : int | Literal["max"], optional
         Number of processes to use for parallel data reading. Default is 1.
 

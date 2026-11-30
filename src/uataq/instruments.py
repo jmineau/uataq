@@ -88,13 +88,6 @@ class Instrument(metaclass=ABCMeta):
         Loggers used by the research groups to record data.
     config : dict
         Configuration settings for the instrument.
-
-    Methods
-    -------
-    get_files(group: str, lvl: str) -> list[str]
-        Get list of file paths for a given level.
-    read_data(group: str, level: str, time_range: TimeRange, num_processes: int, file_pattern: str) -> pd.DataFrame
-        Read and parse group data files for the given level and time range using multiple processes.
     """
 
     #: Model of the instrument, the key of :data:`catalog` that names its class,

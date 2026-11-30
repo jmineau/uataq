@@ -26,10 +26,6 @@ class Laboratory:
         The site IDs in the configuration.
     instruments : list[str]
         The names of the instruments configured at any site.
-
-    Methods
-    -------
-        get_site(SID): Returns a site object for the specified site ID.
     """
 
     def __init__(self, config: dict):
