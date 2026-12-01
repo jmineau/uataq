@@ -244,6 +244,34 @@ class TestTimeRangeMembership:
         assert dt.datetime(2023, 12, 31, 23) in TimeRange(stop="2023")
 
 
+class TestTimeRangeMask:
+    """mask agrees with membership: both ends are in, an unbounded end always is."""
+
+    TIMES = pd.DatetimeIndex(
+        [
+            "2024-05-31 23:59:59",
+            "2024-06-01",
+            "2024-06-30 23:59:59.999999999",
+            "2024-07-01",
+        ]
+    )
+
+    @pytest.mark.parametrize(
+        "time_range, expected",
+        [
+            ("2024-06", [False, True, True, False]),
+            ((None, "2024-06-01"), [True, True, False, False]),
+            (("2024-06-30", None), [False, False, True, True]),
+            (None, [True, True, True, True]),
+        ],
+    )
+    def test_mask(self, time_range, expected):
+        time_range = TimeRange(time_range)
+        assert time_range.mask(self.TIMES).tolist() == expected
+        assert time_range.mask(pd.Series(self.TIMES)).tolist() == expected
+        assert expected == [t in time_range for t in self.TIMES]
+
+
 class TestTimeRangeParsing:
     """Test static parse_iso method."""
 

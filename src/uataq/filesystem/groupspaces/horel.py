@@ -15,7 +15,6 @@ import pandas as pd
 import tables as pytbls
 
 import uataq.filesystem.core as filesystem
-from uataq import errors
 from uataq.timerange import TimeRange, _naive_utc
 
 _logger = logging.getLogger(__name__)
@@ -51,6 +50,11 @@ def _horel_dir() -> str:
 def _uutrax_dir() -> str:
     """Return the UUTRAX directory under the Horel root."""
     return os.path.join(_horel_dir(), "uutrax")
+
+
+def _finalized_dir(SID: str) -> str:
+    """Return the folder of the finalized files: the buses have their own."""
+    return "csv_finalized_ebus" if SID.startswith("BUS") else "csv_finalized"
 
 
 def _uutrax_pilot_dir() -> str:
@@ -284,7 +288,7 @@ class HorelFile(filesystem.DataFile, metaclass=ABCMeta):
     -------
     usecols(col)
         Check if a column should be used based on the instrument.
-    convert_nodata(data, nodata=-9999.0)
+    convert_nodata(data, nodata=-9999)
         Convert NoData values to NaN.
     coerce_numeric(data, exclude='Time_UTC')
         Coerce columns to numeric.
@@ -351,7 +355,9 @@ class HorelFile(filesystem.DataFile, metaclass=ABCMeta):
         return data.rename(columns={self.time_col: "Time_UTC"})
 
     @staticmethod
-    def convert_nodata(data: pd.DataFrame, nodata: float = -9999.0) -> pd.DataFrame:
+    def convert_nodata(
+        data: pd.DataFrame, nodata: float = filesystem.NODATA
+    ) -> pd.DataFrame:
         """
         Convert NoData values to NaN.
 
@@ -420,7 +426,7 @@ class HorelH5File(HorelFile):
     -------
     usecols(col)
         Check if a column should be used based on the instrument.
-    convert_nodata(data, nodata=-9999.0)
+    convert_nodata(data, nodata=-9999)
         Convert NoData values to NaN.
     coerce_numeric(data, exclude='Time_UTC')
         Coerce columns to numeric.
@@ -495,7 +501,7 @@ class HorelCSVFile(HorelFile):
     -------
     usecols(col)
         Check if a column should be used based on the instrument.
-    convert_nodata(data, nodata=-9999.0)
+    convert_nodata(data, nodata=-9999)
         Convert NoData values to NaN.
     coerce_numeric(data, exclude='Time_UTC')
         Coerce columns to numeric.
@@ -641,7 +647,7 @@ class HorelCSVFinalizedFile(HorelCSVFile):
     -------
     usecols(col)
         Check if a column should be used based on the instrument.
-    convert_nodata(data, nodata=-9999.0)
+    convert_nodata(data, nodata=-9999)
         Convert NoData values to NaN.
     coerce_numeric(data, exclude='Time_UTC')
         Coerce columns to numeric.
@@ -729,12 +735,9 @@ class HorelGroup(filesystem.GroupSpace):
     @staticmethod
     def get_highest_lvl(SID: str, instrument: str) -> str:
         """Return "final" when the site has finalized files, else "raw"."""
-        finalized_dir = (
-            "csv_finalized_ebus" if SID.startswith("BUS") else "csv_finalized"
-        )
         # UUTRAX_PILOT_DIR is the pilot phase which does not have qaqc/final data
         site_files = filesystem.list_files(
-            os.path.join(_uutrax_dir(), finalized_dir), pattern=f"{SID.upper()}*"
+            os.path.join(_uutrax_dir(), _finalized_dir(SID)), pattern=f"{SID.upper()}*"
         )
         return "final" if len(site_files) > 0 else "raw"
 
@@ -767,10 +770,7 @@ class HorelGroup(filesystem.GroupSpace):
             if lvl == "raw":
                 data_path = os.path.join(data_dir, instrument)
             else:
-                finalized_dir = (
-                    "csv_finalized_ebus" if SID.startswith("BUS") else "csv_finalized"
-                )
-                data_path = os.path.join(data_dir, finalized_dir)
+                data_path = os.path.join(data_dir, _finalized_dir(SID))
             if not os.path.isdir(data_path):
                 # e.g. the pilot phase had no nox instrument
                 _logger.debug(f"No {data_path} for {SID} {instrument}; skipping.")
@@ -852,17 +852,10 @@ class HorelGroup(filesystem.GroupSpace):
             # The month's rows before the ES405 swap (see PRIOR_405_SUFFIX)
             exts += (DataFileClass.ext + PRIOR_405_SUFFIX,)
 
-        datafiles = []
-        for path in files:
-            if path.endswith(exts):
-                try:
-                    # horel subclasses take the instrument
-                    # pyrefly: ignore[bad-argument-count]
-                    datafiles.append(DataFileClass(path, instrument))
-                except errors.DataFileInitializationError as e:
-                    _logger.warning(
-                        f"Unable to initialize {DataFileClass.__name__} from {path}: {e}"
-                    )
+        # horel subclasses take the instrument
+        datafiles = filesystem.init_datafiles(
+            DataFileClass, [p for p in files if p.endswith(exts)], instrument
+        )
 
         return filesystem.filter_datafiles(datafiles, time_range, pattern)
 

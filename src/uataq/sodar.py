@@ -42,13 +42,11 @@ import tables
 import xarray as xr
 
 from uataq import errors, filesystem
+from uataq.filesystem.core import NODATA
 from uataq.filesystem.groupspaces import horel
 from uataq.timerange import TimeRange, TimeRangeTypes
 
 _logger = logging.getLogger(__name__)
-
-#: Horel group NoData value in the SODAR archive.
-NODATA: int = -9999
 
 #: Metadata log file name suffix (``{SID}_full_metadata_log.h5``).
 _METAFILE_SUFFIX = "_full_metadata_log.h5"
@@ -83,17 +81,6 @@ def list_stations(mesowest_dir: str | None = None) -> list[str]:
         for f in os.listdir(archive_dir)
         if f.endswith(_METAFILE_SUFFIX)
     )
-
-
-def _slice_time(data: xr.Dataset, time_range: TimeRange) -> xr.Dataset:
-    """Subset to ``start <= Time_UTC <= stop`` (uataq's time range includes both ends)."""
-    times = data.indexes["Time_UTC"]
-    keep = np.ones(len(times), dtype=bool)
-    if time_range.start is not None:
-        keep &= np.asarray(times >= pd.Timestamp(time_range.start))
-    if time_range.stop is not None:
-        keep &= np.asarray(times <= pd.Timestamp(time_range.stop))
-    return data.isel(Time_UTC=keep)
 
 
 class Sodar:
@@ -178,7 +165,6 @@ class Sodar:
             Matching file paths, sorted by month.
         """
         time_range = TimeRange(time_range)
-        start, stop = time_range.start, time_range.stop
 
         files = []
         for name in sorted(os.listdir(self.archive_dir)):
@@ -189,12 +175,8 @@ class Sodar:
             year, month = int(match["year"]), int(match["month"])
             month_start = dt.datetime(year, month, 1)
             month_stop = dt.datetime(year + month // 12, month % 12 + 1, 1)
-            # Keep months [month_start, month_stop) overlapping [start, stop]
-            if start is not None and month_stop <= start:
-                continue
-            if stop is not None and month_start > stop:
-                continue
-            files.append(os.path.join(self.archive_dir, name))
+            if time_range.overlaps(month_start, month_stop):
+                files.append(os.path.join(self.archive_dir, name))
         return files
 
     @staticmethod
@@ -310,7 +292,7 @@ class Sodar:
             join="outer",  # pads with NaN if the number of levels changes
         ).sortby("Time_UTC")
 
-        return _slice_time(data, time_range)
+        return data.isel(Time_UTC=time_range.mask(data.indexes["Time_UTC"]))
 
     @staticmethod
     def get_winds_at_height(data: xr.Dataset, height: float) -> pd.DataFrame:

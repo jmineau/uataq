@@ -28,9 +28,8 @@ logging.getLogger(__name__).addHandler(logging.NullHandler())
 from . import instruments  # noqa: E402
 from ._laboratory import Laboratory, get_site, laboratory  # noqa: E402
 from .network import Network  # noqa: E402
+from .sites import _all_or_mult_strs  # noqa: E402
 from .timerange import TimeRange, TimeRangeTypes  # noqa: E402
-
-_all_or_mult_strs = Literal["all"] | str | list[str] | tuple[str, ...] | set[str]
 
 #: UATAQ Laboratory object.
 #:

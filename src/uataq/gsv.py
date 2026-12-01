@@ -77,7 +77,6 @@ the flags. :data:`QC_FLAGS` says what a flag's value means:
 'time recent outage > 1 hour'
 """
 
-import datetime as dt
 import logging
 import os
 import warnings
@@ -250,8 +249,7 @@ def _times(text: pd.Series) -> pd.Series:
 def _read_picarro(
     merged_file: str,
     cars: list[str],
-    start: dt.datetime | None,
-    stop: dt.datetime | None,
+    time_range: TimeRange,
 ) -> pd.DataFrame | None:
     """
     Return the Picarro's CH4 columns by time and car, or None without its table.
@@ -283,11 +281,7 @@ def _read_picarro(
     )
     obs["time"] = _times(obs["time"])
     obs = obs[obs["system_id"].isin(cars)]
-    if start is not None:
-        obs = obs[obs["time"] >= pd.Timestamp(start)]
-    if stop is not None:
-        obs = obs[obs["time"] <= pd.Timestamp(stop)]
-    return obs.reset_index(drop=True)
+    return obs[time_range.mask(obs["time"])].reset_index(drop=True)
 
 
 def get_obs(
@@ -374,7 +368,6 @@ def get_obs(
     chosen = _choose(pollutants, POLLUTANTS, "pollutant")
     chosen_cars = _choose(cars, CARS, "car")
     time_range = TimeRange(time_range)
-    start, stop = time_range.start, time_range.stop
     file = _table_file(path)
 
     header = pd.read_csv(file, nrows=0).columns
@@ -391,7 +384,7 @@ def get_obs(
         )
 
     # The Picarro's CH4 comes from a table of its own, beside the merged one
-    picarro = _read_picarro(file, chosen_cars, start, stop) if "CH4" in chosen else None
+    picarro = _read_picarro(file, chosen_cars, time_range) if "CH4" in chosen else None
 
     # Each series to return, in the table's order: its column in the table, its
     # name in the result, its QC flag and its value columns (value, enhancement,
@@ -436,10 +429,7 @@ def get_obs(
                 has_value |= chunk[_PICARRO_CH4[2]].notna()
             rows = chunk[chunk["system_id"].isin(chosen_cars) & has_value].copy()
             rows["time"] = _times(rows["time"])
-            if start is not None:
-                rows = rows[rows["time"] >= pd.Timestamp(start)]
-            if stop is not None:
-                rows = rows[rows["time"] <= pd.Timestamp(stop)]
+            rows = rows[time_range.mask(rows["time"])]
             if picarro is not None:
                 rows = rows.merge(picarro, on=["time", "system_id"], how="left")
             if good_only:
