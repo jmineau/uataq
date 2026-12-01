@@ -95,9 +95,9 @@ Module layout
                          DroppedPollutantWarning, DataFileWarning, ...
       filesystem/
         __init__.py      DEFAULT_GROUP, get_group; re-exports core
-        core.py          DataFile, GroupSpace, groups, lvls, list_files,
-                         filter_datafiles, parse_datafiles, cpu_count,
-                         worker_count
+        core.py          DataFile, GroupSpace, groups, lvls, NODATA, list_files,
+                         init_datafiles, filter_datafiles, parse_datafiles,
+                         cpu_count, worker_count
         groupspaces/     one module per research group's archive (lin, horel)
     tests/               pytest
     docs/                Sphinx; docs/_ext/ holds two local extensions

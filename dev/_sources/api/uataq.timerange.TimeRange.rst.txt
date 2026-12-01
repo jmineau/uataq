@@ -28,6 +28,8 @@ uataq.timerange.TimeRange
 .. autosummary::
    :toctree:
 
+   ~TimeRange.mask
+   ~TimeRange.overlaps
    ~TimeRange.parse_iso
 
 

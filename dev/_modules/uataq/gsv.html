@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=e3532f88"></script>
+    <script src="../../_static/documentation_options.js?v=f1d40487"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev33+ge519088e2" />
+  <meta name="docsearch:version" content="2026.11.2.dev34+g0b9d6c619" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -523,7 +523,6 @@
 <span class="sd">'time recent outage &gt; 1 hour'</span>
 <span class="sd">"""</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
@@ -696,8 +695,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_read_picarro</span><span class="p">(</span>
     <span class="n">merged_file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">cars</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
-    <span class="n">start</span><span class="p">:</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">stop</span><span class="p">:</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the Picarro's CH4 columns by time and car, or None without its table.</span>
@@ -729,11 +727,7 @@
     <span class="p">)</span>
     <span class="n">obs</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_times</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])</span>
     <span class="n">obs</span> <span class="o">=</span> <span class="n">obs</span><span class="p">[</span><span class="n">obs</span><span class="p">[</span><span class="s2">"system_id"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cars</span><span class="p">)]</span>
-    <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">obs</span> <span class="o">=</span> <span class="n">obs</span><span class="p">[</span><span class="n">obs</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">start</span><span class="p">)]</span>
-    <span class="k">if</span> <span class="n">stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">obs</span> <span class="o">=</span> <span class="n">obs</span><span class="p">[</span><span class="n">obs</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">stop</span><span class="p">)]</span>
-    <span class="k">return</span> <span class="n">obs</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">obs</span><span class="p">[</span><span class="n">time_range</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="get_obs">
@@ -822,7 +816,6 @@
     <span class="n">chosen</span> <span class="o">=</span> <span class="n">_choose</span><span class="p">(</span><span class="n">pollutants</span><span class="p">,</span> <span class="n">POLLUTANTS</span><span class="p">,</span> <span class="s2">"pollutant"</span><span class="p">)</span>
     <span class="n">chosen_cars</span> <span class="o">=</span> <span class="n">_choose</span><span class="p">(</span><span class="n">cars</span><span class="p">,</span> <span class="n">CARS</span><span class="p">,</span> <span class="s2">"car"</span><span class="p">)</span>
     <span class="n">time_range</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
-    <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="n">time_range</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">time_range</span><span class="o">.</span><span class="n">stop</span>
     <span class="n">file</span> <span class="o">=</span> <span class="n">_table_file</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 
     <span class="n">header</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">nrows</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">columns</span>
@@ -839,7 +832,7 @@
         <span class="p">)</span>
 
     <span class="c1"># The Picarro's CH4 comes from a table of its own, beside the merged one</span>
-    <span class="n">picarro</span> <span class="o">=</span> <span class="n">_read_picarro</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">chosen_cars</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">)</span> <span class="k">if</span> <span class="s2">"CH4"</span> <span class="ow">in</span> <span class="n">chosen</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">picarro</span> <span class="o">=</span> <span class="n">_read_picarro</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">chosen_cars</span><span class="p">,</span> <span class="n">time_range</span><span class="p">)</span> <span class="k">if</span> <span class="s2">"CH4"</span> <span class="ow">in</span> <span class="n">chosen</span> <span class="k">else</span> <span class="kc">None</span>
 
     <span class="c1"># Each series to return, in the table's order: its column in the table, its</span>
     <span class="c1"># name in the result, its QC flag and its value columns (value, enhancement,</span>
@@ -884,10 +877,7 @@
                 <span class="n">has_value</span> <span class="o">|=</span> <span class="n">chunk</span><span class="p">[</span><span class="n">_PICARRO_CH4</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span>
             <span class="n">rows</span> <span class="o">=</span> <span class="n">chunk</span><span class="p">[</span><span class="n">chunk</span><span class="p">[</span><span class="s2">"system_id"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">chosen_cars</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">has_value</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
             <span class="n">rows</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_times</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])</span>
-            <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">rows</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="n">rows</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">start</span><span class="p">)]</span>
-            <span class="k">if</span> <span class="n">stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">rows</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="n">rows</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">stop</span><span class="p">)]</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="n">time_range</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])]</span>
             <span class="k">if</span> <span class="n">picarro</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">rows</span> <span class="o">=</span> <span class="n">rows</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">picarro</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"time"</span><span class="p">,</span> <span class="s2">"system_id"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">good_only</span><span class="p">:</span>

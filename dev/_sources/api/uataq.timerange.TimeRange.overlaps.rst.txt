@@ -1,0 +1,5 @@
+uataq.timerange.TimeRange.overlaps
+==================================
+
+.. currentmodule:: uataq.timerange
+.. automethod:: TimeRange.overlaps
