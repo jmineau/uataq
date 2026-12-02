@@ -18,6 +18,7 @@ import datetime as dt
 import logging
 from typing import Literal
 
+import geopandas as gpd
 import pandas as pd
 
 # Best-practice for libraries: don't emit output unless the caller opts in.
@@ -99,7 +100,7 @@ def read_data(
 def get_obs(
     SID: str,
     pollutants: _all_or_mult_strs = "all",
-    format: Literal["wide"] | Literal["long"] = "wide",
+    format: Literal["wide", "long"] = "wide",
     group: instruments.GroupSelection = None,
     time_range: TimeRange | TimeRangeTypes = None,
     num_processes: int | Literal["max"] = 1,
@@ -173,10 +174,10 @@ def get_obs(
 
 
 def get_recent_obs(
-    SID,
+    SID: str,
     recent: str | dt.timedelta = dt.timedelta(days=10),
     pollutants: _all_or_mult_strs = "all",
-    format: Literal["wide"] | Literal["long"] = "wide",
+    format: Literal["wide", "long"] = "wide",
     group: instruments.GroupSelection = None,
 ) -> pd.DataFrame:
     """
@@ -222,10 +223,10 @@ def get_recent_obs(
 def get_network_obs(
     sites: str | list[str] | tuple[str, ...],
     pollutant: str,
-    time_range: TimeRange | TimeRangeTypes = None,
     group: instruments.GroupSelection = None,
+    time_range: TimeRange | TimeRangeTypes = None,
     num_processes: int | Literal["max"] = 1,
-):
+) -> gpd.GeoDataFrame:
     """
     Get observations for a network of sites for a single pollutant.
 
@@ -244,14 +245,14 @@ def get_network_obs(
         configuration raises a ``ValueError`` that names it.
     pollutant : str
         The pollutant to retrieve observations for (e.g., 'CO2', 'O3', 'NO2').
-    time_range : TimeRange | TimeRangeTypes, optional
-        The time range to retrieve data for, in UTC (see :ref:`input-time-range`).
-        Can be a TimeRange object, string, list, or None (all data). Default is None.
     group : str | Mapping[str, str] | None, optional
         The research group to read data from. A name applies to every
         instrument; a mapping of instrument name to group name sets it per
         instrument. Default None selects each instrument's group
         automatically (see :ref:`input-group`).
+    time_range : TimeRange | TimeRangeTypes, optional
+        The time range to retrieve data for, in UTC (see :ref:`input-time-range`).
+        Can be a TimeRange object, string, list, or None (all data). Default is None.
     num_processes : int | Literal["max"], optional
         Number of processes to use for parallel data reading. Default is 1.
 

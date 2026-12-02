@@ -406,7 +406,7 @@ class Site:
     def get_obs(
         self,
         pollutants: _all_or_mult_strs = "all",
-        format: Literal["wide"] | Literal["long"] = "wide",
+        format: Literal["wide", "long"] = "wide",
         group: instruments.GroupSelection = None,
         time_range: TimeRange | TimeRangeTypes = None,
         num_processes: int | Literal["max"] = 1,
@@ -512,7 +512,7 @@ class Site:
     def _read_obs(
         self,
         pollutants: _all_or_mult_strs,
-        format: Literal["wide"] | Literal["long"],
+        format: Literal["wide", "long"],
         group: instruments.GroupSelection,
         time_range: TimeRange | TimeRangeTypes,
         num_processes: int | Literal["max"],
@@ -612,7 +612,7 @@ class Site:
         self,
         recent: str | dt.timedelta = dt.timedelta(days=10),
         pollutants: _all_or_mult_strs = "all",
-        format: Literal["wide"] | Literal["long"] = "wide",
+        format: Literal["wide", "long"] = "wide",
         group: instruments.GroupSelection = None,
     ) -> pd.DataFrame:
         """
@@ -780,7 +780,7 @@ class MobileSite(Site):
     def get_obs(
         self,
         pollutants: _all_or_mult_strs = "all",
-        format: Literal["wide"] | Literal["long"] = "wide",
+        format: Literal["wide", "long"] = "wide",
         group: instruments.GroupSelection = None,
         time_range: TimeRange | TimeRangeTypes = None,
         num_processes: int | Literal["max"] = 1,
