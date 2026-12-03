@@ -88,11 +88,9 @@ SODAR, the Street View tables) are in [docs/contributing.rst](docs/contributing.
 - **Dependencies:** `tables>3.10` is pinned for numpy 2 compatibility; keep
   it when bumping. `xarray` is a runtime dependency for `uataq.sodar` only.
   `viz` is the only extra.
-- **Logging:** modules use `logging.getLogger(__name__)`; `__init__.py`
-  attaches a `NullHandler`. No `print()` in library code. Logging is off
-  until the user turns it on, so what a user must see anyway (a table with no
-  rows, a pollutant left out) is a `warnings.warn` of a category defined in
-  `errors.py` (`EmptyResultWarning`, `DroppedPollutantWarning`, `DataFileWarning`).
+- **Logging, no `print()`.** Logging is off until the user turns it on, so
+  what a user must see anyway (a table with no rows, a pollutant left out) is a
+  `warnings.warn` of a category in `errors.py` (`EmptyResultWarning`, ...).
 
 ## Development workflow
 
@@ -103,26 +101,18 @@ Driven by `just` and `uv`; CI runs the same recipes.
 | `just sync` / `just lock` | `uv sync`: uataq (editable) and the dev tools / `uv lock` after changing dependencies (commit `uv.lock` with them) |
 | `just quality-check` | `lint` + `type-check` + `docstr` + `test` |
 | `just test` | pytest in parallel (up to 8 workers) over `tests` and the `>>>` examples under `src`, skipping `network`, `slow` and `chpc`; extra args go to pytest (`-n 0` for serial) |
-| `just cov` / `just sync-floors` | `just test` with coverage (what `tests.yml` runs) / install every dependency at its declared minimum, then `just test` (CI's minimum-dependencies job) |
 | `just lint` / `just format` | ruff check and format check / fix and format |
 | `just type-check` / `just docstr` | pyrefly / docstring coverage of the public API, at 100% |
 | `just build-docs` | Sphinx HTML into `docs/_build`, running every example; a warning fails the build |
 | `just docs-serve` / `just pre-commit` | live docs preview on port 8000 / every pre-commit hook on every file |
-| `just changelog` | at release, draft the CHANGELOG entries from the commits since the last tag |
-| `just dist` / `just version` | build and check the sdist and wheel / print the version |
-| `just release X.Y.Z` | tag and push a release (the maintainer runs it) |
 
-CI runs the same recipes (CONTRIBUTING.md describes it, and `lock-upgrade.yml`,
-which upgrades `uv.lock` monthly). A pull request leaves `CHANGELOG.md` alone:
-the maintainer writes it at release. The version comes from git tags
-(setuptools-scm); release steps are in CONTRIBUTING.md. Tooling comes from
-[jmineau/python-template](https://github.com/jmineau/python-template) via copier:
-change it there and run `copier update`.
+CI (`just cov`, `just sync-floors`), releases (`just changelog`, `just release`) and
+dependency updates are in CONTRIBUTING.md. A pull request leaves `CHANGELOG.md`
+alone. Tooling comes from [jmineau/python-template](https://github.com/jmineau/python-template)
+via copier: change it there and run `copier update`.
 
-Conventions: Python 3.11+; ruff rules in `pyproject.toml`; numpy-style
-docstrings with a one-line imperative summary on the second line (D213; tests
-need none and are not held to the imperative); Conventional Commits, which
-`just changelog` groups.
+Conventions: Python 3.11+; numpy-style docstrings with a one-line imperative
+summary on the second line (D213; tests need none); Conventional Commits.
 
 What keeps CI green:
 
@@ -154,10 +144,9 @@ and Contributing. A new fact goes on the page that holds its kind; a new page
 needs a question no page answers, and goes in one section's folder and index. A change that moves a fact or renames or retitles a page updates
 its row in the table in `docs/contributing.rst` ("Writing the docs").
 
-- **The build fails on any warning** (`-W`). It loads intersphinx inventories,
-  so it needs network access. In a docstring, write types that exist
-  (`dict[str, str]`, not `dict[group, logger]`): Sphinx tries to link every
-  name.
+- **The build fails on any warning** (`-W`) and needs network access
+  (intersphinx). In a docstring, write types that exist (`dict[str, str]`, not
+  `dict[group, logger]`): Sphinx tries to link every name.
 - **Examples run when the docs build**, and a broken one fails it: a
   `.. plot::` directive in a docstring's Examples section (`>>>` lines work),
   or a `.. ipython:: python` block in an `.rst` page (options in
