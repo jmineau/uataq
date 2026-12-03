@@ -406,7 +406,7 @@ class Site:
     def get_obs(
         self,
         pollutants: _all_or_mult_strs = "all",
-        format: Literal["wide"] | Literal["long"] = "wide",
+        format: Literal["wide", "long"] = "wide",
         group: instruments.GroupSelection = None,
         time_range: TimeRange | TimeRangeTypes = None,
         num_processes: int | Literal["max"] = 1,
@@ -512,7 +512,7 @@ class Site:
     def _read_obs(
         self,
         pollutants: _all_or_mult_strs,
-        format: Literal["wide"] | Literal["long"],
+        format: Literal["wide", "long"],
         group: instruments.GroupSelection,
         time_range: TimeRange | TimeRangeTypes,
         num_processes: int | Literal["max"],
@@ -612,7 +612,7 @@ class Site:
         self,
         recent: str | dt.timedelta = dt.timedelta(days=10),
         pollutants: _all_or_mult_strs = "all",
-        format: Literal["wide"] | Literal["long"] = "wide",
+        format: Literal["wide", "long"] = "wide",
         group: instruments.GroupSelection = None,
     ) -> pd.DataFrame:
         """
@@ -780,7 +780,7 @@ class MobileSite(Site):
     def get_obs(
         self,
         pollutants: _all_or_mult_strs = "all",
-        format: Literal["wide"] | Literal["long"] = "wide",
+        format: Literal["wide", "long"] = "wide",
         group: instruments.GroupSelection = None,
         time_range: TimeRange | TimeRangeTypes = None,
         num_processes: int | Literal["max"] = 1,
@@ -922,17 +922,16 @@ class MobileSite(Site):
         two share a logger clock: lin instruments and lin's GPS are stamped
         by the Pi (joined on ``Pi_Time``), horel's by the CR1000 (joined on
         ``Time_UTC``; the instrument and GPS values share one record). The
-        clocks disagree: on TRX01 the CR1000 ran 1-20 s ahead of GPS time on
-        dates sampled 2019-2026, so joining horel rows to lin's GPS on the Pi
-        clock placed them that many seconds along the track, and dropped rows
-        with no lin GPS record at their second (uataq#42).
+        clocks disagree (:ref:`mobile-clocks`), so joining horel rows to lin's
+        GPS on the Pi clock placed them seconds along the track, and dropped
+        rows with no lin GPS record at their second (uataq#42).
 
-        The Pi's clock itself has been hours to days off GPS time (up to 5
-        days on TRX01 in 2022-11), and a GPS read selects fixes by GPS time,
-        so lin's GPS is read a week past the rows' range on each side: the
-        fixes of rows near the ends are then read too (uataq#94). Rows are
-        still selected by the Pi's clock, so a located row's ``Time_UTC`` (GPS
-        time) can fall outside ``time_range`` by as much as the Pi was off.
+        The Pi's clock itself has been hours to days off GPS time, and a GPS
+        read selects fixes by GPS time, so lin's GPS is read a week past the
+        rows' range on each side: the fixes of rows near the ends are then read
+        too (uataq#94). Rows are still selected by the Pi's clock, so a located
+        row's ``Time_UTC`` (GPS time) can fall outside ``time_range`` by as much
+        as the Pi was off.
 
         One group's rows are never located with another group's GPS. A GPS
         group the caller names explicitly (a mapping entry for ``gps``) that

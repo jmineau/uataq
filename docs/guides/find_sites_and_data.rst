@@ -60,8 +60,11 @@ which instruments it has had:
     site.instruments["teledyne_t400"].active_range
     type(site.instruments["teledyne_t400"]).__name__
 
-``uataq.laboratory.sites`` lists every site ID, and ``site.config`` holds the
-site's own keys (see :doc:`/reference/config`). ``repr(site)``, which is what a notebook
+``get_obs``, ``read_data`` and ``get_recent_obs`` take the site ID first and pass
+the call on to a site object, which you can also get yourself:
+``uataq.get_obs("WBB", ...)`` is ``uataq.get_site("WBB").get_obs(...)``, and the
+same for the other two. ``uataq.laboratory.sites`` lists every site ID, and
+``site.config`` holds the site's own keys (see :doc:`/reference/config`). ``repr(site)``, which is what a notebook
 shows for ``site``, prints the whole entry, with the ``notes`` of the instruments
 that have one: why its dates are what they are, and where its data end.
 
@@ -85,9 +88,10 @@ the Uintah Basin, and TRX01 is a TRAX train. The site tables on
 The network's ``sites`` attribute lists the same sites by ID, so a loop over
 ``net.sites`` reaches only sites that measure the pollutant.
 
-An instrument's window, its ``active_range``, says when it was installed, not
-when it recorded data. That is why ``PM2.5`` is in WBB's list although both of
-WBB's PM2.5 instruments, ``metone_es642`` and ``teom_1400ab``, have an end date:
+An instrument's window is its ``active_range`` (see
+:doc:`/reference/sites_and_instruments`). ``PM2.5`` is in WBB's list although
+both of WBB's PM2.5 instruments, ``metone_es642`` and ``teom_1400ab``, have an
+end date:
 
 .. ipython:: python
 
@@ -195,8 +199,8 @@ that month (see :doc:`/guides/errors`).
 
 A level has data in a bin when a row has a value in a ``_cal`` or a ``_raw``
 column (see :ref:`column-names`), the columns :meth:`Network.get_obs` returns.
-TRX01's ``lgr_ugga_manual_cal`` fills only ``_raw``, and its months
-count as ``final``.
+TRX01's :ref:`second LGR name <mobile-trx01-lgr>` fills only ``_raw``, and its
+months count as ``final``.
 
 How long it takes
 ^^^^^^^^^^^^^^^^^

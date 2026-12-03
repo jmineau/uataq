@@ -7,7 +7,7 @@ import multiprocessing
 import os
 import warnings
 from abc import ABCMeta, abstractmethod
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from pathlib import Path
@@ -15,7 +15,7 @@ from typing import Literal
 
 import pandas as pd
 
-import uataq.errors as errors
+from uataq import errors
 from uataq.timerange import TimeRange
 
 _logger = logging.getLogger(__name__)
@@ -24,6 +24,10 @@ HOME: str = "/uufs/chpc.utah.edu/common/home"
 
 
 lvls: dict = {"raw": 1, "qaqc": 2, "calibrated": 3, "final": 4}
+
+
+#: The value the loggers and the Horel archive write for "no value".
+NODATA = -9999
 
 
 def cpu_count() -> int:
@@ -227,6 +231,25 @@ def _describe_periods(files: list[DataFile]) -> str:
     return covered
 
 
+def init_datafiles(
+    DataFileClass: type[DataFile], paths: Iterable[str], *args
+) -> list[DataFile]:
+    """
+    Initialize ``DataFileClass(path, *args)`` for each path.
+
+    A file that cannot be initialized is logged and left out.
+    """
+    datafiles = []
+    for path in paths:
+        try:
+            datafiles.append(DataFileClass(path, *args))
+        except errors.DataFileInitializationError as e:
+            _logger.warning(
+                f"Unable to initialize {DataFileClass.__name__} from {path}: {e}"
+            )
+    return datafiles
+
+
 def filter_datafiles(
     files: list[DataFile], time_range: TimeRange, pattern: str | None = None
 ) -> list[DataFile]:
@@ -385,7 +408,7 @@ def parse_datafiles(
     files: list[DataFile],
     time_range: TimeRange,
     num_processes: int | Literal["max"] = 1,
-):
+) -> pd.DataFrame:
     """
     Read and parse data files, in parallel, using multiple processes.
 
@@ -640,15 +663,9 @@ class GroupSpace(metaclass=ABCMeta):
         file_paths = self.get_files(SID, instrument, lvl, logger)
 
         # Initialize DataFile objects from file paths
-        datafiles = []
-        for path in file_paths:
-            if path.endswith(DataFileClass.ext):
-                try:
-                    datafiles.append(DataFileClass(path))
-                except errors.DataFileInitializationError as e:
-                    _logger.warning(
-                        f"Unable to initialize {DataFileClass.__name__} from {path}: {e}"
-                    )
+        datafiles = init_datafiles(
+            DataFileClass, [p for p in file_paths if p.endswith(DataFileClass.ext)]
+        )
 
         return filter_datafiles(datafiles, time_range, pattern)
 

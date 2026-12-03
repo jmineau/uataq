@@ -11,7 +11,8 @@ other pages.
 - :doc:`input_parameters`: the arguments of the reading functions: site,
   instruments, pollutants, format, group, level, time range, processes, how
   far back to read, file pattern and GPS
-- :doc:`config`: the keys of uataq's configuration file
+- :doc:`config`: the keys of uataq's configuration file, and the environment
+  variables that point it at a copy of the archive
 - :doc:`functions_and_modules`: the public functions, classes and modules, then
   the internals, from their docstrings
 

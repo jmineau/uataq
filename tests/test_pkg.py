@@ -12,6 +12,7 @@ Additional organized tests are in:
 """
 
 import importlib.metadata
+import inspect
 from unittest.mock import create_autospec, patch
 
 import pytest
@@ -129,6 +130,11 @@ class TestTopLevelHelpers:
             )
         get_obs.assert_called_once_with(time_range="2024-06", num_processes=4)
         assert out is get_obs.return_value
+
+    def test_get_network_obs_takes_arguments_in_network_order(self):
+        # Network(sites, pollutant, group), then what Network.get_obs adds
+        names = list(inspect.signature(uataq.get_network_obs).parameters)
+        assert names == ["sites", "pollutant", "group", "time_range", "num_processes"]
 
     def test_get_network_obs_builds_the_network(self):
         built = []

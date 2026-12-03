@@ -338,9 +338,17 @@ column_mapping: dict[str, dict[str, str]] = {
 column_mapping["licor_7000"] = column_mapping["licor_6262"]
 
 
-# The value a logger writes for "no value" in a .dat file, read as NaN (#208),
-# as horel's files are by HorelFile.convert_nodata
-_NODATA = ["-9999"]
+# A logger's "no value" in a .dat file is read as NaN (#208), as horel's files
+# are by HorelFile.convert_nodata
+_NODATA = [str(filesystem.NODATA)]
+_DAY = dt.timedelta(days=1)
+
+
+def _coerce_numeric(data: pd.DataFrame, col_names: list, col_types) -> pd.DataFrame:
+    """Make the config's ``"d"`` columns numbers; a stray text row becomes NaN."""
+    numeric = [c for c, t in zip(col_names, col_types, strict=False) if t == "d"]
+    data[numeric] = data[numeric].apply(pd.to_numeric, errors="coerce")
+    return data
 
 
 def _read_lines(path: str, first: int = 0, last: bool = False) -> list[str]:
@@ -538,14 +546,7 @@ class LinDatFile(filesystem.DataFile):
             )
         else:
             data.columns = col_names
-        # A stray text row would still leave a column object dtype
-        numeric = [
-            col
-            for col, dtype in zip(col_names, config["col_types"], strict=False)
-            if dtype == "d"
-        ]
-        data[numeric] = data[numeric].apply(pd.to_numeric, errors="coerce")
-        return data
+        return _coerce_numeric(data, col_names, config["col_types"])
 
 
 def _check_columns(path: str, found: list[str], expected: list[str]) -> None:
@@ -561,21 +562,6 @@ def _check_columns(path: str, found: list[str], expected: list[str]) -> None:
         if not said:
             said.append("repeats a column")
         raise ParserError(f"its header {'; and '.join(said)}")
-
-
-def _day_in_range(day: dt.datetime, time_range: TimeRange) -> bool:
-    """
-    Return whether the day, given as its midnight, overlaps the time range.
-
-    The range is ``[start, stop]`` with either end open: a day that ends at or
-    before the start, or begins after the stop, does not overlap it. A day is
-    ``[midnight, next midnight)``, so one beginning exactly at the stop does.
-    """
-    start, stop = time_range.start, time_range.stop
-    return not (
-        (start is not None and day + dt.timedelta(days=1) <= start)
-        or (stop is not None and day > stop)
-    )
 
 
 class LGR_UGGA_File(filesystem.DataFile):
@@ -767,7 +753,7 @@ class LGR_UGGA_File(filesystem.DataFile):
         with os.scandir(data_path) as entries:
             for entry in entries:
                 day = LGR_UGGA_File._folder_day(entry.name)
-                if day is not None and not _day_in_range(day, time_range):
+                if day is not None and not time_range.overlaps(day, day + _DAY):
                     continue
                 if entry.is_dir(follow_symlinks=False):
                     files += filesystem.list_files(
@@ -1032,15 +1018,7 @@ class AirTrendFile(filesystem.DataFile):
         data["time"] = _naive_utc(data.time, errors="coerce", format="ISO8601")
         data = data.rename(columns={"time": "Time_UTC"})
 
-        # Coerce numeric columns
-        numeric_cols = [
-            col
-            for col, dtype in zip(col_names, col_types, strict=False)
-            if dtype == "d"
-        ]
-        data[numeric_cols] = data[numeric_cols].apply(pd.to_numeric, errors="coerce")
-
-        return data
+        return _coerce_numeric(data, col_names, col_types)
 
 
 class LinGroup(filesystem.GroupSpace):
@@ -1229,18 +1207,17 @@ class LinGroup(filesystem.GroupSpace):
         files kept are the ones it keeps. A file whose name has no valid date
         is initialized anyway, so it is handled as before.
         """
-        datafiles: list[filesystem.DataFile] = []
+        paths = []
         for path in LGR_UGGA_File.get_files(SID, instrument, "raw", time_range):
             try:
                 day = LGR_UGGA_File._name_period(path)
             except ValueError:
                 day = None
-            if day is not None and not _day_in_range(day.start_time, time_range):
-                continue
-            try:
-                datafiles.append(LGR_UGGA_File(path))
-            except DataFileInitializationError as e:
-                _logger.warning(f"Unable to initialize LGR_UGGA_File from {path}: {e}")
+            if day is None or time_range.overlaps(
+                day.start_time, day.start_time + _DAY
+            ):
+                paths.append(path)
+        datafiles = filesystem.init_datafiles(LGR_UGGA_File, paths)
 
         return filesystem.filter_datafiles(datafiles, time_range, pattern)
 
