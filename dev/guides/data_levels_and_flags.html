@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=71bade0d"></script>
+    <script src="../_static/documentation_options.js?v=f73d5fe5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev35+gdd320d0bc" />
+  <meta name="docsearch:version" content="2026.11.2.dev36+gcc53bbbad" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -491,7 +491,7 @@ level holds, which level each function reads, what the flags mean and what the
 kept.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">calibrated</span></code></dt><dd><p>The <code class="docutils literal notranslate"><span class="pre">qaqc</span></code> rows calibrated against reference tanks, with the calibration
-fit. Only the lin group’s CO2 and CH4 analyzers have this level.</p>
+fit.</p>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">final</span></code></dt><dd><p>The rows that pass, with the pipeline’s default flags applied: flagged rows
 are dropped, and for the CO2 and CH4 analyzers so are the rows that measured
@@ -503,44 +503,8 @@ it is. The lower levels are for finer control. Which one to use depends on how
 clean the data need to be for what you are doing, and on how much control you
 want over the QAQC. The pipeline describes the levels too, in its
 <a class="reference external" href="https://github.com/uataq/data-pipeline#processing-levels">README</a>.</p>
-<p>For the CO2 and CH4 analyzers (the <code class="docutils literal notranslate"><span class="pre">lgr_ugga</span></code>, <code class="docutils literal notranslate"><span class="pre">licor_6262</span></code> and
-<code class="docutils literal notranslate"><span class="pre">licor_7000</span></code>), each level holds:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<colgroup>
-<col style="width: 15.0%" />
-<col style="width: 85.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Level</p></th>
-<th class="head"><p>What it has</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">final</span></code></p></td>
-<td><p>The concentrations and <code class="docutils literal notranslate"><span class="pre">H2O_ppm</span></code>, for the outside-air rows that passed
-QAQC. No <code class="docutils literal notranslate"><span class="pre">ID</span></code> or flag columns.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calibrated</span></code></p></td>
-<td><p>Every row, with the calibrated and uncalibrated concentrations, the
-calibration fit, the <code class="docutils literal notranslate"><span class="pre">ID_CO2</span></code> (and <code class="docutils literal notranslate"><span class="pre">ID_CH4</span></code>) columns and
-<code class="docutils literal notranslate"><span class="pre">QAQC_Flag</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">qaqc</span></code></p></td>
-<td><p>Every row, with all of the analyzer’s columns, <code class="docutils literal notranslate"><span class="pre">ID</span></code>, <code class="docutils literal notranslate"><span class="pre">ID_CO2</span></code> (and
-<code class="docutils literal notranslate"><span class="pre">ID_CH4</span></code>), and <code class="docutils literal notranslate"><span class="pre">QAQC_Flag</span></code>. Not calibrated.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">raw</span></code></p></td>
-<td><p>The analyzer’s columns as they were logged, with <code class="docutils literal notranslate"><span class="pre">ID</span></code> but without
-<code class="docutils literal notranslate"><span class="pre">ID_CO2</span></code>, <code class="docutils literal notranslate"><span class="pre">ID_CH4</span></code> or <code class="docutils literal notranslate"><span class="pre">QAQC_Flag</span></code>. The <code class="docutils literal notranslate"><span class="pre">lgr_ugga</span></code> clocks ran on
-Mountain time until 29 December 2015, when they were switched to UTC:
-uataq converts the times logged before that day to UTC and leaves out
-the rows of the day itself, as the pipeline does for <code class="docutils literal notranslate"><span class="pre">qaqc</span></code>. Both
-passes through the hour that repeats when daylight saving ends
-(1 to 2 a.m.) are taken as daylight time, as in the pipeline.</p></td>
-</tr>
-</tbody>
-</table>
-</div>
+<p>The columns each level has, for the CO2 and CH4 analyzers and the other
+instruments, are on <a class="reference internal" href="../reference/columns.html"><span class="doc">Columns</span></a>.</p>
 </section>
 <section id="which-level-a-read-gives">
 <span id="which-level"></span><h2>Which level a read gives<a class="headerlink" href="#which-level-a-read-gives" title="Link to this heading">#</a></h2>
@@ -725,19 +689,8 @@ numbers on the pipeline’s page are the lin group’s.</p>
 <p>Some rows of the <code class="docutils literal notranslate"><span class="pre">final</span></code> level have a <code class="docutils literal notranslate"><span class="pre">_raw</span></code> value and an empty <code class="docutils literal notranslate"><span class="pre">_cal</span></code>.
 There are two causes you can see in the data.</p>
 <p><strong>The instrument has no calibrated level.</strong> The pipeline then fills only the
-<code class="docutils literal notranslate"><span class="pre">_raw</span></code> columns. This is the case for TRX01’s <a class="reference internal" href="../reference/sites_and_instruments.html#term-lgr_ugga_manual_cal"><span class="xref std std-term">lgr_ugga_manual_cal</span></a>,
-whose <code class="docutils literal notranslate"><span class="pre">_raw</span></code> columns hold the value the LGR software calibrated, not an
-uncalibrated one:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">trax</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"TRX01"</span><span class="p">,</span> <span class="s2">"lgr_ugga_manual_cal"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-09-01"</span><span class="p">)[</span><span class="s2">"lgr_ugga_manual_cal"</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">trax</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
-<span class="go">CO2d_ppm_cal       0</span>
-<span class="go">CO2d_ppm_raw    7200</span>
-<span class="go">CH4d_ppm_cal       0</span>
-<span class="go">CH4d_ppm_raw    7200</span>
-<span class="go">H2O_ppm         7200</span>
-<span class="go">dtype: int64</span>
-</pre></div>
-</div>
+<code class="docutils literal notranslate"><span class="pre">_raw</span></code> columns. TRX01’s second LGR name is the case: see
+<a class="reference internal" href="mobile_sites.html#mobile-trx01-lgr"><span class="std std-ref">TRX01’s CO2 and CH4</span></a>.</p>
 <p><strong>There was no calibration fit at that time</strong> (<code class="docutils literal notranslate"><span class="pre">CO2d_n</span></code> is 0). These rows are
 not flagged, so they are in the <code class="docutils literal notranslate"><span class="pre">final</span></code> level. A row gets a fit only after
 the analyzer has measured the tanks, and the first tank measurement of a new

@@ -69,7 +69,9 @@ stay importable, but they can change in any release. They are how uataq finds
 and parses the files: the site objects :func:`get_site` returns, the functions
 that pick and parse column names, the configuration the sites are built from,
 the instrument classes, each research group's archive (``uataq.filesystem``,
-which is internal), and the GPS helpers. You need these only to change uataq.
+which is internal), the GPS helpers, and the ``uataq.network`` module (``Network``
+itself is public; the module also holds the colors ``plot_availability`` uses).
+You need these only to change uataq.
 
 .. autosummary::
    :toctree: ../api
@@ -84,5 +86,6 @@ which is internal), and the GPS helpers. You need these only to change uataq.
    sites
    pollutants
    instruments
+   network
    filesystem
    gps

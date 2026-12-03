@@ -1,0 +1,5 @@
+uataq.network.Network.plot\_availability
+========================================
+
+.. currentmodule:: uataq.network
+.. automethod:: Network.plot_availability

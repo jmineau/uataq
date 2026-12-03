@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=71bade0d"></script>
+    <script src="../_static/documentation_options.js?v=f73d5fe5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev35+gdd320d0bc" />
+  <meta name="docsearch:version" content="2026.11.2.dev36+gcc53bbbad" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -609,6 +609,16 @@
 </details></li>
 </ul>
 </details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../api/uataq.network.html">uataq.network</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api/uataq.network.LEVEL_COLORS.html">uataq.network.LEVEL_COLORS</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../api/uataq.network.Network.html">uataq.network.Network</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../api/uataq.network.Network.get_availability.html">uataq.network.Network.get_availability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/uataq.network.Network.get_obs.html">uataq.network.Network.get_obs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../api/uataq.network.Network.plot_availability.html">uataq.network.Network.plot_availability</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../api/uataq.filesystem.html">uataq.filesystem</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../api/uataq.filesystem.DEFAULT_GROUP.html">uataq.filesystem.DEFAULT_GROUP</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../api/uataq.filesystem.groups.html">uataq.filesystem.groups</a></li>
@@ -723,16 +733,17 @@ whatever the width of your terminal:</p>
 </pre></div>
 </div>
 <section id="in-every-table">
-<h2>In every table<a class="headerlink" href="#in-every-table" title="Link to this heading">#</a></h2>
+<span id="id1"></span><h2>In every table<a class="headerlink" href="#in-every-table" title="Link to this heading">#</a></h2>
 <ul class="simple">
 <li><p>The index is <code class="docutils literal notranslate"><span class="pre">Time_UTC</span></code>, the time of the measurement in UTC, without a time
 zone attached. <a class="reference internal" href="../getting_started/first_data.html"><span class="doc">Your first data</span></a> shows how to convert it to local time.</p></li>
 <li><p>The concentration columns follow one naming pattern for every instrument,
 level and research group: <code class="docutils literal notranslate"><span class="pre">CO2d_ppm_cal</span></code>, <code class="docutils literal notranslate"><span class="pre">O3_ppb</span></code>, <code class="docutils literal notranslate"><span class="pre">PM2.5_ugm3</span></code> and so
-on. <a class="reference internal" href="#id1">Column names</a> explains the pattern.</p></li>
+on. <a class="reference internal" href="#id2">Column names</a> explains the pattern.</p></li>
 <li><p><a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> and <a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a> add an <code class="docutils literal notranslate"><span class="pre">instrument</span></code> column after
 the concentration columns, a text column that names the instrument each row
-came from. Take a mean with <code class="docutils literal notranslate"><span class="pre">mean(numeric_only=True)</span></code> to leave it out.</p></li>
+came from. A mean has none for it: take it with <code class="docutils literal notranslate"><span class="pre">mean(numeric_only=True)</span></code>,
+which leaves the column out (without it pandas raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>).</p></li>
 <li><p>uataq renames many of the instruments’ other columns to common names, so
 that a quantity has the same name across instruments and groups. For example,
 the <code class="docutils literal notranslate"><span class="pre">lgr_ugga</span></code>’s cavity pressure is <code class="docutils literal notranslate"><span class="pre">Cavity_P_torr</span></code> in the pipeline’s
@@ -745,7 +756,7 @@ the names in its files.</p></li>
 </ul>
 </section>
 <section id="column-names">
-<span id="id1"></span><h2>Column names<a class="headerlink" href="#column-names" title="Link to this heading">#</a></h2>
+<span id="id2"></span><h2>Column names<a class="headerlink" href="#column-names" title="Link to this heading">#</a></h2>
 <p>Concentration columns follow <code class="docutils literal notranslate"><span class="pre">{pollutant}[d|channel]_{units}[_cal|_raw]</span></code>:
 <code class="docutils literal notranslate"><span class="pre">O3_ppb</span></code>, <code class="docutils literal notranslate"><span class="pre">CO2d_ppm_cal</span></code> (dry mole fraction, calibrated), <code class="docutils literal notranslate"><span class="pre">CH4d_ppm_raw</span></code>,
 <code class="docutils literal notranslate"><span class="pre">PM2.5_ugm3</span></code>, <code class="docutils literal notranslate"><span class="pre">BC6_ngm3</span></code> (aethalometer channel 6).</p>
@@ -759,9 +770,8 @@ the names in its files.</p></li>
 </div>
 <p>The two functions are documented on the <a class="reference internal" href="../api/uataq.pollutants.html#module-uataq.pollutants" title="uataq.pollutants"><code class="xref py py-mod docutils literal notranslate"><span class="pre">uataq.pollutants</span></code></a> page.</p>
 <p><code class="docutils literal notranslate"><span class="pre">_cal</span></code> vs <code class="docutils literal notranslate"><span class="pre">_raw</span></code>: in lin final data <code class="docutils literal notranslate"><span class="pre">_cal</span></code> is the calibrated value and
-<code class="docutils literal notranslate"><span class="pre">_raw</span></code> the uncalibrated one, except for TRX01’s <code class="docutils literal notranslate"><span class="pre">lgr_ugga_manual_cal</span></code>. That
-exception, and the rows where <code class="docutils literal notranslate"><span class="pre">_cal</span></code> is empty, are explained under
-<a class="reference internal" href="../guides/data_levels_and_flags.html#when-cal-is-empty"><span class="std std-ref">When _cal is empty</span></a>.</p>
+<code class="docutils literal notranslate"><span class="pre">_raw</span></code> the uncalibrated one. For where that is not so, and for rows where
+<code class="docutils literal notranslate"><span class="pre">_cal</span></code> is empty, see <a class="reference internal" href="../guides/data_levels_and_flags.html#when-cal-is-empty"><span class="std std-ref">When _cal is empty</span></a>.</p>
 <p>Labels, units and expected ranges for plotting are the same for every instrument,
 so uataq leaves them to <a class="reference external" href="https://github.com/jmineau/lair">lair</a>, the group’s
 atmospheric-science toolkit: <code class="docutils literal notranslate"><span class="pre">lair.pollutants.get_pollutant(&quot;CH4&quot;).label()</span></code>.</p>
@@ -771,10 +781,9 @@ atmospheric-science toolkit: <code class="docutils literal notranslate"><span cl
 <p>This section is about the lin group’s greenhouse gas analyzers: the
 <code class="docutils literal notranslate"><span class="pre">lgr_ugga</span></code> (a Los Gatos Research analyzer, which measures CO2 and CH4) and the
 <code class="docutils literal notranslate"><span class="pre">licor_6262</span></code> and <code class="docutils literal notranslate"><span class="pre">licor_7000</span></code> (LI-COR analyzers, which measure CO2 only).
-They are the only instruments with a <code class="docutils literal notranslate"><span class="pre">calibrated</span></code> level. Each row is one
-record of the analyzer, about every 10 seconds. The examples read the
+Each row is one record of the analyzer, about every 10 seconds. The examples read the
 <code class="docutils literal notranslate"><span class="pre">lgr_ugga</span></code> at WBB on 2 June 2025 and the <code class="docutils literal notranslate"><span class="pre">licor_7000</span></code> at SUG on the same day.</p>
-<p>What each level holds, and which rows <code class="docutils literal notranslate"><span class="pre">final</span></code> keeps, is on
+<p>What each level is, and which rows <code class="docutils literal notranslate"><span class="pre">final</span></code> keeps, is on
 <a class="reference internal" href="../guides/data_levels_and_flags.html"><span class="doc">Data levels and flags</span></a>.</p>
 <section id="final">
 <h3>Final<a class="headerlink" href="#final" title="Link to this heading">#</a></h3>
@@ -940,12 +949,29 @@ level (flow, pressure, temperature, the logger’s battery voltage). Print
 vapor reading, in parts per thousand (not ppm like <code class="docutils literal notranslate"><span class="pre">H2O_ppm</span></code>, which the
 pipeline computes from the cavity’s humidity and pressure).</p>
 </section>
+<section id="raw">
+<h3>Raw<a class="headerlink" href="#raw" title="Link to this heading">#</a></h3>
+<p>The analyzer’s columns as they were logged, with <code class="docutils literal notranslate"><span class="pre">ID</span></code> but without <code class="docutils literal notranslate"><span class="pre">ID_CO2</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ID_CH4</span></code> or <code class="docutils literal notranslate"><span class="pre">QAQC_Flag</span></code>, which the pipeline adds at <code class="docutils literal notranslate"><span class="pre">qaqc</span></code>:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">raw</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"lgr_ugga"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"raw"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06-02"</span><span class="p">)[</span><span class="s2">"lgr_ugga"</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">raw</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="o">==</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">qaqc</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"ID_CO2"</span><span class="p">,</span> <span class="s2">"ID_CH4"</span><span class="p">,</span> <span class="s2">"QAQC_Flag"</span><span class="p">)]</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span>
+<span class="go">8845</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">lgr_ugga</span></code> clocks ran on Mountain time until 29 December 2015, when they
+were switched to UTC: uataq converts the times logged before that day to UTC and
+leaves out the rows of the day itself, as the pipeline does for <code class="docutils literal notranslate"><span class="pre">qaqc</span></code>. Both
+passes through the hour that repeats when daylight saving ends (1 to 2 a.m.) are
+taken as daylight time, as in the pipeline.</p>
+</section>
 </section>
 <section id="other-instruments">
 <h2>Other instruments<a class="headerlink" href="#other-instruments" title="Link to this heading">#</a></h2>
 <p>The lin group’s other instruments (the Teledyne analyzers, the 2B ozone
-monitor, the MetOne particle monitor, and so on) have no <code class="docutils literal notranslate"><span class="pre">calibrated</span></code> level
-and no <code class="docutils literal notranslate"><span class="pre">_cal</span></code> or <code class="docutils literal notranslate"><span class="pre">_raw</span></code> columns. Their <code class="docutils literal notranslate"><span class="pre">qaqc</span></code> level has the instrument’s
+monitor, the MetOne particle monitor, and so on) have no <code class="docutils literal notranslate"><span class="pre">_cal</span></code> or <code class="docutils literal notranslate"><span class="pre">_raw</span></code>
+columns. Their <code class="docutils literal notranslate"><span class="pre">qaqc</span></code> level has the instrument’s
 columns and <code class="docutils literal notranslate"><span class="pre">QAQC_Flag</span></code>; their <code class="docutils literal notranslate"><span class="pre">final</span></code> level keeps the rows that pass
 QAQC and only a few columns. For the <code class="docutils literal notranslate"><span class="pre">teledyne_t400</span></code> (ozone) at
 WBB on 2 June 2025:</p>
@@ -1038,6 +1064,7 @@ table and parse their names.</p></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#final">Final</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#calibrated">Calibrated</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#qaqc">QAQC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#raw">Raw</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#other-instruments">Other instruments</a></li>

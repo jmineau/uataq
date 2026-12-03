@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=71bade0d"></script>
+    <script src="../_static/documentation_options.js?v=f73d5fe5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev35+gdd320d0bc" />
+  <meta name="docsearch:version" content="2026.11.2.dev36+gcc53bbbad" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -522,8 +522,10 @@ of GPS time (dates sampled from 2019 to 2026), drifting between resets.</p></li>
 <p>So two rows of different groups with the same <code class="docutils literal notranslate"><span class="pre">Time_UTC</span></code> can be seconds apart
 in truth. Each row’s position is right for its own time; to compare the two
 groups’ measurements, average over a period longer than that, such as a minute.
-On a few days the lin computer’s clock was hours or days off, and then a lin row
-can have a <code class="docutils literal notranslate"><span class="pre">Time_UTC</span></code> outside the range you asked for.</p>
+On a few days the lin computer’s clock (a Raspberry Pi’s) was hours or days
+off GPS time (on TRX01 about 70 minutes behind on 9 and 10 November 2016, and up
+to 5 days in November 2022), and then a lin row can have a <code class="docutils literal notranslate"><span class="pre">Time_UTC</span></code> outside
+the range you asked for.</p>
 <p>To read one group only, name it. Both groups’ GPS record the altitude, so the
 table has <code class="docutils literal notranslate"><span class="pre">Altitude_msl</span></code> either way (this output is from a run on 30 October
 2026):</p>
@@ -534,7 +536,7 @@ table has <code class="docutils literal notranslate"><span class="pre">Altitude_
 </div>
 </section>
 <section id="trx01-s-co2-and-ch4">
-<h2>TRX01’s CO2 and CH4<a class="headerlink" href="#trx01-s-co2-and-ch4" title="Link to this heading">#</a></h2>
+<span id="mobile-trx01-lgr"></span><h2>TRX01’s CO2 and CH4<a class="headerlink" href="#trx01-s-co2-and-ch4" title="Link to this heading">#</a></h2>
 <p>TRX01’s CO2 and CH4 analyzer has two <a class="reference internal" href="../reference/sites_and_instruments.html#term-instrument-name"><span class="xref std std-term">instrument names</span></a>,
 for two ways it was calibrated, and the same columns mean different things in
 each:</p>

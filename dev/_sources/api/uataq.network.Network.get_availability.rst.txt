@@ -1,0 +1,5 @@
+uataq.network.Network.get\_availability
+=======================================
+
+.. currentmodule:: uataq.network
+.. automethod:: Network.get_availability

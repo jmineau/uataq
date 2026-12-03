@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=71bade0d"></script>
+    <script src="../../_static/documentation_options.js?v=f73d5fe5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev35+gdd320d0bc" />
+  <meta name="docsearch:version" content="2026.11.2.dev36+gcc53bbbad" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1393,17 +1393,16 @@
 <span class="sd">        two share a logger clock: lin instruments and lin's GPS are stamped</span>
 <span class="sd">        by the Pi (joined on ``Pi_Time``), horel's by the CR1000 (joined on</span>
 <span class="sd">        ``Time_UTC``; the instrument and GPS values share one record). The</span>
-<span class="sd">        clocks disagree: on TRX01 the CR1000 ran 1-20 s ahead of GPS time on</span>
-<span class="sd">        dates sampled 2019-2026, so joining horel rows to lin's GPS on the Pi</span>
-<span class="sd">        clock placed them that many seconds along the track, and dropped rows</span>
-<span class="sd">        with no lin GPS record at their second (uataq#42).</span>
+<span class="sd">        clocks disagree (:ref:`mobile-clocks`), so joining horel rows to lin's</span>
+<span class="sd">        GPS on the Pi clock placed them seconds along the track, and dropped</span>
+<span class="sd">        rows with no lin GPS record at their second (uataq#42).</span>
 
-<span class="sd">        The Pi's clock itself has been hours to days off GPS time (up to 5</span>
-<span class="sd">        days on TRX01 in 2022-11), and a GPS read selects fixes by GPS time,</span>
-<span class="sd">        so lin's GPS is read a week past the rows' range on each side: the</span>
-<span class="sd">        fixes of rows near the ends are then read too (uataq#94). Rows are</span>
-<span class="sd">        still selected by the Pi's clock, so a located row's ``Time_UTC`` (GPS</span>
-<span class="sd">        time) can fall outside ``time_range`` by as much as the Pi was off.</span>
+<span class="sd">        The Pi's clock itself has been hours to days off GPS time, and a GPS</span>
+<span class="sd">        read selects fixes by GPS time, so lin's GPS is read a week past the</span>
+<span class="sd">        rows' range on each side: the fixes of rows near the ends are then read</span>
+<span class="sd">        too (uataq#94). Rows are still selected by the Pi's clock, so a located</span>
+<span class="sd">        row's ``Time_UTC`` (GPS time) can fall outside ``time_range`` by as much</span>
+<span class="sd">        as the Pi was off.</span>
 
 <span class="sd">        One group's rows are never located with another group's GPS. A GPS</span>
 <span class="sd">        group the caller names explicitly (a mapping entry for ``gps``) that</span>
