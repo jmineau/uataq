@@ -8,7 +8,7 @@ When there is nothing to read
     The output under each example on this page is from a run on CHPC on 15
     October 2026, except under "Pollutant or site not found" and "A level asked
     of get_obs" (19 October 2026), under "A group that does not log the
-    instrument" (30 October 2026) and under "Network surprises" (16 November
+    instrument" (2 December 2026) and under "Network surprises" (16 November
     2026). The archive keeps growing, so what a read
     returns will have moved on by the time you read this (:ref:`why the output
     is recorded <recorded-examples>`).
@@ -217,7 +217,8 @@ site does measure, spelled as in the columns. You can also print
 ``uataq.laboratory.sites``. The case does not matter for either.
 
 ``read_data`` has a similar error when you name an instrument the site does not
-have (``InstrumentNotFoundError``, which lists the site's instruments).
+have (``InstrumentNotFoundError``, which lists the site's instruments). It is a
+``KeyError``, as a missing key of ``site.instruments`` is.
 
 A level asked of get_obs
 ------------------------
@@ -252,7 +253,7 @@ A group that does not log the instrument
     >>> uataq.get_obs("WBB", "CO2", group="hore1", time_range="2025-06")
     Traceback (most recent call last):
       ...
-    ValueError: Invalid group: hore1
+    uataq.errors.InvalidGroupError: Invalid group: hore1
 
 ``group`` (see :ref:`input-group`) is ``"lin"`` or ``"horel"``. The first error
 is for a group that does not log that instrument: the lin group logs every
@@ -264,7 +265,7 @@ which archives log it. Leave ``group`` out and each instrument picks its own.
 A ``group`` that is not a name or a dictionary of instrument names to group
 names (a list, say) raises a ``TypeError``, and a dictionary with a key that is
 not an instrument at the site (``"lgr-ugga"`` for ``"lgr_ugga"``) raises a
-``ValueError`` that lists the site's instruments.
+``ValueError`` that lists the site's instruments. A key's case does not matter.
 
 A level the instrument does not have
 ------------------------------------
@@ -320,6 +321,9 @@ level:
 - Rows that share a ``Time_UTC`` (two files that overlap, or rows repeated in
   one file) are all returned, with a ``DataFileWarning`` that names the files.
   Drop them with ``obs[~obs.index.duplicated()]`` when they are repeats.
+- Any other file that cannot be set up as one of the instrument's (an air-trend
+  file whose name holds no date, a raw LGR file whose header cannot be read) is
+  skipped with a ``DataFileWarning`` that names it and says why.
 - An instrument the config lists at a site but the archive has no folder for
   gives a ``ReaderError`` for that instrument, so a read of several instruments
   or sites carries on with the others.
@@ -335,7 +339,9 @@ A file that is not the table it should be
 ``uataq.errors.ParserError`` for a file that is not the table they read: a Street
 View table without the columns :func:`~uataq.gsv.get_obs` needs, or a SODAR file
 whose ``/obsdata/observations`` is not a table. Unlike a file of the lin or horel
-archive (above), it is not skipped with a warning: the error ends the read.
+archive (above), it is not skipped with a warning: the error ends the read. When
+no SODAR file covers the range, or there is no Street View table, they raise
+``ReaderError``, as the other reads do (`No data found`_).
 
 Network surprises
 -----------------

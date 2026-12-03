@@ -227,8 +227,12 @@ class TestResolveGroup:
 
     def test_explicit_invalid_group_raises(self):
         inst = self.make(["horel"])
-        with pytest.raises(ValueError, match="Invalid group"):
+        with pytest.raises(errors.InvalidGroupError, match="Invalid group"):
             inst.resolve_group("not_a_group")
+
+    def test_mapping_keys_take_any_case(self):
+        inst = self.make(["horel", "lin"], name="gps")
+        assert inst.resolve_group({"GPS": "horel"}) == "horel"
 
     def test_mapping_selects_per_instrument(self):
         inst = self.make(["horel", "lin"], name="gps")

@@ -15,6 +15,7 @@ import pandas as pd
 from uataq import _laboratory, errors, filesystem, sites
 from uataq.instruments import GroupSelection, Instrument, check_group
 from uataq.pollutants import concentration_columns
+from uataq.sites import _is_all
 from uataq.timerange import TimeRange, TimeRangeTypes
 
 _logger = logging.getLogger(__name__)
@@ -189,8 +190,8 @@ class Network:
         check_group(group)
         # A site the caller names that gives no data is warned about; with
         # "all", most sites are expected to drop out
-        self._named = sites != "all"
-        if sites == "all":
+        self._named = not _is_all(sites)
+        if not self._named:
             sites = _laboratory.laboratory.sites
         elif isinstance(sites, str):  # one site ID, not a sequence of letters
             sites = [sites]
@@ -225,7 +226,7 @@ class Network:
         if isinstance(group, Mapping):
             # A key may be an instrument at any one of the sites
             known = {n for site in self.site_objects for n in site.instruments.names}
-            unknown = [name for name in group if name not in known]
+            unknown = [name for name in group if name.lower() not in known]
             if unknown:
                 raise ValueError(
                     f"group names {', '.join(repr(name) for name in unknown)}, "
@@ -482,7 +483,7 @@ class Network:
                         try:
                             clipped = instrument.clip_to_active(time_range)
                             datafiles = instrument.get_datafiles(group, level, clipped)
-                        except (errors.ReaderError, FileNotFoundError, ValueError) as e:
+                        except (errors.ReaderError, ValueError) as e:
                             # This group doesn't keep this level, or has no files
                             # in range.
                             _logger.debug(
@@ -660,7 +661,9 @@ class Network:
         group = self.group
         if isinstance(group, Mapping):
             # Site.get_obs rejects the keys that are another site's instruments
-            group = {name: g for name, g in group.items() if name in site.instruments}
+            group = {
+                name: g for name, g in group.items() if name.lower() in site.instruments
+            }
         obs = site.get_obs(
             self.pollutant,
             group=group,

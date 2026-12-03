@@ -303,10 +303,10 @@ def test_unknown_pollutant_and_car(table):
 
 
 def test_missing_table(tmp_path, lin_data_dir):
-    with pytest.raises(FileNotFoundError, match="zenodo.7605718"):
+    with pytest.raises(errors.ReaderError, match="zenodo.7605718"):
         gsv.get_obs("CH4", path=tmp_path / "nowhere.csv")
     # with no path, the table is looked for under the Lin group's data folder
-    with pytest.raises(FileNotFoundError, match="3_primary_keys.csv"):
+    with pytest.raises(errors.ReaderError, match="3_primary_keys.csv"):
         gsv.get_obs("CH4")
 
 

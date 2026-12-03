@@ -210,7 +210,7 @@ def _table_file(path: str | os.PathLike | None = None) -> str:
     if os.path.isdir(file):
         file = os.path.join(file, TABLE)
     if not os.path.isfile(file):
-        raise FileNotFoundError(
+        raise errors.ReaderError(
             f"No Street View table at '{file}'. Off CHPC, download GSV_SLC.csv "
             "from https://doi.org/10.5281/zenodo.7605718 and pass its path."
         )
@@ -337,7 +337,7 @@ def get_obs(
     ------
     ValueError
         If a pollutant or a car is not one the campaign had.
-    FileNotFoundError
+    uataq.errors.ReaderError
         If there is no table at ``path`` (or, with no ``path``, on this machine).
     ParserError
         If the file lacks one of the merged table's columns, or the Picarro's

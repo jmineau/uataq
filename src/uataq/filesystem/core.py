@@ -201,6 +201,15 @@ class DataFile(metaclass=ABCMeta):
     def __str__(self) -> str:
         return self.path
 
+    @classmethod
+    def is_own_file(cls, path: str) -> bool:
+        """
+        Say whether ``path`` is named as one of this format's files.
+
+        A read leaves the other files in a folder alone, with no warning.
+        """
+        return path.endswith(cls.ext)
+
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}({self.path})"
 
@@ -237,15 +246,18 @@ def init_datafiles(
     """
     Initialize ``DataFileClass(path, *args)`` for each path.
 
-    A file that cannot be initialized is logged and left out.
+    A file that cannot be initialized is left out with a ``DataFileWarning``.
     """
     datafiles = []
     for path in paths:
         try:
             datafiles.append(DataFileClass(path, *args))
         except errors.DataFileInitializationError as e:
-            _logger.warning(
-                f"Unable to initialize {DataFileClass.__name__} from {path}: {e}"
+            warnings.warn(
+                f"Skipped {path}, which cannot be read as "
+                f"{DataFileClass.__name__}: {e}",
+                errors.DataFileWarning,
+                stacklevel=2,
             )
     return datafiles
 
@@ -664,7 +676,7 @@ class GroupSpace(metaclass=ABCMeta):
 
         # Initialize DataFile objects from file paths
         datafiles = init_datafiles(
-            DataFileClass, [p for p in file_paths if p.endswith(DataFileClass.ext)]
+            DataFileClass, [p for p in file_paths if DataFileClass.is_own_file(p)]
         )
 
         return filter_datafiles(datafiles, time_range, pattern)
