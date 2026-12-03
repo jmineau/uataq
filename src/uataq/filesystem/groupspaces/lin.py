@@ -17,12 +17,7 @@ import numpy as np
 import pandas as pd
 
 import uataq.filesystem.core as filesystem
-from uataq.errors import (
-    DataFileInitializationError,
-    DataFileWarning,
-    ParserError,
-    ReaderError,
-)
+from uataq import errors
 from uataq.timerange import TimeRange, _naive_utc
 
 _logger = logging.getLogger(__name__)
@@ -411,21 +406,30 @@ class LinDatFile(filesystem.DataFile):
     ext = "dat"
 
     def __init__(self, path: str):
-        # The pipeline writes one file a month, YYYY_MM_<lvl>.dat, in the folder
-        # of its level. Anything else in the folder (a copy kept as
-        # 2024_06_final_old.dat, a README.dat) is not one of its files: reading
-        # it would repeat rows or fail on a name that is no period.
-        name = os.path.basename(path)
-        lvl = os.path.basename(os.path.dirname(path))
-        if not re.fullmatch(rf"\d{{4}}_\d{{2}}_{re.escape(lvl)}\.dat", name):
-            raise DataFileInitializationError(
-                f"{name} is not one of the pipeline's monthly files (YYYY_MM_{lvl}.dat)"
+        if not self.is_own_file(path):
+            raise errors.DataFileInitializationError(
+                f"{os.path.basename(path)} is not one of the pipeline's monthly "
+                f"files (YYYY_MM_<level>.dat)"
             )
         super().__init__(path)
 
         # Get instrument name and lvl from file path
         self.instrument = self.get_instrument_name()
         self.lvl = self.get_lvl()
+
+    @classmethod
+    def is_own_file(cls, path: str) -> bool:
+        """
+        Say whether ``path`` is named as one of the pipeline's monthly files.
+
+        The pipeline writes one file a month, ``YYYY_MM_<level>.dat``, in the
+        folder of its level. Anything else in the folder (a copy kept as
+        ``2024_06_final_old.dat``, a ``README.dat``) is not one of its files:
+        reading it would repeat rows or fail on a name that is no period.
+        """
+        lvl = os.path.basename(os.path.dirname(path))
+        pattern = rf"\d{{4}}_\d{{2}}_{re.escape(lvl)}\.dat"
+        return re.fullmatch(pattern, os.path.basename(path)) is not None
 
     def get_instrument_name(self) -> str:
         """
@@ -500,7 +504,7 @@ class LinDatFile(filesystem.DataFile):
                     f"{self.path}: {int(unparsed.sum())} of {len(data)} rows have "
                     f"a Time_UTC that is not ISO 8601 (the first is "
                     f"{data.Time_UTC[unparsed].iloc[0]!r}) and are dropped.",
-                    DataFileWarning,
+                    errors.DataFileWarning,
                     stacklevel=2,
                 )
         data["Time_UTC"] = times
@@ -517,7 +521,7 @@ class LinDatFile(filesystem.DataFile):
         try:
             config = DATA_CONFIG[self.instrument][self.lvl]
         except KeyError:
-            raise ParserError(
+            raise errors.ParserError(
                 f"the pipeline config has no columns for {self.instrument} {self.lvl}"
             ) from None
         # The config calls the time column TIMESTAMP at some levels; the files'
@@ -540,7 +544,7 @@ class LinDatFile(filesystem.DataFile):
             _check_columns(self.path, list(data.columns), col_names)
             data = data[col_names]
         elif data.shape[1] != len(col_names):
-            raise ParserError(
+            raise errors.ParserError(
                 f"it has no header and {data.shape[1]} columns, but the pipeline "
                 f"config lists {len(col_names)} for {self.instrument} {self.lvl}"
             )
@@ -561,7 +565,7 @@ def _check_columns(path: str, found: list[str], expected: list[str]) -> None:
             said.append(f"lacks {', '.join(missing)}, which the config lists")
         if not said:
             said.append("repeats a column")
-        raise ParserError(f"its header {'; and '.join(said)}")
+        raise errors.ParserError(f"its header {'; and '.join(said)}")
 
 
 class LGR_UGGA_File(filesystem.DataFile):
@@ -627,7 +631,7 @@ class LGR_UGGA_File(filesystem.DataFile):
 
         period = self._name_period(path)
         if period is None:
-            raise DataFileInitializationError(
+            raise errors.DataFileInitializationError(
                 f"No date in LGR file name {os.path.basename(path)} "
                 f"(software {self.version})"
             )
@@ -696,7 +700,7 @@ class LGR_UGGA_File(filesystem.DataFile):
             # pyrefly: ignore[missing-attribute]
             meta = re.match(pattern, header).groupdict()
         except AttributeError as e:
-            raise DataFileInitializationError(
+            raise errors.DataFileInitializationError(
                 f"Failed to read meta data from {path}"
             ) from e
         return meta
@@ -797,7 +801,7 @@ class LGR_UGGA_File(filesystem.DataFile):
 
         usecols = None  # every column
         if ndelim == 0:
-            raise ParserError("No deliminators in header!")
+            raise errors.ParserError("No deliminators in header!")
         elif ndelim == 23:
             # col_names config has 23 columns, temporarily add fill column
             col_names.insert(22, "fillvalue")
@@ -809,7 +813,9 @@ class LGR_UGGA_File(filesystem.DataFile):
             # an index and give the names to the wrong fields.
             header = [name.strip() for name in cols.split(",")]
             if "Fit_Flag" not in header:
-                raise ParserError(f"Unknown LGR column layout ({ndelim + 1} columns)")
+                raise errors.ParserError(
+                    f"Unknown LGR column layout ({ndelim + 1} columns)"
+                )
             usecols = [*range(21), header.index("Fit_Flag"), ndelim]
 
         # Leave out the last line when it is no complete row (an end-of-file
@@ -837,7 +843,7 @@ class LGR_UGGA_File(filesystem.DataFile):
         # Update columns now that data has been read in
         ncols = len(data.columns)
         if (ncols < 23) | (ncols > 24):
-            raise ParserError("Too few or too many columns!")
+            raise errors.ParserError("Too few or too many columns!")
         elif ncols == 24:
             #  drop the valve (fill) column, by position: the header does not
             #  name it consistently
@@ -934,7 +940,7 @@ class AirTrendFile(filesystem.DataFile):
         # one in config order gave metone_es642 the layout of "met".
         matches = [key for key in DATA_CONFIG if instrument_name.startswith(key)]
         if not matches:
-            raise DataFileInitializationError(
+            raise errors.DataFileInitializationError(
                 f"Unknown instrument '{instrument_name}' for {path}"
             )
         self.config["instrument"] = max(matches, key=len)
@@ -945,7 +951,7 @@ class AirTrendFile(filesystem.DataFile):
             r"\d{4}-\d{2}-\d{2}_?([^\s]+)?\.csv", os.path.basename(path)
         )
         if ext_match is None:
-            raise DataFileInitializationError(
+            raise errors.DataFileInitializationError(
                 f"Unexpected air-trend file name: {os.path.basename(path)}"
             )
         air_trend_ext = ext_match.group(1)
@@ -978,7 +984,7 @@ class AirTrendFile(filesystem.DataFile):
         try:
             data_config = DATA_CONFIG[self.config["instrument"]][self.config["lvl"]]
         except KeyError:
-            raise ParserError(
+            raise errors.ParserError(
                 f"the pipeline config has no columns for {self.config['instrument']} "
                 f"{self.config['lvl']}"
             ) from None
@@ -998,7 +1004,7 @@ class AirTrendFile(filesystem.DataFile):
         # takes the time for the row label and every row is dropped (#209)
         n_fields = first_line.count(b",") + 1
         if first_line.strip() and n_fields != len(col_names):
-            raise ParserError(
+            raise errors.ParserError(
                 f"its first line has {n_fields} fields, but the pipeline config "
                 f"lists {len(col_names)} columns"
             )
@@ -1076,7 +1082,7 @@ class LinGroup(filesystem.GroupSpace):
         try:
             names = os.listdir(path)
         except FileNotFoundError:
-            raise ReaderError(
+            raise errors.ReaderError(
                 f"the lin archive has no folder for {instrument} at {SID} ({path})"
             ) from None
         inst_lvls = [d for d in names if d in filesystem.lvls]
@@ -1176,7 +1182,7 @@ class LinGroup(filesystem.GroupSpace):
                 time_range = TimeRange(start=start, stop=stop)
                 try:
                     return self._get_lgr_datafiles(SID, instrument, time_range, pattern)
-                except ReaderError:
+                except errors.ReaderError:
                     # No file in the range. The full listing below raises the
                     # same error, with the periods of every readable file in
                     # its message.

@@ -105,6 +105,42 @@ class TestGroupArgument:
         with pytest.raises(TypeError, match="group must be"):
             uataq.Network(["WBB"], "CO2", group=["lin"])
 
+    def test_a_key_takes_any_case(self, wbb_ozone):
+        obs = uataq.get_obs(
+            "WBB", "O3", group={"TELEDYNE_T400": "lin"}, time_range="2024-06-02"
+        )
+        assert len(obs) == 24
+
+    def test_a_network_key_takes_any_case(self, wbb_ozone):
+        net = uataq.Network(["WBB"], "O3", group={"Teledyne_T400": "lin"})
+        assert len(net.get_obs(time_range="2024-06-02")) == 24
+
+    @pytest.mark.parametrize("group", ["hore1", {"teledyne_t400": "hore1"}])
+    def test_an_unknown_group_name_is_an_invalid_group_error(self, wbb_ozone, group):
+        with pytest.raises(errors.InvalidGroupError, match="Invalid group: hore1"):
+            uataq.get_obs("WBB", "O3", group=group, time_range="2024-06-02")
+
+
+class TestAllInAnyCase:
+    """``"all"`` names every instrument, pollutant or site whatever its case."""
+
+    def test_get_obs(self, wbb_ozone):
+        assert uataq.get_obs("WBB", "ALL", time_range="2024-06-02").equals(
+            uataq.get_obs("WBB", "all", time_range="2024-06-02")
+        )
+
+    def test_read_data(self, wbb_ozone):
+        data = uataq.read_data("WBB", "All", level="final", time_range="2024-06-02")
+        assert list(data) == ["teledyne_t400"]
+
+    def test_network(self):
+        assert uataq.Network("ALL", "O3").sites == uataq.Network("all", "O3").sites
+
+
+def test_a_missing_instrument_is_a_key_error(wbb_ozone):
+    with pytest.raises(KeyError, match="picarro not found"):
+        uataq.read_data("WBB", "picarro")
+
 
 class TestTimeRangeArgument:
     """An empty or reversed time_range raises; only None means everything."""
