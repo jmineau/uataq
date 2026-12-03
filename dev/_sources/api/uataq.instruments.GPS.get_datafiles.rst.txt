@@ -1,5 +1,0 @@
-uataq.instruments.GPS.get\_datafiles
-====================================
-
-.. currentmodule:: uataq.instruments
-.. automethod:: GPS.get_datafiles

@@ -278,7 +278,7 @@ own for rows inside that window, and drops them outside it. BUS02's window
 starts at the ES405's installation: its files from March to May 2025 hold the
 ES405's flow, temperature, humidity, pressure and error code under the ES642's
 names, but their PM2.5 under that name is empty, so qaqc has those diagnostics
-and no PM2.5 for the period. ``MetOne_ES405.get_datafiles`` hands the window to
+and no PM2.5 for the period. ``MetOne_ES405._get_datafiles`` hands the window to
 the files.
 
 The pilot archive (``uutrax_pilot``) and the main one (``uutrax``) both have a raw

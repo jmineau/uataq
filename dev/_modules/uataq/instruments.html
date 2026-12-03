@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=ae03e96f"></script>
+    <script src="../../_static/documentation_options.js?v=488e4998"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev49+g8933fb5a0" />
+  <meta name="docsearch:version" content="2026.11.2.dev50+gd4df1f93c" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -880,6 +880,7 @@
         <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span><span class="p">,</span>
         <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get data files for the given level and time range from the groupspace.</span>
@@ -891,9 +892,12 @@
 <span class="sd">        lvl : str</span>
 <span class="sd">            The level of the data to retrieve.</span>
 <span class="sd">        time_range : TimeRange | TimeRangeTypes</span>
-<span class="sd">            The time range of the data to retrieve.</span>
+<span class="sd">            The time range of the data to retrieve, clipped to</span>
+<span class="sd">            :attr:`active_range` first (:meth:`clip_to_active`).</span>
 <span class="sd">        pattern : str</span>
 <span class="sd">            A string pattern to filter the file paths.</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">            Options of one model's files: :class:`GPS` takes ``sentence``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -902,19 +906,31 @@
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
+<span class="sd">        InactiveInstrumentError</span>
+<span class="sd">            If the time range misses the installation (checked before the level).</span>
 <span class="sd">        ReaderError</span>
 <span class="sd">            If the group has no such level for the instrument (the message</span>
 <span class="sd">            says which levels it has), or no file is in the time range.</span>
 <span class="sd">        """</span>
-        <span class="n">time_range</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clip_to_active</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span>
+            <span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">clip_to_active</span><span class="p">(</span><span class="n">time_range</span><span class="p">),</span> <span class="n">pattern</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span></div>
 
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_datafiles</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
+        <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Get the files for a range already clipped to the installation; models override this."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_check_lvl</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">)</span>
         <span class="n">groupspace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_groupspace</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loggers</span><span class="p">[</span><span class="n">group</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">groupspace</span><span class="o">.</span><span class="n">get_datafiles</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">logger</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">pattern</span>
-        <span class="p">)</span></div>
-
+        <span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">active_range</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TimeRange</span><span class="p">:</span>
@@ -1072,7 +1088,7 @@
         <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">get_datafiles_kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Read and parse the files; the options go on to ``get_datafiles``."""</span>
+<span class="w">        </span><span class="sd">"""Read and parse the files; the options go on to ``_get_datafiles``."""</span>
         <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Reading data for </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> from the </span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> groupspace..."</span><span class="p">)</span>
 
         <span class="c1"># Format lvl &amp; time_range</span>
@@ -1087,7 +1103,7 @@
         <span class="n">time_range</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clip_to_active</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
 
         <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Getting </span><span class="si">{</span><span class="n">lvl</span><span class="si">}</span><span class="s2"> files..."</span><span class="p">)</span>
-        <span class="n">datafiles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_datafiles</span><span class="p">(</span>
+        <span class="n">datafiles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span>
             <span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">,</span> <span class="o">**</span><span class="n">get_datafiles_kwargs</span>
         <span class="p">)</span>
         <span class="n">data</span> <span class="o">=</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">parse_datafiles</span><span class="p">(</span><span class="n">datafiles</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">)</span>
@@ -1371,22 +1387,20 @@
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"gps"</span>
 
-<div class="viewcode-block" id="GPS.get_datafiles">
-<a class="viewcode-back" href="../../api/uataq.instruments.GPS.get_datafiles.html#uataq.instruments.GPS.get_datafiles">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_datafiles</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_datafiles</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span><span class="p">,</span>
+        <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
         <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">sentence</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"gpgga"</span><span class="p">,</span> <span class="s2">"gprmc"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"gpgga"</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get data files, taking the lin group's raw files of one NMEA sentence.</span>
 
-<span class="sd">        As :meth:`Instrument.get_datafiles`. For lin's raw level the files are</span>
-<span class="sd">        those of ``sentence``, and ``pattern`` narrows them; elsewhere</span>
-<span class="sd">        ``sentence`` is ignored.</span>
+<span class="sd">        As :meth:`Instrument.get_datafiles`, which clips the range and calls</span>
+<span class="sd">        this. For lin's raw level the files are those of ``sentence``, and</span>
+<span class="sd">        ``pattern`` narrows them; elsewhere ``sentence`` is ignored.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1394,8 +1408,8 @@
 <span class="sd">            The research group whose data to retrieve.</span>
 <span class="sd">        lvl : str</span>
 <span class="sd">            The level of the data to retrieve.</span>
-<span class="sd">        time_range : TimeRange | TimeRangeTypes</span>
-<span class="sd">            The time range of the data to retrieve.</span>
+<span class="sd">        time_range : TimeRange</span>
+<span class="sd">            The time range of the data to retrieve, already clipped.</span>
 <span class="sd">        pattern : str</span>
 <span class="sd">            A string pattern to filter the file paths.</span>
 <span class="sd">        sentence : {'gpgga', 'gprmc'}</span>
@@ -1416,17 +1430,16 @@
         <span class="k">if</span> <span class="n">sentence</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"gpgga"</span><span class="p">,</span> <span class="s2">"gprmc"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sentence must be 'gpgga' or 'gprmc', not </span><span class="si">{</span><span class="n">sentence</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">group</span> <span class="o">!=</span> <span class="s2">"lin"</span> <span class="ow">or</span> <span class="n">lvl</span> <span class="o">!=</span> <span class="s2">"raw"</span><span class="p">:</span>
-            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">pattern</span><span class="p">)</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">pattern</span><span class="p">)</span>
         <span class="c1"># The groupspace's pattern slot picks the sentence; ours narrows after.</span>
-        <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">sentence</span><span class="p">)</span>
+        <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">sentence</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">pattern</span><span class="p">:</span>
             <span class="n">datafiles</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">datafiles</span> <span class="k">if</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">path</span><span class="p">]</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">datafiles</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">sentence</span><span class="si">}</span><span class="s2"> files match the pattern </span><span class="si">{</span><span class="n">pattern</span><span class="si">!r}</span><span class="s2">."</span>
                 <span class="p">)</span>
-        <span class="k">return</span> <span class="n">datafiles</span></div>
-
+        <span class="k">return</span> <span class="n">datafiles</span>
 
 <div class="viewcode-block" id="GPS.read_data">
 <a class="viewcode-back" href="../../api/uataq.instruments.GPS.read_data.html#uataq.instruments.GPS.read_data">[docs]</a>
@@ -1679,21 +1692,20 @@
         <span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="MetOne_ES405.get_datafiles">
-<a class="viewcode-back" href="../../api/uataq.instruments.MetOne_ES405.get_datafiles.html#uataq.instruments.MetOne_ES405.get_datafiles">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_datafiles</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_datafiles</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span><span class="p">,</span>
+        <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
         <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get data files for the given level and time range from the groupspace.</span>
 
-<span class="sd">        As :meth:`Instrument.get_datafiles`, and each file is told the group's</span>
-<span class="sd">        ``es642_column_dates``, so that it takes its ES-642-named columns as</span>
-<span class="sd">        this instrument's inside that window and ignores them outside it.</span>
+<span class="sd">        As :meth:`Instrument.get_datafiles`, which clips the range and calls</span>
+<span class="sd">        this, and each file is told the group's ``es642_column_dates``, so</span>
+<span class="sd">        that it takes its ES-642-named columns as this instrument's inside</span>
+<span class="sd">        that window and ignores them outside it.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1701,8 +1713,8 @@
 <span class="sd">            The research group whose data to retrieve.</span>
 <span class="sd">        lvl : str</span>
 <span class="sd">            The level of the data to retrieve.</span>
-<span class="sd">        time_range : TimeRange | TimeRangeTypes</span>
-<span class="sd">            The time range of the data to retrieve.</span>
+<span class="sd">        time_range : TimeRange</span>
+<span class="sd">            The time range of the data to retrieve, already clipped.</span>
 <span class="sd">        pattern : str</span>
 <span class="sd">            A string pattern to filter the file paths.</span>
 
@@ -1711,13 +1723,12 @@
 <span class="sd">        list[DataFile]</span>
 <span class="sd">            A list of data files.</span>
 <span class="sd">        """</span>
-        <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">pattern</span><span class="p">)</span>
+        <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">pattern</span><span class="p">)</span>
         <span class="n">window</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">es642_column_dates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">datafile</span> <span class="ow">in</span> <span class="n">datafiles</span><span class="p">:</span>
             <span class="c1"># pyrefly: ignore[missing-attribute]</span>
             <span class="n">datafile</span><span class="o">.</span><span class="n">es642_column_dates</span> <span class="o">=</span> <span class="n">window</span>
         <span class="k">return</span> <span class="n">datafiles</span></div>
-</div>
 
 
 
