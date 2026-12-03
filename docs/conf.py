@@ -130,8 +130,10 @@ ipython_savefig_dir = "_build/savefig"
 # Intersphinx settings
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
-    "geopandas": ("https://geopandas.org/en/stable", None),
     "numpy": ("https://numpy.org/doc/stable/", None),
+    # The rest come from the `docs_intersphinx` Copier answer (name: docs URL);
+    # change them with `copier update --data docs_intersphinx=...`, not here.
+    "geopandas": ("https://geopandas.org/en/stable", None),
     "pandas": ("https://pandas.pydata.org/docs/", None),
     "tables": ("https://www.pytables.org", None),
     "xarray": ("https://docs.xarray.dev/en/stable/", None),
