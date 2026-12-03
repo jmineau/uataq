@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=f1c1ec89"></script>
+    <script src="../../../../_static/documentation_options.js?v=20cba46f"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev46+gcdef835d3" />
+  <meta name="docsearch:version" content="2026.11.2.dev47+ge8886dbce" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -483,21 +483,8 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_measurements_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return the measurements root: ``LINGROUP_MEASUREMENTS_DIR`` if set, else the default.</span>
-
-<span class="sd">    Raise FileNotFoundError, naming the variable, when it is set to a path that is</span>
-<span class="sd">    not a directory. The default is not checked: off-cluster it does not exist, and</span>
-<span class="sd">    the readers say so when they need it.</span>
-<span class="sd">    """</span>
-    <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">_MEASUREMENTS_ENV</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">_DEFAULT_MEASUREMENTS_DIR</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">_MEASUREMENTS_ENV</span><span class="si">}</span><span class="s2"> is set to '</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">', which is not a directory."</span>
-        <span class="p">)</span>
-    <span class="k">return</span> <span class="n">path</span>
+<span class="w">    </span><span class="sd">"""Return the measurements root: ``LINGROUP_MEASUREMENTS_DIR`` if set, else the default."""</span>
+    <span class="k">return</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">_env_dir</span><span class="p">(</span><span class="n">_MEASUREMENTS_ENV</span><span class="p">,</span> <span class="n">_DEFAULT_MEASUREMENTS_DIR</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_config_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -568,221 +555,6 @@
 <span class="n">DATA_CONFIG</span><span class="p">[</span><span class="s2">"lgr_ugga_manual_cal"</span><span class="p">]</span> <span class="o">=</span> <span class="n">DATA_CONFIG</span><span class="p">[</span>
     <span class="s2">"lgr_ugga"</span>
 <span class="p">]</span>  <span class="c1"># manual cal has same format</span>
-
-<span class="c1">#: Lin to UATAQ column mapping</span>
-<span class="n">column_mapping</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"2b_205"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"o3_ppb"</span><span class="p">:</span> <span class="s2">"O3_ppb"</span><span class="p">,</span>
-        <span class="s2">"t_c"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
-        <span class="s2">"Cavity_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
-        <span class="s2">"p_hpa"</span><span class="p">:</span> <span class="s2">"Internal_P_hPa"</span><span class="p">,</span>
-        <span class="s2">"Cavity_P_hPa"</span><span class="p">:</span> <span class="s2">"Internal_P_hPa"</span><span class="p">,</span>
-        <span class="s2">"flow_ccpm"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
-        <span class="s2">"Flow_CCmin"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
-    <span class="p">},</span>
-    <span class="s2">"gps"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"inst_date"</span><span class="p">:</span> <span class="s2">"Instrument_Date"</span><span class="p">,</span>
-        <span class="s2">"inst_time"</span><span class="p">:</span> <span class="s2">"Instrument_Time"</span><span class="p">,</span>
-        <span class="s2">"fix_quality"</span><span class="p">:</span> <span class="s2">"Fix_Quality"</span><span class="p">,</span>
-        <span class="s2">"n_sat"</span><span class="p">:</span> <span class="s2">"N_Satellites"</span><span class="p">,</span>
-        <span class="s2">"N_Sat"</span><span class="p">:</span> <span class="s2">"N_Satellites"</span><span class="p">,</span>
-        <span class="s2">"altitude_amsl"</span><span class="p">:</span> <span class="s2">"Altitude_msl"</span><span class="p">,</span>
-        <span class="s2">"speed_kt"</span><span class="p">:</span> <span class="s2">"Speed_kt"</span><span class="p">,</span>
-        <span class="s2">"true_course"</span><span class="p">:</span> <span class="s2">"Course_deg"</span><span class="p">,</span>
-        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"Status"</span><span class="p">,</span>
-    <span class="p">},</span>
-    <span class="s2">"licor_6262"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"RECORD"</span><span class="p">:</span> <span class="s2">"Record"</span><span class="p">,</span>
-        <span class="s2">"batt_volt_Min"</span><span class="p">:</span> <span class="s2">"Battery_Voltage_V"</span><span class="p">,</span>
-        <span class="s2">"PTemp_Avg"</span><span class="p">:</span> <span class="s2">"Logger_T_C"</span><span class="p">,</span>
-        <span class="s2">"Panel_T_C"</span><span class="p">:</span> <span class="s2">"Logger_T_C"</span><span class="p">,</span>
-        <span class="s2">"Room_T_Avg"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>
-        <span class="s2">"IRGA_T_Avg"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
-        <span class="s2">"Cavity_T_C_IRGA"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
-        <span class="s2">"IRGA_P_Avg"</span><span class="p">:</span> <span class="s2">"Internal_P_kPa"</span><span class="p">,</span>
-        <span class="s2">"Cavity_P_kPa_IRGA"</span><span class="p">:</span> <span class="s2">"Internal_P_kPa"</span><span class="p">,</span>
-        <span class="s2">"MF_Controller_mLmin_Avg"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
-        <span class="s2">"Flow_mLmin"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
-        <span class="s2">"PressureVolt_Avg"</span><span class="p">:</span> <span class="s2">"Internal_P_mV"</span><span class="p">,</span>
-        <span class="s2">"Cavity_P_mV"</span><span class="p">:</span> <span class="s2">"Internal_P_mV"</span><span class="p">,</span>
-        <span class="s2">"RH_voltage_Avg"</span><span class="p">:</span> <span class="s2">"Internal_RH_mV"</span><span class="p">,</span>
-        <span class="s2">"Cavity_RH_mV"</span><span class="p">:</span> <span class="s2">"Internal_RH_mV"</span><span class="p">,</span>
-        <span class="s2">"Gas_T_Avg"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
-        <span class="s2">"Cavity_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
-        <span class="s2">"rawCO2_Voltage_Avg"</span><span class="p">:</span> <span class="s2">"Analog_CO2_ppm"</span><span class="p">,</span>
-        <span class="s2">"CO2_Analog_ppm"</span><span class="p">:</span> <span class="s2">"Analog_CO2_ppm"</span><span class="p">,</span>
-        <span class="s2">"rawCO2_Avg"</span><span class="p">:</span> <span class="s2">"CO2_ppm"</span><span class="p">,</span>
-        <span class="s2">"rawH2O_Avg"</span><span class="p">:</span> <span class="s2">"Analog_H2O_ppth"</span><span class="p">,</span>
-        <span class="s2">"H2O_ppth_IRGA"</span><span class="p">:</span> <span class="s2">"Analog_H2O_ppth"</span><span class="p">,</span>
-        <span class="s2">"Cavity_RH_pct"</span><span class="p">:</span> <span class="s2">"Internal_RH_pct"</span><span class="p">,</span>
-        <span class="s2">"Cavity_P_Pa"</span><span class="p">:</span> <span class="s2">"Analog_Internal_P_Pa"</span><span class="p">,</span>
-    <span class="p">},</span>
-    <span class="s2">"lgr_no2"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"inst_time"</span><span class="p">:</span> <span class="s2">"Instrument_Time"</span><span class="p">,</span>
-        <span class="s2">"Pressure_torr"</span><span class="p">:</span> <span class="s2">"Internal_P_torr"</span><span class="p">,</span>
-        <span class="s2">"Cavity_P_torr"</span><span class="p">:</span> <span class="s2">"Internal_P_torr"</span><span class="p">,</span>
-    <span class="p">},</span>
-    <span class="s2">"lgr_ugga"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"GasP_torr"</span><span class="p">:</span> <span class="s2">"Internal_P_torr"</span><span class="p">,</span>
-        <span class="s2">"Cavity_P_torr"</span><span class="p">:</span> <span class="s2">"Internal_P_torr"</span><span class="p">,</span>
-        <span class="s2">"GasP_torr_sd"</span><span class="p">:</span> <span class="s2">"Internal_P_torr_sd"</span><span class="p">,</span>
-        <span class="s2">"Cavity_P_torr_sd"</span><span class="p">:</span> <span class="s2">"Internal_P_torr_sd"</span><span class="p">,</span>
-        <span class="s2">"GasT_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
-        <span class="s2">"Cavity_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
-        <span class="s2">"GasT_C_sd"</span><span class="p">:</span> <span class="s2">"Internal_T_C_sd"</span><span class="p">,</span>
-        <span class="s2">"Cavity_T_C_sd"</span><span class="p">:</span> <span class="s2">"Internal_T_C_sd"</span><span class="p">,</span>
-        <span class="s2">"AmbT_C"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>
-        <span class="s2">"AmbT_C_sd"</span><span class="p">:</span> <span class="s2">"Ambient_T_C_sd"</span><span class="p">,</span>
-        <span class="s2">"RD0_us"</span><span class="p">:</span> <span class="s2">"RingDown0_us"</span><span class="p">,</span>
-        <span class="s2">"RD0_us_sd"</span><span class="p">:</span> <span class="s2">"RingDown0_us_sd"</span><span class="p">,</span>
-        <span class="s2">"RD1_us"</span><span class="p">:</span> <span class="s2">"RingDown1_us"</span><span class="p">,</span>
-        <span class="s2">"RD1_us_sd"</span><span class="p">:</span> <span class="s2">"RingDown1_us_sd"</span><span class="p">,</span>
-    <span class="p">},</span>
-    <span class="s2">"magee_ae33"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"bc1_ngm3"</span><span class="p">:</span> <span class="s2">"BC1_ngm3"</span><span class="p">,</span>
-        <span class="s2">"bc2_ngm3"</span><span class="p">:</span> <span class="s2">"BC2_ngm3"</span><span class="p">,</span>
-        <span class="s2">"bc3_ngm3"</span><span class="p">:</span> <span class="s2">"BC3_ngm3"</span><span class="p">,</span>
-        <span class="s2">"bc4_ngm3"</span><span class="p">:</span> <span class="s2">"BC4_ngm3"</span><span class="p">,</span>
-        <span class="s2">"bc5_ngm3"</span><span class="p">:</span> <span class="s2">"BC5_ngm3"</span><span class="p">,</span>
-        <span class="s2">"bc6_ngm3"</span><span class="p">:</span> <span class="s2">"BC6_ngm3"</span><span class="p">,</span>
-        <span class="s2">"bc7_ngm3"</span><span class="p">:</span> <span class="s2">"BC7_ngm3"</span><span class="p">,</span>
-        <span class="s2">"flow_lpm"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
-        <span class="s2">"Flow_Lmin"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
-    <span class="p">},</span>
-    <span class="s2">"met"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="c1"># air-trend's raw names; the pipeline's final files have the new ones</span>
-        <span class="s2">"case_t_c"</span><span class="p">:</span> <span class="s2">"Case_T_C"</span><span class="p">,</span>
-        <span class="s2">"case_t2_c"</span><span class="p">:</span> <span class="s2">"Case_T2_C"</span><span class="p">,</span>
-        <span class="s2">"case_rh_pct"</span><span class="p">:</span> <span class="s2">"Case_RH_pct"</span><span class="p">,</span>
-        <span class="s2">"case_p_hpa"</span><span class="p">:</span> <span class="s2">"Case_P_hPa"</span><span class="p">,</span>
-        <span class="s2">"amb_t_c"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>
-        <span class="s2">"amb_rh_pct"</span><span class="p">:</span> <span class="s2">"Ambient_RH_pct"</span><span class="p">,</span>
-        <span class="s2">"box_t_c"</span><span class="p">:</span> <span class="s2">"Box_T_C"</span><span class="p">,</span>
-    <span class="p">},</span>
-    <span class="s2">"metone_es642"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"RECORD"</span><span class="p">:</span> <span class="s2">"Record"</span><span class="p">,</span>
-        <span class="s2">"batt_volt_Min"</span><span class="p">:</span> <span class="s2">"Battery_Voltage_V"</span><span class="p">,</span>
-        <span class="s2">"PTemp_Avg"</span><span class="p">:</span> <span class="s2">"Logger_T_C"</span><span class="p">,</span>
-        <span class="s2">"PM_25_Avg"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3"</span><span class="p">,</span>
-        <span class="s2">"pm25_mgm3"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3"</span><span class="p">,</span>
-        <span class="s2">"Flow_Avg"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
-        <span class="s2">"flow_lpm"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
-        <span class="s2">"Flow_Lmin"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
-        <span class="s2">"Temp_Avg"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>
-        <span class="s2">"t_c"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>
-        <span class="s2">"RH_Avg"</span><span class="p">:</span> <span class="s2">"Internal_RH_pct"</span><span class="p">,</span>
-        <span class="s2">"rh_pct"</span><span class="p">:</span> <span class="s2">"Internal_RH_pct"</span><span class="p">,</span>
-        <span class="s2">"Cavity_RH_pct"</span><span class="p">:</span> <span class="s2">"Internal_RH_pct"</span><span class="p">,</span>
-        <span class="s2">"BP_Avg"</span><span class="p">:</span> <span class="s2">"Ambient_P_hPa"</span><span class="p">,</span>
-        <span class="s2">"pres_hpa"</span><span class="p">:</span> <span class="s2">"Ambient_P_hPa"</span><span class="p">,</span>
-        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"Status"</span><span class="p">,</span>
-        <span class="s2">"checksum"</span><span class="p">:</span> <span class="s2">"Checksum"</span><span class="p">,</span>
-    <span class="p">},</span>
-    <span class="s2">"teledyne_t200"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"nox_std_ppb"</span><span class="p">:</span> <span class="s2">"NOx_ppb_std"</span><span class="p">,</span>
-        <span class="s2">"flow_ccm"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
-        <span class="s2">"Flow_CCmin"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
-        <span class="s2">"o3_flow_ccm"</span><span class="p">:</span> <span class="s2">"O3_Flow_mLpm"</span><span class="p">,</span>
-        <span class="s2">"O3_Flow_CCmin"</span><span class="p">:</span> <span class="s2">"O3_Flow_mLpm"</span><span class="p">,</span>
-        <span class="s2">"pmt_mv"</span><span class="p">:</span> <span class="s2">"PMT_mV"</span><span class="p">,</span>
-        <span class="s2">"pmt_norm_mv"</span><span class="p">:</span> <span class="s2">"PMT_Norm_mV"</span><span class="p">,</span>
-        <span class="s2">"azero_mv"</span><span class="p">:</span> <span class="s2">"Azero_mV"</span><span class="p">,</span>
-        <span class="s2">"hvps_v"</span><span class="p">:</span> <span class="s2">"HVPS_V"</span><span class="p">,</span>
-        <span class="s2">"rcell_t_c"</span><span class="p">:</span> <span class="s2">"RCell_T_C"</span><span class="p">,</span>
-        <span class="s2">"RCel_T_C"</span><span class="p">:</span> <span class="s2">"RCell_T_C"</span><span class="p">,</span>
-        <span class="s2">"box_t_c"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
-        <span class="s2">"Box_T_C"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
-        <span class="s2">"pmt_t_c"</span><span class="p">:</span> <span class="s2">"PMT_T_C"</span><span class="p">,</span>
-        <span class="s2">"moly_t_c"</span><span class="p">:</span> <span class="s2">"Moly_T_C"</span><span class="p">,</span>
-        <span class="s2">"rcel_pres_inhga"</span><span class="p">:</span> <span class="s2">"RCell_P_inHgA"</span><span class="p">,</span>
-        <span class="s2">"RCel_Pres_inHgA"</span><span class="p">:</span> <span class="s2">"RCell_P_inHgA"</span><span class="p">,</span>
-        <span class="s2">"samp_pres_inhga"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
-        <span class="s2">"Samp_Pres_inHgA"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
-        <span class="s2">"nox_slope"</span><span class="p">:</span> <span class="s2">"NOx_Slope"</span><span class="p">,</span>
-        <span class="s2">"nox_offset_mv"</span><span class="p">:</span> <span class="s2">"NOx_Offset_mV"</span><span class="p">,</span>
-        <span class="s2">"no_slope"</span><span class="p">:</span> <span class="s2">"NO_Slope"</span><span class="p">,</span>
-        <span class="s2">"no_offset_mv"</span><span class="p">:</span> <span class="s2">"NO_Offset_mV"</span><span class="p">,</span>
-        <span class="s2">"no2_ppb"</span><span class="p">:</span> <span class="s2">"NO2_ppb"</span><span class="p">,</span>
-        <span class="s2">"nox_ppb"</span><span class="p">:</span> <span class="s2">"NOx_ppb"</span><span class="p">,</span>
-        <span class="s2">"no_ppb"</span><span class="p">:</span> <span class="s2">"NO_ppb"</span><span class="p">,</span>
-        <span class="s2">"test_mv"</span><span class="p">:</span> <span class="s2">"Test_mV"</span><span class="p">,</span>
-    <span class="p">},</span>
-    <span class="s2">"teledyne_t300"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"co_std_ppb"</span><span class="p">:</span> <span class="s2">"CO_ppb_std"</span><span class="p">,</span>
-        <span class="s2">"CO_std_ppb"</span><span class="p">:</span> <span class="s2">"CO_ppb_std"</span><span class="p">,</span>
-        <span class="s2">"co_meas_mv"</span><span class="p">:</span> <span class="s2">"CO_Meas_mV"</span><span class="p">,</span>
-        <span class="s2">"co_ref_mv"</span><span class="p">:</span> <span class="s2">"CO_Ref_mV"</span><span class="p">,</span>
-        <span class="s2">"mr_ratio"</span><span class="p">:</span> <span class="s2">"MR_Ratio"</span><span class="p">,</span>
-        <span class="s2">"samp_pres_inhga"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
-        <span class="s2">"Samp_Pres_inHgA"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
-        <span class="s2">"flow_ccm"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
-        <span class="s2">"Flow_CCmin"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
-        <span class="s2">"samp_t_c"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
-        <span class="s2">"Samp_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
-        <span class="s2">"bench_t_c"</span><span class="p">:</span> <span class="s2">"Bench_T_C"</span><span class="p">,</span>
-        <span class="s2">"wheel_t_c"</span><span class="p">:</span> <span class="s2">"Wheel_T_C"</span><span class="p">,</span>
-        <span class="s2">"pht_drive_mv"</span><span class="p">:</span> <span class="s2">"PHT_Drive_mV"</span><span class="p">,</span>
-        <span class="s2">"slope"</span><span class="p">:</span> <span class="s2">"Slope"</span><span class="p">,</span>
-        <span class="s2">"slope1"</span><span class="p">:</span> <span class="s2">"Slope1"</span><span class="p">,</span>
-        <span class="s2">"slope2"</span><span class="p">:</span> <span class="s2">"Slope2"</span><span class="p">,</span>
-        <span class="s2">"offset"</span><span class="p">:</span> <span class="s2">"Offset"</span><span class="p">,</span>
-        <span class="s2">"offset1"</span><span class="p">:</span> <span class="s2">"Offset1"</span><span class="p">,</span>
-        <span class="s2">"offset2"</span><span class="p">:</span> <span class="s2">"Offset2"</span><span class="p">,</span>
-        <span class="s2">"co_ppb"</span><span class="p">:</span> <span class="s2">"CO_ppb"</span><span class="p">,</span>
-        <span class="s2">"test_mv"</span><span class="p">:</span> <span class="s2">"Test_mV"</span><span class="p">,</span>
-    <span class="p">},</span>
-    <span class="s2">"teledyne_t400"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"o3_std_ppb"</span><span class="p">:</span> <span class="s2">"O3_ppb_std"</span><span class="p">,</span>
-        <span class="s2">"O3_std_ppb"</span><span class="p">:</span> <span class="s2">"O3_ppb_std"</span><span class="p">,</span>
-        <span class="s2">"o3_meas_mv"</span><span class="p">:</span> <span class="s2">"O3_Meas_mV"</span><span class="p">,</span>
-        <span class="s2">"o3_ref_mv"</span><span class="p">:</span> <span class="s2">"O3_Ref_mV"</span><span class="p">,</span>
-        <span class="s2">"o3_gen_mv"</span><span class="p">:</span> <span class="s2">"O3_Gen_mV"</span><span class="p">,</span>
-        <span class="s2">"o3_drive_mv"</span><span class="p">:</span> <span class="s2">"O3_Drive_mV"</span><span class="p">,</span>
-        <span class="s2">"photo_power_mv"</span><span class="p">:</span> <span class="s2">"Photo_Power_mV"</span><span class="p">,</span>
-        <span class="s2">"samp_pres_inhga"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
-        <span class="s2">"Samp_Pres_inHgA"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
-        <span class="s2">"flow_ccm"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
-        <span class="s2">"Flow_CCmin"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
-        <span class="s2">"samp_t_c"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
-        <span class="s2">"Samp_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
-        <span class="s2">"photo_lamp_t_c"</span><span class="p">:</span> <span class="s2">"Photo_Lamp_T_C"</span><span class="p">,</span>
-        <span class="s2">"o3_scrub_t_c"</span><span class="p">:</span> <span class="s2">"O3_Scrub_T_C"</span><span class="p">,</span>
-        <span class="s2">"o3_gen_t_c"</span><span class="p">:</span> <span class="s2">"O3_Gen_T_C"</span><span class="p">,</span>
-        <span class="s2">"box_t_c"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
-        <span class="s2">"Box_T_C"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
-        <span class="s2">"slope"</span><span class="p">:</span> <span class="s2">"Slope"</span><span class="p">,</span>
-        <span class="s2">"offset"</span><span class="p">:</span> <span class="s2">"Offset"</span><span class="p">,</span>
-        <span class="s2">"o3_ppb"</span><span class="p">:</span> <span class="s2">"O3_ppb"</span><span class="p">,</span>
-        <span class="s2">"test_mv"</span><span class="p">:</span> <span class="s2">"Test_mV"</span><span class="p">,</span>
-    <span class="p">},</span>
-    <span class="s2">"teledyne_t500u"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"phase_t_c"</span><span class="p">:</span> <span class="s2">"Phase_T_C"</span><span class="p">,</span>
-        <span class="s2">"bench_phase_s"</span><span class="p">:</span> <span class="s2">"Bench_Phase_s"</span><span class="p">,</span>
-        <span class="s2">"meas_l_mm"</span><span class="p">:</span> <span class="s2">"Measure_Loss_Mm"</span><span class="p">,</span>
-        <span class="s2">"Meas_L_mm"</span><span class="p">:</span> <span class="s2">"Measure_Loss_Mm"</span><span class="p">,</span>
-        <span class="s2">"aref_l_mm"</span><span class="p">:</span> <span class="s2">"ARef_Loss_Mm"</span><span class="p">,</span>
-        <span class="s2">"ARef_L_mm"</span><span class="p">:</span> <span class="s2">"ARef_Loss_Mm"</span><span class="p">,</span>
-        <span class="s2">"samp_pres_inhga"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
-        <span class="s2">"Samp_Pres_inHgA"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
-        <span class="s2">"samp_temp_c"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
-        <span class="s2">"Samp_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
-        <span class="s2">"bench_t_c"</span><span class="p">:</span> <span class="s2">"Bench_T_C"</span><span class="p">,</span>
-        <span class="s2">"box_t_c"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
-        <span class="s2">"Box_T_C"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
-        <span class="s2">"no2_slope"</span><span class="p">:</span> <span class="s2">"NO2_Slope"</span><span class="p">,</span>
-        <span class="s2">"no2_offset_mv"</span><span class="p">:</span> <span class="s2">"NO2_Offset_mV"</span><span class="p">,</span>
-        <span class="s2">"no2_ppb"</span><span class="p">:</span> <span class="s2">"NO2_ppb"</span><span class="p">,</span>
-        <span class="s2">"no2_std_ppb"</span><span class="p">:</span> <span class="s2">"NO2_ppb_std"</span><span class="p">,</span>
-        <span class="s2">"NO2_std_ppb"</span><span class="p">:</span> <span class="s2">"NO2_ppb_std"</span><span class="p">,</span>
-        <span class="s2">"test_mv"</span><span class="p">:</span> <span class="s2">"Test_mV"</span><span class="p">,</span>
-    <span class="p">},</span>
-    <span class="s2">"teom_1400ab"</span><span class="p">:</span> <span class="p">{</span>
-        <span class="s2">"pm25_ugm3"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3"</span><span class="p">,</span>
-        <span class="s2">"pm25_ugm3_30min"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3_30min"</span><span class="p">,</span>
-        <span class="s2">"pm25_ugm3_1hr"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3_1hr"</span><span class="p">,</span>
-    <span class="p">},</span>
-<span class="p">}</span>
-<span class="n">column_mapping</span><span class="p">[</span><span class="s2">"licor_7000"</span><span class="p">]</span> <span class="o">=</span> <span class="n">column_mapping</span><span class="p">[</span><span class="s2">"licor_6262"</span><span class="p">]</span>
 
 
 <span class="c1"># A logger's "no value" in a .dat or air-trend file is read as NaN (#208), as</span>
@@ -1780,6 +1552,222 @@
         <span class="k">return</span> <span class="n">data</span></div>
 </div>
 
+
+
+<span class="c1">#: Lin to UATAQ column mapping</span>
+<span class="n">column_mapping</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"2b_205"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"o3_ppb"</span><span class="p">:</span> <span class="s2">"O3_ppb"</span><span class="p">,</span>
+        <span class="s2">"t_c"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
+        <span class="s2">"Cavity_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
+        <span class="s2">"p_hpa"</span><span class="p">:</span> <span class="s2">"Internal_P_hPa"</span><span class="p">,</span>
+        <span class="s2">"Cavity_P_hPa"</span><span class="p">:</span> <span class="s2">"Internal_P_hPa"</span><span class="p">,</span>
+        <span class="s2">"flow_ccpm"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
+        <span class="s2">"Flow_CCmin"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"gps"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"inst_date"</span><span class="p">:</span> <span class="s2">"Instrument_Date"</span><span class="p">,</span>
+        <span class="s2">"inst_time"</span><span class="p">:</span> <span class="s2">"Instrument_Time"</span><span class="p">,</span>
+        <span class="s2">"fix_quality"</span><span class="p">:</span> <span class="s2">"Fix_Quality"</span><span class="p">,</span>
+        <span class="s2">"n_sat"</span><span class="p">:</span> <span class="s2">"N_Satellites"</span><span class="p">,</span>
+        <span class="s2">"N_Sat"</span><span class="p">:</span> <span class="s2">"N_Satellites"</span><span class="p">,</span>
+        <span class="s2">"altitude_amsl"</span><span class="p">:</span> <span class="s2">"Altitude_msl"</span><span class="p">,</span>
+        <span class="s2">"speed_kt"</span><span class="p">:</span> <span class="s2">"Speed_kt"</span><span class="p">,</span>
+        <span class="s2">"true_course"</span><span class="p">:</span> <span class="s2">"Course_deg"</span><span class="p">,</span>
+        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"Status"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"licor_6262"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"RECORD"</span><span class="p">:</span> <span class="s2">"Record"</span><span class="p">,</span>
+        <span class="s2">"batt_volt_Min"</span><span class="p">:</span> <span class="s2">"Battery_Voltage_V"</span><span class="p">,</span>
+        <span class="s2">"PTemp_Avg"</span><span class="p">:</span> <span class="s2">"Logger_T_C"</span><span class="p">,</span>
+        <span class="s2">"Panel_T_C"</span><span class="p">:</span> <span class="s2">"Logger_T_C"</span><span class="p">,</span>
+        <span class="s2">"Room_T_Avg"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>
+        <span class="s2">"IRGA_T_Avg"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
+        <span class="s2">"Cavity_T_C_IRGA"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
+        <span class="s2">"IRGA_P_Avg"</span><span class="p">:</span> <span class="s2">"Internal_P_kPa"</span><span class="p">,</span>
+        <span class="s2">"Cavity_P_kPa_IRGA"</span><span class="p">:</span> <span class="s2">"Internal_P_kPa"</span><span class="p">,</span>
+        <span class="s2">"MF_Controller_mLmin_Avg"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
+        <span class="s2">"Flow_mLmin"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
+        <span class="s2">"PressureVolt_Avg"</span><span class="p">:</span> <span class="s2">"Internal_P_mV"</span><span class="p">,</span>
+        <span class="s2">"Cavity_P_mV"</span><span class="p">:</span> <span class="s2">"Internal_P_mV"</span><span class="p">,</span>
+        <span class="s2">"RH_voltage_Avg"</span><span class="p">:</span> <span class="s2">"Internal_RH_mV"</span><span class="p">,</span>
+        <span class="s2">"Cavity_RH_mV"</span><span class="p">:</span> <span class="s2">"Internal_RH_mV"</span><span class="p">,</span>
+        <span class="s2">"Gas_T_Avg"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
+        <span class="s2">"Cavity_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
+        <span class="s2">"rawCO2_Voltage_Avg"</span><span class="p">:</span> <span class="s2">"Analog_CO2_ppm"</span><span class="p">,</span>
+        <span class="s2">"CO2_Analog_ppm"</span><span class="p">:</span> <span class="s2">"Analog_CO2_ppm"</span><span class="p">,</span>
+        <span class="s2">"rawCO2_Avg"</span><span class="p">:</span> <span class="s2">"CO2_ppm"</span><span class="p">,</span>
+        <span class="s2">"rawH2O_Avg"</span><span class="p">:</span> <span class="s2">"Analog_H2O_ppth"</span><span class="p">,</span>
+        <span class="s2">"H2O_ppth_IRGA"</span><span class="p">:</span> <span class="s2">"Analog_H2O_ppth"</span><span class="p">,</span>
+        <span class="s2">"Cavity_RH_pct"</span><span class="p">:</span> <span class="s2">"Internal_RH_pct"</span><span class="p">,</span>
+        <span class="s2">"Cavity_P_Pa"</span><span class="p">:</span> <span class="s2">"Analog_Internal_P_Pa"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"lgr_no2"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"inst_time"</span><span class="p">:</span> <span class="s2">"Instrument_Time"</span><span class="p">,</span>
+        <span class="s2">"Pressure_torr"</span><span class="p">:</span> <span class="s2">"Internal_P_torr"</span><span class="p">,</span>
+        <span class="s2">"Cavity_P_torr"</span><span class="p">:</span> <span class="s2">"Internal_P_torr"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"lgr_ugga"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"GasP_torr"</span><span class="p">:</span> <span class="s2">"Internal_P_torr"</span><span class="p">,</span>
+        <span class="s2">"Cavity_P_torr"</span><span class="p">:</span> <span class="s2">"Internal_P_torr"</span><span class="p">,</span>
+        <span class="s2">"GasP_torr_sd"</span><span class="p">:</span> <span class="s2">"Internal_P_torr_sd"</span><span class="p">,</span>
+        <span class="s2">"Cavity_P_torr_sd"</span><span class="p">:</span> <span class="s2">"Internal_P_torr_sd"</span><span class="p">,</span>
+        <span class="s2">"GasT_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
+        <span class="s2">"Cavity_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
+        <span class="s2">"GasT_C_sd"</span><span class="p">:</span> <span class="s2">"Internal_T_C_sd"</span><span class="p">,</span>
+        <span class="s2">"Cavity_T_C_sd"</span><span class="p">:</span> <span class="s2">"Internal_T_C_sd"</span><span class="p">,</span>
+        <span class="s2">"AmbT_C"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>
+        <span class="s2">"AmbT_C_sd"</span><span class="p">:</span> <span class="s2">"Ambient_T_C_sd"</span><span class="p">,</span>
+        <span class="s2">"RD0_us"</span><span class="p">:</span> <span class="s2">"RingDown0_us"</span><span class="p">,</span>
+        <span class="s2">"RD0_us_sd"</span><span class="p">:</span> <span class="s2">"RingDown0_us_sd"</span><span class="p">,</span>
+        <span class="s2">"RD1_us"</span><span class="p">:</span> <span class="s2">"RingDown1_us"</span><span class="p">,</span>
+        <span class="s2">"RD1_us_sd"</span><span class="p">:</span> <span class="s2">"RingDown1_us_sd"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"magee_ae33"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"bc1_ngm3"</span><span class="p">:</span> <span class="s2">"BC1_ngm3"</span><span class="p">,</span>
+        <span class="s2">"bc2_ngm3"</span><span class="p">:</span> <span class="s2">"BC2_ngm3"</span><span class="p">,</span>
+        <span class="s2">"bc3_ngm3"</span><span class="p">:</span> <span class="s2">"BC3_ngm3"</span><span class="p">,</span>
+        <span class="s2">"bc4_ngm3"</span><span class="p">:</span> <span class="s2">"BC4_ngm3"</span><span class="p">,</span>
+        <span class="s2">"bc5_ngm3"</span><span class="p">:</span> <span class="s2">"BC5_ngm3"</span><span class="p">,</span>
+        <span class="s2">"bc6_ngm3"</span><span class="p">:</span> <span class="s2">"BC6_ngm3"</span><span class="p">,</span>
+        <span class="s2">"bc7_ngm3"</span><span class="p">:</span> <span class="s2">"BC7_ngm3"</span><span class="p">,</span>
+        <span class="s2">"flow_lpm"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
+        <span class="s2">"Flow_Lmin"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"met"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="c1"># air-trend's raw names; the pipeline's final files have the new ones</span>
+        <span class="s2">"case_t_c"</span><span class="p">:</span> <span class="s2">"Case_T_C"</span><span class="p">,</span>
+        <span class="s2">"case_t2_c"</span><span class="p">:</span> <span class="s2">"Case_T2_C"</span><span class="p">,</span>
+        <span class="s2">"case_rh_pct"</span><span class="p">:</span> <span class="s2">"Case_RH_pct"</span><span class="p">,</span>
+        <span class="s2">"case_p_hpa"</span><span class="p">:</span> <span class="s2">"Case_P_hPa"</span><span class="p">,</span>
+        <span class="s2">"amb_t_c"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>
+        <span class="s2">"amb_rh_pct"</span><span class="p">:</span> <span class="s2">"Ambient_RH_pct"</span><span class="p">,</span>
+        <span class="s2">"box_t_c"</span><span class="p">:</span> <span class="s2">"Box_T_C"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"metone_es642"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"RECORD"</span><span class="p">:</span> <span class="s2">"Record"</span><span class="p">,</span>
+        <span class="s2">"batt_volt_Min"</span><span class="p">:</span> <span class="s2">"Battery_Voltage_V"</span><span class="p">,</span>
+        <span class="s2">"PTemp_Avg"</span><span class="p">:</span> <span class="s2">"Logger_T_C"</span><span class="p">,</span>
+        <span class="s2">"PM_25_Avg"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3"</span><span class="p">,</span>
+        <span class="s2">"pm25_mgm3"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3"</span><span class="p">,</span>
+        <span class="s2">"Flow_Avg"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
+        <span class="s2">"flow_lpm"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
+        <span class="s2">"Flow_Lmin"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
+        <span class="s2">"Temp_Avg"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>
+        <span class="s2">"t_c"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>
+        <span class="s2">"RH_Avg"</span><span class="p">:</span> <span class="s2">"Internal_RH_pct"</span><span class="p">,</span>
+        <span class="s2">"rh_pct"</span><span class="p">:</span> <span class="s2">"Internal_RH_pct"</span><span class="p">,</span>
+        <span class="s2">"Cavity_RH_pct"</span><span class="p">:</span> <span class="s2">"Internal_RH_pct"</span><span class="p">,</span>
+        <span class="s2">"BP_Avg"</span><span class="p">:</span> <span class="s2">"Ambient_P_hPa"</span><span class="p">,</span>
+        <span class="s2">"pres_hpa"</span><span class="p">:</span> <span class="s2">"Ambient_P_hPa"</span><span class="p">,</span>
+        <span class="s2">"status"</span><span class="p">:</span> <span class="s2">"Status"</span><span class="p">,</span>
+        <span class="s2">"checksum"</span><span class="p">:</span> <span class="s2">"Checksum"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"teledyne_t200"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"nox_std_ppb"</span><span class="p">:</span> <span class="s2">"NOx_ppb_std"</span><span class="p">,</span>
+        <span class="s2">"flow_ccm"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
+        <span class="s2">"Flow_CCmin"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
+        <span class="s2">"o3_flow_ccm"</span><span class="p">:</span> <span class="s2">"O3_Flow_mLpm"</span><span class="p">,</span>
+        <span class="s2">"O3_Flow_CCmin"</span><span class="p">:</span> <span class="s2">"O3_Flow_mLpm"</span><span class="p">,</span>
+        <span class="s2">"pmt_mv"</span><span class="p">:</span> <span class="s2">"PMT_mV"</span><span class="p">,</span>
+        <span class="s2">"pmt_norm_mv"</span><span class="p">:</span> <span class="s2">"PMT_Norm_mV"</span><span class="p">,</span>
+        <span class="s2">"azero_mv"</span><span class="p">:</span> <span class="s2">"Azero_mV"</span><span class="p">,</span>
+        <span class="s2">"hvps_v"</span><span class="p">:</span> <span class="s2">"HVPS_V"</span><span class="p">,</span>
+        <span class="s2">"rcell_t_c"</span><span class="p">:</span> <span class="s2">"RCell_T_C"</span><span class="p">,</span>
+        <span class="s2">"RCel_T_C"</span><span class="p">:</span> <span class="s2">"RCell_T_C"</span><span class="p">,</span>
+        <span class="s2">"box_t_c"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
+        <span class="s2">"Box_T_C"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
+        <span class="s2">"pmt_t_c"</span><span class="p">:</span> <span class="s2">"PMT_T_C"</span><span class="p">,</span>
+        <span class="s2">"moly_t_c"</span><span class="p">:</span> <span class="s2">"Moly_T_C"</span><span class="p">,</span>
+        <span class="s2">"rcel_pres_inhga"</span><span class="p">:</span> <span class="s2">"RCell_P_inHgA"</span><span class="p">,</span>
+        <span class="s2">"RCel_Pres_inHgA"</span><span class="p">:</span> <span class="s2">"RCell_P_inHgA"</span><span class="p">,</span>
+        <span class="s2">"samp_pres_inhga"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
+        <span class="s2">"Samp_Pres_inHgA"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
+        <span class="s2">"nox_slope"</span><span class="p">:</span> <span class="s2">"NOx_Slope"</span><span class="p">,</span>
+        <span class="s2">"nox_offset_mv"</span><span class="p">:</span> <span class="s2">"NOx_Offset_mV"</span><span class="p">,</span>
+        <span class="s2">"no_slope"</span><span class="p">:</span> <span class="s2">"NO_Slope"</span><span class="p">,</span>
+        <span class="s2">"no_offset_mv"</span><span class="p">:</span> <span class="s2">"NO_Offset_mV"</span><span class="p">,</span>
+        <span class="s2">"no2_ppb"</span><span class="p">:</span> <span class="s2">"NO2_ppb"</span><span class="p">,</span>
+        <span class="s2">"nox_ppb"</span><span class="p">:</span> <span class="s2">"NOx_ppb"</span><span class="p">,</span>
+        <span class="s2">"no_ppb"</span><span class="p">:</span> <span class="s2">"NO_ppb"</span><span class="p">,</span>
+        <span class="s2">"test_mv"</span><span class="p">:</span> <span class="s2">"Test_mV"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"teledyne_t300"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"co_std_ppb"</span><span class="p">:</span> <span class="s2">"CO_ppb_std"</span><span class="p">,</span>
+        <span class="s2">"CO_std_ppb"</span><span class="p">:</span> <span class="s2">"CO_ppb_std"</span><span class="p">,</span>
+        <span class="s2">"co_meas_mv"</span><span class="p">:</span> <span class="s2">"CO_Meas_mV"</span><span class="p">,</span>
+        <span class="s2">"co_ref_mv"</span><span class="p">:</span> <span class="s2">"CO_Ref_mV"</span><span class="p">,</span>
+        <span class="s2">"mr_ratio"</span><span class="p">:</span> <span class="s2">"MR_Ratio"</span><span class="p">,</span>
+        <span class="s2">"samp_pres_inhga"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
+        <span class="s2">"Samp_Pres_inHgA"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
+        <span class="s2">"flow_ccm"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
+        <span class="s2">"Flow_CCmin"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
+        <span class="s2">"samp_t_c"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
+        <span class="s2">"Samp_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
+        <span class="s2">"bench_t_c"</span><span class="p">:</span> <span class="s2">"Bench_T_C"</span><span class="p">,</span>
+        <span class="s2">"wheel_t_c"</span><span class="p">:</span> <span class="s2">"Wheel_T_C"</span><span class="p">,</span>
+        <span class="s2">"pht_drive_mv"</span><span class="p">:</span> <span class="s2">"PHT_Drive_mV"</span><span class="p">,</span>
+        <span class="s2">"slope"</span><span class="p">:</span> <span class="s2">"Slope"</span><span class="p">,</span>
+        <span class="s2">"slope1"</span><span class="p">:</span> <span class="s2">"Slope1"</span><span class="p">,</span>
+        <span class="s2">"slope2"</span><span class="p">:</span> <span class="s2">"Slope2"</span><span class="p">,</span>
+        <span class="s2">"offset"</span><span class="p">:</span> <span class="s2">"Offset"</span><span class="p">,</span>
+        <span class="s2">"offset1"</span><span class="p">:</span> <span class="s2">"Offset1"</span><span class="p">,</span>
+        <span class="s2">"offset2"</span><span class="p">:</span> <span class="s2">"Offset2"</span><span class="p">,</span>
+        <span class="s2">"co_ppb"</span><span class="p">:</span> <span class="s2">"CO_ppb"</span><span class="p">,</span>
+        <span class="s2">"test_mv"</span><span class="p">:</span> <span class="s2">"Test_mV"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"teledyne_t400"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"o3_std_ppb"</span><span class="p">:</span> <span class="s2">"O3_ppb_std"</span><span class="p">,</span>
+        <span class="s2">"O3_std_ppb"</span><span class="p">:</span> <span class="s2">"O3_ppb_std"</span><span class="p">,</span>
+        <span class="s2">"o3_meas_mv"</span><span class="p">:</span> <span class="s2">"O3_Meas_mV"</span><span class="p">,</span>
+        <span class="s2">"o3_ref_mv"</span><span class="p">:</span> <span class="s2">"O3_Ref_mV"</span><span class="p">,</span>
+        <span class="s2">"o3_gen_mv"</span><span class="p">:</span> <span class="s2">"O3_Gen_mV"</span><span class="p">,</span>
+        <span class="s2">"o3_drive_mv"</span><span class="p">:</span> <span class="s2">"O3_Drive_mV"</span><span class="p">,</span>
+        <span class="s2">"photo_power_mv"</span><span class="p">:</span> <span class="s2">"Photo_Power_mV"</span><span class="p">,</span>
+        <span class="s2">"samp_pres_inhga"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
+        <span class="s2">"Samp_Pres_inHgA"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
+        <span class="s2">"flow_ccm"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
+        <span class="s2">"Flow_CCmin"</span><span class="p">:</span> <span class="s2">"Flow_mLpm"</span><span class="p">,</span>
+        <span class="s2">"samp_t_c"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
+        <span class="s2">"Samp_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
+        <span class="s2">"photo_lamp_t_c"</span><span class="p">:</span> <span class="s2">"Photo_Lamp_T_C"</span><span class="p">,</span>
+        <span class="s2">"o3_scrub_t_c"</span><span class="p">:</span> <span class="s2">"O3_Scrub_T_C"</span><span class="p">,</span>
+        <span class="s2">"o3_gen_t_c"</span><span class="p">:</span> <span class="s2">"O3_Gen_T_C"</span><span class="p">,</span>
+        <span class="s2">"box_t_c"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
+        <span class="s2">"Box_T_C"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
+        <span class="s2">"slope"</span><span class="p">:</span> <span class="s2">"Slope"</span><span class="p">,</span>
+        <span class="s2">"offset"</span><span class="p">:</span> <span class="s2">"Offset"</span><span class="p">,</span>
+        <span class="s2">"o3_ppb"</span><span class="p">:</span> <span class="s2">"O3_ppb"</span><span class="p">,</span>
+        <span class="s2">"test_mv"</span><span class="p">:</span> <span class="s2">"Test_mV"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"teledyne_t500u"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"phase_t_c"</span><span class="p">:</span> <span class="s2">"Phase_T_C"</span><span class="p">,</span>
+        <span class="s2">"bench_phase_s"</span><span class="p">:</span> <span class="s2">"Bench_Phase_s"</span><span class="p">,</span>
+        <span class="s2">"meas_l_mm"</span><span class="p">:</span> <span class="s2">"Measure_Loss_Mm"</span><span class="p">,</span>
+        <span class="s2">"Meas_L_mm"</span><span class="p">:</span> <span class="s2">"Measure_Loss_Mm"</span><span class="p">,</span>
+        <span class="s2">"aref_l_mm"</span><span class="p">:</span> <span class="s2">"ARef_Loss_Mm"</span><span class="p">,</span>
+        <span class="s2">"ARef_L_mm"</span><span class="p">:</span> <span class="s2">"ARef_Loss_Mm"</span><span class="p">,</span>
+        <span class="s2">"samp_pres_inhga"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
+        <span class="s2">"Samp_Pres_inHgA"</span><span class="p">:</span> <span class="s2">"Internal_P_inHgA"</span><span class="p">,</span>
+        <span class="s2">"samp_temp_c"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
+        <span class="s2">"Samp_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
+        <span class="s2">"bench_t_c"</span><span class="p">:</span> <span class="s2">"Bench_T_C"</span><span class="p">,</span>
+        <span class="s2">"box_t_c"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
+        <span class="s2">"Box_T_C"</span><span class="p">:</span> <span class="s2">"Instrument_T_C"</span><span class="p">,</span>
+        <span class="s2">"no2_slope"</span><span class="p">:</span> <span class="s2">"NO2_Slope"</span><span class="p">,</span>
+        <span class="s2">"no2_offset_mv"</span><span class="p">:</span> <span class="s2">"NO2_Offset_mV"</span><span class="p">,</span>
+        <span class="s2">"no2_ppb"</span><span class="p">:</span> <span class="s2">"NO2_ppb"</span><span class="p">,</span>
+        <span class="s2">"no2_std_ppb"</span><span class="p">:</span> <span class="s2">"NO2_ppb_std"</span><span class="p">,</span>
+        <span class="s2">"NO2_std_ppb"</span><span class="p">:</span> <span class="s2">"NO2_ppb_std"</span><span class="p">,</span>
+        <span class="s2">"test_mv"</span><span class="p">:</span> <span class="s2">"Test_mV"</span><span class="p">,</span>
+    <span class="p">},</span>
+    <span class="s2">"teom_1400ab"</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"pm25_ugm3"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3"</span><span class="p">,</span>
+        <span class="s2">"pm25_ugm3_30min"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3_30min"</span><span class="p">,</span>
+        <span class="s2">"pm25_ugm3_1hr"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3_1hr"</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+<span class="n">column_mapping</span><span class="p">[</span><span class="s2">"licor_7000"</span><span class="p">]</span> <span class="o">=</span> <span class="n">column_mapping</span><span class="p">[</span><span class="s2">"licor_6262"</span><span class="p">]</span>
 
 
 <span class="n">filesystem</span><span class="o">.</span><span class="n">groups</span><span class="p">[</span><span class="s2">"lin"</span><span class="p">]</span> <span class="o">=</span> <span class="n">LinGroup</span><span class="p">()</span>
