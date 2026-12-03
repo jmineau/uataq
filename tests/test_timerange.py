@@ -102,37 +102,29 @@ class TestTimeRangeInitialization:
 class TestTimeRangeProperties:
     """Test TimeRange property setters and getters."""
 
-    def test_start_setter_with_datetime(self):
-        """Test setting start with datetime object."""
+    @pytest.mark.parametrize(
+        "end, value, expected",
+        [
+            ("start", dt.datetime(2024, 1, 1, 12), dt.datetime(2024, 1, 1, 12)),
+            ("start", "2024-01-01", dt.datetime(2024, 1, 1)),
+            ("start", np.datetime64("2024-01-01"), dt.datetime(2024, 1, 1)),
+            ("start", None, None),
+            ("stop", dt.datetime(2024, 1, 31, 23, 59, 59), dt.datetime(2024, 1, 31, 23, 59, 59)),
+            # a string stop is the last instant of its period
+            ("stop", "2024-01-31", pd.Timestamp("2024-02-01") - NS),
+            ("stop", np.datetime64("2024-01-31"), dt.datetime(2024, 1, 31)),
+            ("stop", None, None),
+        ],
+        ids=[f"{end}-{kind}" for end in ("start", "stop") for kind in ("datetime", "iso-string", "datetime64", "none")],
+    )  # fmt: skip
+    def test_setter(self, end, value, expected):
+        """Setting start or stop parses the value to a datetime, or keeps None."""
         tr = TimeRange()
-        dt_obj = dt.datetime(2024, 1, 1, 12, 0, 0)
-        tr.start = dt_obj
-        assert tr.start == dt_obj
-
-    def test_start_setter_with_iso_string(self):
-        """Test setting start with ISO8601 string."""
-        tr = TimeRange()
-        tr.start = "2024-01-01"
-        assert isinstance(tr.start, dt.datetime)
-        assert tr.start.date() == dt.date(2024, 1, 1)
-
-    def test_start_setter_with_numpy_datetime64(self):
-        """Test setting start with numpy datetime64."""
-        tr = TimeRange()
-        tr.start = np.datetime64("2024-01-01")
-        assert isinstance(tr.start, dt.datetime)
-
-    def test_start_setter_with_none(self):
-        """Test setting start to None."""
-        tr = TimeRange()
-        tr.start = None
-        assert tr.start is None
-
-    def test_stop_setter_similar_to_start(self):
-        """Test that stop setter works like start setter."""
-        tr = TimeRange()
-        tr.stop = dt.datetime(2024, 1, 31, 23, 59, 59)
-        assert isinstance(tr.stop, dt.datetime)
+        setattr(tr, end, value)
+        result = getattr(tr, end)
+        assert result == expected
+        if expected is not None:
+            assert isinstance(result, dt.datetime)
 
     def test_total_seconds_property(self):
         """Test total_seconds property calculation."""
@@ -200,35 +192,27 @@ class TestTimeRangeIteration:
 class TestTimeRangeMembership:
     """Test TimeRange containment/membership checks."""
 
-    def test_contains_entire_period(self):
-        """Test containment for empty (entire period) TimeRange."""
-        tr = TimeRange()
-        assert dt.datetime(2024, 1, 15) in tr
-        assert dt.datetime(1990, 1, 1) in tr
-
-    def test_contains_before_stop_only(self):
-        """Test containment for range with only stop."""
-        tr = TimeRange(stop=dt.datetime(2024, 1, 31))
-        assert dt.datetime(2024, 1, 15) in tr
-        assert dt.datetime(2024, 1, 30, 23, 59, 59) in tr
-        assert dt.datetime(2024, 1, 31) in tr  # stop is included (#241)
-        assert dt.datetime(2024, 1, 31, 0, 0, 1) not in tr
-
-    def test_contains_after_start_only(self):
-        """Test containment for range with only start."""
-        tr = TimeRange(start=dt.datetime(2024, 1, 1))
-        assert dt.datetime(2024, 1, 15) in tr
-        assert dt.datetime(2024, 1, 1) in tr
-        assert dt.datetime(2023, 12, 31) not in tr
-
-    def test_contains_full_range(self):
-        """Test containment for full time range."""
-        tr = TimeRange(start=dt.datetime(2024, 1, 1), stop=dt.datetime(2024, 1, 31))
-        assert dt.datetime(2024, 1, 15) in tr
-        assert dt.datetime(2024, 1, 1) in tr
-        assert dt.datetime(2024, 1, 31) in tr  # stop is included (#241)
-        assert dt.datetime(2024, 2, 1) not in tr
-        assert dt.datetime(2023, 12, 31) not in tr
+    @pytest.mark.parametrize(
+        "start, stop, inside, outside",
+        [
+            (None, None, ["2024-01-15", "1990-01-01"], []),
+            # stop is included (#241)
+            (None, "2024-01-31", ["2024-01-15", "2024-01-30 23:59:59", "2024-01-31"], ["2024-01-31 00:00:01"]),
+            ("2024-01-01", None, ["2024-01-15", "2024-01-01"], ["2023-12-31"]),
+            ("2024-01-01", "2024-01-31", ["2024-01-15", "2024-01-01", "2024-01-31"], ["2024-02-01", "2023-12-31"]),
+        ],
+        ids=["entire-period", "stop-only", "start-only", "full-range"],
+    )  # fmt: skip
+    def test_contains(self, start, stop, inside, outside):
+        """Both ends are in; an unbounded end holds everything on its side."""
+        tr = TimeRange(
+            start=start and dt.datetime.fromisoformat(start),
+            stop=stop and dt.datetime.fromisoformat(stop),
+        )
+        for t in inside:
+            assert dt.datetime.fromisoformat(t) in tr
+        for t in outside:
+            assert dt.datetime.fromisoformat(t) not in tr
 
     def test_string_stop_is_the_last_instant_of_its_period(self):
         """A string range holds its whole period and nothing after (#15, #241)."""

@@ -2,14 +2,12 @@
 Argument checks still raise under ``python -O``.
 
 ``python -O`` strips ``assert`` statements, so a check written as one is skipped
-and a bad argument is dropped without a word. Each case runs in a fresh
+and a bad argument is dropped without a word. The cases run in one fresh
 interpreter started with ``-O``.
 """
 
 import subprocess
 import sys
-
-import pytest
 
 CASES = {
     "TimeRange with both a range and a start": (
@@ -31,19 +29,17 @@ CASES = {
 }
 
 
-@pytest.mark.parametrize("code, message", CASES.values(), ids=CASES.keys())
-def test_check_raises_value_error_under_optimized_mode(code, message):
-    program = (
-        "import sys\n"
-        "if __debug__:\n"
-        "    sys.exit('not running under -O')\n"
-        "try:\n"
-        + "".join(f"    {line}\n" for line in code.splitlines())
-        + "except ValueError as error:\n"
-        "    print('ValueError:', error)\n"
-        "else:\n"
-        "    sys.exit('nothing was raised')\n"
-    )
+def test_checks_raise_value_error_under_optimized_mode():
+    program = "import sys\nif __debug__:\n    sys.exit('not running under -O')\n"
+    for name, (code, _) in CASES.items():
+        program += (
+            "try:\n"
+            + "".join(f"    {line}\n" for line in code.splitlines())
+            + "except ValueError as error:\n"
+            f"    print({name!r}, 'ValueError:', error)\n"
+            "else:\n"
+            f"    print({name!r}, 'nothing was raised')\n"
+        )
     result = subprocess.run(
         [sys.executable, "-O", "-c", program],
         capture_output=True,
@@ -51,5 +47,8 @@ def test_check_raises_value_error_under_optimized_mode(code, message):
         timeout=300,
     )
     assert result.returncode == 0, result.stderr
-    assert "ValueError:" in result.stdout
-    assert message in result.stdout
+    lines = result.stdout.splitlines()
+    assert len(lines) == len(CASES), result.stdout
+    for line, (name, (_, message)) in zip(lines, CASES.items(), strict=True):
+        assert line.startswith(f"{name} ValueError:"), line
+        assert message in line, line

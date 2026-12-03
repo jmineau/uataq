@@ -198,11 +198,10 @@ class TestSodarInit:
         assert list(s.variables.index) == ["WS", "WD", "MXWS"]
         assert (s.variables["MULT"] == MULT).all()
 
-    def test_defaults_to_horel_mesowest_dir(self, tmp_path, monkeypatch):
+    def test_defaults_to_horel_mesowest_dir(self, horel_dir):
         """Without mesowest_dir the Horel group space location is used."""
-        mesowest_dir = tmp_path / "oper" / "mesowest"
+        mesowest_dir = horel_dir / "oper" / "mesowest"
         write_metadata(mesowest_dir, "USDR1")
-        monkeypatch.setenv("UATAQ_HOREL_DIR", str(tmp_path))
         assert Sodar("USDR1").archive_dir == archive_dir(mesowest_dir)
 
     def test_missing_archive(self, tmp_path):

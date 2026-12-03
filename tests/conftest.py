@@ -1,12 +1,73 @@
 """
-Shared fixtures and configuration for UATAQ tests.
+Shared fixtures, helpers and constants for UATAQ tests.
 """
 
 import datetime as dt
-from unittest.mock import MagicMock
+import gzip
+import os
+from unittest.mock import patch
 
+import numpy as np
 import pandas as pd
 import pytest
+import tables
+
+#: The MetOne swaps, from horel's raw files: the ES642's last sample (in the
+#: month's ``esampler.h5_prior405upgrade``, except BUS01's, whose swap fell in
+#: a gap with no file) and the ES405's first row (in the month's plain
+#: ``esampler.h5``)
+METONE_SWAPS = {
+    "BUS01": ("2025-10-09 02:17:10", "2026-02-17 21:28:00"),
+    "BUS02": ("2025-03-13 00:37:10", "2025-03-13 02:38:00"),
+    "BUS03": ("2024-12-05 05:47:35", "2024-12-05 06:09:00"),
+    "TRX01": ("2025-01-06 18:10:28", "2025-01-06 19:30:00"),
+    "TRX02": ("2025-01-06 20:15:50", "2025-01-07 01:03:00"),
+    "TRX03": ("2025-01-03 17:15:42", "2025-01-03 20:16:00"),
+}
+
+JUNE = int(pd.Timestamp("2024-06-01").timestamp())
+
+
+def write_h5(path, columns: dict[str, list]) -> str:
+    """Write a horel raw table: ``EPOCHTIME`` (int) plus float32 columns."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    dtype = [("EPOCHTIME", "<i8")] + [(c, "<f4") for c in columns if c != "EPOCHTIME"]
+    rows = np.zeros(len(columns["EPOCHTIME"]), dtype=dtype)
+    for c, values in columns.items():
+        rows[c] = values
+    with tables.open_file(str(path), mode="w") as f:
+        group = f.create_group("/", "obsdata")
+        f.create_table(group, "observations", rows)
+    return str(path)
+
+
+def write_csv_gz(path, header: list[str], units: list[str], rows: list[list]) -> str:
+    """Write a horel finalized CSV: header, units row, then data rows."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    lines = [",".join(header), ",".join(units)]
+    lines += [",".join(str(v) for v in row) for row in rows]
+    with gzip.open(path, "wt") as f:
+        f.write("\n".join(lines) + "\n")
+    return str(path)
+
+
+# A TRX-like finalized file: GPS, logger, ES642 and 2B in one table.
+TRX_HEADER = [
+    "Timestamp",
+    "Latitude",
+    "Longitude",
+    "Elevation",
+    "Battery_Voltage",
+    "ES642_PM2.5_Concentration",
+    "ES642_Internal_Air_Temperature",
+    "2B_Ozone_Concentration",
+    "2B_Air_Flow_Rate",
+    "2B_Internal_Air_Pressure",
+    "PM2.5_Data_Flagged",
+    "Ozone_Data_Flagged",
+]
+TRX_UNITS = ["UTC", "ddeg", "ddeg", "m", "volts", "ug/m3", "degC"]
+TRX_UNITS += ["ppbv", "L/min", "hpa", "binary", "binary"]
 
 
 @pytest.fixture
@@ -26,9 +87,25 @@ def horel_dir(tmp_path, monkeypatch):
 
 
 @pytest.fixture
-def sample_datetime():
-    """Return a sample datetime for testing."""
-    return dt.datetime(2024, 1, 15, 12, 0, 0)
+def write_t400_final(lin_data_dir):
+    """
+    Return a writer of WBB T400 final files (``Time_UTC,O3_ppb`` rows).
+
+    ``lin.DATA_CONFIG`` is patched to those two columns while the test runs.
+    """
+    from uataq.filesystem.groupspaces import lin
+
+    folder = lin_data_dir / "wbb" / "teledyne_t400" / "final"
+    folder.mkdir(parents=True)
+
+    def write(rows: str, name: str = "2024_06_final.dat"):
+        path = folder / name
+        path.write_text("Time_UTC,O3_ppb\n" + rows)
+        return path
+
+    config = {"final": {"col_names": ["Time_UTC", "O3_ppb"], "col_types": "Td"}}
+    with patch.dict(lin.DATA_CONFIG, {"teledyne_t400": config}):
+        yield write
 
 
 @pytest.fixture
@@ -37,19 +114,6 @@ def sample_datetime_range():
     start = dt.datetime(2024, 1, 1, 0, 0, 0)
     stop = dt.datetime(2024, 1, 31, 23, 59, 59)
     return start, stop
-
-
-@pytest.fixture
-def sample_dataframe():
-    """Return a sample pandas DataFrame for testing."""
-    return pd.DataFrame(
-        {
-            "datetime": pd.date_range("2024-01-01", periods=24, freq="H"),
-            "pollutant_ppm": [1.0 + i * 0.1 for i in range(24)],
-            "temperature_c": [20.0 + i * 0.2 for i in range(24)],
-            "humidity_percent": [50.0 + i * 0.5 for i in range(24)],
-        }
-    )
 
 
 @pytest.fixture
@@ -79,30 +143,6 @@ def mock_config():
             },
         },
     }
-
-
-@pytest.fixture
-def mock_instrument():
-    """Return a mock instrument object."""
-    mock = MagicMock()
-    mock.name = "test_instrument"
-    mock.SID = "test_site"
-    mock.model = "TestModel"
-    mock.groups = ["horel", "lin"]
-    mock.loggers = {"horel-group", "lin-group"}
-    mock.pollutants = ["CO2", "CH4"]
-    mock.config = {}
-    return mock
-
-
-@pytest.fixture
-def sample_files():
-    """Return a list of sample file paths."""
-    return [
-        "/data/raw/2024/01/01/site_instrument_001.dat",
-        "/data/raw/2024/01/02/site_instrument_001.dat",
-        "/data/raw/2024/01/03/site_instrument_001.dat",
-    ]
 
 
 @pytest.fixture

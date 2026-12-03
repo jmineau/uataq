@@ -14,7 +14,7 @@ from uataq import Network, errors, get_site, instruments, laboratory, sites
 from uataq.network import _datafile_coverage
 from uataq.timerange import TimeRange
 
-from .test_horel import JUNE, write_h5
+from .conftest import JUNE, write_h5
 
 
 class TestNetworkInitialization:
