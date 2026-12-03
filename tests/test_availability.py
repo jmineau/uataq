@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pandas as pd
 import pytest
 
-from uataq import Network, instruments
+from uataq import Network, errors, instruments
 from uataq.network import _coverage_to_segments, concentration_columns
 
 
@@ -128,7 +128,7 @@ def fake_archive(monkeypatch):
 
     def get_datafiles(self, group, lvl, time_range, pattern=None):
         if lvl not in files:
-            raise FileNotFoundError(lvl)
+            raise errors.ReaderError(lvl)
         return files[lvl]
 
     monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)
@@ -234,7 +234,7 @@ class TestRawOnlyConcentration:
 
         def get_datafiles(self, group, lvl, time_range, pattern=None):
             if lvl not in files:
-                raise FileNotFoundError(lvl)
+                raise errors.ReaderError(lvl)
             return files[lvl]
 
         monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)
@@ -269,7 +269,7 @@ class TestRawOnlyConcentration:
 
         def get_datafiles(self, group, lvl, time_range, pattern=None):
             if lvl not in files:
-                raise FileNotFoundError(lvl)
+                raise errors.ReaderError(lvl)
             return files[lvl]
 
         monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)

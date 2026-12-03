@@ -21,7 +21,7 @@ Examples
 --------
 The examples read the archive, so the tests do not run them. A station has files
 for some months only (USDR1 has none for 2019): a range with no file raises
-``FileNotFoundError``.
+:class:`~uataq.errors.ReaderError`.
 
 >>> from uataq.sodar import Sodar
 >>> sodar = Sodar("USDR1")  # doctest: +SKIP
@@ -262,13 +262,13 @@ class Sodar:
 
         Raises
         ------
-        FileNotFoundError
+        uataq.errors.ReaderError
             If no files overlap ``time_range``.
         """
         time_range = TimeRange(time_range)
         files = self.get_files(time_range)
         if not files:
-            raise FileNotFoundError(
+            raise errors.ReaderError(
                 f"No SODAR files for {self.SID} in {self.archive_dir} "
                 f"overlapping {time_range}"
             )

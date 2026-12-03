@@ -21,6 +21,7 @@ import pytest
 import tables
 import xarray as xr
 
+from uataq import errors
 from uataq.filesystem.groupspaces import horel
 from uataq.sodar import Sodar, list_stations
 
@@ -394,9 +395,9 @@ class TestReadData:
         xr.testing.assert_identical(s.read_data(time_range=mountain), utc)
 
     def test_no_files(self, mesowest):
-        """No overlapping files raises FileNotFoundError before any parsing."""
+        """No overlapping files raises ReaderError before any parsing."""
         s = Sodar("USDR1", mesowest_dir=str(mesowest))
-        with pytest.raises(FileNotFoundError, match="No SODAR files for USDR1"):
+        with pytest.raises(errors.ReaderError, match="No SODAR files for USDR1"):
             s.read_data(time_range="2023")
 
     def test_parallel_matches_serial(self, mesowest):

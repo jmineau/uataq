@@ -26,6 +26,8 @@ All :class:`~uataq.filesystem.core.GroupSpace` objects are stored in the
 :data:`~uataq.filesystem.groups` dictionary with the group name as the key.
 """
 
+from uataq import errors
+
 from . import groupspaces
 from .core import (
     DataFile,
@@ -63,9 +65,14 @@ def get_group(group: str) -> str:
     -------
     str
         The group name.
+
+    Raises
+    ------
+    uataq.errors.InvalidGroupError
+        If no groupspace has that name.
     """
     if group not in groups:
-        raise ValueError(f"Invalid group: {group}")
+        raise errors.InvalidGroupError(f"Invalid group: {group}")
     return group
 
 
