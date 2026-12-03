@@ -48,7 +48,6 @@
    Met
    MetOne_ES405
    MetOne_ES642
-   SensorMixin
    Teledyne_T200
    Teledyne_T300
    Teledyne_T400

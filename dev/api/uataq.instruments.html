@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cbbbd0d0"></script>
+    <script src="../_static/documentation_options.js?v=f1c1ec89"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev45+gceb01d10f" />
+  <meta name="docsearch:version" content="2026.11.2.dev46+gcdef835d3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -526,6 +526,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="uataq.instruments.Instrument.html">uataq.instruments.Instrument</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.active_range.html">uataq.instruments.Instrument.active_range</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.model.html">uataq.instruments.Instrument.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.pollutants.html">uataq.instruments.Instrument.pollutants</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.clip_to_active.html">uataq.instruments.Instrument.clip_to_active</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.get_datafiles.html">uataq.instruments.Instrument.get_datafiles</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.get_highest_lvl.html">uataq.instruments.Instrument.get_highest_lvl</a></li>
@@ -576,10 +577,6 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="uataq.instruments.MetOne_ES642.html">uataq.instruments.MetOne_ES642</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.MetOne_ES642.model.html">uataq.instruments.MetOne_ES642.model</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.MetOne_ES642.pollutants.html">uataq.instruments.MetOne_ES642.pollutants</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="uataq.instruments.SensorMixin.html">uataq.instruments.SensorMixin</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="uataq.instruments.SensorMixin.pollutants.html">uataq.instruments.SensorMixin.pollutants</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="uataq.instruments.Teledyne_T200.html">uataq.instruments.Teledyne_T200</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -733,7 +730,7 @@ and defines abstract methods that must be implemented by each subclass.</p>
 <td><p>A read plan says which group to read each portion of a time range from.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="uataq.instruments.catalog.html#uataq.instruments.catalog" title="uataq.instruments.catalog"><code class="xref py py-obj docutils literal notranslate"><span class="pre">catalog</span></code></a></p></td>
-<td><p>Instrument catalog</p></td>
+<td><p>each instrument class in this module, keyed by its <code class="docutils literal notranslate"><span class="pre">model</span></code>.</p></td>
 </tr>
 </tbody>
 </table>
@@ -795,22 +792,19 @@ and defines abstract methods that must be implemented by each subclass.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="uataq.instruments.MetOne_ES642.html#uataq.instruments.MetOne_ES642" title="uataq.instruments.MetOne_ES642"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MetOne_ES642</span></code></a></p></td>
 <td><p>Met One E-Sampler ES-642, reporting PM2.5 only.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="uataq.instruments.SensorMixin.html#uataq.instruments.SensorMixin" title="uataq.instruments.SensorMixin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SensorMixin</span></code></a></p></td>
-<td><p>Mixin for instrument objects that measure a pollutant.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="uataq.instruments.Teledyne_T200.html#uataq.instruments.Teledyne_T200" title="uataq.instruments.Teledyne_T200"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Teledyne_T200</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="uataq.instruments.Teledyne_T200.html#uataq.instruments.Teledyne_T200" title="uataq.instruments.Teledyne_T200"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Teledyne_T200</span></code></a></p></td>
 <td><p>Teledyne API T200 chemiluminescence NO/NO2/NOx analyzer.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="uataq.instruments.Teledyne_T300.html#uataq.instruments.Teledyne_T300" title="uataq.instruments.Teledyne_T300"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Teledyne_T300</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="uataq.instruments.Teledyne_T300.html#uataq.instruments.Teledyne_T300" title="uataq.instruments.Teledyne_T300"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Teledyne_T300</span></code></a></p></td>
 <td><p>Teledyne API T300 gas-filter-correlation CO analyzer.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="uataq.instruments.Teledyne_T400.html#uataq.instruments.Teledyne_T400" title="uataq.instruments.Teledyne_T400"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Teledyne_T400</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="uataq.instruments.Teledyne_T400.html#uataq.instruments.Teledyne_T400" title="uataq.instruments.Teledyne_T400"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Teledyne_T400</span></code></a></p></td>
 <td><p>Teledyne API T400 UV-absorption ozone analyzer.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="uataq.instruments.Teledyne_T500u.html#uataq.instruments.Teledyne_T500u" title="uataq.instruments.Teledyne_T500u"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Teledyne_T500u</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="uataq.instruments.Teledyne_T500u.html#uataq.instruments.Teledyne_T500u" title="uataq.instruments.Teledyne_T500u"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Teledyne_T500u</span></code></a></p></td>
 <td><p>Teledyne API T500U CAPS NO2 analyzer.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="uataq.instruments.Teom_1400ab.html#uataq.instruments.Teom_1400ab" title="uataq.instruments.Teom_1400ab"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Teom_1400ab</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="uataq.instruments.Teom_1400ab.html#uataq.instruments.Teom_1400ab" title="uataq.instruments.Teom_1400ab"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Teom_1400ab</span></code></a></p></td>
 <td><p>Thermo/R&amp;P TEOM 1400ab tapered-element oscillating microbalance.</p></td>
 </tr>
 </tbody>

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=cbbbd0d0"></script>
+    <script src="../_static/documentation_options.js?v=f1c1ec89"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev45+gceb01d10f" />
+  <meta name="docsearch:version" content="2026.11.2.dev46+gcdef835d3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -526,6 +526,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="uataq.instruments.Instrument.html">uataq.instruments.Instrument</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.active_range.html">uataq.instruments.Instrument.active_range</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.model.html">uataq.instruments.Instrument.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.pollutants.html">uataq.instruments.Instrument.pollutants</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.clip_to_active.html">uataq.instruments.Instrument.clip_to_active</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.get_datafiles.html">uataq.instruments.Instrument.get_datafiles</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.get_highest_lvl.html">uataq.instruments.Instrument.get_highest_lvl</a></li>
@@ -576,10 +577,6 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="uataq.instruments.MetOne_ES642.html">uataq.instruments.MetOne_ES642</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.MetOne_ES642.model.html">uataq.instruments.MetOne_ES642.model</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.MetOne_ES642.pollutants.html">uataq.instruments.MetOne_ES642.pollutants</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="uataq.instruments.SensorMixin.html">uataq.instruments.SensorMixin</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="uataq.instruments.SensorMixin.pollutants.html">uataq.instruments.SensorMixin.pollutants</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="uataq.instruments.Teledyne_T200.html">uataq.instruments.Teledyne_T200</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -724,7 +721,7 @@
 <dl class="py class">
 <dt class="sig sig-object py" id="uataq.instruments.Licor_6262">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uataq.instruments.</span></span><span class="sig-name descname"><span class="pre">Licor_6262</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">SID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loggers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/instruments.html#Licor_6262"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.instruments.Licor_6262" title="Link to this definition">#</a></dt>
-<dd><p>Bases: <a class="reference internal" href="uataq.instruments.Instrument.html#uataq.instruments.Instrument" title="uataq.instruments.Instrument"><code class="xref py py-class docutils literal notranslate"><span class="pre">Instrument</span></code></a>, <a class="reference internal" href="uataq.instruments.SensorMixin.html#uataq.instruments.SensorMixin" title="uataq.instruments.SensorMixin"><code class="xref py py-class docutils literal notranslate"><span class="pre">SensorMixin</span></code></a></p>
+<dd><p>Bases: <a class="reference internal" href="uataq.instruments.Instrument.html#uataq.instruments.Instrument" title="uataq.instruments.Instrument"><code class="xref py py-class docutils literal notranslate"><span class="pre">Instrument</span></code></a></p>
 <p>LI-COR LI-6262 infrared CO2/H2O gas analyzer.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="uataq.instruments.Licor_6262.__init__">

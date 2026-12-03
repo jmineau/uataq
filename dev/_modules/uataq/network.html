@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=cbbbd0d0"></script>
+    <script src="../../_static/documentation_options.js?v=f1c1ec89"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev45+gceb01d10f" />
+  <meta name="docsearch:version" content="2026.11.2.dev46+gcdef835d3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -864,8 +864,7 @@
         <span class="k">return</span> <span class="p">[</span>
             <span class="n">instrument</span>
             <span class="k">for</span> <span class="n">instrument</span> <span class="ow">in</span> <span class="n">site</span><span class="o">.</span><span class="n">instruments</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pollutant</span>
-            <span class="ow">in</span> <span class="p">{</span><span class="n">p</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">instrument</span><span class="p">,</span> <span class="s2">"pollutants"</span><span class="p">,</span> <span class="p">())}</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">pollutant</span> <span class="ow">in</span> <span class="p">{</span><span class="n">p</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">instrument</span><span class="o">.</span><span class="n">pollutants</span><span class="p">}</span>
         <span class="p">]</span>
 
 <div class="viewcode-block" id="Network.get_availability">

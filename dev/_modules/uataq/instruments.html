@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=cbbbd0d0"></script>
+    <script src="../../_static/documentation_options.js?v=f1c1ec89"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev45+gceb01d10f" />
+  <meta name="docsearch:version" content="2026.11.2.dev46+gcdef835d3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -525,6 +525,8 @@
 <span class="sd">    ----------</span>
 <span class="sd">    model : str</span>
 <span class="sd">        Model of the instrument.</span>
+<span class="sd">    pollutants : tuple[str, ...]</span>
+<span class="sd">        The pollutants the instrument measures; empty for one that measures none.</span>
 <span class="sd">    SID : str</span>
 <span class="sd">        Site ID where the instrument is installed.</span>
 <span class="sd">    name : str</span>
@@ -544,6 +546,10 @@
     <span class="c1">#: Model of the instrument, the key of :data:`catalog` that names its class,</span>
     <span class="c1">#: such as ``"lgr_ugga"``. Each subclass sets its own.</span>
     <span class="n">model</span><span class="p">:</span> <span class="nb">str</span>
+
+    <span class="c1">#: The pollutants the instrument measures, such as ``("CO2", "CH4")``.</span>
+    <span class="c1">#: Empty for one that measures none, such as a datalogger or GPS.</span>
+    <span class="n">pollutants</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
 
 <div class="viewcode-block" id="Instrument.__init__">
 <a class="viewcode-back" href="../../api/uataq.instruments.Instrument.html#uataq.instruments.Instrument.__init__">[docs]</a>
@@ -1198,10 +1204,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">loggers</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">instrument</span><span class="o">.</span><span class="n">loggers</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">instrument</span><span class="o">.</span><span class="n">groups</span><span class="p">)</span>
 
-            <span class="c1"># duck-typed: only SensorMixin subclasses declare pollutants</span>
-            <span class="n">pollutants</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">instrument</span><span class="p">,</span> <span class="s2">"pollutants"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">pollutants</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">pollutants</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pollutants</span><span class="p">)</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pollutants</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">instrument</span><span class="o">.</span><span class="n">pollutants</span><span class="p">)</span></div>
 
 
     <span class="nd">@property</span>
@@ -1238,27 +1241,9 @@
 
 
 
-<div class="viewcode-block" id="SensorMixin">
-<a class="viewcode-back" href="../../api/uataq.instruments.SensorMixin.html#uataq.instruments.SensorMixin">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">SensorMixin</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Mixin for instrument objects that measure a pollutant.</span>
-
-<span class="sd">    Attributes</span>
-<span class="sd">    ----------</span>
-<span class="sd">    pollutants : tuple[str, ...]</span>
-<span class="sd">        The pollutants the instrument measures.</span>
-<span class="sd">    """</span>
-
-    <span class="c1">#: The pollutants the instrument measures, such as ``("CO2", "CH4")``.</span>
-    <span class="c1">#: Each subclass sets its own.</span>
-    <span class="n">pollutants</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></div>
-
-
-
 <div class="viewcode-block" id="BB_205">
 <a class="viewcode-back" href="../../api/uataq.instruments.BB_205.html#uataq.instruments.BB_205">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">BB_205</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BB_205</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""2B Technologies Model 205 ozone monitor (UV absorption)."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"2b_205"</span>
@@ -1268,7 +1253,7 @@
 
 <div class="viewcode-block" id="BB_405">
 <a class="viewcode-back" href="../../api/uataq.instruments.BB_405.html#uataq.instruments.BB_405">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">BB_405</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BB_405</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""2B Technologies Model 405 nm NO/NO2/NOx monitor."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"2b_405"</span>
@@ -1492,7 +1477,7 @@
 
 <div class="viewcode-block" id="LGR_NO2">
 <a class="viewcode-back" href="../../api/uataq.instruments.LGR_NO2.html#uataq.instruments.LGR_NO2">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">LGR_NO2</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LGR_NO2</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Los Gatos Research NO2 analyzer (cavity-enhanced absorption)."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"lgr_no2"</span>
@@ -1502,7 +1487,7 @@
 
 <div class="viewcode-block" id="LGR_UGGA">
 <a class="viewcode-back" href="../../api/uataq.instruments.LGR_UGGA.html#uataq.instruments.LGR_UGGA">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">LGR_UGGA</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">LGR_UGGA</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Los Gatos Research Ultraportable Greenhouse Gas Analyzer.</span>
 
@@ -1516,7 +1501,7 @@
 
 <div class="viewcode-block" id="Licor_6262">
 <a class="viewcode-back" href="../../api/uataq.instruments.Licor_6262.html#uataq.instruments.Licor_6262">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Licor_6262</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Licor_6262</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""LI-COR LI-6262 infrared CO2/H2O gas analyzer."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"licor_6262"</span>
@@ -1539,7 +1524,7 @@
 
 <div class="viewcode-block" id="Magee_AE33">
 <a class="viewcode-back" href="../../api/uataq.instruments.Magee_AE33.html#uataq.instruments.Magee_AE33">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Magee_AE33</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Magee_AE33</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Magee Scientific AE33 aethalometer, measuring black carbon."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"magee_ae33"</span>
@@ -1566,7 +1551,7 @@
 
 <div class="viewcode-block" id="MetOne_ES405">
 <a class="viewcode-back" href="../../api/uataq.instruments.MetOne_ES405.html#uataq.instruments.MetOne_ES405">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">MetOne_ES405</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MetOne_ES405</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Met One E-Sampler ES-405, reporting PM1, PM2.5, PM4 and PM10.</span>
 
@@ -1657,7 +1642,7 @@
 
 <div class="viewcode-block" id="MetOne_ES642">
 <a class="viewcode-back" href="../../api/uataq.instruments.MetOne_ES642.html#uataq.instruments.MetOne_ES642">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">MetOne_ES642</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MetOne_ES642</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Met One E-Sampler ES-642, reporting PM2.5 only.</span>
 
@@ -1671,7 +1656,7 @@
 
 <div class="viewcode-block" id="Teledyne_T200">
 <a class="viewcode-back" href="../../api/uataq.instruments.Teledyne_T200.html#uataq.instruments.Teledyne_T200">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T200</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T200</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Teledyne API T200 chemiluminescence NO/NO2/NOx analyzer."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"teledyne_t200"</span>
@@ -1681,7 +1666,7 @@
 
 <div class="viewcode-block" id="Teledyne_T300">
 <a class="viewcode-back" href="../../api/uataq.instruments.Teledyne_T300.html#uataq.instruments.Teledyne_T300">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T300</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T300</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Teledyne API T300 gas-filter-correlation CO analyzer."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"teledyne_t300"</span>
@@ -1691,7 +1676,7 @@
 
 <div class="viewcode-block" id="Teledyne_T400">
 <a class="viewcode-back" href="../../api/uataq.instruments.Teledyne_T400.html#uataq.instruments.Teledyne_T400">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T400</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T400</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Teledyne API T400 UV-absorption ozone analyzer."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"teledyne_t400"</span>
@@ -1701,7 +1686,7 @@
 
 <div class="viewcode-block" id="Teledyne_T500u">
 <a class="viewcode-back" href="../../api/uataq.instruments.Teledyne_T500u.html#uataq.instruments.Teledyne_T500u">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T500u</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T500u</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Teledyne API T500U CAPS NO2 analyzer."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"teledyne_t500u"</span>
@@ -1711,7 +1696,7 @@
 
 <div class="viewcode-block" id="Teom_1400ab">
 <a class="viewcode-back" href="../../api/uataq.instruments.Teom_1400ab.html#uataq.instruments.Teom_1400ab">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Teom_1400ab</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Teom_1400ab</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Thermo/R&amp;P TEOM 1400ab tapered-element oscillating microbalance.</span>
 
@@ -1723,25 +1708,11 @@
 
 
 
-<span class="c1">#: Instrument catalog</span>
+<span class="c1">#: Instrument catalog: each instrument class in this module, keyed by its ``model``.</span>
 <span class="n">catalog</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">Instrument</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"2b_205"</span><span class="p">:</span> <span class="n">BB_205</span><span class="p">,</span>
-    <span class="s2">"2b_405"</span><span class="p">:</span> <span class="n">BB_405</span><span class="p">,</span>
-    <span class="s2">"cr1000"</span><span class="p">:</span> <span class="n">CR1000</span><span class="p">,</span>
-    <span class="s2">"gps"</span><span class="p">:</span> <span class="n">GPS</span><span class="p">,</span>
-    <span class="s2">"lgr_no2"</span><span class="p">:</span> <span class="n">LGR_NO2</span><span class="p">,</span>
-    <span class="s2">"lgr_ugga"</span><span class="p">:</span> <span class="n">LGR_UGGA</span><span class="p">,</span>
-    <span class="s2">"licor_6262"</span><span class="p">:</span> <span class="n">Licor_6262</span><span class="p">,</span>
-    <span class="s2">"licor_7000"</span><span class="p">:</span> <span class="n">Licor_7000</span><span class="p">,</span>
-    <span class="s2">"magee_ae33"</span><span class="p">:</span> <span class="n">Magee_AE33</span><span class="p">,</span>
-    <span class="s2">"met"</span><span class="p">:</span> <span class="n">Met</span><span class="p">,</span>
-    <span class="s2">"metone_es405"</span><span class="p">:</span> <span class="n">MetOne_ES405</span><span class="p">,</span>
-    <span class="s2">"metone_es642"</span><span class="p">:</span> <span class="n">MetOne_ES642</span><span class="p">,</span>
-    <span class="s2">"teledyne_t200"</span><span class="p">:</span> <span class="n">Teledyne_T200</span><span class="p">,</span>
-    <span class="s2">"teledyne_t300"</span><span class="p">:</span> <span class="n">Teledyne_T300</span><span class="p">,</span>
-    <span class="s2">"teledyne_t400"</span><span class="p">:</span> <span class="n">Teledyne_T400</span><span class="p">,</span>
-    <span class="s2">"teledyne_t500u"</span><span class="p">:</span> <span class="n">Teledyne_T500u</span><span class="p">,</span>
-    <span class="s2">"teom_1400ab"</span><span class="p">:</span> <span class="n">Teom_1400ab</span><span class="p">,</span>
+    <span class="bp">cls</span><span class="o">.</span><span class="n">model</span><span class="p">:</span> <span class="bp">cls</span>
+    <span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">Instrument</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">cls</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Instrument</span>
 <span class="p">}</span>
 </pre></div>
 

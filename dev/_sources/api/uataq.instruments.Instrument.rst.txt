@@ -19,6 +19,7 @@ uataq.instruments.Instrument
 
    ~Instrument.active_range
    ~Instrument.model
+   ~Instrument.pollutants
 
 
 

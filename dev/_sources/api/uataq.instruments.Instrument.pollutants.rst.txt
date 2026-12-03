@@ -1,0 +1,6 @@
+uataq.instruments.Instrument.pollutants
+=======================================
+
+.. currentmodule:: uataq.instruments
+
+.. autoattribute:: Instrument.pollutants
