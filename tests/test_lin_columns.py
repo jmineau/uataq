@@ -61,12 +61,14 @@ def test_met_raw_and_final_columns_have_the_same_names(tmp_path):
 
 
 @pytest.mark.chpc
-@pytest.mark.parametrize("lvl", ["raw", "final"])
-def test_trx02_met_reads_from_the_archive(lvl):
+@pytest.mark.parametrize("level", ["raw", "final"])
+def test_trx02_met_reads_from_the_archive(level):
     """TRX02's met reads at both levels the pipeline wrote, with the same columns (#160)."""
     import uataq
 
-    data = uataq.read_data("TRX02", instruments="met", lvl=lvl, time_range="2017-06-20")
+    data = uataq.read_data(
+        "TRX02", instruments="met", level=level, time_range="2017-06-20"
+    )
     met = data["met"]
     assert set(MET_NAMES) <= set(met.columns)
     # the final files round times to hundredths of a second
