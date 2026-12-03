@@ -38,3 +38,10 @@ uataq.filesystem.groupspaces.lin.LGR\_UGGA\_File
 
 
 
+
+.. rubric:: Inherited
+
+
+From :class:`~.DataFile`: :py:obj:`~.DataFile.is_own_file`
+
+

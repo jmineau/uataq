@@ -34,3 +34,7 @@ From :class:`~.HorelCSVFile`: :py:obj:`~.HorelCSVFile.ext`, :py:obj:`~.HorelCSVF
 From :class:`~.HorelFile`: :py:obj:`~.HorelFile.coerce_numeric`, :py:obj:`~.HorelFile.convert_nodata`, :py:obj:`~.HorelFile.date_slicer`, :py:obj:`~.HorelFile.file_freq`, :py:obj:`~.HorelFile.format_time`, :py:obj:`~.HorelFile.usecols`
 
 
+
+From :class:`~.DataFile`: :py:obj:`~.DataFile.is_own_file`
+
+

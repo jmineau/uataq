@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=b37ba962"></script>
+    <script src="../_static/documentation_options.js?v=69fb8dd2"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev41+gc3432fa03" />
+  <meta name="docsearch:version" content="2026.11.2.dev42+gc6cdab8b8" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -741,13 +741,14 @@ list.</p>
 <p><code class="docutils literal notranslate"><span class="pre">instruments</span></code> (<a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a>) is one instrument name, such as
 <code class="docutils literal notranslate"><span class="pre">&quot;lgr_ugga&quot;</span></code>, a list of them, or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> (the default) for every instrument
 at the site. The names are the keys under the site’s <code class="docutils literal notranslate"><span class="pre">instruments</span></code> in the
-configuration; <a class="reference internal" href="sites_and_instruments.html"><span class="doc">Sites and instruments</span></a> lists them.</p>
+configuration; <a class="reference internal" href="sites_and_instruments.html"><span class="doc">Sites and instruments</span></a> lists them. Case does not
+matter, for <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> too.</p>
 </section>
 <section id="pollutants">
 <span id="input-pollutants"></span><h2>Pollutants<a class="headerlink" href="#pollutants" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">pollutants</span></code> (<a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>) is one pollutant, such as <code class="docutils literal notranslate"><span class="pre">&quot;CO2&quot;</span></code>, a list of
 them, or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> (the default) for every pollutant the site has measured.
-Case does not matter: <code class="docutils literal notranslate"><span class="pre">&quot;nox&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;NOx&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;NOX&quot;</span></code> all read NOx. A site’s
+Case does not matter, for <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> too: <code class="docutils literal notranslate"><span class="pre">&quot;nox&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;NOx&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;NOX&quot;</span></code> all read NOx. A site’s
 <code class="docutils literal notranslate"><span class="pre">pollutants</span></code> spell it <code class="docutils literal notranslate"><span class="pre">'NOX'</span></code>, and the columns <code class="docutils literal notranslate"><span class="pre">NOx_ppb</span></code> (see
 <a class="reference internal" href="columns.html#column-names"><span class="std std-ref">Column names</span></a>). Each pollutant brings only its own columns: <code class="docutils literal notranslate"><span class="pre">&quot;NO&quot;</span></code> gives
 <code class="docutils literal notranslate"><span class="pre">NO_ppb</span></code> and not <code class="docutils literal notranslate"><span class="pre">NO2_ppb</span></code> or <code class="docutils literal notranslate"><span class="pre">NOx_ppb</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;PM1&quot;</span></code> gives <code class="docutils literal notranslate"><span class="pre">PM1_ugm3</span></code>
@@ -765,9 +766,11 @@ both.</p>
 <span id="input-group"></span><h2>Research group<a class="headerlink" href="#research-group" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">group</span></code> is the research group whose archive is read: <code class="docutils literal notranslate"><span class="pre">&quot;lin&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;horel&quot;</span></code>
 (the keys of <code class="docutils literal notranslate"><span class="pre">uataq.filesystem.groups</span></code>), or a dictionary from instrument name
-to group, to choose for each instrument. Anything else (a list, say) raises a
-<code class="docutils literal notranslate"><span class="pre">TypeError</span></code>, and a dictionary key that is not an instrument at the site (a
-misspelled <code class="docutils literal notranslate"><span class="pre">&quot;lgr-ugga&quot;</span></code>) raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
+to group, to choose for each instrument; its keys take any case, as instrument
+names do. Anything else (a list, say) raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>, a dictionary key
+that is not an instrument at the site (a misspelled <code class="docutils literal notranslate"><span class="pre">&quot;lgr-ugga&quot;</span></code>) raises a
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, and a group name that is neither group raises
+<code class="docutils literal notranslate"><span class="pre">uataq.errors.InvalidGroupError</span></code>.</p>
 <p>With <code class="docutils literal notranslate"><span class="pre">group=None</span></code> (the default), each instrument picks its own: the lin group
 when it operates the instrument, otherwise the group that does. When two groups’
 archives cover different periods (the instrument’s <code class="docutils literal notranslate"><span class="pre">group_dates</span></code> in the

@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=b37ba962"></script>
+    <script src="../../_static/documentation_options.js?v=69fb8dd2"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev41+gc3432fa03" />
+  <meta name="docsearch:version" content="2026.11.2.dev42+gc6cdab8b8" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -461,6 +461,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">uataq</span><span class="w"> </span><span class="kn">import</span> <span class="n">_laboratory</span><span class="p">,</span> <span class="n">errors</span><span class="p">,</span> <span class="n">filesystem</span><span class="p">,</span> <span class="n">sites</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">uataq.instruments</span><span class="w"> </span><span class="kn">import</span> <span class="n">GroupSelection</span><span class="p">,</span> <span class="n">Instrument</span><span class="p">,</span> <span class="n">check_group</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">uataq.pollutants</span><span class="w"> </span><span class="kn">import</span> <span class="n">concentration_columns</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">uataq.sites</span><span class="w"> </span><span class="kn">import</span> <span class="n">_is_all</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">uataq.timerange</span><span class="w"> </span><span class="kn">import</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">TimeRangeTypes</span>
 
 <span class="n">_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
@@ -639,8 +640,8 @@
         <span class="n">check_group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
         <span class="c1"># A site the caller names that gives no data is warned about; with</span>
         <span class="c1"># "all", most sites are expected to drop out</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_named</span> <span class="o">=</span> <span class="n">sites</span> <span class="o">!=</span> <span class="s2">"all"</span>
-        <span class="k">if</span> <span class="n">sites</span> <span class="o">==</span> <span class="s2">"all"</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_named</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">_is_all</span><span class="p">(</span><span class="n">sites</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_named</span><span class="p">:</span>
             <span class="n">sites</span> <span class="o">=</span> <span class="n">_laboratory</span><span class="o">.</span><span class="n">laboratory</span><span class="o">.</span><span class="n">sites</span>
         <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sites</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>  <span class="c1"># one site ID, not a sequence of letters</span>
             <span class="n">sites</span> <span class="o">=</span> <span class="p">[</span><span class="n">sites</span><span class="p">]</span>
@@ -675,7 +676,7 @@
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
             <span class="c1"># A key may be an instrument at any one of the sites</span>
             <span class="n">known</span> <span class="o">=</span> <span class="p">{</span><span class="n">n</span> <span class="k">for</span> <span class="n">site</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">site_objects</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">site</span><span class="o">.</span><span class="n">instruments</span><span class="o">.</span><span class="n">names</span><span class="p">}</span>
-            <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">group</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">known</span><span class="p">]</span>
+            <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">group</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">known</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"group names </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">unknown</span><span class="p">)</span><span class="si">}</span><span class="s2">, "</span>
@@ -938,7 +939,7 @@
                         <span class="k">try</span><span class="p">:</span>
                             <span class="n">clipped</span> <span class="o">=</span> <span class="n">instrument</span><span class="o">.</span><span class="n">clip_to_active</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
                             <span class="n">datafiles</span> <span class="o">=</span> <span class="n">instrument</span><span class="o">.</span><span class="n">get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">clipped</span><span class="p">)</span>
-                        <span class="k">except</span> <span class="p">(</span><span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">,</span> <span class="ne">FileNotFoundError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+                        <span class="k">except</span> <span class="p">(</span><span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                             <span class="c1"># This group doesn't keep this level, or has no files</span>
                             <span class="c1"># in range.</span>
                             <span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
@@ -1120,7 +1121,9 @@
         <span class="n">group</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">group</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
             <span class="c1"># Site.get_obs rejects the keys that are another site's instruments</span>
-            <span class="n">group</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">g</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">site</span><span class="o">.</span><span class="n">instruments</span><span class="p">}</span>
+            <span class="n">group</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">name</span><span class="p">:</span> <span class="n">g</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">site</span><span class="o">.</span><span class="n">instruments</span>
+            <span class="p">}</span>
         <span class="n">obs</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">pollutant</span><span class="p">,</span>
             <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">,</span>

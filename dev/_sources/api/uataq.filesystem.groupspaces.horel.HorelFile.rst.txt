@@ -39,6 +39,6 @@ uataq.filesystem.groupspaces.horel.HorelFile
 .. rubric:: Inherited
 
 
-From :class:`~.DataFile`: :py:obj:`~.DataFile.parse`
+From :class:`~.DataFile`: :py:obj:`~.DataFile.is_own_file`, :py:obj:`~.DataFile.parse`
 
 

@@ -1,0 +1,5 @@
+uataq.filesystem.groupspaces.lin.LinDatFile.is\_own\_file
+=========================================================
+
+.. currentmodule:: uataq.filesystem.groupspaces.lin
+.. automethod:: LinDatFile.is_own_file

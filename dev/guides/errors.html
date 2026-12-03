@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=b37ba962"></script>
+    <script src="../_static/documentation_options.js?v=69fb8dd2"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev41+gc3432fa03" />
+  <meta name="docsearch:version" content="2026.11.2.dev42+gc6cdab8b8" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -476,7 +476,7 @@
 <p>The output under each example on this page is from a run on CHPC on 15
 October 2026, except under “Pollutant or site not found” and “A level asked
 of get_obs” (19 October 2026), under “A group that does not log the
-instrument” (30 October 2026) and under “Network surprises” (16 November
+instrument” (2 December 2026) and under “Network surprises” (16 November
 2026). The archive keeps growing, so what a read
 returns will have moved on by the time you read this (<a class="reference internal" href="../getting_started/first_data.html#recorded-examples"><span class="std std-ref">why the output
 is recorded</span></a>).</p>
@@ -655,7 +655,8 @@ site does measure, spelled as in the columns. You can also print
 <code class="docutils literal notranslate"><span class="pre">sorted(site.pollutants)</span></code>. For a site, check the ID against
 <code class="docutils literal notranslate"><span class="pre">uataq.laboratory.sites</span></code>. The case does not matter for either.</p>
 <p><code class="docutils literal notranslate"><span class="pre">read_data</span></code> has a similar error when you name an instrument the site does not
-have (<code class="docutils literal notranslate"><span class="pre">InstrumentNotFoundError</span></code>, which lists the site’s instruments).</p>
+have (<code class="docutils literal notranslate"><span class="pre">InstrumentNotFoundError</span></code>, which lists the site’s instruments). It is a
+<code class="docutils literal notranslate"><span class="pre">KeyError</span></code>, as a missing key of <code class="docutils literal notranslate"><span class="pre">site.instruments</span></code> is.</p>
 </section>
 <section id="a-level-asked-of-get-obs">
 <h2>A level asked of get_obs<a class="headerlink" href="#a-level-asked-of-get-obs" title="Link to this heading">#</a></h2>
@@ -684,7 +685,7 @@ have read the whole archive instead of the range you meant.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="s2">"hore1"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06"</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="w">  </span><span class="c">...</span>
-<span class="gr">ValueError</span>: <span class="n">Invalid group: hore1</span>
+<span class="gr">uataq.errors.InvalidGroupError</span>: <span class="n">Invalid group: hore1</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">group</span></code> (see <a class="reference internal" href="../reference/input_parameters.html#input-group"><span class="std std-ref">Research group</span></a>) is <code class="docutils literal notranslate"><span class="pre">&quot;lin&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;horel&quot;</span></code>. The first error
@@ -696,7 +697,7 @@ which archives log it. Leave <code class="docutils literal notranslate"><span cl
 <p>A <code class="docutils literal notranslate"><span class="pre">group</span></code> that is not a name or a dictionary of instrument names to group
 names (a list, say) raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>, and a dictionary with a key that is
 not an instrument at the site (<code class="docutils literal notranslate"><span class="pre">&quot;lgr-ugga&quot;</span></code> for <code class="docutils literal notranslate"><span class="pre">&quot;lgr_ugga&quot;</span></code>) raises a
-<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> that lists the site’s instruments.</p>
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> that lists the site’s instruments. A key’s case does not matter.</p>
 </section>
 <section id="a-level-the-instrument-does-not-have">
 <h2>A level the instrument does not have<a class="headerlink" href="#a-level-the-instrument-does-not-have" title="Link to this heading">#</a></h2>
@@ -746,6 +747,9 @@ with a <code class="docutils literal notranslate"><span class="pre">DataFileWarn
 <li><p>Rows that share a <code class="docutils literal notranslate"><span class="pre">Time_UTC</span></code> (two files that overlap, or rows repeated in
 one file) are all returned, with a <code class="docutils literal notranslate"><span class="pre">DataFileWarning</span></code> that names the files.
 Drop them with <code class="docutils literal notranslate"><span class="pre">obs[~obs.index.duplicated()]</span></code> when they are repeats.</p></li>
+<li><p>Any other file that cannot be set up as one of the instrument’s (an air-trend
+file whose name holds no date, a raw LGR file whose header cannot be read) is
+skipped with a <code class="docutils literal notranslate"><span class="pre">DataFileWarning</span></code> that names it and says why.</p></li>
 <li><p>An instrument the config lists at a site but the archive has no folder for
 gives a <code class="docutils literal notranslate"><span class="pre">ReaderError</span></code> for that instrument, so a read of several instruments
 or sites carries on with the others.</p></li>
@@ -760,7 +764,9 @@ silences with <code class="docutils literal notranslate"><span class="pre">warni
 <code class="docutils literal notranslate"><span class="pre">uataq.errors.ParserError</span></code> for a file that is not the table they read: a Street
 View table without the columns <a class="reference internal" href="../api/uataq.gsv.get_obs.html#uataq.gsv.get_obs" title="uataq.gsv.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> needs, or a SODAR file
 whose <code class="docutils literal notranslate"><span class="pre">/obsdata/observations</span></code> is not a table. Unlike a file of the lin or horel
-archive (above), it is not skipped with a warning: the error ends the read.</p>
+archive (above), it is not skipped with a warning: the error ends the read. When
+no SODAR file covers the range, or there is no Street View table, they raise
+<code class="docutils literal notranslate"><span class="pre">ReaderError</span></code>, as the other reads do (<a class="reference internal" href="#no-data-found">No data found</a>).</p>
 </section>
 <section id="network-surprises">
 <h2>Network surprises<a class="headerlink" href="#network-surprises" title="Link to this heading">#</a></h2>

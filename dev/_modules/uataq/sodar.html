@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=b37ba962"></script>
+    <script src="../../_static/documentation_options.js?v=69fb8dd2"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev41+gc3432fa03" />
+  <meta name="docsearch:version" content="2026.11.2.dev42+gc6cdab8b8" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -467,7 +467,7 @@
 <span class="sd">--------</span>
 <span class="sd">The examples read the archive, so the tests do not run them. A station has files</span>
 <span class="sd">for some months only (USDR1 has none for 2019): a range with no file raises</span>
-<span class="sd">``FileNotFoundError``.</span>
+<span class="sd">:class:`~uataq.errors.ReaderError`.</span>
 
 <span class="sd">&gt;&gt;&gt; from uataq.sodar import Sodar</span>
 <span class="sd">&gt;&gt;&gt; sodar = Sodar("USDR1")  # doctest: +SKIP</span>
@@ -724,13 +724,13 @@
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
-<span class="sd">        FileNotFoundError</span>
+<span class="sd">        uataq.errors.ReaderError</span>
 <span class="sd">            If no files overlap ``time_range``.</span>
 <span class="sd">        """</span>
         <span class="n">time_range</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
         <span class="n">files</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_files</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">files</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"No SODAR files for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">archive_dir</span><span class="si">}</span><span class="s2"> "</span>
                 <span class="sa">f</span><span class="s2">"overlapping </span><span class="si">{</span><span class="n">time_range</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>

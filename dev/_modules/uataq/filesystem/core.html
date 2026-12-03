@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=b37ba962"></script>
+    <script src="../../../_static/documentation_options.js?v=69fb8dd2"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev41+gc3432fa03" />
+  <meta name="docsearch:version" content="2026.11.2.dev42+gc6cdab8b8" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -664,6 +664,18 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span>
 
+<div class="viewcode-block" id="DataFile.is_own_file">
+<a class="viewcode-back" href="../../../api/uataq.filesystem.core.DataFile.is_own_file.html#uataq.filesystem.core.DataFile.is_own_file">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_own_file</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Say whether ``path`` is named as one of this format's files.</span>
+
+<span class="sd">        A read leaves the other files in a folder alone, with no warning.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">path</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">ext</span><span class="p">)</span></div>
+
+
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">)"</span>
 
@@ -706,15 +718,18 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Initialize ``DataFileClass(path, *args)`` for each path.</span>
 
-<span class="sd">    A file that cannot be initialized is logged and left out.</span>
+<span class="sd">    A file that cannot be initialized is left out with a ``DataFileWarning``.</span>
 <span class="sd">    """</span>
     <span class="n">datafiles</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">paths</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">datafiles</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">DataFileClass</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">))</span>
         <span class="k">except</span> <span class="n">errors</span><span class="o">.</span><span class="n">DataFileInitializationError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"Unable to initialize </span><span class="si">{</span><span class="n">DataFileClass</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> from </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Skipped </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">, which cannot be read as "</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DataFileClass</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                <span class="n">errors</span><span class="o">.</span><span class="n">DataFileWarning</span><span class="p">,</span>
+                <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
             <span class="p">)</span>
     <span class="k">return</span> <span class="n">datafiles</span></div>
 
@@ -1159,7 +1174,7 @@
 
         <span class="c1"># Initialize DataFile objects from file paths</span>
         <span class="n">datafiles</span> <span class="o">=</span> <span class="n">init_datafiles</span><span class="p">(</span>
-            <span class="n">DataFileClass</span><span class="p">,</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">file_paths</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">DataFileClass</span><span class="o">.</span><span class="n">ext</span><span class="p">)]</span>
+            <span class="n">DataFileClass</span><span class="p">,</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">file_paths</span> <span class="k">if</span> <span class="n">DataFileClass</span><span class="o">.</span><span class="n">is_own_file</span><span class="p">(</span><span class="n">p</span><span class="p">)]</span>
         <span class="p">)</span>
 
         <span class="k">return</span> <span class="n">filter_datafiles</span><span class="p">(</span><span class="n">datafiles</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">pattern</span><span class="p">)</span></div>

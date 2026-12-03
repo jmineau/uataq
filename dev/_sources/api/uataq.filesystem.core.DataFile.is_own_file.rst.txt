@@ -1,0 +1,5 @@
+uataq.filesystem.core.DataFile.is\_own\_file
+============================================
+
+.. currentmodule:: uataq.filesystem.core
+.. automethod:: DataFile.is_own_file

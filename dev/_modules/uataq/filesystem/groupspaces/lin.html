@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=b37ba962"></script>
+    <script src="../../../../_static/documentation_options.js?v=69fb8dd2"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev41+gc3432fa03" />
+  <meta name="docsearch:version" content="2026.11.2.dev42+gc6cdab8b8" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -466,12 +466,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">uataq.filesystem.core</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">filesystem</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">uataq.errors</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">DataFileInitializationError</span><span class="p">,</span>
-    <span class="n">DataFileWarning</span><span class="p">,</span>
-    <span class="n">ParserError</span><span class="p">,</span>
-    <span class="n">ReaderError</span><span class="p">,</span>
-<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">uataq</span><span class="w"> </span><span class="kn">import</span> <span class="n">errors</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">uataq.timerange</span><span class="w"> </span><span class="kn">import</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">_naive_utc</span>
 
 <span class="n">_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
@@ -864,21 +859,33 @@
 <div class="viewcode-block" id="LinDatFile.__init__">
 <a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinDatFile.html#uataq.filesystem.groupspaces.lin.LinDatFile.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="c1"># The pipeline writes one file a month, YYYY_MM_&lt;lvl&gt;.dat, in the folder</span>
-        <span class="c1"># of its level. Anything else in the folder (a copy kept as</span>
-        <span class="c1"># 2024_06_final_old.dat, a README.dat) is not one of its files: reading</span>
-        <span class="c1"># it would repeat rows or fail on a name that is no period.</span>
-        <span class="n">name</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
-        <span class="n">lvl</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="sa">rf</span><span class="s2">"\d</span><span class="se">{{</span><span class="s2">4</span><span class="se">}}</span><span class="s2">_\d</span><span class="se">{{</span><span class="s2">2</span><span class="se">}}</span><span class="s2">_</span><span class="si">{</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">lvl</span><span class="p">)</span><span class="si">}</span><span class="s2">\.dat"</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="n">DataFileInitializationError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> is not one of the pipeline's monthly files (YYYY_MM_</span><span class="si">{</span><span class="n">lvl</span><span class="si">}</span><span class="s2">.dat)"</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_own_file</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">DataFileInitializationError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="si">}</span><span class="s2"> is not one of the pipeline's monthly "</span>
+                <span class="sa">f</span><span class="s2">"files (YYYY_MM_&lt;level&gt;.dat)"</span>
             <span class="p">)</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 
         <span class="c1"># Get instrument name and lvl from file path</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">instrument</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_instrument_name</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">lvl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_lvl</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="LinDatFile.is_own_file">
+<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinDatFile.is_own_file.html#uataq.filesystem.groupspaces.lin.LinDatFile.is_own_file">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_own_file</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Say whether ``path`` is named as one of the pipeline's monthly files.</span>
+
+<span class="sd">        The pipeline writes one file a month, ``YYYY_MM_&lt;level&gt;.dat``, in the</span>
+<span class="sd">        folder of its level. Anything else in the folder (a copy kept as</span>
+<span class="sd">        ``2024_06_final_old.dat``, a ``README.dat``) is not one of its files:</span>
+<span class="sd">        reading it would repeat rows or fail on a name that is no period.</span>
+<span class="sd">        """</span>
+        <span class="n">lvl</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+        <span class="n">pattern</span> <span class="o">=</span> <span class="sa">rf</span><span class="s2">"\d</span><span class="se">{{</span><span class="s2">4</span><span class="se">}}</span><span class="s2">_\d</span><span class="se">{{</span><span class="s2">2</span><span class="se">}}</span><span class="s2">_</span><span class="si">{</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">lvl</span><span class="p">)</span><span class="si">}</span><span class="s2">\.dat"</span>
+        <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></div>
 
 
 <div class="viewcode-block" id="LinDatFile.get_instrument_name">
@@ -962,7 +969,7 @@
                     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">unparsed</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2"> rows have "</span>
                     <span class="sa">f</span><span class="s2">"a Time_UTC that is not ISO 8601 (the first is "</span>
                     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">Time_UTC</span><span class="p">[</span><span class="n">unparsed</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2">) and are dropped."</span><span class="p">,</span>
-                    <span class="n">DataFileWarning</span><span class="p">,</span>
+                    <span class="n">errors</span><span class="o">.</span><span class="n">DataFileWarning</span><span class="p">,</span>
                     <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
                 <span class="p">)</span>
         <span class="n">data</span><span class="p">[</span><span class="s2">"Time_UTC"</span><span class="p">]</span> <span class="o">=</span> <span class="n">times</span>
@@ -980,7 +987,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="n">config</span> <span class="o">=</span> <span class="n">DATA_CONFIG</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">instrument</span><span class="p">][</span><span class="bp">self</span><span class="o">.</span><span class="n">lvl</span><span class="p">]</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ParserError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"the pipeline config has no columns for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">lvl</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
         <span class="c1"># The config calls the time column TIMESTAMP at some levels; the files'</span>
@@ -1003,7 +1010,7 @@
             <span class="n">_check_columns</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">),</span> <span class="n">col_names</span><span class="p">)</span>
             <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">col_names</span><span class="p">]</span>
         <span class="k">elif</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">col_names</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ParserError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"it has no header and </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> columns, but the pipeline "</span>
                 <span class="sa">f</span><span class="s2">"config lists </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">col_names</span><span class="p">)</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">lvl</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
@@ -1025,7 +1032,7 @@
             <span class="n">said</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"lacks </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2">, which the config lists"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">said</span><span class="p">:</span>
             <span class="n">said</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"repeats a column"</span><span class="p">)</span>
-        <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"its header </span><span class="si">{</span><span class="s1">'; and '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">said</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"its header </span><span class="si">{</span><span class="s1">'; and '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">said</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="LGR_UGGA_File">
@@ -1095,7 +1102,7 @@
 
         <span class="n">period</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name_period</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">period</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">DataFileInitializationError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">DataFileInitializationError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"No date in LGR file name </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="si">}</span><span class="s2"> "</span>
                 <span class="sa">f</span><span class="s2">"(software </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">version</span><span class="si">}</span><span class="s2">)"</span>
             <span class="p">)</span>
@@ -1167,7 +1174,7 @@
             <span class="c1"># pyrefly: ignore[missing-attribute]</span>
             <span class="n">meta</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">header</span><span class="p">)</span><span class="o">.</span><span class="n">groupdict</span><span class="p">()</span>
         <span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">DataFileInitializationError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">DataFileInitializationError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"Failed to read meta data from </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
         <span class="k">return</span> <span class="n">meta</span></div>
@@ -1274,7 +1281,7 @@
 
         <span class="n">usecols</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># every column</span>
         <span class="k">if</span> <span class="n">ndelim</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span><span class="s2">"No deliminators in header!"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ParserError</span><span class="p">(</span><span class="s2">"No deliminators in header!"</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">ndelim</span> <span class="o">==</span> <span class="mi">23</span><span class="p">:</span>
             <span class="c1"># col_names config has 23 columns, temporarily add fill column</span>
             <span class="n">col_names</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="s2">"fillvalue"</span><span class="p">)</span>
@@ -1286,7 +1293,9 @@
             <span class="c1"># an index and give the names to the wrong fields.</span>
             <span class="n">header</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">cols</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)]</span>
             <span class="k">if</span> <span class="s2">"Fit_Flag"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">header</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown LGR column layout (</span><span class="si">{</span><span class="n">ndelim</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> columns)"</span><span class="p">)</span>
+                <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ParserError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"Unknown LGR column layout (</span><span class="si">{</span><span class="n">ndelim</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> columns)"</span>
+                <span class="p">)</span>
             <span class="n">usecols</span> <span class="o">=</span> <span class="p">[</span><span class="o">*</span><span class="nb">range</span><span class="p">(</span><span class="mi">21</span><span class="p">),</span> <span class="n">header</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="s2">"Fit_Flag"</span><span class="p">),</span> <span class="n">ndelim</span><span class="p">]</span>
 
         <span class="c1"># Leave out the last line when it is no complete row (an end-of-file</span>
@@ -1314,7 +1323,7 @@
         <span class="c1"># Update columns now that data has been read in</span>
         <span class="n">ncols</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
         <span class="k">if</span> <span class="p">(</span><span class="n">ncols</span> <span class="o">&lt;</span> <span class="mi">23</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">ncols</span> <span class="o">&gt;</span> <span class="mi">24</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span><span class="s2">"Too few or too many columns!"</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ParserError</span><span class="p">(</span><span class="s2">"Too few or too many columns!"</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">ncols</span> <span class="o">==</span> <span class="mi">24</span><span class="p">:</span>
             <span class="c1">#  drop the valve (fill) column, by position: the header does not</span>
             <span class="c1">#  name it consistently</span>
@@ -1417,7 +1426,7 @@
         <span class="c1"># one in config order gave metone_es642 the layout of "met".</span>
         <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span><span class="n">key</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">DATA_CONFIG</span> <span class="k">if</span> <span class="n">instrument_name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">key</span><span class="p">)]</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">DataFileInitializationError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">DataFileInitializationError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"Unknown instrument '</span><span class="si">{</span><span class="n">instrument_name</span><span class="si">}</span><span class="s2">' for </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"instrument"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">matches</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">len</span><span class="p">)</span>
@@ -1428,7 +1437,7 @@
             <span class="sa">r</span><span class="s2">"\d</span><span class="si">{4}</span><span class="s2">-\d</span><span class="si">{2}</span><span class="s2">-\d</span><span class="si">{2}</span><span class="s2">_?([^\s]+)?\.csv"</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
         <span class="p">)</span>
         <span class="k">if</span> <span class="n">ext_match</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">DataFileInitializationError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">DataFileInitializationError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"Unexpected air-trend file name: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
         <span class="n">air_trend_ext</span> <span class="o">=</span> <span class="n">ext_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
@@ -1464,7 +1473,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="n">data_config</span> <span class="o">=</span> <span class="n">DATA_CONFIG</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"instrument"</span><span class="p">]][</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"lvl"</span><span class="p">]]</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ParserError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"the pipeline config has no columns for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s1">'instrument'</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
                 <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s1">'lvl'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
@@ -1484,7 +1493,7 @@
         <span class="c1"># takes the time for the row label and every row is dropped (#209)</span>
         <span class="n">n_fields</span> <span class="o">=</span> <span class="n">first_line</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="sa">b</span><span class="s2">","</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
         <span class="k">if</span> <span class="n">first_line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="ow">and</span> <span class="n">n_fields</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">col_names</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="n">ParserError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ParserError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"its first line has </span><span class="si">{</span><span class="n">n_fields</span><span class="si">}</span><span class="s2"> fields, but the pipeline config "</span>
                 <span class="sa">f</span><span class="s2">"lists </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">col_names</span><span class="p">)</span><span class="si">}</span><span class="s2"> columns"</span>
             <span class="p">)</span>
@@ -1568,7 +1577,7 @@
         <span class="k">try</span><span class="p">:</span>
             <span class="n">names</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
         <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">ReaderError</span><span class="p">(</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"the lin archive has no folder for </span><span class="si">{</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="n">SID</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">)"</span>
             <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
         <span class="n">inst_lvls</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">lvls</span><span class="p">]</span>
@@ -1680,7 +1689,7 @@
                 <span class="n">time_range</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">stop</span><span class="p">)</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_lgr_datafiles</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">pattern</span><span class="p">)</span>
-                <span class="k">except</span> <span class="n">ReaderError</span><span class="p">:</span>
+                <span class="k">except</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">:</span>
                     <span class="c1"># No file in the range. The full listing below raises the</span>
                     <span class="c1"># same error, with the periods of every readable file in</span>
                     <span class="c1"># its message.</span>

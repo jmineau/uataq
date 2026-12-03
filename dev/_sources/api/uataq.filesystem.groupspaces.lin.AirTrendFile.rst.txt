@@ -34,3 +34,10 @@ uataq.filesystem.groupspaces.lin.AirTrendFile
 
 
 
+
+.. rubric:: Inherited
+
+
+From :class:`~.DataFile`: :py:obj:`~.DataFile.is_own_file`
+
+

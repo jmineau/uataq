@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=b37ba962"></script>
+    <script src="../_static/documentation_options.js?v=69fb8dd2"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev41+gc3432fa03" />
+  <meta name="docsearch:version" content="2026.11.2.dev42+gc6cdab8b8" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -728,7 +728,7 @@
 <dt class="sig sig-object py" id="uataq.filesystem.core.init_datafiles">
 <span class="sig-prename descclassname"><span class="pre">uataq.filesystem.core.</span></span><span class="sig-name descname"><span class="pre">init_datafiles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">DataFileClass</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/filesystem/core.html#init_datafiles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.filesystem.core.init_datafiles" title="Link to this definition">#</a></dt>
 <dd><p>Initialize <code class="docutils literal notranslate"><span class="pre">DataFileClass(path,</span> <span class="pre">*args)</span></code> for each path.</p>
-<p>A file that cannot be initialized is logged and left out.</p>
+<p>A file that cannot be initialized is left out with a <code class="docutils literal notranslate"><span class="pre">DataFileWarning</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference internal" href="uataq.filesystem.core.DataFile.html#uataq.filesystem.core.DataFile" title="uataq.filesystem.core.DataFile"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFile</span></code></a>]</span></p>

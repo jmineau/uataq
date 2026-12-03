@@ -18,6 +18,7 @@ uataq.filesystem.core.DataFile
 .. autosummary::
    :toctree:
 
+   ~DataFile.is_own_file
    ~DataFile.parse
 
 
