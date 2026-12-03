@@ -65,7 +65,7 @@ def _pollutants(site) -> str:
     """Return the pollutants of a site's instruments, in configuration order."""
     names: list[str] = []
     for instrument in site.instruments:
-        for pollutant in getattr(instrument, "pollutants", ()):
+        for pollutant in instrument.pollutants:
             if pollutant not in names:
                 names.append(pollutant)
     return ", ".join(names)
@@ -118,7 +118,7 @@ def instrument_rows() -> list[list[str]]:
                 f"``{name}``",
                 link,
                 summary,
-                ", ".join(getattr(cls, "pollutants", ())),
+                ", ".join(cls.pollutants),
                 ", ".join(used[name]),
             ]
         )

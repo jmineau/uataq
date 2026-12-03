@@ -410,8 +410,7 @@ class Network:
         return [
             instrument
             for instrument in site.instruments
-            if self.pollutant
-            in {p.upper() for p in getattr(instrument, "pollutants", ())}
+            if self.pollutant in {p.upper() for p in instrument.pollutants}
         ]
 
     def get_availability(
