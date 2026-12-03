@@ -270,7 +270,7 @@ class HorelFile(filesystem.DataFile, metaclass=ABCMeta):
     es642_column_dates : TimeRange or None
         For an ES405 file: when the file's ES642-named columns are the ES405's
         (the instrument's config ``es642_column_dates`` for this group, set by
-        ``MetOne_ES405.get_datafiles``). None takes none of them.
+        ``MetOne_ES405._get_datafiles``). None takes none of them.
 
     Methods
     -------

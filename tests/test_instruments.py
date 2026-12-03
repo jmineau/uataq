@@ -461,6 +461,39 @@ class TestActiveRangeBoundaries:
 
 
 @pytest.mark.parametrize(
+    ("cls", "group", "lvl"),
+    [
+        (instruments.GPS, "lin", "raw"),  # the sentence branch
+        (instruments.GPS, "horel", "qaqc"),
+        (instruments.MetOne_ES405, "horel", "qaqc"),
+    ],
+)
+@pytest.mark.parametrize("entry", ["get_datafiles", "read_data"])
+def test_model_file_selection_gets_the_clipped_range(
+    monkeypatch, cls, group, lvl, entry
+):
+    """The models that override _get_datafiles still get only the installed window (#237)."""
+    seen = []
+
+    def fake(self, group, lvl, time_range, pattern=None):
+        seen.append(tuple(time_range))
+        return []
+
+    monkeypatch.setattr(instruments.Instrument, "_get_datafiles", fake)
+    monkeypatch.setattr(filesystem, "parse_datafiles", lambda *a: pd.DataFrame())
+    monkeypatch.setattr(cls, "standardize_data", lambda self, g, data: data)
+    inst = cls(
+        SID="TEST",
+        name=cls.model,
+        loggers={group: "logger"},
+        config={"installation_date": "2016-02-04", "removal_date": "2025-01-03"},
+    )
+    wide = ("2010-01-01", "2030-01-01")
+    getattr(inst, entry)(group, lvl, wide)
+    assert seen == [tuple(inst.clip_to_active(wide))]
+
+
+@pytest.mark.parametrize(
     ("words", "prose"),
     [
         ([], "none"),
