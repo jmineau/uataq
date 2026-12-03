@@ -126,7 +126,7 @@ def fake_archive(monkeypatch):
         ],
     }
 
-    def get_datafiles(self, group, lvl, time_range, pattern=None):
+    def get_datafiles(self, group, lvl, time_range, file_pattern=None):
         if lvl not in files:
             raise errors.ReaderError(lvl)
         return files[lvl]
@@ -232,7 +232,7 @@ class TestRawOnlyConcentration:
             ],
         }
 
-        def get_datafiles(self, group, lvl, time_range, pattern=None):
+        def get_datafiles(self, group, lvl, time_range, file_pattern=None):
             if lvl not in files:
                 raise errors.ReaderError(lvl)
             return files[lvl]
@@ -267,7 +267,7 @@ class TestRawOnlyConcentration:
             ]
         }
 
-        def get_datafiles(self, group, lvl, time_range, pattern=None):
+        def get_datafiles(self, group, lvl, time_range, file_pattern=None):
             if lvl not in files:
                 raise errors.ReaderError(lvl)
             return files[lvl]

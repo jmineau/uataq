@@ -414,7 +414,7 @@ class Instrument(metaclass=ABCMeta):
         group: str,
         lvl: str,
         time_range: TimeRange | TimeRangeTypes,
-        pattern: str | None = None,
+        file_pattern: str | None = None,
         **kwargs: Any,
     ) -> list[filesystem.DataFile]:
         """
@@ -429,7 +429,7 @@ class Instrument(metaclass=ABCMeta):
         time_range : TimeRange | TimeRangeTypes
             The time range of the data to retrieve, clipped to
             :attr:`active_range` first (:meth:`clip_to_active`).
-        pattern : str
+        file_pattern : str
             A string pattern to filter the file paths.
         **kwargs
             Options of one model's files: :class:`GPS` takes ``sentence``.
@@ -448,7 +448,7 @@ class Instrument(metaclass=ABCMeta):
             says which levels it has), or no file is in the time range.
         """
         return self._get_datafiles(
-            group, lvl, self.clip_to_active(time_range), pattern, **kwargs
+            group, lvl, self.clip_to_active(time_range), file_pattern, **kwargs
         )
 
     def _get_datafiles(
@@ -456,14 +456,14 @@ class Instrument(metaclass=ABCMeta):
         group: str,
         lvl: str,
         time_range: TimeRange,
-        pattern: str | None = None,
+        file_pattern: str | None = None,
     ) -> list[filesystem.DataFile]:
         """Get the files for a range already clipped to the installation; models override this."""
         self._check_lvl(group, lvl)
         groupspace = self._get_groupspace(group)
         logger = self._loggers[group]
         return groupspace.get_datafiles(
-            self.SID, self.name, lvl, logger, time_range, pattern
+            self.SID, self.name, lvl, logger, time_range, file_pattern
         )
 
     @property
@@ -896,7 +896,7 @@ class GPS(Instrument):
         group: str,
         lvl: str,
         time_range: TimeRange,
-        pattern: str | None = None,
+        file_pattern: str | None = None,
         sentence: Literal["gpgga", "gprmc"] = "gpgga",
     ) -> list[filesystem.DataFile]:
         """
@@ -904,7 +904,7 @@ class GPS(Instrument):
 
         As :meth:`Instrument.get_datafiles`, which clips the range and calls
         this. For lin's raw level the files are those of ``sentence``, and
-        ``pattern`` narrows them; elsewhere ``sentence`` is ignored.
+        ``file_pattern`` narrows them; elsewhere ``sentence`` is ignored.
 
         Parameters
         ----------
@@ -914,7 +914,7 @@ class GPS(Instrument):
             The level of the data to retrieve.
         time_range : TimeRange
             The time range of the data to retrieve, already clipped.
-        pattern : str
+        file_pattern : str
             A string pattern to filter the file paths.
         sentence : {'gpgga', 'gprmc'}
             The NMEA sentence of lin's raw files.
@@ -929,19 +929,19 @@ class GPS(Instrument):
         ValueError
             If ``sentence`` is not ``'gpgga'`` or ``'gprmc'``.
         ReaderError
-            If no file is in the time range, or none matches ``pattern``.
+            If no file is in the time range, or none matches ``file_pattern``.
         """
         if sentence not in ("gpgga", "gprmc"):
             raise ValueError(f"sentence must be 'gpgga' or 'gprmc', not {sentence!r}.")
         if group != "lin" or lvl != "raw":
-            return super()._get_datafiles(group, lvl, time_range, pattern)
-        # The groupspace's pattern slot picks the sentence; ours narrows after.
+            return super()._get_datafiles(group, lvl, time_range, file_pattern)
+        # The groupspace's file_pattern slot picks the sentence; ours narrows after.
         datafiles = super()._get_datafiles(group, lvl, time_range, sentence)
-        if pattern:
-            datafiles = [f for f in datafiles if pattern in f.path]
+        if file_pattern:
+            datafiles = [f for f in datafiles if file_pattern in f.path]
             if not datafiles:
                 raise errors.ReaderError(
-                    f"No {sentence} files match the pattern {pattern!r}."
+                    f"No {sentence} files match the pattern {file_pattern!r}."
                 )
         return datafiles
 
@@ -1171,7 +1171,7 @@ class MetOne_ES405(Instrument):
         group: str,
         lvl: str,
         time_range: TimeRange,
-        pattern: str | None = None,
+        file_pattern: str | None = None,
     ) -> list[filesystem.DataFile]:
         """
         Get data files for the given level and time range from the groupspace.
@@ -1189,7 +1189,7 @@ class MetOne_ES405(Instrument):
             The level of the data to retrieve.
         time_range : TimeRange
             The time range of the data to retrieve, already clipped.
-        pattern : str
+        file_pattern : str
             A string pattern to filter the file paths.
 
         Returns
@@ -1197,7 +1197,7 @@ class MetOne_ES405(Instrument):
         list[DataFile]
             A list of data files.
         """
-        datafiles = super()._get_datafiles(group, lvl, time_range, pattern)
+        datafiles = super()._get_datafiles(group, lvl, time_range, file_pattern)
         window = self.es642_column_dates.get(group)
         for datafile in datafiles:
             # pyrefly: ignore[missing-attribute]

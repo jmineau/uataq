@@ -871,12 +871,12 @@ class TestLinGroup:
                 (raw / f"{day}_{sentence}.csv").touch()
         gps = uataq.get_site("TRX01").instruments["gps"]
 
-        def names(pattern=None, **kwargs):
+        def names(file_pattern=None, **kwargs):
             datafiles = gps.get_datafiles(
                 "lin",
                 "raw",
                 TimeRange(start="2024-06-01", stop="2024-06-03"),
-                pattern,
+                file_pattern,
                 **kwargs,
             )
             return [os.path.basename(d.path) for d in datafiles]

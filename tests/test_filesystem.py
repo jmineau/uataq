@@ -258,7 +258,7 @@ class TestFilterDatafiles:
         assert [str(f) for f in out] == ["/a/2024_02_final.dat"]
 
     def test_by_pattern(self):
-        out = filesystem.filter_datafiles(self.files, TimeRange(), pattern="final")
+        out = filesystem.filter_datafiles(self.files, TimeRange(), file_pattern="final")
         assert [f.path for f in out] == ["/a/2024_02_final.dat", "/a/2024_03_final.dat"]
 
     def test_nothing_in_range(self):
@@ -288,7 +288,9 @@ class TestFilterDatafiles:
 
     def test_periods_in_the_message_are_those_that_match_the_pattern(self):
         with pytest.raises(errors.ReaderError) as excinfo:
-            filesystem.filter_datafiles(self.files, TimeRange("2023"), pattern="final")
+            filesystem.filter_datafiles(
+                self.files, TimeRange("2023"), file_pattern="final"
+            )
         assert "files run from 2024-02 to 2024-03" in str(excinfo.value)
 
     def test_two_files_in_one_period_are_not_a_gap(self):
