@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=69fb8dd2"></script>
+    <script src="../_static/documentation_options.js?v=a9a2f070"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev42+gc6cdab8b8" />
+  <meta name="docsearch:version" content="2026.11.2.dev43+g290d16d66" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -731,7 +731,8 @@
 <dt class="sig sig-object py" id="uataq.filesystem.core.GroupSpace.standardize_data">
 <span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">GroupSpace.</span></span><span class="sig-name descname"><span class="pre">standardize_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">instrument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/filesystem/core.html#GroupSpace.standardize_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.filesystem.core.GroupSpace.standardize_data" title="Link to this definition">#</a></dt>
 <dd><p>Standardize the data across research groups.</p>
-<p>Rename columns, convert units, map values, etc. as needed.</p>
+<p>Rename columns, convert units, map values, etc. as needed. The result
+is a new table: the one passed in keeps its names and values.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">

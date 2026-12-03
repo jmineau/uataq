@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=69fb8dd2"></script>
+    <script src="../../_static/documentation_options.js?v=a9a2f070"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev42+gc6cdab8b8" />
+  <meta name="docsearch:version" content="2026.11.2.dev43+g290d16d66" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -1379,7 +1379,9 @@
 
 <span class="sd">        Extends :meth:`Instrument.read_data`. Recorded speed is</span>
 <span class="sd">        ``Speed_m_s`` (lin's files hold NMEA knots, converted here; horel's</span>
-<span class="sd">        are already m/s), and course is ``Course_deg``.</span>
+<span class="sd">        are already m/s), and course is ``Course_deg``; both are float64,</span>
+<span class="sd">        whatever type the files give, with a value that is not a number read</span>
+<span class="sd">        as NaN.</span>
 
 <span class="sd">        horel data is indexed by the CR1000 logger's clock, which runs ahead</span>
 <span class="sd">        of GPS time by a drifting 1-20 s. Where the receiver's time of day was</span>
@@ -1416,6 +1418,13 @@
             <span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">,</span> <span class="n">sentence</span><span class="o">=</span><span class="n">sentence</span>
         <span class="p">)</span>
 
+        <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Speed_kt"</span><span class="p">,</span> <span class="s2">"Speed_m_s"</span><span class="p">,</span> <span class="s2">"Course_deg"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+                <span class="c1"># An all-NA column can come back as strings (the GPGGA-only</span>
+                <span class="c1"># years), and the horel CR1000 logger reads float32</span>
+                <span class="n">coerced</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">object</span><span class="p">),</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span><span class="p">)</span>
+                <span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">coerced</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+
         <span class="k">if</span> <span class="s2">"Speed_kt"</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
             <span class="c1"># convert knots to m/s</span>
             <span class="n">data</span><span class="p">[</span><span class="s2">"Speed_kt"</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">Speed_kt</span> <span class="o">*</span> <span class="mf">0.514444</span>
@@ -1450,6 +1459,9 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Fill missing ``Speed_m_s`` / ``Course_deg`` from the positions.</span>
 
+<span class="sd">        Both columns, where present, must be float64, as</span>
+<span class="sd">        :meth:`GPS.read_data` returns them.</span>
+
 <span class="sd">        Adds ``Speed_Estimated`` and ``Course_Estimated``, which are True</span>
 <span class="sd">        exactly where the value was derived from positions rather than</span>
 <span class="sd">        recorded by the receiver. Returns ``data`` unchanged if it has no</span>
@@ -1468,12 +1480,6 @@
         <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Speed_m_s"</span><span class="p">,</span> <span class="s2">"Course_deg"</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">col</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
                 <span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-            <span class="k">elif</span> <span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span> <span class="o">!=</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">:</span>
-                <span class="c1"># An all-NA column can come back as strings (the GPGGA-only</span>
-                <span class="c1"># years), and the horel CR1000 logger reads float32; neither</span>
-                <span class="c1"># can take the float64 fill values in place under pandas 3.</span>
-                <span class="n">coerced</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">object</span><span class="p">),</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span><span class="p">)</span>
-                <span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">coerced</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
             <span class="c1"># Positions only fill gaps; a recorded value always wins.</span>
             <span class="n">missing</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
             <span class="n">values</span> <span class="o">=</span> <span class="n">estimated</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>

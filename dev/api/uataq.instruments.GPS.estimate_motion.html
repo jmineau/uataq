@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=69fb8dd2"></script>
+    <script src="../_static/documentation_options.js?v=a9a2f070"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev42+gc6cdab8b8" />
+  <meta name="docsearch:version" content="2026.11.2.dev43+g290d16d66" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -728,6 +728,8 @@
 <dt class="sig sig-object py" id="uataq.instruments.GPS.estimate_motion">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">GPS.</span></span><span class="sig-name descname"><span class="pre">estimate_motion</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/instruments.html#GPS.estimate_motion"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.instruments.GPS.estimate_motion" title="Link to this definition">#</a></dt>
 <dd><p>Fill missing <code class="docutils literal notranslate"><span class="pre">Speed_m_s</span></code> / <code class="docutils literal notranslate"><span class="pre">Course_deg</span></code> from the positions.</p>
+<p>Both columns, where present, must be float64, as
+<a class="reference internal" href="uataq.instruments.GPS.read_data.html#uataq.instruments.GPS.read_data" title="uataq.instruments.GPS.read_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">GPS.read_data()</span></code></a> returns them.</p>
 <p>Adds <code class="docutils literal notranslate"><span class="pre">Speed_Estimated</span></code> and <code class="docutils literal notranslate"><span class="pre">Course_Estimated</span></code>, which are True
 exactly where the value was derived from positions rather than
 recorded by the receiver. Returns <code class="docutils literal notranslate"><span class="pre">data</span></code> unchanged if it has no

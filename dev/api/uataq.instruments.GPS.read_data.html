@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=69fb8dd2"></script>
+    <script src="../_static/documentation_options.js?v=a9a2f070"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev42+gc6cdab8b8" />
+  <meta name="docsearch:version" content="2026.11.2.dev43+g290d16d66" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -730,7 +730,9 @@
 <dd><p>Read GPS data, with speed in m/s and course in degrees.</p>
 <p>Extends <a class="reference internal" href="uataq.instruments.Instrument.read_data.html#uataq.instruments.Instrument.read_data" title="uataq.instruments.Instrument.read_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Instrument.read_data()</span></code></a>. Recorded speed is
 <code class="docutils literal notranslate"><span class="pre">Speed_m_s</span></code> (lin’s files hold NMEA knots, converted here; horel’s
-are already m/s), and course is <code class="docutils literal notranslate"><span class="pre">Course_deg</span></code>.</p>
+are already m/s), and course is <code class="docutils literal notranslate"><span class="pre">Course_deg</span></code>; both are float64,
+whatever type the files give, with a value that is not a number read
+as NaN.</p>
 <p>horel data is indexed by the CR1000 logger’s clock, which runs ahead
 of GPS time by a drifting 1-20 s. Where the receiver’s time of day was
 logged (<code class="docutils literal notranslate"><span class="pre">Instrument_Time</span></code>, horel’s raw <code class="docutils literal notranslate"><span class="pre">GTIM</span></code>), the true time of

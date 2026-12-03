@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=69fb8dd2"></script>
+    <script src="../../../../_static/documentation_options.js?v=a9a2f070"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev42+gc6cdab8b8" />
+  <meta name="docsearch:version" content="2026.11.2.dev43+g290d16d66" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -577,6 +577,8 @@
         <span class="s2">"Cavity_T_C"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
         <span class="s2">"p_hpa"</span><span class="p">:</span> <span class="s2">"Internal_P_hPa"</span><span class="p">,</span>
         <span class="s2">"Cavity_P_hPa"</span><span class="p">:</span> <span class="s2">"Internal_P_hPa"</span><span class="p">,</span>
+        <span class="s2">"flow_ccpm"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
+        <span class="s2">"Flow_CCmin"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
     <span class="p">},</span>
     <span class="s2">"gps"</span><span class="p">:</span> <span class="p">{</span>
         <span class="s2">"inst_date"</span><span class="p">:</span> <span class="s2">"Instrument_Date"</span><span class="p">,</span>
@@ -662,6 +664,7 @@
         <span class="s2">"batt_volt_Min"</span><span class="p">:</span> <span class="s2">"Battery_Voltage_V"</span><span class="p">,</span>
         <span class="s2">"PTemp_Avg"</span><span class="p">:</span> <span class="s2">"Logger_T_C"</span><span class="p">,</span>
         <span class="s2">"PM_25_Avg"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3"</span><span class="p">,</span>
+        <span class="s2">"pm25_mgm3"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3"</span><span class="p">,</span>
         <span class="s2">"Flow_Avg"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
         <span class="s2">"flow_lpm"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
         <span class="s2">"Flow_Lmin"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
@@ -782,8 +785,8 @@
 <span class="n">column_mapping</span><span class="p">[</span><span class="s2">"licor_7000"</span><span class="p">]</span> <span class="o">=</span> <span class="n">column_mapping</span><span class="p">[</span><span class="s2">"licor_6262"</span><span class="p">]</span>
 
 
-<span class="c1"># A logger's "no value" in a .dat file is read as NaN (#208), as horel's files</span>
-<span class="c1"># are by HorelFile.convert_nodata</span>
+<span class="c1"># A logger's "no value" in a .dat or air-trend file is read as NaN (#208), as</span>
+<span class="c1"># horel's files are by HorelFile.convert_nodata</span>
 <span class="n">_NODATA</span> <span class="o">=</span> <span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">filesystem</span><span class="o">.</span><span class="n">NODATA</span><span class="p">)]</span>
 <span class="n">_DAY</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
@@ -1456,7 +1459,8 @@
 
 <span class="sd">        The columns take the pipeline config's names in order, so the first</span>
 <span class="sd">        line (the header, or the first row of a file without one) must have</span>
-<span class="sd">        as many fields as the config lists.</span>
+<span class="sd">        as many fields as the config lists. A value of -9999, the loggers'</span>
+<span class="sd">        "no value", is read as missing.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -1502,7 +1506,7 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span>
             <span class="n">names</span><span class="o">=</span><span class="n">col_names</span><span class="p">,</span>
             <span class="n">header</span><span class="o">=</span><span class="mi">0</span> <span class="k">if</span> <span class="n">has_header</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
-            <span class="n">na_values</span><span class="o">=</span><span class="p">[</span><span class="s2">"XXXX"</span><span class="p">],</span>
+            <span class="n">na_values</span><span class="o">=</span><span class="p">[</span><span class="s2">"XXXX"</span><span class="p">,</span> <span class="o">*</span><span class="n">_NODATA</span><span class="p">],</span>
             <span class="n">on_bad_lines</span><span class="o">=</span><span class="s2">"skip"</span><span class="p">,</span>
             <span class="n">low_memory</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
         <span class="p">)</span>
@@ -1745,11 +1749,8 @@
 <span class="sd">        The fixes: GPS degree-minute coordinates, status flags, unit</span>
 <span class="sd">        conversions. See :meth:`~uataq.filesystem.core.GroupSpace.standardize_data`.</span>
 <span class="sd">        """</span>
-        <span class="n">mapping</span> <span class="o">=</span> <span class="n">column_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">instrument</span><span class="p">,</span> <span class="p">{})</span>
-
-        <span class="c1">### Column specific manipulations ###</span>
-        <span class="c1"># Drops and renames below edit the caller's `data` itself (`del`,</span>
-        <span class="c1"># assigning `columns`), so a caller holding it sees the new names.</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">column_mapping</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">instrument</span><span class="p">,</span> <span class="p">{}))</span>
 
         <span class="k">if</span> <span class="n">instrument</span> <span class="o">==</span> <span class="s2">"gps"</span><span class="p">:</span>
             <span class="k">if</span> <span class="s2">"latitude_dm"</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
@@ -1767,26 +1768,16 @@
                 <span class="n">data</span><span class="p">[</span><span class="s2">"Longitude_deg"</span><span class="p">]</span> <span class="o">*=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">e_w</span> <span class="o">==</span> <span class="s2">"W"</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
                 <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"latitude_dm"</span><span class="p">,</span> <span class="s2">"longitude_dm"</span><span class="p">,</span> <span class="s2">"n_s"</span><span class="p">,</span> <span class="s2">"e_w"</span><span class="p">]:</span>
                     <span class="k">del</span> <span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span>
-            <span class="k">for</span> <span class="n">status</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"status"</span><span class="p">,</span> <span class="s2">"Status"</span><span class="p">]:</span>
-                <span class="c1"># Map status to binary</span>
-                <span class="k">if</span> <span class="n">status</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-                    <span class="n">data</span><span class="p">[</span><span class="n">status</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">status</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="s2">"A"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"V"</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span>
+            <span class="k">if</span> <span class="s2">"Status"</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+                <span class="n">data</span><span class="p">[</span><span class="s2">"Status"</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"Status"</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="s2">"A"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"V"</span><span class="p">:</span> <span class="mi">0</span><span class="p">})</span>
 
-        <span class="k">elif</span> <span class="n">instrument</span> <span class="o">==</span> <span class="s2">"2b_205"</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">flow</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"flow_ccpm"</span><span class="p">,</span> <span class="s2">"Flow_CCmin"</span><span class="p">]:</span>
-                <span class="k">if</span> <span class="n">flow</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-                    <span class="n">data</span><span class="p">[</span><span class="n">flow</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">flow</span><span class="p">]</span> <span class="o">/</span> <span class="mi">1000</span>
-                    <span class="n">data</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span>
-                        <span class="s2">"Flow_Lpm"</span> <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="n">flow</span> <span class="k">else</span> <span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span>
-                    <span class="p">]</span>
+        <span class="k">elif</span> <span class="n">instrument</span> <span class="o">==</span> <span class="s2">"2b_205"</span> <span class="ow">and</span> <span class="n">columns</span> <span class="o">&amp;</span> <span class="p">{</span><span class="s2">"flow_ccpm"</span><span class="p">,</span> <span class="s2">"Flow_CCmin"</span><span class="p">}:</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">"Flow_Lpm"</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"Flow_Lpm"</span><span class="p">]</span> <span class="o">/</span> <span class="mi">1000</span>  <span class="c1"># cc/min</span>
 
-        <span class="k">if</span> <span class="s2">"pm25_mgm3"</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
-            <span class="n">data</span><span class="p">[</span><span class="s2">"pm25_mgm3"</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">pm25_mgm3</span> <span class="o">*</span> <span class="mi">1000</span>
-            <span class="n">data</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="p">[</span>
-                <span class="s2">"PM2.5_ugm3"</span> <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="s2">"pm25_mgm3"</span> <span class="k">else</span> <span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span>
-            <span class="p">]</span>
+        <span class="k">elif</span> <span class="n">instrument</span> <span class="o">==</span> <span class="s2">"metone_es642"</span> <span class="ow">and</span> <span class="s2">"pm25_mgm3"</span> <span class="ow">in</span> <span class="n">columns</span><span class="p">:</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">"PM2.5_ugm3"</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"PM2.5_ugm3"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">1000</span>  <span class="c1"># mg/m3</span>
 
-        <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">data</span></div>
 </div>
 
 
