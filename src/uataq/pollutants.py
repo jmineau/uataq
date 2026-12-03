@@ -24,7 +24,7 @@ UNITS: tuple[str, ...] = ("ppm", "ppb", "ugm3", "ngm3")
 
 #: Every pollutant some configured instrument model measures, in declared case.
 POLLUTANTS: tuple[str, ...] = tuple(
-    sorted({p for model in catalog.values() for p in getattr(model, "pollutants", ())})
+    sorted({p for model in catalog.values() for p in model.pollutants})
 )
 
 

@@ -74,6 +74,8 @@ class Instrument(metaclass=ABCMeta):
     ----------
     model : str
         Model of the instrument.
+    pollutants : tuple[str, ...]
+        The pollutants the instrument measures; empty for one that measures none.
     SID : str
         Site ID where the instrument is installed.
     name : str
@@ -93,6 +95,10 @@ class Instrument(metaclass=ABCMeta):
     #: Model of the instrument, the key of :data:`catalog` that names its class,
     #: such as ``"lgr_ugga"``. Each subclass sets its own.
     model: str
+
+    #: The pollutants the instrument measures, such as ``("CO2", "CH4")``.
+    #: Empty for one that measures none, such as a datalogger or GPS.
+    pollutants: tuple[str, ...] = ()
 
     def __init__(self, SID: str, name: str, loggers: dict, config: dict):
         """
@@ -715,10 +721,7 @@ class InstrumentEnsemble:
             self.loggers.update(instrument.loggers)
             self.groups.update(instrument.groups)
 
-            # duck-typed: only SensorMixin subclasses declare pollutants
-            pollutants = getattr(instrument, "pollutants", None)
-            if pollutants:
-                self.pollutants.update(p.upper() for p in pollutants)
+            self.pollutants.update(p.upper() for p in instrument.pollutants)
 
     @property
     def names(self) -> list[str]:
@@ -753,29 +756,14 @@ class InstrumentEnsemble:
         return iter(self._instruments.values())
 
 
-class SensorMixin:
-    """
-    Mixin for instrument objects that measure a pollutant.
-
-    Attributes
-    ----------
-    pollutants : tuple[str, ...]
-        The pollutants the instrument measures.
-    """
-
-    #: The pollutants the instrument measures, such as ``("CO2", "CH4")``.
-    #: Each subclass sets its own.
-    pollutants: tuple[str, ...]
-
-
-class BB_205(Instrument, SensorMixin):
+class BB_205(Instrument):
     """2B Technologies Model 205 ozone monitor (UV absorption)."""
 
     model = "2b_205"
     pollutants = ("O3",)
 
 
-class BB_405(Instrument, SensorMixin):
+class BB_405(Instrument):
     """2B Technologies Model 405 nm NO/NO2/NOx monitor."""
 
     model = "2b_405"
@@ -981,14 +969,14 @@ class GPS(Instrument):
         return data
 
 
-class LGR_NO2(Instrument, SensorMixin):
+class LGR_NO2(Instrument):
     """Los Gatos Research NO2 analyzer (cavity-enhanced absorption)."""
 
     model = "lgr_no2"
     pollutants = ("NO2",)
 
 
-class LGR_UGGA(Instrument, SensorMixin):
+class LGR_UGGA(Instrument):
     """
     Los Gatos Research Ultraportable Greenhouse Gas Analyzer.
 
@@ -999,7 +987,7 @@ class LGR_UGGA(Instrument, SensorMixin):
     pollutants = ("CO2", "CH4")
 
 
-class Licor_6262(Instrument, SensorMixin):
+class Licor_6262(Instrument):
     """LI-COR LI-6262 infrared CO2/H2O gas analyzer."""
 
     model = "licor_6262"
@@ -1016,7 +1004,7 @@ class Licor_7000(Licor_6262):
     model = "licor_7000"
 
 
-class Magee_AE33(Instrument, SensorMixin):
+class Magee_AE33(Instrument):
     """Magee Scientific AE33 aethalometer, measuring black carbon."""
 
     model = "magee_ae33"
@@ -1037,7 +1025,7 @@ class Met(Instrument):
     model = "met"
 
 
-class MetOne_ES405(Instrument, SensorMixin):
+class MetOne_ES405(Instrument):
     """
     Met One E-Sampler ES-405, reporting PM1, PM2.5, PM4 and PM10.
 
@@ -1119,7 +1107,7 @@ class MetOne_ES405(Instrument, SensorMixin):
         return datafiles
 
 
-class MetOne_ES642(Instrument, SensorMixin):
+class MetOne_ES642(Instrument):
     """
     Met One E-Sampler ES-642, reporting PM2.5 only.
 
@@ -1130,35 +1118,35 @@ class MetOne_ES642(Instrument, SensorMixin):
     pollutants = ("PM2.5",)
 
 
-class Teledyne_T200(Instrument, SensorMixin):
+class Teledyne_T200(Instrument):
     """Teledyne API T200 chemiluminescence NO/NO2/NOx analyzer."""
 
     model = "teledyne_t200"
     pollutants = ("NO", "NO2", "NOx")
 
 
-class Teledyne_T300(Instrument, SensorMixin):
+class Teledyne_T300(Instrument):
     """Teledyne API T300 gas-filter-correlation CO analyzer."""
 
     model = "teledyne_t300"
     pollutants = ("CO",)
 
 
-class Teledyne_T400(Instrument, SensorMixin):
+class Teledyne_T400(Instrument):
     """Teledyne API T400 UV-absorption ozone analyzer."""
 
     model = "teledyne_t400"
     pollutants = ("O3",)
 
 
-class Teledyne_T500u(Instrument, SensorMixin):
+class Teledyne_T500u(Instrument):
     """Teledyne API T500U CAPS NO2 analyzer."""
 
     model = "teledyne_t500u"
     pollutants = ("NO2",)
 
 
-class Teom_1400ab(Instrument, SensorMixin):
+class Teom_1400ab(Instrument):
     """
     Thermo/R&P TEOM 1400ab tapered-element oscillating microbalance.
 
@@ -1169,23 +1157,9 @@ class Teom_1400ab(Instrument, SensorMixin):
     pollutants = ("PM2.5",)
 
 
-#: Instrument catalog
+#: Instrument catalog: each instrument class in this module, keyed by its ``model``.
 catalog: dict[str, type[Instrument]] = {
-    "2b_205": BB_205,
-    "2b_405": BB_405,
-    "cr1000": CR1000,
-    "gps": GPS,
-    "lgr_no2": LGR_NO2,
-    "lgr_ugga": LGR_UGGA,
-    "licor_6262": Licor_6262,
-    "licor_7000": Licor_7000,
-    "magee_ae33": Magee_AE33,
-    "met": Met,
-    "metone_es405": MetOne_ES405,
-    "metone_es642": MetOne_ES642,
-    "teledyne_t200": Teledyne_T200,
-    "teledyne_t300": Teledyne_T300,
-    "teledyne_t400": Teledyne_T400,
-    "teledyne_t500u": Teledyne_T500u,
-    "teom_1400ab": Teom_1400ab,
+    cls.model: cls
+    for cls in list(globals().values())
+    if isinstance(cls, type) and issubclass(cls, Instrument) and cls is not Instrument
 }

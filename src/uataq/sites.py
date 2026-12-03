@@ -262,8 +262,7 @@ class Site:
         self.pollutant_instruments = defaultdict(list)
         self._declared_pollutants: dict[str, str] = {}
         for instrument in self.instruments:
-            # duck-typed: only SensorMixin subclasses declare pollutants
-            for pollutant in getattr(instrument, "pollutants", ()) or ():
+            for pollutant in instrument.pollutants:
                 self.pollutant_instruments[pollutant.upper()].append(instrument)
                 self._declared_pollutants[pollutant.upper()] = pollutant
 
