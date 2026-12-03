@@ -716,7 +716,7 @@ class TestAvailabilityGroups:
     def groups_checked(self, monkeypatch, **network_kwargs) -> set[str]:
         calls = []
 
-        def get_datafiles(self, group, lvl, time_range, pattern=None):
+        def get_datafiles(self, group, lvl, time_range, file_pattern=None):
             calls.append(group)
             return []
 
@@ -740,7 +740,7 @@ class TestAvailabilityLevels:
     def levels_checked(self, monkeypatch, lvls) -> set[str]:
         calls = []
 
-        def get_datafiles(self, group, lvl, time_range, pattern=None):
+        def get_datafiles(self, group, lvl, time_range, file_pattern=None):
             calls.append(lvl)
             return []
 

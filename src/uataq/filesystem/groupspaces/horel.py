@@ -703,7 +703,7 @@ class HorelGroup(filesystem.GroupSpace):
         Get list of file paths for a given site, instrument, and level.
     get_datafile_key(instrument, lvl, logger)
         Get the datafile key based on the instrument, level, and logger.
-    get_datafiles(SID, instrument, lvl, logger, time_range, pattern=None)
+    get_datafiles(SID, instrument, lvl, logger, time_range, file_pattern=None)
         Returns a list of data files for a given level and time range.
     """
 
@@ -789,7 +789,7 @@ class HorelGroup(filesystem.GroupSpace):
         lvl: str,
         logger: str,
         time_range: TimeRange,
-        pattern: str | None = None,
+        file_pattern: str | None = None,
     ) -> list[filesystem.DataFile]:
         """
         Return a list of data files for a given level and time range.
@@ -810,8 +810,8 @@ class HorelGroup(filesystem.GroupSpace):
             The logger name.
         time_range : TimeRange
             The time range.
-        pattern : str | None
-            The pattern to match file names.
+        file_pattern : str | None
+            A string pattern to filter the file paths.
 
         Returns
         -------
@@ -845,7 +845,7 @@ class HorelGroup(filesystem.GroupSpace):
             DataFileClass, [p for p in files if p.endswith(exts)], instrument
         )
 
-        return filesystem.filter_datafiles(datafiles, time_range, pattern)
+        return filesystem.filter_datafiles(datafiles, time_range, file_pattern)
 
     @staticmethod
     def standardize_data(instrument: str, data: pd.DataFrame) -> pd.DataFrame:

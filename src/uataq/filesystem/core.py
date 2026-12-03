@@ -282,7 +282,7 @@ def init_datafiles(
 
 
 def filter_datafiles(
-    files: list[DataFile], time_range: TimeRange, pattern: str | None = None
+    files: list[DataFile], time_range: TimeRange, file_pattern: str | None = None
 ) -> list[DataFile]:
     """
     Filter a list of files by a given time range.
@@ -293,7 +293,7 @@ def filter_datafiles(
         A list of DataFile objects.
     time_range : TimeRange
         A TimeRange object representing the time range to filter by.
-    pattern : str, optional
+    file_pattern : str, optional
         A string pattern to filter the file paths. Defaults to None.
 
     Returns
@@ -309,9 +309,9 @@ def filter_datafiles(
     """
     _logger.info(f"Filtering files to time range: {time_range}")
 
-    # Filter by pattern
-    if pattern:
-        files = [file for file in files if pattern in file.path]
+    # Filter by file_pattern
+    if file_pattern:
+        files = [file for file in files if file_pattern in file.path]
 
     df = pd.DataFrame(
         {
@@ -533,7 +533,7 @@ class GroupSpace(metaclass=ABCMeta):
         Get the datafile key based on the instrument, level, and logger.
     get_datafile_class(instrument, lvl, logger)
         Get the DataFile class based on the instrument, level, and logger.
-    get_datafiles(SID, instrument, lvl, logger, time_range, pattern)
+    get_datafiles(SID, instrument, lvl, logger, time_range, file_pattern)
         Return a list of data files for a given level and time range.
     """
 
@@ -664,7 +664,7 @@ class GroupSpace(metaclass=ABCMeta):
         lvl: str,
         logger: str,
         time_range: TimeRange,
-        pattern: str | None = None,
+        file_pattern: str | None = None,
     ) -> list[DataFile]:
         """
         Return a list of data files for a given level and time range.
@@ -681,7 +681,7 @@ class GroupSpace(metaclass=ABCMeta):
             The logger name.
         time_range : TimeRange
             The time range to filter by.
-        pattern : str, optional
+        file_pattern : str, optional
             A string pattern to filter the file paths. Defaults to None.
 
         Returns
@@ -698,7 +698,7 @@ class GroupSpace(metaclass=ABCMeta):
             DataFileClass, [p for p in file_paths if DataFileClass.is_own_file(p)]
         )
 
-        return filter_datafiles(datafiles, time_range, pattern)
+        return filter_datafiles(datafiles, time_range, file_pattern)
 
     @staticmethod
     @abstractmethod

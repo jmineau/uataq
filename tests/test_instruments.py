@@ -475,7 +475,7 @@ def test_model_file_selection_gets_the_clipped_range(
     """The models that override _get_datafiles still get only the installed window (#237)."""
     seen = []
 
-    def fake(self, group, lvl, time_range, pattern=None):
+    def fake(self, group, lvl, time_range, file_pattern=None):
         seen.append(tuple(time_range))
         return []
 

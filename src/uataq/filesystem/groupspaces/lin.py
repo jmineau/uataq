@@ -826,7 +826,7 @@ class LinGroup(filesystem.GroupSpace):
         Get list of file paths for a given site, instrument, and level.
     get_datafile_key(instrument, lvl, logger)
         Get the datafile key based on the instrument, level, and logger.
-    get_datafiles(SID, instrument, lvl, logger, time_range, pattern)
+    get_datafiles(SID, instrument, lvl, logger, time_range, file_pattern)
         Get list of data files for a given level and time range.
     """
 
@@ -917,7 +917,7 @@ class LinGroup(filesystem.GroupSpace):
         lvl: str,
         logger: str,
         time_range: TimeRange,
-        pattern: str | None = None,
+        file_pattern: str | None = None,
     ) -> list[filesystem.DataFile]:
         """
         Return the lin data files overlapping the time range.
@@ -957,7 +957,9 @@ class LinGroup(filesystem.GroupSpace):
                 stop = time_range.stop + one_day if time_range.stop else None
                 time_range = TimeRange(start=start, stop=stop)
                 try:
-                    return self._get_lgr_datafiles(SID, instrument, time_range, pattern)
+                    return self._get_lgr_datafiles(
+                        SID, instrument, time_range, file_pattern
+                    )
                 except errors.ReaderError:
                     # No file in the range. The full listing below raises the
                     # same error, with the periods of every readable file in
@@ -965,16 +967,18 @@ class LinGroup(filesystem.GroupSpace):
                     pass
             elif instrument == "gps":
                 # Set default file pattern for raw lin gps data
-                pattern = pattern or "gpgga"
+                file_pattern = file_pattern or "gpgga"
 
-        return super().get_datafiles(SID, instrument, lvl, logger, time_range, pattern)
+        return super().get_datafiles(
+            SID, instrument, lvl, logger, time_range, file_pattern
+        )
 
     def _get_lgr_datafiles(
         self,
         SID: str,
         instrument: str,
         time_range: TimeRange,
-        pattern: str | None = None,
+        file_pattern: str | None = None,
     ) -> list[filesystem.DataFile]:
         """
         Return the raw LGR files in the time range, reading few headers.
@@ -1001,7 +1005,7 @@ class LinGroup(filesystem.GroupSpace):
                 paths.append(path)
         datafiles = filesystem.init_datafiles(LGR_UGGA_File, paths)
 
-        return filesystem.filter_datafiles(datafiles, time_range, pattern)
+        return filesystem.filter_datafiles(datafiles, time_range, file_pattern)
 
     @staticmethod
     def standardize_data(instrument: str, data: pd.DataFrame) -> pd.DataFrame:
