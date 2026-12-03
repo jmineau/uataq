@@ -25,6 +25,8 @@ whatever the width of your terminal:
     >>> pd.set_option("display.width", 120)
     >>> pd.set_option("display.max_columns", None)
 
+.. _in-every-table:
+
 In every table
 --------------
 
@@ -35,7 +37,8 @@ In every table
   on. `Column names`_ explains the pattern.
 - :func:`get_obs` and :func:`get_network_obs` add an ``instrument`` column after
   the concentration columns, a text column that names the instrument each row
-  came from. Take a mean with ``mean(numeric_only=True)`` to leave it out.
+  came from. A mean has none for it: take it with ``mean(numeric_only=True)``,
+  which leaves the column out (without it pandas raises a ``TypeError``).
 - uataq renames many of the instruments' other columns to common names, so
   that a quantity has the same name across instruments and groups. For example,
   the ``lgr_ugga``'s cavity pressure is ``Cavity_P_torr`` in the pipeline's
@@ -67,9 +70,8 @@ Concentration columns follow ``{pollutant}[d|channel]_{units}[_cal|_raw]``:
 The two functions are documented on the :mod:`uataq.pollutants` page.
 
 ``_cal`` vs ``_raw``: in lin final data ``_cal`` is the calibrated value and
-``_raw`` the uncalibrated one, except for TRX01's ``lgr_ugga_manual_cal``. That
-exception, and the rows where ``_cal`` is empty, are explained under
-:ref:`when-cal-is-empty`.
+``_raw`` the uncalibrated one. For where that is not so, and for rows where
+``_cal`` is empty, see :ref:`when-cal-is-empty`.
 
 Labels, units and expected ranges for plotting are the same for every instrument,
 so uataq leaves them to `lair <https://github.com/jmineau/lair>`_, the group's
@@ -81,14 +83,11 @@ The CO2 and CH4 analyzers
 This section is about the lin group's greenhouse gas analyzers: the
 ``lgr_ugga`` (a Los Gatos Research analyzer, which measures CO2 and CH4) and the
 ``licor_6262`` and ``licor_7000`` (LI-COR analyzers, which measure CO2 only).
-They are the only instruments with a ``calibrated`` level. Each row is one
-record of the analyzer, about every 10 seconds. The examples read the
+Each row is one record of the analyzer, about every 10 seconds. The examples read the
 ``lgr_ugga`` at WBB on 2 June 2025 and the ``licor_7000`` at SUG on the same day.
 
-
-What each level holds, and which rows ``final`` keeps, is on
+What each level is, and which rows ``final`` keeps, is on
 :doc:`/guides/data_levels_and_flags`.
-
 
 Final
 ^^^^^
@@ -227,12 +226,32 @@ vapor reading, in parts per thousand (not ppm like ``H2O_ppm``, which the
 pipeline computes from the cavity's humidity and pressure).
 
 
+Raw
+^^^
+
+The analyzer's columns as they were logged, with ``ID`` but without ``ID_CO2``,
+``ID_CH4`` or ``QAQC_Flag``, which the pipeline adds at ``qaqc``:
+
+.. code-block:: pycon
+
+    >>> raw = uataq.read_data("WBB", "lgr_ugga", level="raw", time_range="2025-06-02")["lgr_ugga"]
+    >>> raw.columns.tolist() == [c for c in qaqc.columns if c not in ("ID_CO2", "ID_CH4", "QAQC_Flag")]
+    True
+    >>> len(raw)
+    8845
+
+The ``lgr_ugga`` clocks ran on Mountain time until 29 December 2015, when they
+were switched to UTC: uataq converts the times logged before that day to UTC and
+leaves out the rows of the day itself, as the pipeline does for ``qaqc``. Both
+passes through the hour that repeats when daylight saving ends (1 to 2 a.m.) are
+taken as daylight time, as in the pipeline.
+
 Other instruments
 -----------------
 
 The lin group's other instruments (the Teledyne analyzers, the 2B ozone
-monitor, the MetOne particle monitor, and so on) have no ``calibrated`` level
-and no ``_cal`` or ``_raw`` columns. Their ``qaqc`` level has the instrument's
+monitor, the MetOne particle monitor, and so on) have no ``_cal`` or ``_raw``
+columns. Their ``qaqc`` level has the instrument's
 columns and ``QAQC_Flag``; their ``final`` level keeps the rows that pass
 QAQC and only a few columns. For the ``teledyne_t400`` (ozone) at
 WBB on 2 June 2025:

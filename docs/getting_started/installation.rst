@@ -22,8 +22,7 @@ What you need
   CHPC.
 
 That is all. You do not set any environment variable: uataq already knows where
-the archive is. (To read a copy of it, set ``LINGROUP_MEASUREMENTS_DIR`` to the
-copy's ``measurements`` folder; see :ref:`install-archive-copy`.)
+the archive is. (To read a copy of it, see :ref:`env-vars`.)
 
 Install
 -------
@@ -120,7 +119,7 @@ with the modules ``python/3.11.3`` (the default), ``python/3.12.12``,
 ``module load gcc/13.4.0 python/3.14.5``.
 
 If you already use conda, make an environment with Python 3.11 or newer and
-run the same ``pip install`` inside it. This works too, and the environment
+run step 4's ``pip install`` inside it. This works too, and the environment
 takes 0.6 GB in ``~/.conda/envs``:
 
 .. code-block:: bash
@@ -128,7 +127,6 @@ takes 0.6 GB in ``~/.conda/envs``:
    module load miniforge3
    conda create -y -n uataq python=3.12
    conda activate uataq
-   pip install git+https://github.com/jmineau/uataq.git@v2026.11.1
 
 Each time you log in
 --------------------
@@ -191,14 +189,10 @@ uataq is already installed, ``pip install matplotlib`` is enough.
 Update uataq, or pin a version
 ------------------------------
 
-The install above names a release by its tag, ``@v2026.11.1``. Each release
-has a tag of the form ``vYYYY.M.PATCH``. `The releases page
-<https://github.com/jmineau/uataq/releases>`_ lists them, newest first. To
-update later, run the install again with ``--upgrade`` and the newest tag:
-
-.. code-block:: bash
-
-   pip install --upgrade git+https://github.com/jmineau/uataq.git@v2026.11.1
+Step 4 names a release by its tag. Each release has a tag of the form
+``vYYYY.M.PATCH``. `The releases page <https://github.com/jmineau/uataq/releases>`_
+lists them, newest first. To update later, run step 4's command again with
+``--upgrade`` (``pip install --upgrade git+...``) and the newest tag.
 
 For results you will publish, keep the tag you installed and write the version
 down. ``pip show uataq`` prints the version you have:
@@ -240,36 +234,6 @@ the Lin group's own set of compute nodes. If ``sbatch`` refuses the account,
 `CHPC's Slurm guide <https://www.chpc.utah.edu/documentation/software/slurm.php>`_
 for the rest.
 
-.. _install-archive-copy:
-
-Reading a copy of the archive
------------------------------
-
-uataq reads the Lin group's measurements from the group's dedicated measurements
-space. To read a copy instead (a snapshot kept for a paper, or a test tree), set
-``LINGROUP_MEASUREMENTS_DIR`` to the copy's ``measurements`` folder, the one that
-holds ``data`` and ``pipeline``. Unset or empty, it means the archive itself.
-
-.. code-block:: bash
-
-   export LINGROUP_MEASUREMENTS_DIR=/path/to/measurements
-
-uataq looks the variable up each time it needs a path, so setting it in Python
-after ``import uataq`` works too (``os.environ["LINGROUP_MEASUREMENTS_DIR"] = ...``),
-with one exception: uataq reads the pipeline's ``data_config.json`` once at
-import, so set the variable before importing if the copy's configuration
-differs. A value that is not a directory raises ``FileNotFoundError`` naming
-the variable.
-
-The Horel group's root works the same way, through ``UATAQ_HOREL_DIR``: unset or
-empty, it means the group's own space; set, it is read each time a path is
-needed, and a value that is not a directory raises ``FileNotFoundError`` naming
-the variable.
-
-.. code-block:: bash
-
-   export UATAQ_HOREL_DIR=/path/to/horel-group
-
 .. _install-errors:
 
 If something goes wrong
@@ -280,13 +244,8 @@ If something goes wrong
    ``module load python``, delete the environment if you made it before that
    (``rm -rf ~/venvs/uataq``), and redo steps 2 to 4.
 
-``FileNotFoundError`` saying ``LINGROUP_MEASUREMENTS_DIR`` is not a directory
-   The variable is set to a path that does not exist. Fix the path, or run
-   ``unset LINGROUP_MEASUREMENTS_DIR`` to read the archive itself.
-
-``FileNotFoundError`` saying ``UATAQ_HOREL_DIR`` is not a directory
-   The variable is set to a path that does not exist. Fix the path, or run
-   ``unset UATAQ_HOREL_DIR`` to read the archive itself.
+``FileNotFoundError`` naming ``LINGROUP_MEASUREMENTS_DIR`` or ``UATAQ_HOREL_DIR``
+   See :ref:`env-vars`.
 
 The ``ls`` in step 1, or the read in step 5, fails
    You are probably not on CHPC: the archive is only there. Log in to a CHPC

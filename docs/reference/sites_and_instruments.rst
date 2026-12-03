@@ -6,8 +6,9 @@ Sites and instruments
 The tables on this page are made from the package's
 :doc:`configuration </reference/config>` each time the documentation is built, so they
 always match the version of uataq they document. They say what the
-configuration says, not what the archive holds: to see which days have data,
-use :doc:`/guides/find_sites_and_data`. The words in the headings are explained in the
+configuration says, not what the archive holds: an instrument's window (its
+``active_range``) is when it was installed, not when it recorded data. To see
+which days have data, use :doc:`/guides/find_sites_and_data`. The words in the headings are explained in the
 :ref:`glossary <glossary>` at the end of the page. Every site is in Utah, so the
 local time of all of them is ``America/Denver`` (see :ref:`first-data-utc`).
 

@@ -87,9 +87,8 @@ Several sites and pollutants
 
 For several sites, read each one and stack them. This reads June 2025 at three
 sites in Mountain time (as under :ref:`first-data-local-month`), averages each
-to hourly means (``numeric_only=True`` leaves out the text ``instrument``
-column), and stacks them with the site ID as the first level of the
-index:
+to hourly means (``numeric_only=True``: see :ref:`in-every-table`), and stacks
+them with the site ID as the first level of the index:
 
 .. code-block:: pycon
 
@@ -225,14 +224,6 @@ the log says why (see :doc:`/guides/errors`):
     >>> {name: table.shape for name, table in data.items()}
     {'lgr_ugga': (8390, 5), 'teledyne_t200': (41937, 3), 'teledyne_t300': (41937, 1), 'teledyne_t400': (41937, 1)}
 
-Sites as objects
-----------------
-
-``get_obs``, ``read_data`` and ``get_recent_obs`` take the site ID first and pass
-the call on to a site object, which you can also get yourself: ``uataq.get_obs("WBB", ...)`` is
-``uataq.get_site("WBB").get_obs(...)``, and the same for the other two. A site object also says what the site measures and which
-instruments it has (see :ref:`sites-in-code`).
-
 .. _large-reads:
 
 A year or more
@@ -272,17 +263,10 @@ from stdin cannot spawn them, so run a script file):
 Other data
 ----------
 
-:mod:`uataq.sodar` reads the wind profiles of the horel group's SODAR stations.
-They are not UATAQ sites, so they are read with :class:`~uataq.sodar.Sodar`
-rather than the functions on this page; its page has an example.
-
-:mod:`uataq.gsv` reads the two Google Street View cars that measured CH4, CO2,
-O3, black carbon, CO, NO, NO2 and PM2.5 on the valley's roads from May 2019 to
-March 2020. They were a campaign, not UATAQ sites, so :func:`uataq.gsv.get_obs`
-reads them: one table with each car's position, the pollutants you ask for and
-their QC flags. CH4 comes from both analyzers the cars carried, the LGR's in
-ppm and, from 14 to 29 August 2019, the Picarro's in ppb. Its page says what
-the columns are and where the public copy of the data is.
+- :mod:`uataq.sodar`: the horel group's SODAR wind profiles, read with
+  :class:`~uataq.sodar.Sodar`.
+- :mod:`uataq.gsv`: the two Google Street View cars of 2019 to 2020, read with
+  :func:`uataq.gsv.get_obs`.
 
 Next
 ----

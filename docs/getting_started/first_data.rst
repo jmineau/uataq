@@ -57,6 +57,13 @@ that logged the row. The column names are explained under :ref:`column-names`. A
 wrapped over several lines (a job's output is 80 characters wide); the pandas
 settings that print every column are at the top of :ref:`the Columns page <wide-tables>`.
 
+.. note::
+
+    **Warnings and the log.** When a read finds nothing, or leaves something
+    out, uataq says so with a Python *warning*, which prints with no setup. It
+    also writes why to a *log*, which Python hides until you turn it on.
+    :doc:`/guides/errors` shows both, and how to turn the log on.
+
 The rows are the archive's ``final`` level: the measurements of the outside air
 that passed quality control, ready to share. :doc:`/guides/data_levels_and_flags`
 says what the other levels hold.
@@ -156,8 +163,8 @@ time first, so that the hours and days are local:
 
 Each row is the mean of one hour, labeled with the hour's start: the first row
 is 00:00 to 00:59 on 1 June, local time. ``"D"`` in place of ``"h"`` gives daily
-means. ``numeric_only=True`` leaves out the ``instrument`` column, which is text
-and has no mean; without it pandas raises a ``TypeError``.
+means. ``numeric_only=True`` leaves out the text ``instrument`` column (see
+:ref:`in-every-table`).
 
 An hour with only a few rows still gets a mean. To see how many rows each mean
 has, count them the same way:
@@ -250,7 +257,7 @@ use the numbers, write down:
   A site can have more than one instrument for a pollutant, one after another
   or at the same time; the ``instrument`` column tells their rows apart (see
   :doc:`/guides/read_data`).
-- **The data level**: ``final``, the level :func:`get_obs` always reads.
+- **The data level**: ``final`` (see :ref:`which-level`).
 - **The research group** whose archive it came from: ``lin`` for WBB. A read
   picks the group for you (see :ref:`input-group`).
 - **The uataq version**:
@@ -258,9 +265,9 @@ use the numbers, write down:
   .. code-block:: pycon
 
       >>> uataq.__version__
-      '2026.10.1.dev64+g5e521b7d0'
+      '2026.11.1'
 
-  Yours will differ. A version with ``dev`` in it is newer code than the last
+  Yours may differ. A version with ``dev`` in it is newer code than the last
   release. For results you will publish, install a release and note its
   number (see :doc:`/getting_started/installation`).
 
