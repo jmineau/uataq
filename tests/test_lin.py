@@ -9,7 +9,6 @@ read are patched with small stand-ins, so the tests don't depend on its
 current contents.
 """
 
-import logging
 import os
 import subprocess
 import sys
@@ -1043,6 +1042,7 @@ class TestLinGroup:
         )
         return [f.path for f in files]
 
+    @pytest.mark.filterwarnings("ignore::uataq.errors.DataFileWarning")
     @pytest.mark.parametrize(
         "time_range",
         [
@@ -1076,6 +1076,7 @@ class TestLinGroup:
         assert sorted(paths) == sorted(self.full_listing(time_range))
         assert [d.period for d in datafiles] == sorted(d.period for d in datafiles)
 
+    @pytest.mark.filterwarnings("ignore::uataq.errors.DataFileWarning")
     def test_raw_ugga_no_file_in_range_raises_the_same_error(self, ugga_days):
         time_range = TimeRange("2024-07")
         with pytest.raises(errors.ReaderError) as full:
@@ -1087,9 +1088,7 @@ class TestLinGroup:
         assert str(picked.value) == str(full.value)
         assert "files run from 2024-06-01 to 2024-06-10" in str(picked.value)
 
-    def test_raw_ugga_reads_only_the_headers_in_range(
-        self, ugga_days, monkeypatch, caplog
-    ):
+    def test_raw_ugga_reads_only_the_headers_in_range(self, ugga_days, monkeypatch):
         """
         A read opens the files of the days it covers, not every file.
 
@@ -1105,13 +1104,14 @@ class TestLinGroup:
 
         monkeypatch.setattr(lin.LGR_UGGA_File, "get_meta", staticmethod(spy))
 
-        with caplog.at_level(logging.WARNING, logger="uataq"):
+        with pytest.warns(errors.DataFileWarning) as skipped:
             lin.LinGroup().get_datafiles(
                 "WBB", "lgr_ugga", "raw", "lgr_ugga", TimeRange("2024-06-03")
             )
         assert sorted(opened) == ["2024-06-02", "2024-06-03", "2024-06-04", "latest"]
-        assert "gga_latest_f0000.txt" in caplog.text
-        assert "2024-06-08" not in caplog.text
+        said = " ".join(str(w.message) for w in skipped)
+        assert "gga_latest_f0000.txt" in said
+        assert "2024-06-08" not in said
 
     @pytest.fixture
     def raw_folders(self, data_dir):
@@ -1213,6 +1213,7 @@ class TestLinGroup:
         assert listed == ["."]  # one walk of the whole tree
         assert len(files) == 9
 
+    @pytest.mark.filterwarnings("ignore::uataq.errors.DataFileWarning")
     def test_raw_ugga_read_lists_only_the_day_folders_in_range(
         self, ugga_days, monkeypatch
     ):
@@ -1231,19 +1232,18 @@ class TestLinGroup:
             "latest",
         ]
 
-    def test_bad_file_is_skipped_with_a_warning(self, data_dir, caplog):
+    def test_bad_file_is_skipped_with_a_warning(self, data_dir):
         """One unreadable file name doesn't stop the read."""
         raw = data_dir / "trx01" / "2b_205" / "raw"
         raw.mkdir(parents=True)
         (raw / "2024-06-01.csv").touch()
         (raw / "backup.csv").touch()
 
-        with caplog.at_level(logging.WARNING, logger="uataq"):
+        with pytest.warns(errors.DataFileWarning, match="backup.csv"):
             datafiles = lin.LinGroup().get_datafiles(
                 "TRX01", "2b_205", "raw", "air-trend", TimeRange("2024-06")
             )
         assert [os.path.basename(d.path) for d in datafiles] == ["2024-06-01.csv"]
-        assert "backup.csv" in caplog.text
 
 
 class TestStandardizeData:
