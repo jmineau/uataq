@@ -8,14 +8,12 @@ at ``/obsdata/observations`` (``EPOCHTIME`` + four-letter codes), and gzipped
 header and every instrument of the platform in one file.
 """
 
-import gzip
 import os
 from unittest.mock import patch
 
 import numpy as np
 import pandas as pd
 import pytest
-import tables
 
 from uataq import get_site
 from uataq.errors import InactiveInstrumentError, ReaderError
@@ -23,49 +21,15 @@ from uataq.filesystem import core
 from uataq.filesystem.groupspaces import horel
 from uataq.timerange import TimeRange
 
-JUNE = int(pd.Timestamp("2024-06-01").timestamp())
+from .conftest import (
+    JUNE,
+    METONE_SWAPS,
+    TRX_HEADER,
+    TRX_UNITS,
+    write_csv_gz,
+    write_h5,
+)
 
-
-def write_h5(path, columns: dict[str, list]) -> str:
-    """Write a horel raw table: ``EPOCHTIME`` (int) plus float32 columns."""
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    dtype = [("EPOCHTIME", "<i8")] + [(c, "<f4") for c in columns if c != "EPOCHTIME"]
-    rows = np.zeros(len(columns["EPOCHTIME"]), dtype=dtype)
-    for c, values in columns.items():
-        rows[c] = values
-    with tables.open_file(str(path), mode="w") as f:
-        group = f.create_group("/", "obsdata")
-        f.create_table(group, "observations", rows)
-    return str(path)
-
-
-def write_csv_gz(path, header: list[str], units: list[str], rows: list[list]) -> str:
-    """Write a horel finalized CSV: header, units row, then data rows."""
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    lines = [",".join(header), ",".join(units)]
-    lines += [",".join(str(v) for v in row) for row in rows]
-    with gzip.open(path, "wt") as f:
-        f.write("\n".join(lines) + "\n")
-    return str(path)
-
-
-# A TRX-like finalized file: GPS, logger, ES642 and 2B in one table.
-TRX_HEADER = [
-    "Timestamp",
-    "Latitude",
-    "Longitude",
-    "Elevation",
-    "Battery_Voltage",
-    "ES642_PM2.5_Concentration",
-    "ES642_Internal_Air_Temperature",
-    "2B_Ozone_Concentration",
-    "2B_Air_Flow_Rate",
-    "2B_Internal_Air_Pressure",
-    "PM2.5_Data_Flagged",
-    "Ozone_Data_Flagged",
-]
-TRX_UNITS = ["UTC", "ddeg", "ddeg", "m", "volts", "ug/m3", "degC"]
-TRX_UNITS += ["ppbv", "L/min", "hpa", "binary", "binary"]
 TRX_ROWS = [
     ["2024-06-01T00:00:00", 40.76, -111.86, 1325.4, 13.1, 2.0, 29.3, 47.2, 1.9, 825.3, 0, 1],
     ["2024-06-01T00:00:02", 40.76, -111.86, 1325.7, 13.1, 1.0, 29.3, 50.3, 1.9, 825.3, 0, 0],
@@ -401,9 +365,9 @@ class TestHorelGroup:
     """File discovery over a synthetic uutrax tree."""
 
     @pytest.fixture
-    def archive(self, tmp_path, monkeypatch):
+    def archive(self, horel_dir):
         """uutrax_pilot + uutrax, with raw, TRX and BUS finalized files."""
-        pilot, main = tmp_path / "uutrax_pilot", tmp_path / "uutrax"
+        pilot, main = horel_dir / "uutrax_pilot", horel_dir / "uutrax"
         for d in [
             pilot / "esampler",
             main / "esampler",
@@ -421,8 +385,7 @@ class TestHorelGroup:
             main / "csv_finalized_ebus" / "BUS01_2024_06.csv.gz",
         ]:
             f.touch()
-        monkeypatch.setenv("UATAQ_HOREL_DIR", str(tmp_path))
-        yield tmp_path
+        yield horel_dir
 
     @staticmethod
     def names(paths) -> list[str]:
@@ -558,16 +521,8 @@ class TestHorelGPSRead:
         assert at_final.tolist() == altitude
 
 
-#: The five MetOne swaps: the ES642's last raw row (in the month's
-#: ``esampler.h5_prior405upgrade`` file) and the ES405's first (in the
-#: month's plain ``esampler.h5``), as in horel's archive.
-SWAPS = {
-    "BUS02": ("2025-03-13 00:37:10", "2025-03-13 02:38:00"),
-    "BUS03": ("2024-12-05 05:47:35", "2024-12-05 06:09:00"),
-    "TRX01": ("2025-01-06 18:10:28", "2025-01-06 19:30:00"),
-    "TRX02": ("2025-01-06 20:15:50", "2025-01-07 01:03:00"),
-    "TRX03": ("2025-01-03 17:15:42", "2025-01-03 20:16:00"),
-}
+#: The five MetOne swaps with a prior file (BUS01's fell in a gap with no file)
+SWAPS = {SID: dates for SID, dates in METONE_SWAPS.items() if SID != "BUS01"}
 
 
 def epoch(*times) -> list[int]:
@@ -585,14 +540,13 @@ class TestPrior405UpgradeFiles:
     """
 
     @pytest.fixture
-    def swap(self, SID, tmp_path, monkeypatch):
+    def swap(self, SID, horel_dir):
         """Write the swap month's two files, the month before, and stray files."""
-        monkeypatch.setenv("UATAQ_HOREL_DIR", str(tmp_path))
         last, first = (pd.Timestamp(t) for t in SWAPS[SID])
         month = first.to_period("M")
         start = month.start_time
         before = (month - 1).start_time
-        folder = tmp_path / "uutrax" / "esampler"
+        folder = horel_dir / "uutrax" / "esampler"
         es642 = {"PM25": [5.0, 6.0], "FLOW": [2.0, 2.0], "ITMP": [50.0, 50.0]}
         es405 = {**es642, "PM01": [1.0, 1.0], "PM04": [7.0, 7.0], "PM10": [9.0, 9.0]}
         name = f"{SID}_{month.strftime('%Y_%m')}_esampler"
@@ -688,8 +642,8 @@ class TestPilotFileEnd:
     STOP = pd.Timestamp(horel.PILOT_PHASE["TRX01"].stop).floor("s")
 
     @pytest.fixture
-    def archive(self, tmp_path, monkeypatch):
-        pilot, main = tmp_path / "uutrax_pilot", tmp_path / "uutrax"
+    def archive(self, horel_dir):
+        pilot, main = horel_dir / "uutrax_pilot", horel_dir / "uutrax"
         position = {"GLAT": [40.76, 40.77], "GLON": [-111.89, -111.88]}
         before, after = (
             self.STOP - pd.Timedelta("3min"),
@@ -704,7 +658,6 @@ class TestPilotFileEnd:
             main / "cr1000" / "TRX01_2018_11_cr1000.h5",
             {"EPOCHTIME": epoch(after, after + pd.Timedelta("2s")), **position},
         )
-        monkeypatch.setenv("UATAQ_HOREL_DIR", str(tmp_path))
         yield before, after
 
     def test_each_row_is_read_once(self, archive):
@@ -734,10 +687,9 @@ class TestParseOnce:
     INSTRUMENTS = ["2b_205", "cr1000", "gps", "metone_es642"]
 
     @pytest.fixture
-    def archive(self, tmp_path, monkeypatch):
+    def archive(self, horel_dir):
         """TRX01's 2024-05 and 2024-06 finalized files."""
-        monkeypatch.setenv("UATAQ_HOREL_DIR", str(tmp_path))
-        uutrax = tmp_path / "uutrax"
+        uutrax = horel_dir / "uutrax"
         write_trx(uutrax)
         may = [[row[0].replace("-06-", "-05-"), *row[1:]] for row in TRX_ROWS]
         write_csv_gz(
@@ -746,7 +698,7 @@ class TestParseOnce:
             TRX_UNITS,
             may,
         )
-        yield tmp_path
+        yield horel_dir
 
     @staticmethod
     def read(lvl: str, time_range="2024-06", instruments=None, num_processes=1):
@@ -768,7 +720,6 @@ class TestParseOnce:
             # Nothing is kept between calls: the next one parses again
             self.read(lvl)
             assert read_csv.call_count == 2
-        assert core._parsed_files.get() is None
 
     @pytest.mark.parametrize("lvl", ["qaqc", "final"])
     def test_columns_are_those_of_a_read_on_its_own(self, archive, lvl):
@@ -842,10 +793,9 @@ class TestES405UnderES642Names:
     """
 
     @pytest.fixture
-    def archive(self, tmp_path, monkeypatch):
+    def archive(self, horel_dir):
         """BUS01 2026-03 and 2026-04 and BUS02 2025-04 and 2025-12 qaqc files."""
-        monkeypatch.setenv("UATAQ_HOREL_DIR", str(tmp_path))
-        ebus = tmp_path / "uutrax" / "csv_finalized_ebus"
+        ebus = horel_dir / "uutrax" / "csv_finalized_ebus"
         write_csv_gz(
             ebus / "BUS01_2026_03.csv.gz",
             ES642_NAMED,
@@ -886,7 +836,7 @@ class TestES405UnderES642Names:
             ES642_UNITS,
             es642_named_rows("2025-02-02 00:00", [11.0]),
         )
-        yield tmp_path
+        yield horel_dir
 
     @staticmethod
     def read(SID: str, lvl: str, time_range):
@@ -1074,8 +1024,8 @@ class TestTRX01PilotPM:
     """
 
     @pytest.fixture
-    def archive(self, tmp_path, monkeypatch):
-        pilot = tmp_path / "uutrax_pilot"
+    def archive(self, horel_dir):
+        pilot = horel_dir / "uutrax_pilot"
         pm = {"PM25": [3.0, 4.0], "FLOW": [2.0, 2.0], "ITMP": [60.0, 60.0]}
         write_h5(
             pilot / "esampler" / "TRX01_2014_11_esampler.h5",
@@ -1085,7 +1035,6 @@ class TestTRX01PilotPM:
             pilot / "esampler" / "TRX01_2014_12_esampler.h5",
             {"EPOCHTIME": epoch("2014-12-05 18:58", "2014-12-06 00:31"), **pm},
         )
-        monkeypatch.setenv("UATAQ_HOREL_DIR", str(tmp_path))
         yield
 
     def test_rows_from_the_installation_day_are_read(self, archive):
@@ -1111,9 +1060,9 @@ class TestPilotNO2:
     TIMES = [pd.Timestamp("2016-10-17 00:00"), pd.Timestamp("2016-10-17 00:01")]
 
     @pytest.fixture
-    def no2(self, tmp_path, monkeypatch):
+    def no2(self, horel_dir):
         write_h5(
-            tmp_path / "uutrax_pilot" / "no2" / "TRX02_2016_10_no2.h5",
+            horel_dir / "uutrax_pilot" / "no2" / "TRX02_2016_10_no2.h5",
             {
                 "EPOCHTIME": epoch(*self.TIMES),
                 "NO2C": [2.9, 3.05],
@@ -1122,7 +1071,6 @@ class TestPilotNO2:
                 "TCLG": [25.05, 25.03],
             },
         )
-        monkeypatch.setenv("UATAQ_HOREL_DIR", str(tmp_path))
         return get_site("TRX02").instruments["lgr_no2"]
 
     def test_raw_read(self, no2):

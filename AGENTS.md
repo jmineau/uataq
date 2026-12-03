@@ -131,8 +131,8 @@ What keeps CI green:
   path (`tests/test_sodar.py`). Off-cluster they cannot pass, so mark new ones.
 - **Parser tests run off-cluster** on a few synthetic lines written to
   `tmp_path` in the real format, never on checked-in archive data:
-  `tests/test_horel.py` has `write_h5` and `write_csv_gz`, `tests/test_lin.py`
-  has `write_ugga` and patches `lin.DATA_CONFIG` entries.
+  `tests/conftest.py` has `write_h5`, `write_csv_gz` and `write_t400_final`,
+  `tests/test_lin.py` has `write_ugga` and patches `lin.DATA_CONFIG` entries.
 - **Suppress only with a reason**: an inline `# noqa` (as on the `E402`
   imports in `uataq/__init__.py`) or, where pyrefly is wrong rather than the
   code (pandas-stubs overloads, PyTables nodes), `# pyrefly: ignore[<code>]`.

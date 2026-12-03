@@ -4,7 +4,7 @@ import pandas as pd
 
 from uataq.filesystem.groupspaces import horel
 
-from .test_horel import TRX_HEADER, TRX_UNITS, write_csv_gz
+from .conftest import TRX_HEADER, TRX_UNITS, write_csv_gz
 
 PM = 5  # index of ES642_PM2.5_Concentration in a TRX row
 

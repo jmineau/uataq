@@ -13,27 +13,8 @@ from uataq import errors, filesystem
 from uataq.timerange import TimeRange
 
 
-class TestLvlsConstant:
-    """Test the lvls constant dictionary."""
-
-    def test_lvls_contains_expected_keys(self):
-        """Test that lvls dict has all expected processing levels."""
-        expected_keys = {"raw", "qaqc", "calibrated", "final"}
-        assert set(filesystem.lvls.keys()) == expected_keys
-
-    def test_lvls_values_are_ordered(self):
-        """Test that lvls values are in ascending order."""
-        assert filesystem.lvls["raw"] < filesystem.lvls["qaqc"]
-        assert filesystem.lvls["qaqc"] < filesystem.lvls["calibrated"]
-        assert filesystem.lvls["calibrated"] < filesystem.lvls["final"]
-
-    def test_lvls_raw_is_first(self):
-        """Test that raw level has value 1."""
-        assert filesystem.lvls["raw"] == 1
-
-    def test_lvls_final_is_last(self):
-        """Test that final level has value 4."""
-        assert filesystem.lvls["final"] == 4
+def test_lvls_are_the_four_levels_in_order():
+    assert filesystem.lvls == {"raw": 1, "qaqc": 2, "calibrated": 3, "final": 4}
 
 
 class TestListFiles:

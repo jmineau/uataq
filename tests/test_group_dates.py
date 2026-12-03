@@ -15,7 +15,7 @@ from uataq import errors, filesystem, get_site, instruments, sites
 from uataq.filesystem.groupspaces import lin
 from uataq.timerange import TimeRange
 
-from .test_horel import TRX_HEADER, TRX_UNITS, write_csv_gz
+from .conftest import TRX_HEADER, TRX_UNITS, write_csv_gz
 
 LIN_STOP = datetime(2017, 10, 28)
 # A week either side of lin's stop. Datetimes, not strings: a stop string

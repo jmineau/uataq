@@ -14,6 +14,8 @@ import pytest
 import uataq
 from uataq import errors, filesystem
 
+from .conftest import METONE_SWAPS
+
 #: Instruments whose removal date is the midnight after their last sample
 #: (raw or qaqc, whichever is later), with that last sample
 LAST_SAMPLES = {
@@ -112,20 +114,6 @@ def test_swapped_instruments_do_not_overlap(SID, removed, replacement):
     old = instrument(SID, removed).active_range
     new = instrument(SID, replacement).active_range
     assert old.stop <= new.start
-
-
-#: The MetOne swaps, from horel's raw files: the ES642's last sample (in the
-#: month's ``esampler.h5_prior405upgrade``, except BUS01's, whose swap fell in
-#: a gap with no file) and the ES405's first row (in the month's plain
-#: ``esampler.h5``)
-METONE_SWAPS = {
-    "BUS01": ("2025-10-09 02:17:10", "2026-02-17 21:28:00"),
-    "BUS02": ("2025-03-13 00:37:10", "2025-03-13 02:38:00"),
-    "BUS03": ("2024-12-05 05:47:35", "2024-12-05 06:09:00"),
-    "TRX01": ("2025-01-06 18:10:28", "2025-01-06 19:30:00"),
-    "TRX02": ("2025-01-06 20:15:50", "2025-01-07 01:03:00"),
-    "TRX03": ("2025-01-03 17:15:42", "2025-01-03 20:16:00"),
-}
 
 
 @pytest.mark.parametrize("SID", sorted(METONE_SWAPS))

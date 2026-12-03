@@ -227,22 +227,17 @@ class TestLinDatFile:
         assert datafile.lvl == "final"
         assert datafile.period == pd.Period("2024-06", freq="M")
 
-    def test_pipeline_header_gets_config_names(self, tmp_path):
+    def test_pipeline_header_gets_config_names(self, write_t400_final):
         """
         A Time_UTC header is not TIMESTAMP, so the config names apply.
 
         The header line is skipped, not read in as a row that made every column
         text (uataq.get_obs returned object-dtype concentrations).
         """
-        path = tmp_path / "wbb" / "teledyne_t400" / "final" / "2024_06_final.dat"
-        path.parent.mkdir(parents=True)
-        path.write_text(
-            "Time_UTC,O3_ppb\n"
-            "2024-06-01 00:00:01.270,47.2\n"
-            "2024-06-01 00:00:03.310,47.1\n"
+        path = write_t400_final(
+            "2024-06-01 00:00:01.270,47.2\n2024-06-01 00:00:03.310,47.1\n"
         )
-        with patch.dict(lin.DATA_CONFIG, {"teledyne_t400": T400_CONFIG}):
-            data = lin.LinDatFile(str(path)).parse()
+        data = lin.LinDatFile(str(path)).parse()
 
         assert list(data.columns) == ["Time_UTC", "O3_ppb"]
         assert data["Time_UTC"].tolist() == list(
@@ -251,15 +246,10 @@ class TestLinDatFile:
         assert data["O3_ppb"].dtype == float
         assert data["O3_ppb"].tolist() == [47.2, 47.1]
 
-    def test_stray_text_in_a_numeric_column(self, tmp_path):
+    def test_stray_text_in_a_numeric_column(self, write_t400_final):
         """A config numeric column stays numeric; text in it becomes NaN."""
-        path = tmp_path / "wbb" / "teledyne_t400" / "final" / "2024_06_final.dat"
-        path.parent.mkdir(parents=True)
-        path.write_text(
-            "Time_UTC,O3_ppb\n2024-06-01 00:00:01,47.2\n2024-06-01 00:00:03,ERR\n"
-        )
-        with patch.dict(lin.DATA_CONFIG, {"teledyne_t400": T400_CONFIG}):
-            data = lin.LinDatFile(str(path)).parse()
+        path = write_t400_final("2024-06-01 00:00:01,47.2\n2024-06-01 00:00:03,ERR\n")
+        data = lin.LinDatFile(str(path)).parse()
         assert data["O3_ppb"].dtype == float
         assert data["O3_ppb"].isna().tolist() == [False, True]
 

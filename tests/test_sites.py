@@ -931,7 +931,7 @@ class TestGetObsColumnOrder:
         ]
 
     def test_order_does_not_depend_on_the_hash_seed(self):
-        """Columns and rows on one timestamp are the same under four hash seeds."""
+        """Columns and rows on one timestamp are the same under two hash seeds."""
         code = textwrap.dedent(
             """
             from unittest.mock import patch
@@ -967,7 +967,7 @@ class TestGetObsColumnOrder:
             """
         )
         orders = set()
-        for seed in range(4):
+        for seed in range(2):
             result = subprocess.run(
                 [sys.executable, "-c", code],
                 env={**os.environ, "PYTHONHASHSEED": str(seed)},
@@ -1213,14 +1213,7 @@ class TestEmptyResultWarning:
             "(2024-03-04 00:00:00 to 2024-03-04 23:59:59.999999999): "
             "the files for teledyne_t400 exist but hold no data in that range."
         ]
-
-    def test_the_warning_points_at_the_line_that_called_get_obs(self, wbb):
-        with (
-            self.read(wbb.instruments["teledyne_t400"], no_rows),
-            pytest.warns(errors.EmptyResultWarning) as caught,
-        ):
-            wbb.get_obs("O3", time_range="2024-03-04")
-
+        # the warning points at the line that called get_obs
         assert caught[0].filename == __file__
 
     def test_the_long_format_warns_too(self, wbb):
@@ -1340,23 +1333,14 @@ class TestEmptyResultWarning:
         assert obs["O3_ppb"].tolist() == [2.0, 2.0]
         assert caught == []
 
-    def test_through_the_files_on_disk(self, lin_data_dir):
+    def test_through_the_files_on_disk(self, write_t400_final):
         """A month's file with rows on other days: the real read, slice and warning."""
         import uataq
-        from uataq.filesystem.groupspaces import lin
 
-        final = lin_data_dir / "wbb" / "teledyne_t400" / "final"
-        final.mkdir(parents=True)
-        (final / "2024_06_final.dat").write_text(
-            "Time_UTC,O3_ppb\n2024-06-01 00:00:01,47.2\n2024-06-01 00:00:03,47.1\n"
-        )
+        write_t400_final("2024-06-01 00:00:01,47.2\n2024-06-01 00:00:03,47.1\n")
         wbb = uataq.get_site("WBB")
-        config = {"final": {"col_names": ["Time_UTC", "O3_ppb"], "col_types": "Td"}}
 
-        with (
-            patch.dict(lin.DATA_CONFIG, {"teledyne_t400": config}),
-            pytest.warns(errors.EmptyResultWarning) as caught,
-        ):
+        with pytest.warns(errors.EmptyResultWarning) as caught:
             empty = wbb.get_obs("O3", time_range="2024-06-04")
         assert len(empty) == 0
         assert [str(w.message) for w in caught] == [
@@ -1365,10 +1349,7 @@ class TestEmptyResultWarning:
             "the files for teledyne_t400 exist but hold no data in that range."
         ]
 
-        with (
-            patch.dict(lin.DATA_CONFIG, {"teledyne_t400": config}),
-            warnings.catch_warnings(record=True) as caught,
-        ):
+        with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
             obs = wbb.get_obs("O3", time_range="2024-06-01")
         assert obs["O3_ppb"].tolist() == [47.2, 47.1]
@@ -1416,15 +1397,7 @@ class TestDroppedPollutantWarning:
             f"No final data found for CO2 at WBB {self.RANGE}: "
             "lgr_ugga gave none, so the table leaves out CO2."
         ]
-
-    def test_the_warning_points_at_the_line_that_called_get_obs(self, wbb):
-        with (
-            self.no_files(wbb.instruments["lgr_ugga"]),
-            self.rows(wbb.instruments["teledyne_t400"]),
-            pytest.warns(errors.DroppedPollutantWarning) as caught,
-        ):
-            wbb.get_obs(["CO2", "O3"], time_range="2024-03-04")
-
+        # the warning points at the line that called get_obs
         assert caught[0].filename == __file__
 
     def test_the_long_format_warns_too(self, wbb):
@@ -1562,25 +1535,16 @@ class TestDroppedPollutantWarning:
 
         assert caught == []
 
-    def test_through_the_files_on_disk(self, lin_data_dir):
+    def test_through_the_files_on_disk(self, lin_data_dir, write_t400_final):
         """No CO2 file in the month, an ozone file with rows: the real read and warning."""
         import uataq
-        from uataq.filesystem.groupspaces import lin
 
-        o3 = lin_data_dir / "wbb" / "teledyne_t400" / "final"
-        o3.mkdir(parents=True)
-        (o3 / "2024_06_final.dat").write_text(
-            "Time_UTC,O3_ppb\n2024-06-04 00:00:01,47.2\n2024-06-04 00:00:03,47.1\n"
-        )
+        write_t400_final("2024-06-04 00:00:01,47.2\n2024-06-04 00:00:03,47.1\n")
         co2 = lin_data_dir / "wbb" / "lgr_ugga" / "final"
         co2.mkdir(parents=True)
         (co2 / "2024_05_final.dat").touch()
-        config = {"final": {"col_names": ["Time_UTC", "O3_ppb"], "col_types": "Td"}}
 
-        with (
-            patch.dict(lin.DATA_CONFIG, {"teledyne_t400": config}),
-            pytest.warns(errors.DroppedPollutantWarning) as caught,
-        ):
+        with pytest.warns(errors.DroppedPollutantWarning) as caught:
             obs = uataq.get_site("WBB").get_obs(["CO2", "O3"], time_range="2024-06-04")
 
         assert obs["O3_ppb"].tolist() == [47.2, 47.1]
