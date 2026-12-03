@@ -128,6 +128,8 @@ column_mapping: dict[str, dict[str, str]] = {
         "Cavity_T_C": "Internal_T_C",
         "p_hpa": "Internal_P_hPa",
         "Cavity_P_hPa": "Internal_P_hPa",
+        "flow_ccpm": "Flow_Lpm",
+        "Flow_CCmin": "Flow_Lpm",
     },
     "gps": {
         "inst_date": "Instrument_Date",
@@ -213,6 +215,7 @@ column_mapping: dict[str, dict[str, str]] = {
         "batt_volt_Min": "Battery_Voltage_V",
         "PTemp_Avg": "Logger_T_C",
         "PM_25_Avg": "PM2.5_ugm3",
+        "pm25_mgm3": "PM2.5_ugm3",
         "Flow_Avg": "Flow_Lpm",
         "flow_lpm": "Flow_Lpm",
         "Flow_Lmin": "Flow_Lpm",
@@ -333,8 +336,8 @@ column_mapping: dict[str, dict[str, str]] = {
 column_mapping["licor_7000"] = column_mapping["licor_6262"]
 
 
-# A logger's "no value" in a .dat file is read as NaN (#208), as horel's files
-# are by HorelFile.convert_nodata
+# A logger's "no value" in a .dat or air-trend file is read as NaN (#208), as
+# horel's files are by HorelFile.convert_nodata
 _NODATA = [str(filesystem.NODATA)]
 _DAY = dt.timedelta(days=1)
 
@@ -967,7 +970,8 @@ class AirTrendFile(filesystem.DataFile):
 
         The columns take the pipeline config's names in order, so the first
         line (the header, or the first row of a file without one) must have
-        as many fields as the config lists.
+        as many fields as the config lists. A value of -9999, the loggers'
+        "no value", is read as missing.
 
         Returns
         -------
@@ -1013,7 +1017,7 @@ class AirTrendFile(filesystem.DataFile):
             self.path,
             names=col_names,
             header=0 if has_header else None,
-            na_values=["XXXX"],
+            na_values=["XXXX", *_NODATA],
             on_bad_lines="skip",
             low_memory=False,
         )
@@ -1235,11 +1239,8 @@ class LinGroup(filesystem.GroupSpace):
         The fixes: GPS degree-minute coordinates, status flags, unit
         conversions. See :meth:`~uataq.filesystem.core.GroupSpace.standardize_data`.
         """
-        mapping = column_mapping.get(instrument, {})
-
-        ### Column specific manipulations ###
-        # Drops and renames below edit the caller's `data` itself (`del`,
-        # assigning `columns`), so a caller holding it sees the new names.
+        columns = set(data.columns)
+        data = data.rename(columns=column_mapping.get(instrument, {}))
 
         if instrument == "gps":
             if "latitude_dm" in data.columns:
@@ -1257,26 +1258,16 @@ class LinGroup(filesystem.GroupSpace):
                 data["Longitude_deg"] *= np.where(data.e_w == "W", -1, 1)
                 for col in ["latitude_dm", "longitude_dm", "n_s", "e_w"]:
                     del data[col]
-            for status in ["status", "Status"]:
-                # Map status to binary
-                if status in data.columns:
-                    data[status] = data[status].map({"A": 1, "V": 0})
+            if "Status" in data.columns:
+                data["Status"] = data["Status"].map({"A": 1, "V": 0})
 
-        elif instrument == "2b_205":
-            for flow in ["flow_ccpm", "Flow_CCmin"]:
-                if flow in data.columns:
-                    data[flow] = data[flow] / 1000
-                    data.columns = [
-                        "Flow_Lpm" if c == flow else c for c in data.columns
-                    ]
+        elif instrument == "2b_205" and columns & {"flow_ccpm", "Flow_CCmin"}:
+            data["Flow_Lpm"] = data["Flow_Lpm"] / 1000  # cc/min
 
-        if "pm25_mgm3" in data.columns:
-            data["pm25_mgm3"] = data.pm25_mgm3 * 1000
-            data.columns = [
-                "PM2.5_ugm3" if c == "pm25_mgm3" else c for c in data.columns
-            ]
+        elif instrument == "metone_es642" and "pm25_mgm3" in columns:
+            data["PM2.5_ugm3"] = data["PM2.5_ugm3"] * 1000  # mg/m3
 
-        return data.rename(columns=mapping)
+        return data
 
 
 filesystem.groups["lin"] = LinGroup()
