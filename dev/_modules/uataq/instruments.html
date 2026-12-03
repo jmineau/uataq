@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=488e4998"></script>
+    <script src="../../_static/documentation_options.js?v=c7f977b1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev50+gd4df1f93c" />
+  <meta name="docsearch:version" content="2026.11.2.dev51+g44fa5cb92" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -879,7 +879,7 @@
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span><span class="p">,</span>
-        <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -894,7 +894,7 @@
 <span class="sd">        time_range : TimeRange | TimeRangeTypes</span>
 <span class="sd">            The time range of the data to retrieve, clipped to</span>
 <span class="sd">            :attr:`active_range` first (:meth:`clip_to_active`).</span>
-<span class="sd">        pattern : str</span>
+<span class="sd">        file_pattern : str</span>
 <span class="sd">            A string pattern to filter the file paths.</span>
 <span class="sd">        **kwargs</span>
 <span class="sd">            Options of one model's files: :class:`GPS` takes ``sentence``.</span>
@@ -913,7 +913,7 @@
 <span class="sd">            says which levels it has), or no file is in the time range.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span>
-            <span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">clip_to_active</span><span class="p">(</span><span class="n">time_range</span><span class="p">),</span> <span class="n">pattern</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
+            <span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">clip_to_active</span><span class="p">(</span><span class="n">time_range</span><span class="p">),</span> <span class="n">file_pattern</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
         <span class="p">)</span></div>
 
 
@@ -922,14 +922,14 @@
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
-        <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get the files for a range already clipped to the installation; models override this."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_check_lvl</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">)</span>
         <span class="n">groupspace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_groupspace</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loggers</span><span class="p">[</span><span class="n">group</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">groupspace</span><span class="o">.</span><span class="n">get_datafiles</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">logger</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">pattern</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">logger</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span>
         <span class="p">)</span>
 
     <span class="nd">@property</span>
@@ -1392,7 +1392,7 @@
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
-        <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">sentence</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"gpgga"</span><span class="p">,</span> <span class="s2">"gprmc"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"gpgga"</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -1400,7 +1400,7 @@
 
 <span class="sd">        As :meth:`Instrument.get_datafiles`, which clips the range and calls</span>
 <span class="sd">        this. For lin's raw level the files are those of ``sentence``, and</span>
-<span class="sd">        ``pattern`` narrows them; elsewhere ``sentence`` is ignored.</span>
+<span class="sd">        ``file_pattern`` narrows them; elsewhere ``sentence`` is ignored.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -1410,7 +1410,7 @@
 <span class="sd">            The level of the data to retrieve.</span>
 <span class="sd">        time_range : TimeRange</span>
 <span class="sd">            The time range of the data to retrieve, already clipped.</span>
-<span class="sd">        pattern : str</span>
+<span class="sd">        file_pattern : str</span>
 <span class="sd">            A string pattern to filter the file paths.</span>
 <span class="sd">        sentence : {'gpgga', 'gprmc'}</span>
 <span class="sd">            The NMEA sentence of lin's raw files.</span>
@@ -1425,19 +1425,19 @@
 <span class="sd">        ValueError</span>
 <span class="sd">            If ``sentence`` is not ``'gpgga'`` or ``'gprmc'``.</span>
 <span class="sd">        ReaderError</span>
-<span class="sd">            If no file is in the time range, or none matches ``pattern``.</span>
+<span class="sd">            If no file is in the time range, or none matches ``file_pattern``.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">sentence</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"gpgga"</span><span class="p">,</span> <span class="s2">"gprmc"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sentence must be 'gpgga' or 'gprmc', not </span><span class="si">{</span><span class="n">sentence</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">group</span> <span class="o">!=</span> <span class="s2">"lin"</span> <span class="ow">or</span> <span class="n">lvl</span> <span class="o">!=</span> <span class="s2">"raw"</span><span class="p">:</span>
-            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">pattern</span><span class="p">)</span>
-        <span class="c1"># The groupspace's pattern slot picks the sentence; ours narrows after.</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
+        <span class="c1"># The groupspace's file_pattern slot picks the sentence; ours narrows after.</span>
         <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">sentence</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">pattern</span><span class="p">:</span>
-            <span class="n">datafiles</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">datafiles</span> <span class="k">if</span> <span class="n">pattern</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">path</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">file_pattern</span><span class="p">:</span>
+            <span class="n">datafiles</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">datafiles</span> <span class="k">if</span> <span class="n">file_pattern</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">path</span><span class="p">]</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">datafiles</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">sentence</span><span class="si">}</span><span class="s2"> files match the pattern </span><span class="si">{</span><span class="n">pattern</span><span class="si">!r}</span><span class="s2">."</span>
+                    <span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">sentence</span><span class="si">}</span><span class="s2"> files match the pattern </span><span class="si">{</span><span class="n">file_pattern</span><span class="si">!r}</span><span class="s2">."</span>
                 <span class="p">)</span>
         <span class="k">return</span> <span class="n">datafiles</span>
 
@@ -1697,7 +1697,7 @@
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
-        <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get data files for the given level and time range from the groupspace.</span>
@@ -1715,7 +1715,7 @@
 <span class="sd">            The level of the data to retrieve.</span>
 <span class="sd">        time_range : TimeRange</span>
 <span class="sd">            The time range of the data to retrieve, already clipped.</span>
-<span class="sd">        pattern : str</span>
+<span class="sd">        file_pattern : str</span>
 <span class="sd">            A string pattern to filter the file paths.</span>
 
 <span class="sd">        Returns</span>
@@ -1723,7 +1723,7 @@
 <span class="sd">        list[DataFile]</span>
 <span class="sd">            A list of data files.</span>
 <span class="sd">        """</span>
-        <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">pattern</span><span class="p">)</span>
+        <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
         <span class="n">window</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">es642_column_dates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">datafile</span> <span class="ow">in</span> <span class="n">datafiles</span><span class="p">:</span>
             <span class="c1"># pyrefly: ignore[missing-attribute]</span>
