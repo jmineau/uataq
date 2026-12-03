@@ -8,6 +8,7 @@ The `Instrument` class provides a common interface for all instrument classes
 and defines abstract methods that must be implemented by each subclass.
 """
 
+import datetime as dt
 import json
 import logging
 from abc import ABCMeta
@@ -627,6 +628,86 @@ def _covers(window: TimeRange, start, stop) -> bool:
     starts_in = window_start is None or (start is not None and window_start <= start)
     stops_in = window_stop is None or (stop is not None and stop <= window_stop)
     return starts_in and stops_in
+
+
+def _read_plan(
+    instrument: Instrument,
+    plan: ReadPlan,
+    lvl: str | None,
+    num_processes: int | Literal["max"],
+    file_pattern: str | None,
+) -> pd.DataFrame:
+    """
+    Read each ``(group, portion)`` of a plan and concatenate them in time.
+
+    A portion that raises ReaderError is logged and skipped, so the others
+    are still returned.
+
+    Raises
+    ------
+    ReaderError
+        If every portion fails. A single-portion plan re-raises its own error.
+    """
+    if len(plan) == 1:
+        group, portion = plan[0]
+        return instrument.read_data(group, lvl, portion, num_processes, file_pattern)
+
+    frames = []
+    failures = []
+    for group, portion in plan:
+        try:
+            frames.append(
+                instrument.read_data(group, lvl, portion, num_processes, file_pattern)
+            )
+        except errors.ReaderError as e:
+            _logger.warning(f"No {instrument} data from {group} for {portion}: {e}")
+            failures.append(f"{group} ({portion}): {e}")
+    if not frames:
+        raise errors.ReaderError(
+            f"No {instrument} data from any group: " + "; ".join(failures)
+        )
+    if len(frames) == 1:
+        return frames[0]
+    return pd.concat(frames).sort_index(kind="stable")
+
+
+def _split_by_plan(frame: pd.DataFrame, plan: ReadPlan) -> list[pd.DataFrame]:
+    """
+    Cut an instrument's frame back into the rows each portion of its plan read.
+
+    Returns one frame per ``(group, portion)`` of ``plan``, in the same order.
+    Reads slice rows to their portion, so a row belongs to the last portion
+    starting at or before it; cutting at the starts alone keeps every row.
+    """
+    if len(plan) == 1:
+        return [frame]
+    times = pd.DatetimeIndex(frame.index)
+    pieces = []
+    for i, (_, portion) in enumerate(plan):
+        keep = np.ones(len(frame), dtype=bool)
+        if i > 0 and portion.start is not None:
+            keep &= times >= pd.Timestamp(portion.start)
+        next_start = plan[i + 1][1].start if i + 1 < len(plan) else None
+        if next_start is not None:
+            keep &= times < pd.Timestamp(next_start)
+        pieces.append(frame[keep])
+    return pieces
+
+
+def _span(portions: list[TimeRange]) -> TimeRange:
+    """Return the smallest range covering every portion; a None bound is unbounded."""
+    starts = [p.start for p in portions if p.start is not None]
+    stops = [p.stop for p in portions if p.stop is not None]
+    start = min(starts) if len(starts) == len(portions) else None
+    stop = max(stops) if len(stops) == len(portions) else None
+    return TimeRange(start=start, stop=stop)
+
+
+def _widen(span: TimeRange, margin: dt.timedelta) -> TimeRange:
+    """Return ``span`` reaching ``margin`` further on each bounded side."""
+    start = None if span.start is None else span.start - margin
+    stop = None if span.stop is None else span.stop + margin
+    return TimeRange(start=start, stop=stop)
 
 
 def configure_instrument(

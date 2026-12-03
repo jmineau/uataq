@@ -79,6 +79,25 @@ def worker_count(num_processes: int | Literal["max"], n_items: int) -> int:
     return max(1, min(requested, cpus, n_items))
 
 
+def _env_dir(variable: str, default: str) -> str:
+    """
+    Return the directory named by the environment ``variable`` if set, else ``default``.
+
+    The variable is read at each call, not at import. Raise FileNotFoundError,
+    naming the variable, when it is set to a path that is not a directory. The
+    default is not checked: off-cluster it does not exist, and the readers say so
+    when they need it.
+    """
+    path = os.environ.get(variable)
+    if not path:
+        return default
+    if not os.path.isdir(path):
+        raise FileNotFoundError(
+            f"{variable} is set to '{path}', which is not a directory."
+        )
+    return path
+
+
 def _relpath(path: str, start: str) -> str:
     """
     Return ``path`` relative to ``start``, for log messages.
