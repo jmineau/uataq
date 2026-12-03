@@ -52,16 +52,24 @@ class InvalidGroupError(ReaderError):
     Raised when a research group cannot read the instrument.
 
     The group does not operate the instrument, or is not a registered
-    groupspace.
+    groupspace (an unknown group name).
     """
 
 
-class InstrumentNotFoundError(Exception):
-    """Raised when a site does not have the requested instrument."""
+class InstrumentNotFoundError(KeyError):
+    """
+    Raised when a site does not have the requested instrument.
+
+    A ``KeyError``, as a missing key of ``site.instruments`` is.
+    """
 
     def __init__(self, instrument, ensemble):
         msg = f"{instrument} not found in {ensemble}"
         super().__init__(msg)
+
+    def __str__(self):
+        # KeyError quotes its message; this one is a sentence
+        return str(self.args[0])
 
 
 class EmptyResultWarning(UserWarning):

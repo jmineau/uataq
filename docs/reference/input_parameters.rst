@@ -30,7 +30,8 @@ Instruments
 ``instruments`` (:func:`read_data`) is one instrument name, such as
 ``"lgr_ugga"``, a list of them, or ``"all"`` (the default) for every instrument
 at the site. The names are the keys under the site's ``instruments`` in the
-configuration; :doc:`/reference/sites_and_instruments` lists them.
+configuration; :doc:`/reference/sites_and_instruments` lists them. Case does not
+matter, for ``"all"`` too.
 
 .. _input-pollutants:
 
@@ -39,7 +40,7 @@ Pollutants
 
 ``pollutants`` (:func:`get_obs`) is one pollutant, such as ``"CO2"``, a list of
 them, or ``"all"`` (the default) for every pollutant the site has measured.
-Case does not matter: ``"nox"``, ``"NOx"`` and ``"NOX"`` all read NOx. A site's
+Case does not matter, for ``"all"`` too: ``"nox"``, ``"NOx"`` and ``"NOX"`` all read NOx. A site's
 ``pollutants`` spell it ``'NOX'``, and the columns ``NOx_ppb`` (see
 :ref:`column-names`). Each pollutant brings only its own columns: ``"NO"`` gives
 ``NO_ppb`` and not ``NO2_ppb`` or ``NOx_ppb``, and ``"PM1"`` gives ``PM1_ugm3``
@@ -63,9 +64,11 @@ Research group
 
 ``group`` is the research group whose archive is read: ``"lin"`` or ``"horel"``
 (the keys of ``uataq.filesystem.groups``), or a dictionary from instrument name
-to group, to choose for each instrument. Anything else (a list, say) raises a
-``TypeError``, and a dictionary key that is not an instrument at the site (a
-misspelled ``"lgr-ugga"``) raises a ``ValueError``.
+to group, to choose for each instrument; its keys take any case, as instrument
+names do. Anything else (a list, say) raises a ``TypeError``, a dictionary key
+that is not an instrument at the site (a misspelled ``"lgr-ugga"``) raises a
+``ValueError``, and a group name that is neither group raises
+``uataq.errors.InvalidGroupError``.
 
 With ``group=None`` (the default), each instrument picks its own: the lin group
 when it operates the instrument, otherwise the group that does. When two groups'

@@ -193,7 +193,8 @@ class Instrument(metaclass=ABCMeta):
         Raises
         ------
         InvalidGroupError
-            If no registered groupspace operates this instrument.
+            If ``group`` names a group that is not registered, or no
+            registered groupspace operates this instrument.
         TypeError
             If ``group`` is not a str, a mapping or None.
 
@@ -228,7 +229,8 @@ class Instrument(metaclass=ABCMeta):
         """Return the group the caller named for this instrument, or None for auto."""
         check_group(group)
         if isinstance(group, Mapping):
-            group = group.get(self.name, group.get(self.name.lower()))
+            # Keys in any case, as instrument names are taken everywhere
+            group = {k.lower(): g for k, g in group.items()}.get(self.name)
         return group if isinstance(group, str) else None
 
     def _preferred_groups(self) -> list[str]:
@@ -283,7 +285,8 @@ class Instrument(metaclass=ABCMeta):
         InactiveInstrumentError
             If the requested range misses the installation entirely.
         InvalidGroupError
-            If no registered groupspace operates this instrument.
+            If ``group`` names a group that is not registered, or no
+            registered groupspace operates this instrument.
         ReaderError
             If no group's archive covers any of the requested range.
 
@@ -368,11 +371,8 @@ class Instrument(metaclass=ABCMeta):
         GroupSpace
             The groupspace object.
         """
-        if group not in filesystem.groups:
-            raise errors.InvalidGroupError(
-                f"{group} groupspace not found in filesystem"
-            )
-        elif group not in self.groups:
+        filesystem.get_group(group)
+        if group not in self.groups:
             raise errors.InvalidGroupError(f"{group} group invalid for {self}")
         return filesystem.groups[group]
 

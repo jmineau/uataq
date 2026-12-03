@@ -23,6 +23,12 @@ _logger = logging.getLogger(__name__)
 
 _all_or_mult_strs = Literal["all"] | str | list[str] | tuple[str, ...] | set[str]
 
+
+def _is_all(value: object) -> bool:
+    """Say whether ``value`` is ``"all"``, in any case."""
+    return isinstance(value, str) and value.lower() == "all"
+
+
 # How far past its rows' range lin's GPS is read. lin rows are joined to lin's
 # GPS on the Pi's clock, but a read selects the fixes by their GPS time, and
 # the Pi's clock has been days off: up to 5 days on TRX01 in 2022-11, 4.5 days
@@ -279,7 +285,7 @@ class Site:
         """Raise if ``group`` is not a valid selection, or names an instrument not here."""
         instruments.check_group(group)
         if isinstance(group, Mapping):
-            unknown = [name for name in group if name not in self.instruments]
+            unknown = [name for name in group if name.lower() not in self.instruments]
             if unknown:
                 raise ValueError(
                     f"group names {', '.join(repr(name) for name in unknown)}, "
@@ -353,7 +359,7 @@ class Site:
         self._check_group(group)
 
         # Format instruments
-        if instruments == "all":
+        if _is_all(instruments):
             instruments = self.instruments.names
         elif isinstance(instruments, str):
             instruments = [instruments.lower()]
@@ -528,7 +534,7 @@ class Site:
         if format not in ("wide", "long"):
             raise ValueError(f"Invalid format '{format}'. Must be 'wide' or 'long'.")
 
-        everything = pollutants == "all"
+        everything = _is_all(pollutants)
         if everything:
             # In the config's order (self.pollutants is a set); the lookup is a
             # defaultdict, so skip a key that only a miss left behind
