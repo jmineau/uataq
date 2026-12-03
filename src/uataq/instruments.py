@@ -415,6 +415,7 @@ class Instrument(metaclass=ABCMeta):
         lvl: str,
         time_range: TimeRange | TimeRangeTypes,
         pattern: str | None = None,
+        **kwargs: Any,
     ) -> list[filesystem.DataFile]:
         """
         Get data files for the given level and time range from the groupspace.
@@ -426,9 +427,12 @@ class Instrument(metaclass=ABCMeta):
         lvl : str
             The level of the data to retrieve.
         time_range : TimeRange | TimeRangeTypes
-            The time range of the data to retrieve.
+            The time range of the data to retrieve, clipped to
+            :attr:`active_range` first (:meth:`clip_to_active`).
         pattern : str
             A string pattern to filter the file paths.
+        **kwargs
+            Options of one model's files: :class:`GPS` takes ``sentence``.
 
         Returns
         -------
@@ -437,12 +441,24 @@ class Instrument(metaclass=ABCMeta):
 
         Raises
         ------
+        InactiveInstrumentError
+            If the time range misses the installation (checked before the level).
         ReaderError
             If the group has no such level for the instrument (the message
             says which levels it has), or no file is in the time range.
         """
-        time_range = self.clip_to_active(time_range)
+        return self._get_datafiles(
+            group, lvl, self.clip_to_active(time_range), pattern, **kwargs
+        )
 
+    def _get_datafiles(
+        self,
+        group: str,
+        lvl: str,
+        time_range: TimeRange,
+        pattern: str | None = None,
+    ) -> list[filesystem.DataFile]:
+        """Get the files for a range already clipped to the installation; models override this."""
         self._check_lvl(group, lvl)
         groupspace = self._get_groupspace(group)
         logger = self._loggers[group]
@@ -597,7 +613,7 @@ class Instrument(metaclass=ABCMeta):
         file_pattern: str | None,
         **get_datafiles_kwargs: Any,
     ) -> pd.DataFrame:
-        """Read and parse the files; the options go on to ``get_datafiles``."""
+        """Read and parse the files; the options go on to ``_get_datafiles``."""
         _logger.info(f"Reading data for {self} from the {group} groupspace...")
 
         # Format lvl & time_range
@@ -612,7 +628,7 @@ class Instrument(metaclass=ABCMeta):
         time_range = self.clip_to_active(time_range)
 
         _logger.info(f"Getting {lvl} files...")
-        datafiles = self.get_datafiles(
+        datafiles = self._get_datafiles(
             group, lvl, time_range, file_pattern, **get_datafiles_kwargs
         )
         data = filesystem.parse_datafiles(datafiles, time_range, num_processes)
@@ -875,20 +891,20 @@ class GPS(Instrument):
 
     model = "gps"
 
-    def get_datafiles(
+    def _get_datafiles(
         self,
         group: str,
         lvl: str,
-        time_range: TimeRange | TimeRangeTypes,
+        time_range: TimeRange,
         pattern: str | None = None,
         sentence: Literal["gpgga", "gprmc"] = "gpgga",
     ) -> list[filesystem.DataFile]:
         """
         Get data files, taking the lin group's raw files of one NMEA sentence.
 
-        As :meth:`Instrument.get_datafiles`. For lin's raw level the files are
-        those of ``sentence``, and ``pattern`` narrows them; elsewhere
-        ``sentence`` is ignored.
+        As :meth:`Instrument.get_datafiles`, which clips the range and calls
+        this. For lin's raw level the files are those of ``sentence``, and
+        ``pattern`` narrows them; elsewhere ``sentence`` is ignored.
 
         Parameters
         ----------
@@ -896,8 +912,8 @@ class GPS(Instrument):
             The research group whose data to retrieve.
         lvl : str
             The level of the data to retrieve.
-        time_range : TimeRange | TimeRangeTypes
-            The time range of the data to retrieve.
+        time_range : TimeRange
+            The time range of the data to retrieve, already clipped.
         pattern : str
             A string pattern to filter the file paths.
         sentence : {'gpgga', 'gprmc'}
@@ -918,9 +934,9 @@ class GPS(Instrument):
         if sentence not in ("gpgga", "gprmc"):
             raise ValueError(f"sentence must be 'gpgga' or 'gprmc', not {sentence!r}.")
         if group != "lin" or lvl != "raw":
-            return super().get_datafiles(group, lvl, time_range, pattern)
+            return super()._get_datafiles(group, lvl, time_range, pattern)
         # The groupspace's pattern slot picks the sentence; ours narrows after.
-        datafiles = super().get_datafiles(group, lvl, time_range, sentence)
+        datafiles = super()._get_datafiles(group, lvl, time_range, sentence)
         if pattern:
             datafiles = [f for f in datafiles if pattern in f.path]
             if not datafiles:
@@ -1150,19 +1166,20 @@ class MetOne_ES405(Instrument):
             config.get("es642_column_dates"), "es642_column_dates"
         )
 
-    def get_datafiles(
+    def _get_datafiles(
         self,
         group: str,
         lvl: str,
-        time_range: TimeRange | TimeRangeTypes,
+        time_range: TimeRange,
         pattern: str | None = None,
     ) -> list[filesystem.DataFile]:
         """
         Get data files for the given level and time range from the groupspace.
 
-        As :meth:`Instrument.get_datafiles`, and each file is told the group's
-        ``es642_column_dates``, so that it takes its ES-642-named columns as
-        this instrument's inside that window and ignores them outside it.
+        As :meth:`Instrument.get_datafiles`, which clips the range and calls
+        this, and each file is told the group's ``es642_column_dates``, so
+        that it takes its ES-642-named columns as this instrument's inside
+        that window and ignores them outside it.
 
         Parameters
         ----------
@@ -1170,8 +1187,8 @@ class MetOne_ES405(Instrument):
             The research group whose data to retrieve.
         lvl : str
             The level of the data to retrieve.
-        time_range : TimeRange | TimeRangeTypes
-            The time range of the data to retrieve.
+        time_range : TimeRange
+            The time range of the data to retrieve, already clipped.
         pattern : str
             A string pattern to filter the file paths.
 
@@ -1180,7 +1197,7 @@ class MetOne_ES405(Instrument):
         list[DataFile]
             A list of data files.
         """
-        datafiles = super().get_datafiles(group, lvl, time_range, pattern)
+        datafiles = super()._get_datafiles(group, lvl, time_range, pattern)
         window = self.es642_column_dates.get(group)
         for datafile in datafiles:
             # pyrefly: ignore[missing-attribute]
