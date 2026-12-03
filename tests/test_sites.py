@@ -316,7 +316,7 @@ class TestSplitByPlan:
 
     def test_one_portion_is_the_whole_frame(self):
         plan = [("lin", TimeRange())]
-        (piece,) = sites._split_by_plan(self.frame, plan)
+        (piece,) = instruments._split_by_plan(self.frame, plan)
         assert piece is self.frame
 
     def test_cut_at_each_portion_start(self):
@@ -325,7 +325,7 @@ class TestSplitByPlan:
             ("lin", TimeRange(start=datetime(2015, 5, 13), stop=cut)),
             ("horel", TimeRange(start=cut, stop=None)),
         ]
-        lin, horel = sites._split_by_plan(self.frame, plan)
+        lin, horel = instruments._split_by_plan(self.frame, plan)
         assert list(lin["O3_ppb"]) == [1.0]
         assert list(horel["O3_ppb"]) == [2.0, 3.0]
 
@@ -334,7 +334,7 @@ class TestSplitByPlan:
             ("lin", TimeRange(start=None, stop=datetime(2017, 10, 27, 23, 59, 30))),
             ("horel", TimeRange(start=datetime(2017, 10, 28, 0, 0, 30), stop=None)),
         ]
-        pieces = sites._split_by_plan(self.frame, plan)
+        pieces = instruments._split_by_plan(self.frame, plan)
         assert [len(p) for p in pieces] == [2, 1]
 
 

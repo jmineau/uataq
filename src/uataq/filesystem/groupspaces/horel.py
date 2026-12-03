@@ -31,20 +31,8 @@ _DEFAULT_HOREL_DIR: str = os.path.join(filesystem.HOME, "horel-group")
 
 
 def _horel_dir() -> str:
-    """
-    Return the Horel group root: ``UATAQ_HOREL_DIR`` if set, else the default.
-
-    Raise FileNotFoundError, naming the variable, when it is set to a path that is
-    not a directory. The default is not checked: off-cluster it does not exist.
-    """
-    path = os.environ.get(_HOREL_ENV)
-    if not path:
-        return _DEFAULT_HOREL_DIR
-    if not os.path.isdir(path):
-        raise FileNotFoundError(
-            f"{_HOREL_ENV} is set to '{path}', which is not a directory."
-        )
-    return path
+    """Return the Horel group root: ``UATAQ_HOREL_DIR`` if set, else the default."""
+    return filesystem._env_dir(_HOREL_ENV, _DEFAULT_HOREL_DIR)
 
 
 def _uutrax_dir() -> str:
