@@ -675,7 +675,8 @@ class GroupSpace(metaclass=ABCMeta):
         """
         Standardize the data across research groups.
 
-        Rename columns, convert units, map values, etc. as needed.
+        Rename columns, convert units, map values, etc. as needed. The result
+        is a new table: the one passed in keeps its names and values.
 
         Parameters
         ----------

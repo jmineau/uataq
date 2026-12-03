@@ -218,7 +218,7 @@ column_mapping: dict[str, dict[str, str]] = {
         "ES405_PM10_Concentration": "PM10_ugm3",
         "FLOW": "Flow_Lpm",
         "ES405_Air_Flow_Rate": "Flow_Lpm",
-        "ITMP": "Internal_T_F",
+        "ITMP": "Internal_T_C",
         "ES405_Internal_Air_Temperature": "Internal_T_C",
         "INRH": "Internal_RH_pct",
         "ES405_Internal_Relative_Humidity": "Internal_RH_pct",
@@ -233,7 +233,7 @@ column_mapping: dict[str, dict[str, str]] = {
         "ES642_PM2.5_Concentration": "PM2.5_ugm3",
         "FLOW": "Flow_Lpm",
         "ES642_Air_Flow_Rate": "Flow_Lpm",
-        "ITMP": "Internal_T_F",
+        "ITMP": "Internal_T_C",
         "ES642_Internal_Air_Temperature": "Internal_T_C",
         "INRH": "Internal_RH_pct",
         "ES642_Internal_Relative_Humidity": "Internal_RH_pct",
@@ -869,19 +869,11 @@ class HorelGroup(filesystem.GroupSpace):
         :meth:`~uataq.filesystem.core.GroupSpace.standardize_data`.
         """
         mapping = column_mapping[instrument]
-
-        ### Column specific manipulations ###
-
-        if "ITMP" in data.columns:
-            # Convert from F to C
-            data["ITMP"] = (data.ITMP - 32) * 5.0 / 9.0
-
-            # Replace ITMP with instrument-specific column name
-            new_col = mapping["ITMP"][:-1] + "C"
-            # Assigning `columns` renames the caller's `data` itself
-            data.columns = [new_col if c == "ITMP" else c for c in data.columns]
-
+        fahrenheit = "ITMP" in data.columns
         data = data.rename(columns=mapping)
+        if fahrenheit:
+            # The MetOnes' raw ITMP is in Fahrenheit
+            data["Internal_T_C"] = (data["Internal_T_C"] - 32) * 5.0 / 9.0
         if instrument == "metone_es405" and "Internal_P_hPa" in data.columns:
             # The ES405 reports pressure (FP) in mmHg, though horel's files say hPa
             data["Internal_P_hPa"] = data["Internal_P_hPa"] * 1.33322387415

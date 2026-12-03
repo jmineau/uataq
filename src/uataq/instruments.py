@@ -875,7 +875,9 @@ class GPS(Instrument):
 
         Extends :meth:`Instrument.read_data`. Recorded speed is
         ``Speed_m_s`` (lin's files hold NMEA knots, converted here; horel's
-        are already m/s), and course is ``Course_deg``.
+        are already m/s), and course is ``Course_deg``; both are float64,
+        whatever type the files give, with a value that is not a number read
+        as NaN.
 
         horel data is indexed by the CR1000 logger's clock, which runs ahead
         of GPS time by a drifting 1-20 s. Where the receiver's time of day was
@@ -912,6 +914,13 @@ class GPS(Instrument):
             group, level, time_range, num_processes, file_pattern, sentence=sentence
         )
 
+        for col in ("Speed_kt", "Speed_m_s", "Course_deg"):
+            if col in data.columns:
+                # An all-NA column can come back as strings (the GPGGA-only
+                # years), and the horel CR1000 logger reads float32
+                coerced = pd.to_numeric(data[col].astype(object), errors="coerce")
+                data[col] = np.asarray(coerced, dtype=float)
+
         if "Speed_kt" in data.columns:
             # convert knots to m/s
             data["Speed_kt"] = data.Speed_kt * 0.514444
@@ -943,6 +952,9 @@ class GPS(Instrument):
         """
         Fill missing ``Speed_m_s`` / ``Course_deg`` from the positions.
 
+        Both columns, where present, must be float64, as
+        :meth:`GPS.read_data` returns them.
+
         Adds ``Speed_Estimated`` and ``Course_Estimated``, which are True
         exactly where the value was derived from positions rather than
         recorded by the receiver. Returns ``data`` unchanged if it has no
@@ -961,12 +973,6 @@ class GPS(Instrument):
         for col in ("Speed_m_s", "Course_deg"):
             if col not in data.columns:
                 data[col] = np.nan
-            elif data[col].dtype != np.float64:
-                # An all-NA column can come back as strings (the GPGGA-only
-                # years), and the horel CR1000 logger reads float32; neither
-                # can take the float64 fill values in place under pandas 3.
-                coerced = pd.to_numeric(data[col].astype(object), errors="coerce")
-                data[col] = np.asarray(coerced, dtype=float)
             # Positions only fill gaps; a recorded value always wins.
             missing = data[col].isna().to_numpy()
             values = estimated[col].to_numpy()

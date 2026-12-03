@@ -233,24 +233,6 @@ class TestGPSInstrumentMotion:
         assert out.Speed_Estimated.iloc[5]
         assert not out.Speed_Estimated.drop(out.index[5]).any()
 
-    def test_all_na_string_column_is_coerced(self):
-        """The GPGGA-only years hand back an all-NA Speed column typed as strings."""
-        df = self.frame()
-        df["Speed_m_s"] = pd.Series([None] * len(df), index=df.index, dtype="str")
-        out = instruments.GPS.estimate_motion(df)
-        assert pd.api.types.is_numeric_dtype(out.Speed_m_s)
-        np.testing.assert_allclose(out.Speed_m_s.dropna(), 10.0, atol=1e-3)
-        assert out.Speed_Estimated.iloc[1:-1].all()
-
-    def test_float32_column_takes_float64_fills(self):
-        """The horel CR1000 logger reads Speed as float32; pandas 3 will not upcast in place."""
-        speed = np.full(11, 3.0, dtype="float32")
-        speed[5] = np.nan
-        out = instruments.GPS.estimate_motion(self.frame(Speed_m_s=speed))
-        assert out.Speed_m_s.iloc[5] == pytest.approx(10.0, abs=1e-3)
-        assert (out.Speed_m_s.drop(out.index[5]) == 3.0).all()
-        assert out.Speed_Estimated.iloc[5]
-
     def test_no_positions_is_a_no_op(self):
         df = pd.DataFrame(
             {"Speed_m_s": [1.0, 2.0]},
@@ -356,3 +338,54 @@ class TestGPSReadDataGpsTime:
         frame = self.frame().drop(columns="Instrument_Time")
         out = self.read(monkeypatch, "horel", frame)
         assert "GPS_Time_UTC" not in out.columns
+
+
+class TestGPSReadDataMotionTypes:
+    """GPS.read_data casts speed and course to float64 once, for every caller."""
+
+    @staticmethod
+    def read(monkeypatch, frame, estimate_motion=False):
+        monkeypatch.setattr(
+            instruments.Instrument, "_read_data", lambda self, *a, **k: frame.copy()
+        )
+        gps_instrument = object.__new__(instruments.GPS)
+        return gps_instrument.read_data("lin", estimate_motion=estimate_motion)
+
+    @staticmethod
+    def frame(n=11, **cols):
+        lat, lon, time = straight_track(n=n)
+        return pd.DataFrame(
+            {"Latitude_deg": lat, "Longitude_deg": lon, **cols}, index=time
+        )
+
+    def test_text_and_float32_become_float64(self, monkeypatch):
+        frame = pd.DataFrame(
+            {
+                "Speed_kt": pd.Series(["10", None, "x"], dtype="str"),
+                "Course_deg": np.array([1.0, 2.0, np.nan], dtype="float32"),
+            }
+        )
+        out = self.read(monkeypatch, frame)
+        assert out.Speed_m_s.dtype == np.float64
+        assert out.Course_deg.dtype == np.float64
+        assert out.Speed_m_s.iloc[0] == pytest.approx(5.14444)
+        assert out.Speed_m_s.iloc[1:].isna().all()
+
+    def test_all_na_string_column_is_filled(self, monkeypatch):
+        """The GPGGA-only years hand back an all-NA Speed column typed as strings."""
+        frame = self.frame()
+        frame["Speed_m_s"] = pd.Series(
+            [None] * len(frame), index=frame.index, dtype="str"
+        )
+        out = self.read(monkeypatch, frame, estimate_motion=True)
+        np.testing.assert_allclose(out.Speed_m_s.dropna(), 10.0, atol=1e-3)
+        assert out.Speed_Estimated.iloc[1:-1].all()
+
+    def test_float32_column_takes_float64_fills(self, monkeypatch):
+        """The horel CR1000 logger reads Speed as float32; pandas 3 will not upcast in place."""
+        speed = np.full(11, 3.0, dtype="float32")
+        speed[5] = np.nan
+        out = self.read(monkeypatch, self.frame(Speed_m_s=speed), estimate_motion=True)
+        assert out.Speed_m_s.iloc[5] == pytest.approx(10.0, abs=1e-3)
+        assert (out.Speed_m_s.drop(out.index[5]) == 3.0).all()
+        assert out.Speed_Estimated.iloc[5]

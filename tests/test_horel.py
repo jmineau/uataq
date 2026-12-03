@@ -374,12 +374,12 @@ class TestStandardizeData:
         out = horel.HorelGroup.standardize_data("metone_es642", data)
         assert out["Internal_P_hPa"].tolist() == [869.6]
 
-    def test_renames_the_callers_frame(self):
-        """The temperature rename edits the frame passed in, not a copy."""
+    def test_leaves_the_callers_frame_alone(self):
+        """The temperature conversion and rename go to a new frame."""
         data = pd.DataFrame({"ITMP": [32.0], "PM25": [1.0]})
+        before = data.copy()
         horel.HorelGroup.standardize_data("metone_es405", data)
-        assert "Internal_T_C" in data.columns
-        assert "ITMP" not in data.columns
+        pd.testing.assert_frame_equal(data, before)
 
     def test_csv_and_h5_codes_meet(self):
         """The 2B405's raw codes and CSV names give the same columns."""

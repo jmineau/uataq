@@ -715,6 +715,30 @@ class TestAirTrendFile:
 
         assert data["Time_UTC"].tolist() == [pd.Timestamp(t) for t in times]
 
+    def test_nodata_is_missing(self, tmp_path):
+        """-9999, as TRX02's met files log a failed reading (2016-2017), is NaN."""
+        path = self.write(
+            tmp_path,
+            "met",
+            "2016-10-18.csv",
+            "time,amb_t_c,box_t_c\n"
+            "2016-10-18T00:35:46.103993,-9999,-9999.00\n"
+            "2016-10-18T00:35:47.103993,13.8,22.5\n",
+        )
+        config = {
+            "met": {
+                "air_trend": {
+                    "col_names": ["time", "amb_t_c", "box_t_c"],
+                    "col_types": "Tdd",
+                }
+            }
+        }
+        with patch.object(lin, "DATA_CONFIG", config):
+            data = lin.AirTrendFile(path).parse()
+
+        assert data["amb_t_c"].isna().tolist() == [True, False]
+        assert data["box_t_c"].isna().tolist() == [True, False]
+
     def test_gprmc_speed_is_read_in_knots_and_returned_in_m_s(self, lin_data_dir):
         """GPS.read_data converts the receiver's knots: 10 kt is 5.14444 m/s."""
         import uataq
@@ -1291,24 +1315,27 @@ class TestStandardizeData:
         assert out["O3_ppb_std"].tolist() == [0.4]
         assert out["O3_ppb"].tolist() == [41.0]
 
-    def test_edits_the_callers_frame(self):
-        """Drops and renames change the frame passed in, not a copy."""
-        gps = pd.DataFrame(
-            {
-                "latitude_dm": [4039.165],
-                "n_s": ["N"],
-                "longitude_dm": [11155.9945],
-                "e_w": ["W"],
-            }
-        )
-        lin.LinGroup.standardize_data("gps", gps)
-        assert not {"latitude_dm", "longitude_dm", "n_s", "e_w"} & set(gps.columns)
-        flow = pd.DataFrame({"flow_ccpm": [1500.0]})
-        lin.LinGroup.standardize_data("2b_205", flow)
-        assert list(flow.columns) == ["Flow_Lpm"]
-        pm = pd.DataFrame({"pm25_mgm3": [0.012]})
-        lin.LinGroup.standardize_data("metone_es642", pm)
-        assert list(pm.columns) == ["PM2.5_ugm3"]
+    def test_leaves_the_callers_frame_alone(self):
+        """Drops, renames and conversions go to a new frame, not the one passed in."""
+        for instrument, data in [
+            (
+                "gps",
+                pd.DataFrame(
+                    {
+                        "latitude_dm": [4039.165],
+                        "n_s": ["N"],
+                        "longitude_dm": [11155.9945],
+                        "e_w": ["W"],
+                        "status": ["A"],
+                    }
+                ),
+            ),
+            ("2b_205", pd.DataFrame({"flow_ccpm": [1500.0]})),
+            ("metone_es642", pd.DataFrame({"pm25_mgm3": [0.012]})),
+        ]:
+            before = data.copy()
+            lin.LinGroup.standardize_data(instrument, data)
+            pd.testing.assert_frame_equal(data, before)
 
     def test_unknown_instrument_is_unchanged(self):
         data = pd.DataFrame({"x": [1.0]})
