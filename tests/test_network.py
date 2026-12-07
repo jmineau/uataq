@@ -470,6 +470,24 @@ class TestNetworkGetObsErrors:
         ):
             net.get_obs()
 
+    def test_no_readable_site_says_why(self):
+        """The error carries each site's reason, the first three of them (#285)."""
+
+        def read(self, site, time_range=None, num_processes=1):
+            raise errors.ReaderError(f"{site.SID} reason")
+
+        net = Network(["WBB", "SUG", "CSP", "HPL"], "CO2")
+        with (
+            patch.object(Network, "_read_site_data", read),
+            pytest.raises(errors.ReaderError) as excinfo,
+        ):
+            net.get_obs()
+
+        assert str(excinfo.value) == (
+            "No data found for CO2 in any site. WBB: WBB reason; SUG: SUG reason; "
+            "CSP: CSP reason; and 1 more"
+        )
+
 
 class TestNetworkEmptyResult:
     """Files for the range with no rows in them: an empty table and a warning (#63)."""

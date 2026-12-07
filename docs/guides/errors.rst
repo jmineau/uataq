@@ -355,9 +355,10 @@ Network surprises
     WARNING:uataq.network:Error reading data from HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP is inactive in given time_range.
     Traceback (most recent call last):
       ...
-    uataq.errors.ReaderError: No data found for CO2 in any site.
+    uataq.errors.ReaderError: No data found for CO2 in any site. HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP is inactive in given time_range
 
-None of the sites had data in the range. The log says why for each site.
+None of the sites had data in the range. The error gives each site's reason, up
+to three sites and then "and N more"; the log has them all.
 
 .. code-block:: pycon
 

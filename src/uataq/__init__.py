@@ -270,7 +270,9 @@ def get_network_obs(
     Raises
     ------
     ~uataq.errors.ReaderError
-        If none of the sites has data for the pollutant in the range.
+        If none of the sites has data for the pollutant in the range. The
+        message gives the reason for the first three sites (see
+        :doc:`/guides/errors`).
     ValueError
         If ``group`` is a mapping with a key that is not an instrument at any
         of the sites.
