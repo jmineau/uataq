@@ -124,7 +124,7 @@ time that has data:
     4  HDP  final 2024-01-01 2025-02-10
 
 Each row is one site (``SID``), one data level (``level``) and one stretch from
-``start`` up to, but not including, ``stop`` (a ``time_range`` includes its stop,
+``start`` up to, but not including, ``stop`` (a ``time_range`` includes its end,
 so read a stretch with ``[start, stop - pd.Timedelta(1, "ns")]``). The times are
 UTC, like the data.
 Between two rows of the same site there is a gap with no data: WBB has none for

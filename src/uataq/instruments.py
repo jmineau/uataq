@@ -132,17 +132,17 @@ class Instrument(metaclass=ABCMeta):
         Parse a config key of windows by group into a TimeRange per group.
 
         The key is ``group_dates``, or ``es642_column_dates`` for the ES405.
-        Each entry is ``group: [start, stop]``, a half-open ``[start, stop)``
+        Each entry is ``group: [start, end]``, a half-open ``[start, end)``
         window. Either end may be null for unbounded (in practice, the
         instrument's installation or removal). Dates are read as exact
-        instants, like ``installation_date``/``removal_date``: a stop of
+        instants, like ``installation_date``/``removal_date``: an end of
         ``"2017-10-28"`` means ``2017-10-28 00:00``, not the end of that day.
 
         Raises
         ------
         ValueError
             If a group does not operate the instrument, an entry is not a
-            ``[start, stop]`` pair, or a window ends before it starts.
+            ``[start, end]`` pair, or a window ends before it starts.
         """
         windows: dict[str, TimeRange] = {}
         for group, dates in (group_dates or {}).items():
@@ -153,14 +153,14 @@ class Instrument(metaclass=ABCMeta):
                 )
             if not isinstance(dates, (list, tuple)) or len(dates) != 2:
                 raise ValueError(
-                    f"{key}['{group}'] for {self} must be [start, stop], got {dates!r}."
+                    f"{key}['{group}'] for {self} must be [start, end], got {dates!r}."
                 )
-            start, stop = (pd.to_datetime(d) if d else None for d in dates)
-            if start is not None and stop is not None and start >= stop:
+            start, end = (pd.to_datetime(d) if d else None for d in dates)
+            if start is not None and end is not None and start >= end:
                 raise ValueError(
                     f"{key}['{group}'] for {self} ends before it starts: {dates!r}."
                 )
-            windows[group] = TimeRange(start=start, stop=stop)
+            windows[group] = TimeRange(start=start, end=end)
         return windows
 
     def __str__(self):
@@ -276,7 +276,7 @@ class Instrument(metaclass=ABCMeta):
         -------
         list[tuple[str, TimeRange]]
             ``(group, portion)`` pairs in time order. Each portion includes
-            its stop, as every time range does; one ends the instant before
+            its end, as every time range does; one ends the instant before
             the next starts, so no two share a sample. They lie within the
             requested range clipped to :attr:`active_range`. Usually a single
             pair.
@@ -307,10 +307,10 @@ class Instrument(metaclass=ABCMeta):
             return [(self.resolve_group(group), time_range)]
 
         windows = {g: self.group_dates.get(g, TimeRange()) for g in candidates}
-        # The windows are half-open, [start, stop), and the range includes its
-        # stop: work half-open, ending the range one step after its stop
-        start, stop = time_range
-        end = None if stop is None else pd.Timestamp(stop) + _NS
+        # The windows are half-open, [start, end), and the range includes its
+        # end: work half-open, ending the range one step after its end
+        start, last = time_range
+        end = None if last is None else pd.Timestamp(last) + _NS
         # Cut the range at every window edge that falls inside it
         cuts = sorted(
             {
@@ -339,9 +339,9 @@ class Instrument(metaclass=ABCMeta):
                 pieces[-1] = (chosen, pieces[-1][1], hi)
             else:
                 pieces.append((chosen, lo, hi))
-        # Each portion stops the instant before the next begins
+        # Each portion ends the instant before the next begins
         plan: ReadPlan = [
-            (g, TimeRange(start=lo, stop=None if hi is None else hi - _NS))
+            (g, TimeRange(start=lo, end=None if hi is None else hi - _NS))
             for g, lo, hi in pieces
         ]
 
@@ -471,16 +471,16 @@ class Instrument(metaclass=ABCMeta):
         """
         When this instrument was installed at the site and when it was removed.
 
-        An instrument still installed has no stop. Built from the site
+        An instrument still installed has no end. Built from the site
         configuration's ``installation_date`` / ``removal_date``. Unlike a
-        requested time range this window is half-open: the stop is the
+        requested time range this window is half-open: the end is the
         removal instant, which belongs to the replacement, not to this
         instrument (:meth:`clip_to_active`).
         """
         removal_date = self.config.get("removal_date")
         return TimeRange(
             start=pd.to_datetime(self.config["installation_date"]),
-            stop=pd.to_datetime(removal_date) if removal_date else None,
+            end=pd.to_datetime(removal_date) if removal_date else None,
         )
 
     def clip_to_active(self, time_range: TimeRange | TimeRangeTypes) -> TimeRange:
@@ -497,15 +497,15 @@ class Instrument(metaclass=ABCMeta):
         TimeRange
             The requested range intersected with :attr:`active_range`. Never
             wider than what was asked for. A range reaching the removal date
-            stops one nanosecond before it, the last instant installed.
+            ends one nanosecond before it, the last instant installed.
 
         Raises
         ------
         InactiveInstrumentError
             If the requested range does not overlap the active range at all.
-            The request includes its stop and the active range excludes its
+            The request includes its end and the active range excludes its
             removal date, so a range starting at the removal date misses it,
-            while one stopping at the installation date holds that instant.
+            while one ending at the installation date holds that instant.
 
         Notes
         -----
@@ -516,26 +516,26 @@ class Instrument(metaclass=ABCMeta):
         them, but the installation and removal dates can.
         """
         time_range = TimeRange(time_range)
-        start, stop = time_range
-        active_start, active_stop = self.active_range
+        start, end = time_range
+        active_start, active_end = self.active_range
 
-        # The request [start, stop] includes its stop; the installation
-        # [active_start, active_stop) excludes its removal instant, which
+        # The request [start, end] includes its end; the installation
+        # [active_start, active_end) excludes its removal instant, which
         # belongs to the replacement. A request starting at removal misses the
         # installation and must not clip to an empty range (#37).
-        if (stop is not None and active_start is not None and stop < active_start) or (
-            start is not None and active_stop is not None and start >= active_stop
+        if (end is not None and active_start is not None and end < active_start) or (
+            start is not None and active_end is not None and start >= active_end
         ):
             raise errors.InactiveInstrumentError(self)
 
-        last = None if active_stop is None else pd.Timestamp(active_stop) - _NS
+        last = None if active_end is None else pd.Timestamp(active_end) - _NS
         clipped = TimeRange(
             start=max(start, active_start)
             if start and active_start
             else (start or active_start),
-            stop=min(stop, last) if stop and last else (stop or last),
+            end=min(end, last) if end and last else (end or last),
         )
-        if (clipped.start, clipped.stop) != (start, stop):
+        if (clipped.start, clipped.end) != (start, end):
             _logger.debug(
                 f"Clipped {time_range} to {clipped} -- when {self} was installed."
             )
@@ -638,12 +638,12 @@ class Instrument(metaclass=ABCMeta):
         return data
 
 
-def _covers(window: TimeRange, start, stop) -> bool:
-    """Whether ``window`` covers ``[start, stop)``. A None end is unbounded."""
-    window_start, window_stop = window
+def _covers(window: TimeRange, start, end) -> bool:
+    """Whether ``window`` covers ``[start, end)``. A None end is unbounded."""
+    window_start, window_end = window
     starts_in = window_start is None or (start is not None and window_start <= start)
-    stops_in = window_stop is None or (stop is not None and stop <= window_stop)
-    return starts_in and stops_in
+    ends_in = window_end is None or (end is not None and end <= window_end)
+    return starts_in and ends_in
 
 
 def _read_plan(
@@ -713,17 +713,17 @@ def _split_by_plan(frame: pd.DataFrame, plan: ReadPlan) -> list[pd.DataFrame]:
 def _span(portions: list[TimeRange]) -> TimeRange:
     """Return the smallest range covering every portion; a None bound is unbounded."""
     starts = [p.start for p in portions if p.start is not None]
-    stops = [p.stop for p in portions if p.stop is not None]
+    ends = [p.end for p in portions if p.end is not None]
     start = min(starts) if len(starts) == len(portions) else None
-    stop = max(stops) if len(stops) == len(portions) else None
-    return TimeRange(start=start, stop=stop)
+    end = max(ends) if len(ends) == len(portions) else None
+    return TimeRange(start=start, end=end)
 
 
 def _widen(span: TimeRange, margin: dt.timedelta) -> TimeRange:
     """Return ``span`` reaching ``margin`` further on each bounded side."""
     start = None if span.start is None else span.start - margin
-    stop = None if span.stop is None else span.stop + margin
-    return TimeRange(start=start, stop=stop)
+    end = None if span.end is None else span.end + margin
+    return TimeRange(start=start, end=end)
 
 
 def configure_instrument(

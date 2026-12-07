@@ -954,8 +954,8 @@ class LinGroup(filesystem.GroupSpace):
                     # later: so it can reach into the day after the next.
                     start_pad += LGR_UGGA_File.max_utc_shift
                 start = time_range.start - start_pad if time_range.start else None
-                stop = time_range.stop + one_day if time_range.stop else None
-                time_range = TimeRange(start=start, stop=stop)
+                stop = time_range.end + one_day if time_range.end else None
+                time_range = TimeRange(start=start, end=stop)
                 try:
                     return self._get_lgr_datafiles(
                         SID, instrument, time_range, file_pattern

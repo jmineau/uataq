@@ -18,7 +18,7 @@ from uataq.timerange import TimeRange
 from .conftest import TRX_HEADER, TRX_UNITS, write_csv_gz
 
 LIN_STOP = datetime(2017, 10, 28)
-# A week either side of lin's stop. Datetimes, not strings: a stop string
+# A week either side of lin's end. Datetimes, not strings: an end string
 # parses inclusively ("2017-10-30" would stop at the end of 2017-10-30).
 SPAN = (datetime(2017, 10, 20), datetime(2017, 10, 30))
 
@@ -49,7 +49,7 @@ NS = pd.Timedelta(1, "ns")
 
 def as_tuples(plan):
     """Return a plan as plain (group, start, stop) tuples, for comparison."""
-    return [(group, portion.start, portion.stop) for group, portion in plan]
+    return [(group, portion.start, portion.end) for group, portion in plan]
 
 
 class TestGroupDatesConfig:
@@ -58,22 +58,22 @@ class TestGroupDatesConfig:
     def test_parsed_as_half_open_instants(self):
         inst = trx_like()
         window = inst.group_dates["lin"]
-        # an exact instant, not the end of that day like a TimeRange stop string
-        assert (window.start, window.stop) == (datetime(2015, 5, 13), LIN_STOP)
+        # an exact instant, not the end of that day like a TimeRange end string
+        assert (window.start, window.end) == (datetime(2015, 5, 13), LIN_STOP)
 
     def test_absent_means_no_windows(self):
         assert make().group_dates == {}
 
     def test_null_end_is_unbounded(self):
         inst = make(group_dates={"horel": ["2017-10-28", None]})
-        assert inst.group_dates["horel"].stop is None
+        assert inst.group_dates["horel"].end is None
 
     def test_group_that_does_not_operate_raises(self):
         with pytest.raises(ValueError, match="does not operate"):
             make(groups=["horel"], group_dates={"lin": ["2015", "2016"]})
 
     def test_not_a_pair_raises(self):
-        with pytest.raises(ValueError, match=r"\[start, stop\]"):
+        with pytest.raises(ValueError, match=r"\[start, end\]"):
             make(group_dates={"lin": ["2015-05-13"]})
 
     def test_stop_before_start_raises(self):
@@ -94,7 +94,7 @@ class TestGroupDatesConfig:
             ("TRX02", "2b_205"),
             ("TRX02", "metone_es642"),
         }
-        assert windows["TRX01", "2b_205"]["lin"].stop == LIN_STOP
+        assert windows["TRX01", "2b_205"]["lin"].end == LIN_STOP
 
 
 class TestPlanReads:
@@ -140,7 +140,7 @@ class TestPlanReads:
         ]
 
     def test_stopping_at_lin_stop_reads_that_instant_from_horel(self):
-        """The range includes its stop; lin's window does not include its own."""
+        """The range includes its end; lin's window does not include its own."""
         plan = trx_like().plan_reads(None, (SPAN[0], LIN_STOP))
         assert as_tuples(plan) == [
             ("lin", datetime(2017, 10, 20), pd.Timestamp(LIN_STOP) - NS),
@@ -175,9 +175,9 @@ class TestPlanReads:
         plan = inst.plan_reads(None, ("2010", "2030"))
         clipped = inst.clip_to_active(("2010", "2030"))
         assert plan[0][1].start == clipped.start
-        assert plan[-1][1].stop == clipped.stop
+        assert plan[-1][1].end == clipped.end
         for (_, a), (_, b) in zip(plan, plan[1:], strict=False):
-            assert a.stop + NS == b.start  # no instant in two portions
+            assert a.end + NS == b.start  # no instant in two portions
 
     def test_default_group_preferred_where_windows_overlap(self):
         """Both cover 2016: lin, the default, wins although horel is listed first."""
@@ -278,7 +278,7 @@ class TestSiteReadsSplitPlan:
 
         assert [c.args[0] for c in rd.call_args_list] == ["lin", "horel"]
         portions = [c.args[2] for c in rd.call_args_list]
-        assert (portions[0].stop, portions[1].start) == (
+        assert (portions[0].end, portions[1].start) == (
             pd.Timestamp(LIN_STOP) - NS,
             LIN_STOP,
         )
@@ -331,7 +331,7 @@ class TestSplitReadOnRealFiles:
     def test_the_cut_repeats_and_loses_no_row(self, tmp_path, monkeypatch):
         monkeypatch.setenv("LINGROUP_MEASUREMENTS_DIR", str(tmp_path / "lin"))
         monkeypatch.setenv("UATAQ_HOREL_DIR", str(tmp_path / "horel"))
-        # Each archive holds the month, rows on both sides of the stop; only
+        # Each archive holds the month, rows on both sides of the end; only
         # lin's before it and horel's from it are read
         dat = (
             tmp_path

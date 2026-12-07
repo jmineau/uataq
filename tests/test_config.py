@@ -80,7 +80,7 @@ class TestLastDayIsRead:
 
     def test_removal_is_the_midnight_after_the_last_sample(self, SID, name):
         last = pd.Timestamp(LAST_SAMPLES[SID, name])
-        stop = instrument(SID, name).active_range.stop
+        stop = instrument(SID, name).active_range.end
         assert stop == last.normalize() + pd.Timedelta(days=1)
 
     def test_last_day_rows_come_back(self, SID, name):
@@ -100,7 +100,7 @@ class TestLastDayIsRead:
 def test_swapped_instruments_do_not_overlap(SID, removed, replacement):
     old = instrument(SID, removed).active_range
     new = instrument(SID, replacement).active_range
-    assert old.stop <= new.start
+    assert old.end <= new.start
 
 
 @pytest.mark.parametrize("SID", sorted(METONE_SWAPS))
@@ -109,9 +109,9 @@ def test_metone_swap_is_the_es405s_first_row(SID):
     last, first = (pd.Timestamp(t) for t in METONE_SWAPS[SID])
     es642 = instrument(SID, "metone_es642")
     es405 = instrument(SID, "metone_es405")
-    assert es642.active_range.stop == es405.active_range.start == first
+    assert es642.active_range.end == es405.active_range.start == first
     # A read of the ES642's last day keeps its last sample
-    assert last < es642.clip_to_active(f"{last:%Y-%m-%d}").stop
+    assert last < es642.clip_to_active(f"{last:%Y-%m-%d}").end
 
 
 def test_every_removal_after_installation():

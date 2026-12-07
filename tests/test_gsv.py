@@ -234,7 +234,7 @@ def test_time_range_includes_its_stop(table):
     day = gsv.get_obs("CH4", time_range="2019-07-16", path=table)
     assert day["CH4d_ppm"].to_list() == [1.93, 2.50, 1.95, 1.92]
 
-    # a row exactly at a datetime stop is returned (#241)
+    # a row exactly at a datetime end is returned (#241)
     stop = dt.datetime(2019, 7, 17)
     pair = gsv.get_obs("CH4", time_range=("2019-07-16 18:00:01", stop), path=table)
     assert pair["CH4d_ppm"].to_list() == [2.50, 1.95, 1.92, 1.91]

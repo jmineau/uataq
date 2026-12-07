@@ -156,7 +156,7 @@ class Sodar:
         Parameters
         ----------
         time_range : TimeRange | TimeRangeTypes, optional
-            Keep files whose month overlaps ``[start, stop]``. Default is None
+            Keep files whose month overlaps ``[start, end]``. Default is None
             which lists all files.
 
         Returns
@@ -249,8 +249,8 @@ class Sodar:
         Parameters
         ----------
         time_range : TimeRange | TimeRangeTypes, optional
-            Time range to read, ``start <= Time_UTC <= stop`` (see
-            :class:`uataq.timerange.TimeRange`). A date string as the stop
+            Time range to read, ``start <= Time_UTC <= end`` (see
+            :class:`uataq.timerange.TimeRange`). A date string as the end
             includes that whole day. Default is None which reads all data.
         num_processes : int | 'max', optional
             Number of processes used to parse files. Default is 1.

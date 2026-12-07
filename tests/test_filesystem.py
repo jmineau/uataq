@@ -164,7 +164,7 @@ class TestParseDatafiles:
 
 
 class TestTheStopIsIncluded:
-    """A time range includes its stop: ``[start, stop]`` (#241)."""
+    """A time range includes its end: ``[start, stop]`` (#241)."""
 
     B = pd.Timestamp("2024-02-01")
 
@@ -175,17 +175,17 @@ class TestTheStopIsIncluded:
         return filesystem.parse_datafiles(picked, time_range).index.tolist()
 
     def test_a_row_at_the_stop_is_returned(self):
-        """The row at the stop is in the next month's file, which is read too."""
-        rows = self.read(TimeRange(start="2024-01-01", stop=self.B))
+        """The row at the end is in the next month's file, which is read too."""
+        rows = self.read(TimeRange(start="2024-01-01", end=self.B))
         assert rows == [pd.Timestamp("2024-01-01"), pd.Timestamp("2024-01-02"), self.B]
 
     def test_adjacent_ranges_share_exactly_the_row_at_their_meeting_point(self):
-        first = self.read(TimeRange(start="2024-01-01", stop=self.B))
-        second = self.read(TimeRange(start=self.B, stop="2024-02"))
+        first = self.read(TimeRange(start="2024-01-01", end=self.B))
+        second = self.read(TimeRange(start=self.B, end="2024-02"))
         assert set(first) & set(second) == {self.B}
 
     def test_no_row_comes_back_twice(self):
-        rows = self.read(TimeRange(start="2024-01-01", stop=self.B))
+        rows = self.read(TimeRange(start="2024-01-01", end=self.B))
         assert len(rows) == len(set(rows))
 
     def test_a_month_string_is_the_whole_month(self):
@@ -264,7 +264,7 @@ class TestFilterDatafiles:
         """The stop is in the range, so each file holding it is read (#241)."""
         files = [*self.files, MonthFile("/a/2024_03_prior.dat")]
         stop = pd.Timestamp("2024-03-01")
-        out = filesystem.filter_datafiles(files, TimeRange(start=None, stop=stop))
+        out = filesystem.filter_datafiles(files, TimeRange(start=None, end=stop))
         assert [f.path for f in out] == [
             "/a/2024_01_qaqc.dat",
             "/a/2024_02_final.dat",
@@ -274,7 +274,7 @@ class TestFilterDatafiles:
 
     def test_a_string_stop_leaves_out_the_next_months_files(self):
         files = [*self.files, MonthFile("/a/2024_03_prior.dat")]
-        out = filesystem.filter_datafiles(files, TimeRange(start=None, stop="2024-02"))
+        out = filesystem.filter_datafiles(files, TimeRange(start=None, end="2024-02"))
         assert [f.path for f in out] == ["/a/2024_01_qaqc.dat", "/a/2024_02_final.dat"]
 
 

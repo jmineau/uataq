@@ -254,12 +254,12 @@ class TestGetFiles:
         write_metadata(tmp_path, "USDR1")
         touch_files(tmp_path, [f"USDR1_2024_{m:02d}_sodar.h5" for m in (1, 4, 6, 8)])
         s = Sodar("USDR1", mesowest_dir=str(tmp_path))
-        # '2024-07' as a stop means "through July": its last instant
+        # '2024-07' as an end means "through July": its last instant
         files = s.get_files(time_range=("2024-05", "2024-07"))
         assert names(files) == ["USDR1_2024_06_sodar.h5"]
 
     def test_file_starting_at_stop_is_listed(self, tmp_path):
-        """A month that begins exactly at the stop holds it, so it is listed (#241)."""
+        """A month that begins exactly at the end holds it, so it is listed (#241)."""
         write_metadata(tmp_path, "USDR1")
         touch_files(tmp_path, ["USDR1_2024_01_sodar.h5", "USDR1_2024_02_sodar.h5"])
         s = Sodar("USDR1", mesowest_dir=str(tmp_path))
@@ -363,7 +363,7 @@ class TestReadData:
         assert times[-1] == pd.Timestamp("2024-01-31 23:00")
 
     def test_datetime_stop_is_included(self, mesowest):
-        """A datetime stop is included, matching uataq.TimeRange semantics (#241)."""
+        """A datetime end is included, matching uataq.TimeRange semantics (#241)."""
         data = Sodar("USDR1", mesowest_dir=str(mesowest)).read_data(
             time_range=[dt.datetime(2024, 2, 1, 1), dt.datetime(2024, 2, 1, 3)]
         )

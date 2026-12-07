@@ -303,7 +303,7 @@ def get_obs(
     cars : str | Iterable[str]
         ``'lone'``, ``'star'`` or both. Default ``'all'``.
     time_range : TimeRange | TimeRangeTypes
-        The time range to read, in UTC, ``start <= Time_UTC <= stop`` (see
+        The time range to read, in UTC, ``start <= Time_UTC <= end`` (see
         :ref:`input-time-range`). Default None reads the whole campaign.
     good_only : bool
         Keep only good data. Rows whose position flag ``qc_gps`` is not 0 are

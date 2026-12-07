@@ -158,8 +158,8 @@ class TestTimeRangeArgument:
     def test_none_still_reads_everything(self, wbb_ozone):
         assert len(uataq.get_obs("WBB", "O3", time_range=None)) == 48
 
-    def test_start_after_stop_raises(self, wbb_ozone):
-        with pytest.raises(ValueError, match="is after the stop"):
+    def test_start_after_end_raises(self, wbb_ozone):
+        with pytest.raises(ValueError, match="is after the end"):
             uataq.get_obs("WBB", "O3", time_range=["2024-06-03", "2024-06-01"])
 
     @pytest.mark.parametrize(
@@ -171,20 +171,20 @@ class TestTimeRangeArgument:
         ],
     )
     def test_every_form_of_a_reversed_range_raises(self, reversed_range):
-        with pytest.raises(ValueError, match="after the stop"):
+        with pytest.raises(ValueError, match="after the end"):
             TimeRange(reversed_range)
 
-    def test_a_start_and_stop_given_as_keywords_are_checked_too(self):
-        with pytest.raises(ValueError, match="after the stop"):
-            TimeRange(start="2024-06-03", stop="2024-06-01")
+    def test_a_start_and_end_given_as_keywords_are_checked_too(self):
+        with pytest.raises(ValueError, match="after the end"):
+            TimeRange(start="2024-06-03", end="2024-06-01")
 
     def test_a_one_day_range_and_open_ends_are_fine(self):
         assert TimeRange("2024-06-01").total_seconds == pytest.approx(86400)
-        assert TimeRange(["2024-06-01", None]).stop is None
+        assert TimeRange(["2024-06-01", None]).end is None
         assert TimeRange(slice(None, "2024-06-01")).start is None
 
-    def test_a_time_range_with_start_and_stop_given_raises(self):
-        with pytest.raises(ValueError, match="both time_range and start/stop"):
+    def test_a_time_range_with_start_and_end_given_raises(self):
+        with pytest.raises(ValueError, match="both time_range and start/end"):
             TimeRange("2024-06", start="2024-06-02")
 
 
