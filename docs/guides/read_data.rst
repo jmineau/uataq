@@ -7,7 +7,7 @@ Read data
 
     The output under each example on this page is from runs on CHPC on 26
     October 2026, except under "One pollutant from several sites" (the HDP
-    example, 14 October 2026). See :ref:`why the output is recorded
+    example, 6 December 2026). See :ref:`why the output is recorded
     <recorded-examples>`.
 
 :doc:`/getting_started/first_data` reads one site. This page shows the other
@@ -162,12 +162,14 @@ the height of the measurements above ground level. It takes one pollutant per ca
 several pollutants at sites with different instruments have no common shape.
 :meth:`Network.get_obs` does the same from a :class:`Network` you already made.
 
-A site with nothing in the range is left out without an error. HDP stopped in
+A site with nothing in the range is left out without an error, and a
+``DroppedPollutantWarning`` says which one and why. HDP stopped in
 February 2025, so asking for June 2025 returns the other two sites:
 
 .. code-block:: pycon
 
     >>> net = uataq.get_network_obs(["WBB", "HDP", "CSP"], "CO2", time_range="2025-06")
+    <stdin>:1: DroppedPollutantWarning: No CO2 data found at HDP (2025-06-01 00:00:00 to 2025-06-30 23:59:59.999999999), so the table leaves out HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP is inactive in given time_range.
     >>> sorted(net["SID"].unique())
     ['CSP', 'WBB']
 
