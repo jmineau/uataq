@@ -794,7 +794,7 @@ def test_coverage_drops_rows_stamped_in_the_future(caplog):
     task = ("WBB", instrument, "lin", "raw", datafile, "O3", "D", TimeRange())
 
     with caplog.at_level(logging.WARNING, logger="uataq"):
-        SID, level, bins = _datafile_coverage(task)
+        SID, level, bins, *_ = _datafile_coverage(task)
 
     assert (SID, level) == ("WBB", "raw")
     assert list(bins) == [pd.Period("2024-06-01", freq="D")]
