@@ -171,7 +171,7 @@ def get_obs(
         key that is not an instrument at the site, or if ``time_range`` is
         empty (``""`` or ``[]``) or starts after it stops.
     TypeError
-        If you pass ``level`` or ``level`` (``get_obs`` always reads the
+        If you pass ``lvl`` or ``level`` (``get_obs`` always reads the
         ``final`` level; use :func:`uataq.read_data` to read another), any
         other keyword it does not take (a misspelled ``time_range``, say), or
         a ``group`` that is not a str, a mapping or None.

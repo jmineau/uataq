@@ -402,7 +402,7 @@ class Site:
             it does not know (``Invalid pollutant(s)``). Also if ``group`` is a
             mapping with a key that is not an instrument at the site.
         TypeError
-            If you pass ``level`` or ``level`` (``get_obs`` always reads the
+            If you pass ``lvl`` or ``level`` (``get_obs`` always reads the
             ``final`` level; use :func:`uataq.read_data` to read another), or
             any other keyword it does not take (a misspelled ``time_range``,
             say), or a ``group`` that is not a str, a mapping or None.
@@ -777,7 +777,7 @@ class MobileSite(Site):
             If a pollutant is not measured at the site, or ``group`` names an
             instrument the site does not have (see :meth:`Site.get_obs`).
         TypeError
-            If you pass ``level`` or ``level``, another keyword ``get_obs`` does
+            If you pass ``lvl`` or ``level``, another keyword ``get_obs`` does
             not take, or a ``group`` that is not a str, a mapping or None (see
             :meth:`Site.get_obs`).
 
