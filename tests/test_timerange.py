@@ -14,6 +14,14 @@ from uataq.timerange import TimeRange
 NS = pd.Timedelta(1, "ns")
 
 
+@pytest.fixture
+def sample_datetime_range():
+    """Return a sample datetime range tuple."""
+    start = dt.datetime(2024, 1, 1, 0, 0, 0)
+    end = dt.datetime(2024, 1, 31, 23, 59, 59)
+    return start, end
+
+
 class TestTimeRangeInitialization:
     """Test TimeRange initialization with various input formats."""
 
