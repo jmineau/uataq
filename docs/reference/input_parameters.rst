@@ -244,7 +244,7 @@ Include GPS
 -----------
 
 ``include_gps`` (a mobile site's :meth:`~uataq.sites.MobileSite.get_obs`, which
-:func:`get_obs` passes it to) is ``True`` by default: each row gets the position
+:func:`get_obs` and :func:`get_recent_obs` pass it to) is ``True`` by default: each row gets the position
 of the vehicle, and a row the GPS cannot place is left out (see
 :ref:`mobile-no-gps`). ``include_gps=False`` returns the measurements alone, as
 a plain ``DataFrame``, with every row. A fixed site has no GPS and ignores it.

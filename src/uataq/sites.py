@@ -555,6 +555,8 @@ class Site:
         pollutants: _all_or_mult_strs = "all",
         format: Literal["wide", "long"] = "wide",
         group: instruments.GroupSelection = None,
+        num_processes: int | Literal["max"] = 1,
+        **kwargs,
     ) -> pd.DataFrame:
         """
         Get recent observations from site instruments.
@@ -572,6 +574,11 @@ class Site:
             instrument; a mapping of instrument name to group name sets it per
             instrument. Default None selects each instrument's group
             automatically (see :ref:`input-group`).
+        num_processes : int, optional
+            Number of processes to use for reading data. Default is 1.
+        **kwargs
+            Passed to :meth:`get_obs`: only ``include_gps`` is accepted, and a
+            fixed site ignores it.
 
         Returns
         -------
@@ -599,7 +606,9 @@ class Site:
         if isinstance(recent, str):
             recent = pd.to_timedelta(recent)
         start_time = dt.datetime.now(dt.UTC).replace(tzinfo=None) - recent
-        return self.get_obs(pollutants, format, group, [start_time, None])
+        return self.get_obs(
+            pollutants, format, group, [start_time, None], num_processes, **kwargs
+        )
 
 
 class MobileSite(Site):
