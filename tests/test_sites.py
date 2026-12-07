@@ -16,40 +16,66 @@ from unittest.mock import MagicMock, patch
 import pandas as pd
 import pytest
 
+import uataq
 from uataq import errors, instruments, sites
 from uataq._laboratory import Laboratory
 from uataq.timerange import TimeRange
+
+
+@pytest.fixture
+def mock_config():
+    """Return a mock site configuration."""
+    return {
+        "name": "Test Site",
+        "is_active": True,
+        "is_mobile": False,
+        "latitude": 40.7608,
+        "longitude": -111.8910,
+        "zagl": 10.0,
+        "loggers": {
+            "horel": "horel-group",
+            "lin": "lin-group",
+        },
+        "instruments": {
+            "crds": {
+                "loggers": {"horel": "horel-group"},
+                "installation_date": "2023-01-01",
+                "removal_date": None,
+            },
+            "licor": {
+                "loggers": {"lin": "lin-group"},
+                "installation_date": "2023-06-01",
+                "removal_date": None,
+            },
+        },
+    }
+
+
+@pytest.fixture
+def site():
+    """BUS01, a mobile site read from the horel group only (2b_205 measures O3)."""
+    return uataq.get_site("BUS01")
+
+
+@pytest.fixture
+def wbb():
+    """WBB, a fixed site read from the lin group only (CO2, CH4, O3)."""
+    return uataq.get_site("WBB")
 
 
 class TestSitePollutantInstrumentMapping:
     """Test the pollutant-to-instruments mapping."""
 
     def test_pollutant_instruments_mapping_with_mock_instruments(self, mock_config):
-        """Test pollutant_instruments mapping with instruments that have pollutants."""
-        # Create mock instruments with pollutants
-        mock_ensemble = MagicMock()
-        mock_ensemble.groups = {"horel", "lin"}
-        mock_ensemble.loggers = {"horel-group", "lin-group"}
-        mock_ensemble.pollutants = {"CO2", "CH4"}
+        """Each pollutant maps to the instruments that measure it."""
+        crds = MagicMock(pollutants=["CO2", "CH4"])
+        licor = MagicMock(pollutants=["CO2"])
+        ensemble = MagicMock()
+        ensemble.__iter__.return_value = iter([crds, licor])
 
-        # Create mock instruments
-        inst1 = MagicMock()
-        inst1.name = "crds"
-        inst1.pollutants = ["CO2", "CH4"]
+        site = sites.Site(SID="WBB", config=mock_config, instruments=ensemble)
 
-        inst2 = MagicMock()
-        inst2.name = "licor"
-        inst2.pollutants = ["CO2"]
-
-        # Make ensemble iterable
-        mock_ensemble.__iter__ = MagicMock(return_value=iter([inst1, inst2]))
-
-        site = sites.Site(SID="WBB", config=mock_config, instruments=mock_ensemble)
-
-        # Check the mapping was built
-        assert "CO2" in site.pollutant_instruments
-        # CO2 should be measured by both instruments
-        assert len(site.pollutant_instruments["CO2"]) == 2
+        assert site.pollutant_instruments == {"CO2": [crds, licor], "CH4": [crds]}
 
 
 class TestPerInstrumentGroupSelection:
@@ -206,12 +232,6 @@ class TestFixedSiteInstrumentColumn:
     times = pd.DatetimeIndex(
         ["2022-03-01 00:00:00", "2022-03-01 00:00:10"], name="Time_UTC"
     )
-
-    @pytest.fixture
-    def wbb(self):
-        import uataq
-
-        return uataq.get_site("WBB")
 
     def two_no2_instruments(self):
         """WBB's NO2 in 2022 came from two instruments at once."""
@@ -742,12 +762,6 @@ class TestSiteGetObs:
 
     times = pd.DatetimeIndex(["2024-06-01 00:00", "2024-06-01 00:01"], name="Time_UTC")
 
-    @pytest.fixture
-    def site(self):
-        import uataq
-
-        return uataq.get_site("BUS01")
-
     def data(self):
         return {
             "2b_205": pd.DataFrame(
@@ -885,12 +899,6 @@ class TestGetObsColumnOrder:
         "metone_es405": {"PM10_ugm3": [7.0, 8.0]},
     }
 
-    @pytest.fixture
-    def site(self):
-        import uataq
-
-        return uataq.get_site("BUS01")
-
     def read_data(self, instruments, group, level, time_range, num_processes):
         """Return a frame per instrument in the order asked, as Site.read_data does."""
         return {
@@ -1009,12 +1017,6 @@ class TestGetObsRowOrder:
         "metone_es405": "PM2.5_ugm3",
     }
 
-    @pytest.fixture
-    def site(self):
-        import uataq
-
-        return uataq.get_site("BUS01")
-
     def read_data(self, instruments, group, level, time_range, num_processes):
         """Give every instrument rows on the same timestamps, as co-located ones do."""
         times = pd.date_range("2024-06-01", periods=1000, freq="min", name="Time_UTC")
@@ -1048,12 +1050,6 @@ FILES_RUN = "No files found within the specified time range (files run from 2021
 
 class TestNoDataMessage:
     """A read that finds nothing says what was asked for, and what exists (#63)."""
-
-    @pytest.fixture
-    def site(self):
-        import uataq
-
-        return uataq.get_site("BUS01")  # horel only; 2b_205 measures O3
 
     @staticmethod
     def no_files(site, *names, message=FILES_RUN):
@@ -1203,12 +1199,6 @@ def two_rows(*args, **kwargs):
 
 class TestEmptyResultWarning:
     """A range with files but no rows warns, and says what was asked (#63)."""
-
-    @pytest.fixture
-    def wbb(self):
-        import uataq
-
-        return uataq.get_site("WBB")  # lin only; teledyne_t400 measures O3
 
     @staticmethod
     def read(instrument, read_data):
@@ -1375,12 +1365,6 @@ class TestDroppedPollutantWarning:
     """A pollutant with no data is left out of a read of several, and the warning says so (#63)."""
 
     RANGE = "(2024-03-04 00:00:00 to 2024-03-04 23:59:59.999999999)"
-
-    @pytest.fixture
-    def wbb(self):
-        import uataq
-
-        return uataq.get_site("WBB")  # CO2 and CH4: lgr_ugga; O3: teledyne_t400
 
     @staticmethod
     def no_files(instrument):
@@ -1601,12 +1585,6 @@ class TestLevelTheInstrumentLacks:
         config = {"calibrated": self.COLUMNS}
         with patch.dict(lin.DATA_CONFIG, {"teledyne_t400": config}):
             yield lin_data_dir
-
-    @pytest.fixture
-    def wbb(self):
-        import uataq
-
-        return uataq.get_site("WBB")
 
     def test_the_error_names_the_levels_it_has(self, archive, wbb):
         with pytest.raises(errors.ReaderError) as e:

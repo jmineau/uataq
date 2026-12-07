@@ -262,6 +262,12 @@ class TestNetworkColumns:
         assert [c for c in obs.columns if c.startswith("NO")] == ["NO_ppb"]
 
 
+@pytest.fixture(scope="module")
+def wbb_day():
+    """WBB CO2 for 2024-01-01 (CHPC archive), read once for the tests that look at it."""
+    return Network(sites=["WBB"], pollutant="CO2").get_obs(time_range="2024-01-01")
+
+
 @pytest.mark.chpc
 class TestNetworkDataRetrieval:
     """
@@ -271,17 +277,10 @@ class TestNetworkDataRetrieval:
     CHPC filesystem. Excluded from CI by ``-m "not chpc"``.
     """
 
-    def test_get_obs_returns_geodataframe(self):
-        """Test that get_obs returns a GeoDataFrame."""
-        net = Network(sites=["WBB"], pollutant="CO2")
-        obs = net.get_obs(time_range="2024-01-01")
-        assert isinstance(obs, gpd.GeoDataFrame)
+    def test_get_obs_returns_geodataframe(self, wbb_day):
+        assert isinstance(wbb_day, gpd.GeoDataFrame)
 
-    def test_geodataframe_has_required_columns(self):
-        """Test that returned GeoDataFrame has required columns."""
-        net = Network(sites=["WBB"], pollutant="CO2")
-        obs = net.get_obs(time_range="2024-01-01")
-
+    def test_geodataframe_has_required_columns(self, wbb_day):
         required_columns = {
             "SID",
             "Latitude_deg",
@@ -289,29 +288,22 @@ class TestNetworkDataRetrieval:
             "zagl_m",
             "geometry",
         }
-        assert required_columns.issubset(set(obs.columns))
+        assert required_columns.issubset(set(wbb_day.columns))
 
-    def test_geodataframe_has_correct_crs(self):
-        """Test that GeoDataFrame has correct CRS."""
-        net = Network(sites=["WBB"], pollutant="CO2")
-        obs = net.get_obs(time_range="2024-01-01")
-        assert obs.crs == "EPSG:4326"
+    def test_geodataframe_has_correct_crs(self, wbb_day):
+        assert wbb_day.crs == "EPSG:4326"
 
-    def test_time_index(self):
-        """Test that returned DataFrame has Time_UTC as index."""
-        net = Network(sites=["WBB"], pollutant="CO2")
-        obs = net.get_obs(time_range="2024-01-01")
-        assert obs.index.name == "Time_UTC"
-        assert pd.api.types.is_datetime64_any_dtype(obs.index)
+    def test_time_index(self, wbb_day):
+        assert wbb_day.index.name == "Time_UTC"
+        assert pd.api.types.is_datetime64_any_dtype(wbb_day.index)
 
-    def test_stationary_site_constant_coordinates(self):
-        """Test that stationary site has constant coordinates."""
-        net = Network(sites=["WBB"], pollutant="CO2")
-        obs = net.get_obs(time_range="2024-01-01")
+    def test_stationary_site_constant_coordinates(self, wbb_day):
+        """WBB is stationary, so all rows have the same coordinates."""
+        assert wbb_day["Latitude_deg"].nunique() == 1
+        assert wbb_day["Longitude_deg"].nunique() == 1
 
-        # WBB is stationary, so all rows should have the same coordinates
-        assert obs["Latitude_deg"].nunique() == 1
-        assert obs["Longitude_deg"].nunique() == 1
+    def test_pollutant_column_present(self, wbb_day):
+        assert [col for col in wbb_day.columns if "CO2" in col.upper()]
 
     def test_sid_column_present(self):
         """Test that SID column distinguishes sites."""
@@ -321,15 +313,6 @@ class TestNetworkDataRetrieval:
         assert "SID" in obs.columns
         site_ids = obs["SID"].unique()
         assert len(site_ids) == 2
-
-    def test_pollutant_column_present(self):
-        """Test that pollutant columns are present in result."""
-        net = Network(sites=["WBB"], pollutant="CO2")
-        obs = net.get_obs(time_range="2024-01-01")
-
-        # At least one column should contain CO2
-        co2_cols = [col for col in obs.columns if "CO2" in col.upper()]
-        assert len(co2_cols) > 0
 
     def test_time_range_filtering(self):
         """Test that time_range parameter filters data correctly."""

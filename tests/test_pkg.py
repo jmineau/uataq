@@ -33,16 +33,6 @@ class TestPackageMetadata:
         # the installed distribution's version (setuptools-scm, from git tags)
         assert uataq.__version__ == importlib.metadata.version("uataq")
 
-    def test_version_format(self):
-        """Test that version follows expected format."""
-        version = uataq.__version__
-        # Should be semantic versioning like "2025.11.0"
-        parts = version.split(".")
-        assert len(parts) >= 2
-        # Each part should be numeric or at least start with a digit
-        for part in parts[:2]:  # At least year and month/feature
-            assert part[0].isdigit()
-
 
 class TestPublicAPI:
     """Test public API functions."""

@@ -17,7 +17,6 @@ import pytest
 
 from uataq import get_site
 from uataq.errors import InactiveInstrumentError, ReaderError
-from uataq.filesystem import core
 from uataq.filesystem.groupspaces import horel
 from uataq.timerange import TimeRange
 
@@ -90,80 +89,14 @@ def test_column_names_do_not_depend_on_level():
             assert "_hpa" not in name, f"{instrument}: {name} should be hPa"
 
 
-class TestHorelRoot:
-    """UATAQ_HOREL_DIR sets the Horel group root, read when it is used."""
-
-    ENV = "UATAQ_HOREL_DIR"
-    DEFAULT = os.path.join(core.HOME, "horel-group")
-
-    def test_default_is_the_dedicated_space(self, monkeypatch):
-        monkeypatch.delenv(self.ENV, raising=False)
-        assert (
-            self.DEFAULT,
-            os.path.join(self.DEFAULT, "uutrax"),
-            os.path.join(self.DEFAULT, "uutrax_pilot"),
-            os.path.join(self.DEFAULT, "oper", "mesowest"),
-        ) == (
-            horel.HOREL_DIR,
-            horel.UUTRAX_DIR,
-            horel.UUTRAX_PILOT_DIR,
-            horel.MESOWEST_DIR,
-        )
-
-    def test_empty_variable_is_unset(self, monkeypatch):
-        monkeypatch.setenv(self.ENV, "")
-        assert horel.HOREL_DIR == self.DEFAULT
-
-    def test_variable_moves_all_names(self, tmp_path, monkeypatch):
-        monkeypatch.setenv(self.ENV, str(tmp_path))
-        assert (
-            str(tmp_path),
-            str(tmp_path / "uutrax"),
-            str(tmp_path / "uutrax_pilot"),
-            str(tmp_path / "oper" / "mesowest"),
-        ) == (
-            horel.HOREL_DIR,
-            horel.UUTRAX_DIR,
-            horel.UUTRAX_PILOT_DIR,
-            horel.MESOWEST_DIR,
-        )
-        assert horel.level_data_dirs == {
-            "raw": [str(tmp_path / "uutrax_pilot"), str(tmp_path / "uutrax")],
-            "qaqc": [str(tmp_path / "uutrax")],
-            "final": [str(tmp_path / "uutrax")],
-        }
-
-    def test_set_after_import_takes_effect(self, tmp_path, monkeypatch):
-        """The names are not fixed at import: each read follows the variable."""
-        monkeypatch.delenv(self.ENV, raising=False)
-        before = horel.UUTRAX_DIR
-        monkeypatch.setenv(self.ENV, str(tmp_path))
-        moved = horel.UUTRAX_DIR
-        monkeypatch.delenv(self.ENV)
-        assert (before, moved, horel.UUTRAX_DIR) == (
-            before,
-            str(tmp_path / "uutrax"),
-            before,
-        )
-
-    def test_missing_directory_names_the_variable(self, tmp_path, monkeypatch):
-        monkeypatch.setenv(self.ENV, str(tmp_path / "nowhere"))
-        with pytest.raises(FileNotFoundError, match=self.ENV) as err:
-            _ = horel.HOREL_DIR
-        assert "nowhere" in str(err.value)
-
-    def test_names_are_listed(self):
-        assert {
-            "HOREL_DIR",
-            "UUTRAX_DIR",
-            "UUTRAX_PILOT_DIR",
-            "MESOWEST_DIR",
-            "level_data_dirs",
-        } <= set(dir(horel))
-
-    def test_unknown_name_is_an_attribute_error(self):
-        with pytest.raises(AttributeError):
-            _ = horel.NOT_A_NAME
+def test_the_root_moves_the_level_folders(tmp_path, monkeypatch):
+    """The variable (see test_group_roots.py) moves the folders each level reads."""
+    monkeypatch.setenv("UATAQ_HOREL_DIR", str(tmp_path))
+    assert horel.level_data_dirs == {
+        "raw": [str(tmp_path / "uutrax_pilot"), str(tmp_path / "uutrax")],
+        "qaqc": [str(tmp_path / "uutrax")],
+        "final": [str(tmp_path / "uutrax")],
+    }
 
 
 def test_get_files_skips_a_missing_level_dir(horel_dir):

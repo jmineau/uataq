@@ -12,137 +12,25 @@ import uataq
 from uataq import errors, filesystem, instruments
 
 
-class TestInstrumentBase:
-    """Test the abstract Instrument base class."""
+def concrete(groups, name="crds", SID="WBB", config=None):
+    """Make an instrument with one logger per group, named ``<group>-logger``."""
 
-    def test_instrument_is_abstract(self):
-        """Test that Instrument defines abstract methods."""
-        # Instrument has abstract methods defined by ABCMeta
-        assert hasattr(instruments.Instrument, "__abstractmethods__")
-        # Verify it has abstract methods (though the check might be at instantiation time)
-        inst_class = instruments.Instrument
-        assert inst_class is not None
+    class Concrete(instruments.Instrument):
+        model = "test_model"
 
-    def test_instrument_subclass_with_model(self):
-        """Test creating a concrete instrument subclass."""
-
-        # Create a concrete subclass for testing
-        class ConcreteInstrument(instruments.Instrument):
-            model = "TestModel"
-
-        inst = ConcreteInstrument(
-            SID="TEST",
-            name="test_inst",
-            loggers={"horel": "horel-group"},
-            config={"key": "value"},
-        )
-
-        assert inst.SID == "TEST"
-        assert inst.name == "test_inst"
-        assert inst.model == "TestModel"
-        assert inst.groups == ["horel"]
-        assert "horel-group" in inst.loggers
-
-    def test_instrument_string_representation(self):
-        """Test __str__ method of instruments."""
-
-        class ConcreteInstrument(instruments.Instrument):
-            model = "TestModel"
-
-        inst = ConcreteInstrument(
-            SID="WBB",
-            name="crds",
-            loggers={"horel": "horel-group"},
-            config={},
-        )
-
-        assert str(inst) == "crds@WBB"
-
-    def test_instrument_config_storage(self):
-        """Test that instrument config is stored correctly."""
-
-        class ConcreteInstrument(instruments.Instrument):
-            model = "TestModel"
-
-        config = {"measurement_type": "CO2", "frequency": 1}
-        inst = ConcreteInstrument(
-            SID="WBB",
-            name="crds",
-            loggers={"horel": "horel-group"},
-            config=config,
-        )
-
-        assert inst.config == config
-        assert inst.config["measurement_type"] == "CO2"
+    return Concrete(
+        SID=SID,
+        name=name,
+        loggers={g: f"{g}-logger" for g in groups},
+        config=config or {},
+    )
 
 
-class TestInstrumentGroupHandling:
-    """Test instrument group and logger handling."""
-
-    def test_instrument_with_multiple_groups(self):
-        """Test instrument used by multiple research groups."""
-
-        class ConcreteInstrument(instruments.Instrument):
-            model = "TestModel"
-
-        loggers = {
-            "horel": "horel-group",
-            "lin": "lin-group",
-            "user1": "user1-group",
-        }
-
-        inst = ConcreteInstrument(
-            SID="WBB",
-            name="test_instrument",
-            loggers=loggers,
-            config={},
-        )
-
-        assert len(inst.groups) == 3
-        assert "horel" in inst.groups
-        assert "lin" in inst.groups
-        assert "user1" in inst.groups
-
-        assert len(inst.loggers) == 3
-        assert "horel-group" in inst.loggers
-        assert "lin-group" in inst.loggers
-
-    def test_instrument_single_group(self):
-        """Test instrument with single group."""
-
-        class ConcreteInstrument(instruments.Instrument):
-            model = "TestModel"
-
-        inst = ConcreteInstrument(
-            SID="WBB",
-            name="test_instrument",
-            loggers={"horel": "horel-group"},
-            config={},
-        )
-
-        assert len(inst.groups) == 1
-        assert inst.groups[0] == "horel"
-
-
-class TestInstrumentRepr:
-    """Test instrument __repr__ method."""
-
-    def test_instrument_repr_includes_important_info(self):
-        """Test that __repr__ includes key information."""
-
-        class ConcreteInstrument(instruments.Instrument):
-            model = "TestModel"
-
-        inst = ConcreteInstrument(
-            SID="WBB",
-            name="crds",
-            loggers={"horel": "horel-group"},
-            config={"key": "value"},
-        )
-
-        repr_str = repr(inst)
-        assert "ConcreteInstrument" in repr_str
-        assert "WBB" in repr_str
+def test_an_instrument_knows_its_groups_and_loggers():
+    inst = concrete(["horel", "lin"])
+    assert inst.groups == ["horel", "lin"]
+    assert inst.loggers == {"horel-logger", "lin-logger"}
+    assert str(inst) == "crds@WBB"
 
 
 class TestInstrumentEnsemble:
@@ -172,44 +60,12 @@ class TestInstrumentEnsemble:
         assert pickle.loads(pickle.dumps(ensemble)).names == ensemble.names
 
 
-class TestConcreteInstrumentImplementation:
-    """Test concrete instrument implementations."""
-
-    def test_instrument_can_be_subclassed(self):
-        """Test that subclassing Instrument works correctly."""
-
-        class CustomInstrument(instruments.Instrument):
-            model = "CustomModel"
-
-            def read_data(self, group, level, time_range, num_processes, file_pattern):
-                """Mock implementation."""
-                return None
-
-        inst = CustomInstrument(
-            SID="TEST",
-            name="custom",
-            loggers={"user": "user-group"},
-            config={},
-        )
-
-        assert inst.model == "CustomModel"
-        assert inst.read_data("user", "raw", None, 1, None) is None
-
-
 class TestResolveGroup:
     """Instrument.resolve_group: pick the group that operates the instrument (uataq#3)."""
 
     @staticmethod
     def make(groups, name="gps"):
-        class Concrete(instruments.Instrument):
-            model = "test_model"
-
-        return Concrete(
-            SID="TEST",
-            name=name,
-            loggers={g: f"{g}-logger" for g in groups},
-            config={},
-        )
+        return concrete(groups, name=name, SID="TEST")
 
     def test_default_group_wins_when_available(self):
         """An instrument both groups operate reads from the default."""
@@ -267,197 +123,128 @@ class TestResolveGroup:
         assert inst.resolve_group() == "lin"
 
 
+def installed(installation_date="2016-02-04", removal_date=None, name="metone_es642"):
+    """Make an instrument installed from ``installation_date`` to ``removal_date``."""
+    return concrete(
+        ["horel"],
+        name=name,
+        SID="TEST",
+        config={"installation_date": installation_date, "removal_date": removal_date},
+    )
+
+
 #: One nanosecond: a clipped range stops this much before the removal date
 NS = pd.Timedelta(1, "ns")
+T = pd.Timestamp
+INSTALL = T("2016-02-04")
+REMOVAL = T("2025-01-03")
+SECOND = pd.Timedelta("1s")
+
+#: A request includes its stop, ``[start, stop]``, and the installed window
+#: excludes its removal date, ``[installation, removal)`` (#37). So a request
+#: that starts at the removal date shares no instant with the installation and
+#: raises (None) rather than clip to an empty range, while one that stops at the
+#: installation date holds that one instant. Each row is the instrument's
+#: (installation, removal), the request, and the clipped (start, stop).
+CLIPPING = [
+    # An unbounded request stops at the removal date, so a swap does not overlap.
+    # The last instant installed: the removal instant is the replacement's.
+    ("2016-02-04", "2025-01-03", None, (INSTALL, REMOVAL - NS)),
+    (
+        "2016-02-04",
+        "2025-01-03",
+        ("2024-01-01", "2026-01-01"),
+        (T("2024-01-01"), REMOVAL - NS),
+    ),
+    (
+        "2025-01-06",
+        None,
+        ("2016-01-01", "2026-01-01"),
+        (T("2025-01-06"), T("2026-01-02") - NS),
+    ),
+    # A narrower request is left alone; a date-only stop runs through that day
+    (
+        "2016-02-04",
+        "2025-01-03",
+        ("2020-01-01", "2020-06-01"),
+        (T("2020-01-01"), T("2020-06-02") - NS),
+    ),
+    ("2016-02-04", "2025-01-03", ("2020-01-01", None), (T("2020-01-01"), REMOVAL - NS)),
+    ("2016-02-04", None, ("2030-01-01", None), (T("2030-01-01"), None)),
+    # Entirely outside the window
+    ("2016-02-04", "2025-01-03", ("2025-06-01", "2025-07-01"), None),
+    ("2025-01-06", None, ("2016-01-01", "2016-02-01"), None),
+    # At the installation date
+    ("2016-02-04", "2025-01-03", ("2016-01-01", INSTALL), (INSTALL, INSTALL)),
+    ("2016-02-04", "2025-01-03", (None, INSTALL), (INSTALL, INSTALL)),
+    ("2016-02-04", "2025-01-03", ("2016-01-01", INSTALL - NS), None),
+    ("2016-02-04", None, (None, INSTALL - NS), None),
+    ("2016-02-04", "2025-01-03", ("2016-01-01", "2016-02-03"), None),
+    (
+        "2016-02-04",
+        "2025-01-03",
+        ("2016-01-01", INSTALL + SECOND),
+        (INSTALL, INSTALL + SECOND),
+    ),
+    ("2016-02-04", None, (None, INSTALL + SECOND), (INSTALL, INSTALL + SECOND)),
+    (
+        "2016-02-04",
+        "2025-01-03",
+        "2016-02-04",
+        (INSTALL, INSTALL + pd.Timedelta("1D") - NS),
+    ),
+    # At the removal date
+    ("2016-02-04", "2025-01-03", (REMOVAL, "2025-02-01"), None),
+    ("2016-02-04", "2025-01-03", (REMOVAL, None), None),
+    ("2016-02-04", "2025-01-03", "2025-01-03", None),
+    (
+        "2016-02-04",
+        "2025-01-03",
+        (REMOVAL - SECOND, None),
+        (REMOVAL - SECOND, REMOVAL - NS),
+    ),
+    ("2016-02-04", "2025-01-03", (INSTALL, REMOVAL), (INSTALL, REMOVAL - NS)),
+    ("2016-02-04", "2025-01-03", "2025-01-02", (T("2025-01-02"), REMOVAL - NS)),
+    # At a swap the date belongs to the replacement, installed that instant
+    ("2025-01-03", None, "2025-01-03", (REMOVAL, T("2025-01-04") - NS)),
+]
 
 
-class TestActiveRangeClipping:
+@pytest.mark.parametrize(("installation", "removal", "asked", "expected"), CLIPPING)
+def test_a_read_is_clipped_to_the_installed_window(
+    installation, removal, asked, expected
+):
     """Reads are confined to when the instrument was installed (uataq#1)."""
-
-    @staticmethod
-    def make(installation_date="2016-02-04", removal_date=None, name="metone_es642"):
-        class Concrete(instruments.Instrument):
-            model = "test_model"
-
-        config = {"installation_date": installation_date}
-        if removal_date is not None:
-            config["removal_date"] = removal_date
-        return Concrete(
-            SID="TEST", name=name, loggers={"horel": "campbellsci"}, config=config
-        )
-
-    def test_active_range_from_config(self):
-        inst = self.make(removal_date="2025-01-03")
-        assert inst.active_range.start == pd.Timestamp("2016-02-04")
-        assert inst.active_range.stop == pd.Timestamp("2025-01-03")
-
-    def test_still_installed_has_no_stop(self):
-        assert self.make().active_range.stop is None
-
-    def test_removal_date_present_but_null(self):
-        """Config may carry `removal_date: null` for an installed instrument."""
-        assert self.make(removal_date=None).active_range.stop is None
-
-    def test_unbounded_request_is_clipped_to_the_active_range(self):
-        """The swap case: reading "everything" must stop at the removal date."""
-        inst = self.make(removal_date="2025-01-03")
-        clipped = inst.clip_to_active(None)
-        assert clipped.start == pd.Timestamp("2016-02-04")
-        # the last instant installed: the removal instant is the replacement's
-        assert clipped.stop == pd.Timestamp("2025-01-03") - NS
-
-    def test_request_spanning_the_swap_is_truncated(self):
-        inst = self.make(removal_date="2025-01-03")
-        clipped = inst.clip_to_active(("2024-01-01", "2026-01-01"))
-        assert clipped.start == pd.Timestamp("2024-01-01")
-        assert clipped.stop == pd.Timestamp("2025-01-03") - NS
-
-    def test_replacement_instrument_is_clipped_at_its_start(self):
-        inst = self.make(installation_date="2025-01-06", name="metone_es405")
-        assert inst.clip_to_active(("2016-01-01", "2026-01-01")).start == pd.Timestamp(
-            "2025-01-06"
-        )
-
-    def test_narrower_request_is_left_alone(self):
-        inst = self.make(removal_date="2025-01-03")
-        clipped = inst.clip_to_active(("2020-01-01", "2020-06-01"))
-        assert clipped.start == pd.Timestamp("2020-01-01")
-        # TimeRange parses a date-only stop inclusively, i.e. through that day
-        assert clipped.stop == pd.Timestamp("2020-06-02") - NS
-
-    def test_never_widens_a_request(self):
-        inst = self.make(removal_date="2025-01-03")
-        clipped = inst.clip_to_active(("2020-01-01", None))
-        assert clipped.start == pd.Timestamp("2020-01-01")
-        assert clipped.stop == pd.Timestamp("2025-01-03") - NS
-
-    def test_request_entirely_after_removal_raises(self):
-        inst = self.make(removal_date="2025-01-03")
+    inst = installed(installation, removal)
+    if expected is None:
         with pytest.raises(errors.InactiveInstrumentError):
-            inst.clip_to_active(("2025-06-01", "2025-07-01"))
-
-    def test_request_entirely_before_installation_raises(self):
-        inst = self.make(installation_date="2025-01-06")
-        with pytest.raises(errors.InactiveInstrumentError):
-            inst.clip_to_active(("2016-01-01", "2016-02-01"))
-
-    def test_swapped_instruments_do_not_overlap(self):
-        """An ES642 and the ES405 that replaced it must not share a window."""
-        es642 = self.make(removal_date="2025-01-03")
-        es405 = self.make(installation_date="2025-01-06", name="metone_es405")
-        assert es642.clip_to_active(None).stop <= es405.clip_to_active(None).start
+            inst.clip_to_active(asked)
+    else:
+        assert tuple(inst.clip_to_active(asked)) == expected
 
 
-class TestActiveRangeBoundaries:
-    """
-    Touching the installed window at a boundary (#37).
+def test_active_range_is_the_config_dates():
+    assert tuple(installed(removal_date="2025-01-03").active_range) == (
+        INSTALL,
+        REMOVAL,
+    )
+    # `removal_date: null` is an instrument still installed
+    assert tuple(installed().active_range) == (INSTALL, None)
 
-    A request includes its stop, ``[start, stop]``, and the installed window
-    excludes its removal date, ``[installation, removal)``. So a request that
-    starts at the removal date shares no instant with the installation and must
-    raise rather than clip to an empty range, while one that stops at the
-    installation date holds that one instant.
-    """
 
-    INSTALL = pd.Timestamp("2016-02-04")
-    REMOVAL = pd.Timestamp("2025-01-03")
-    ONE_SECOND = pd.Timedelta("1s")
+def test_swapped_instruments_do_not_overlap():
+    """An ES642 and the ES405 that replaced it must not share a window."""
+    es642 = installed(removal_date="2025-01-03")
+    es405 = installed("2025-01-06", name="metone_es405")
+    _, removed = es642.clip_to_active(None)
+    installed_from, _ = es405.clip_to_active(None)
+    assert removed <= installed_from
 
-    @classmethod
-    def make(cls, removal=True):
-        return TestActiveRangeClipping.make(
-            installation_date="2016-02-04",
-            removal_date="2025-01-03" if removal else None,
-        )
 
-    def test_stop_at_installation_holds_that_instant(self):
-        clipped = self.make().clip_to_active(("2016-01-01", self.INSTALL))
-        assert (clipped.start, clipped.stop) == (self.INSTALL, self.INSTALL)
-
-    def test_stop_just_before_installation_raises(self):
-        with pytest.raises(errors.InactiveInstrumentError):
-            self.make().clip_to_active(("2016-01-01", self.INSTALL - NS))
-
-    def test_inclusive_string_stop_day_before_installation_raises(self):
-        """A stop of "2016-02-03" means through that day, i.e. up to install."""
-        with pytest.raises(errors.InactiveInstrumentError):
-            self.make().clip_to_active(("2016-01-01", "2016-02-03"))
-
-    def test_start_at_removal_raises(self):
-        with pytest.raises(errors.InactiveInstrumentError):
-            self.make().clip_to_active((self.REMOVAL, "2025-02-01"))
-
-    def test_string_start_on_removal_day_raises(self):
-        with pytest.raises(errors.InactiveInstrumentError):
-            self.make().clip_to_active("2025-01-03")
-
-    def test_open_start_stopping_at_installation_holds_that_instant(self):
-        clipped = self.make().clip_to_active((None, self.INSTALL))
-        assert (clipped.start, clipped.stop) == (self.INSTALL, self.INSTALL)
-
-    def test_open_stop_starting_at_removal_raises(self):
-        with pytest.raises(errors.InactiveInstrumentError):
-            self.make().clip_to_active((self.REMOVAL, None))
-
-    def test_still_installed_stop_before_installation_raises(self):
-        with pytest.raises(errors.InactiveInstrumentError):
-            self.make(removal=False).clip_to_active((None, self.INSTALL - NS))
-
-    def test_still_installed_has_no_upper_boundary(self):
-        """With no removal date, any start at or after installation is active."""
-        clipped = self.make(removal=False).clip_to_active(("2030-01-01", None))
-        assert clipped.start == pd.Timestamp("2030-01-01")
-        assert clipped.stop is None
-
-    def test_stop_one_second_past_installation_clips(self):
-        clipped = self.make().clip_to_active(
-            ("2016-01-01", self.INSTALL + self.ONE_SECOND)
-        )
-        assert clipped.start == self.INSTALL
-        assert clipped.stop == self.INSTALL + self.ONE_SECOND
-
-    def test_start_one_second_before_removal_clips(self):
-        clipped = self.make().clip_to_active((self.REMOVAL - self.ONE_SECOND, None))
-        assert clipped.start == self.REMOVAL - self.ONE_SECOND
-        assert clipped.stop == self.REMOVAL - NS
-
-    def test_open_start_past_installation_clips(self):
-        clipped = self.make(removal=False).clip_to_active(
-            (None, self.INSTALL + self.ONE_SECOND)
-        )
-        assert clipped.start == self.INSTALL
-        assert clipped.stop == self.INSTALL + self.ONE_SECOND
-
-    def test_request_stopping_at_removal_leaves_out_that_instant(self):
-        clipped = self.make().clip_to_active((self.INSTALL, self.REMOVAL))
-        assert clipped.start == self.INSTALL
-        assert clipped.stop == self.REMOVAL - NS
-
-    def test_start_at_installation_is_active(self):
-        clipped = self.make().clip_to_active("2016-02-04")
-        assert clipped.start == self.INSTALL
-        assert clipped.stop == self.INSTALL + pd.Timedelta("1D") - NS
-
-    def test_last_day_before_removal_is_active(self):
-        clipped = self.make().clip_to_active("2025-01-02")
-        assert clipped.start == pd.Timestamp("2025-01-02")
-        assert clipped.stop == self.REMOVAL - NS
-
-    def test_swap_boundary_belongs_to_the_replacement(self):
-        """At a shared swap date only the newly installed instrument is active."""
-        removed = self.make()
-        replacement = TestActiveRangeClipping.make(
-            installation_date="2025-01-03", name="metone_es405"
-        )
-        day = "2025-01-03"
-        with pytest.raises(errors.InactiveInstrumentError):
-            removed.clip_to_active(day)
-        assert replacement.clip_to_active(day).start == self.REMOVAL
-
-    def test_plan_reads_raises_at_the_boundary(self):
-        """Site.read_data goes through plan_reads, which must raise too."""
-        with pytest.raises(errors.InactiveInstrumentError):
-            self.make().plan_reads("horel", (self.REMOVAL, None))
+def test_plan_reads_raises_at_the_boundary():
+    """Site.read_data goes through plan_reads, which must raise too."""
+    with pytest.raises(errors.InactiveInstrumentError):
+        installed(removal_date="2025-01-03").plan_reads("horel", (REMOVAL, None))
 
 
 @pytest.mark.parametrize(

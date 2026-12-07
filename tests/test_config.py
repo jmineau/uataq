@@ -12,7 +12,7 @@ import pandas as pd
 import pytest
 
 import uataq
-from uataq import errors, filesystem
+from uataq import filesystem
 
 from .conftest import METONE_SWAPS
 
@@ -83,13 +83,6 @@ class TestLastDayIsRead:
         stop = instrument(SID, name).active_range.stop
         assert stop == last.normalize() + pd.Timedelta(days=1)
 
-    def test_last_day_is_not_clipped(self, SID, name):
-        inst = instrument(SID, name)
-        day = pd.Timestamp(LAST_SAMPLES[SID, name]).normalize()
-        clipped = inst.clip_to_active(f"{day:%Y-%m-%d}")
-        end = day + pd.Timedelta(days=1) - pd.Timedelta(1, "ns")
-        assert (clipped.start, clipped.stop) == (day, end)
-
     def test_last_day_rows_come_back(self, SID, name):
         """The row slice that read_data applies keeps the whole last day."""
         inst = instrument(SID, name)
@@ -101,12 +94,6 @@ class TestLastDayIsRead:
             [datafile], inst.clip_to_active(f"{day:%Y-%m-%d}")
         )
         assert data.index.tolist() == [day, last]
-
-    def test_request_starting_on_the_removal_date_raises(self, SID, name):
-        inst = instrument(SID, name)
-        removal = inst.active_range.stop
-        with pytest.raises(errors.InactiveInstrumentError):
-            inst.clip_to_active(f"{removal:%Y-%m-%d}")
 
 
 @pytest.mark.parametrize(("SID", "removed", "replacement"), SWAPS)
