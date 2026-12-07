@@ -74,8 +74,8 @@ Module layout
 
     src/uataq/
       __init__.py        read_data, get_obs, get_recent_obs, get_network_obs;
-                         re-exports laboratory, get_site, Network, TimeRange
-                         and the modules below
+                         re-exports laboratory, get_site, Laboratory, Network and
+                         TimeRange; it does not import sodar or gsv
       config.json        sites and instruments; read at import (importlib.resources)
       _laboratory.py     Laboratory: builds sites and instruments from config.json
       sites.py           Site (stationary) and MobileSite (GPS-located rows)
@@ -103,8 +103,8 @@ Module layout
     docs/                Sphinx; docs/_ext/ holds two local extensions
 
 How a read flows: ``laboratory`` (a process-wide singleton built at import) holds
-the ``Site`` objects; ``get_site(SID)`` returns one, and the top-level functions
-delegate to it. A ``Site`` asks each ``Instrument`` which group to read each part of
+the config; ``get_site(SID)`` builds a new ``Site`` from it on each call, and the
+top-level functions delegate to it. A ``Site`` asks each ``Instrument`` which group to read each part of
 the range from (``plan_reads``); the instrument gets its files from that group's
 ``GroupSpace`` (``filesystem.groups[name]``), whose ``DataFile`` classes parse them;
 the frames are standardized to uataq's column names and concatenated in time.

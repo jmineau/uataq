@@ -611,18 +611,11 @@ class MobileSite(Site):
     SID : str
         The site identifier.
     config : dict
-        A dictionary containing configuration information for the site:
-
-        .. code-block:: python
-
-            {
-                ...
-                is_mobile: True,
-                instruments: {
-                    instrument: {...}
-                }
-                ...
-            }
+        The site's entry in ``config.json`` without its ``instruments`` and
+        ``loggers`` keys, which ``Laboratory.get_site`` takes out; it has
+        ``is_mobile: True``.
+    instruments : InstrumentEnsemble
+        The instruments on the vehicle.
     """
 
     @staticmethod
