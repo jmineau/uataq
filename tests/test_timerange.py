@@ -126,6 +126,18 @@ class TestTimeRangeProperties:
         if expected is not None:
             assert isinstance(result, dt.datetime)
 
+    def test_date_is_read_as_the_string_of_its_day(self):
+        """A date means what its ISO string means: midnight to start, day's end to stop."""
+        tr = TimeRange([dt.date(2024, 6, 1), dt.date(2024, 6, 2)])
+        expected = TimeRange(["2024-06-01", "2024-06-02"])
+        assert (tr.start, tr.stop) == (expected.start, expected.stop)
+        assert tr.stop == pd.Timestamp("2024-06-03") - NS
+
+    def test_unknown_type_error_names_what_is_accepted(self):
+        """The error says which types a time takes."""
+        with pytest.raises(ValueError, match="a date, a numpy datetime64"):
+            TimeRange(start=20240601)
+
     def test_total_seconds_property(self):
         """Test total_seconds property calculation."""
         start = dt.datetime(2024, 1, 1, 0, 0, 0)
