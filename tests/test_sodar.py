@@ -333,7 +333,7 @@ class TestParse:
 
 
 class TestReadData:
-    """read_data() combines files and slices to [start, stop)."""
+    """read_data() combines files and slices to [start, end]."""
 
     def test_reads_all(self, mesowest):
         """All months are combined and sorted by time."""
