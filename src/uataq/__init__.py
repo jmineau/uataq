@@ -88,6 +88,24 @@ def read_data(
     -------
     dict[str, pd.DataFrame]
         One table for each instrument, keyed by the instrument's name.
+
+    Raises
+    ------
+    ~uataq.errors.ReaderError
+        If no instrument has data in the range (see :doc:`/guides/errors`).
+    ~uataq.errors.InvalidGroupError
+        If ``group`` names a group that is unknown or does not operate the
+        instrument.
+    ~uataq.errors.InstrumentNotFoundError
+        If the site has no such instrument.
+    ValueError
+        If ``level`` is not one of the data levels.
+
+    Warns
+    -----
+    DataFileWarning
+        If a data file is not what the reader expects and the read went on without
+        all of it (see :doc:`/guides/errors`).
     """
     site = get_site(SID)
     data = site.read_data(
@@ -159,6 +177,9 @@ def get_obs(
 
     Warns
     -----
+    DataFileWarning
+        If a data file is not what the reader expects and the read went on without
+        all of it (see :doc:`/guides/errors`).
     EmptyResultWarning
         If the site has files for the range but no data in them, so the table
         has no rows; at a mobile site also when there are rows but none found
@@ -205,8 +226,17 @@ def get_recent_obs(
         The recent observations, from the final level, in the form
         :func:`get_obs` returns.
 
+    Raises
+    ------
+    ~uataq.errors.ReaderError
+        If no instrument at the site has data in the range, as at a site that
+        has stopped (see :doc:`/guides/errors`).
+
     Warns
     -----
+    DataFileWarning
+        If a data file is not what the reader expects and the read went on without
+        all of it (see :doc:`/guides/errors`).
     EmptyResultWarning
         If nothing in the site's files falls in the range, so the table has no
         rows.
@@ -281,6 +311,9 @@ def get_network_obs(
 
     Warns
     -----
+    DataFileWarning
+        If a data file is not what the reader expects and the read went on without
+        all of it (see :doc:`/guides/errors`).
     EmptyResultWarning
         From each site whose files hold no rows in the range.
     DroppedPollutantWarning

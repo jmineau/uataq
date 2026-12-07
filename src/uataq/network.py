@@ -354,6 +354,9 @@ class Network:
 
         Warns
         -----
+        DataFileWarning
+            If a data file is not what the reader expects and the read went on without
+            all of it (see :doc:`/guides/errors`).
         EmptyResultWarning
             From each site whose files hold no rows in the range (see
             :meth:`~uataq.sites.Site.get_obs`).

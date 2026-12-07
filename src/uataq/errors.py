@@ -20,8 +20,8 @@ class ReaderError(Exception):
     """
     Base class for failures to read data.
 
-    Caught per instrument by :meth:`uataq.sites.Site.read_data`, which warns
-    and moves on.
+    :meth:`uataq.sites.Site.read_data` logs it per instrument and moves on,
+    except for :class:`InvalidGroupError`, which it raises.
 
     Attributes
     ----------
@@ -77,7 +77,7 @@ class EmptyResultWarning(UserWarning):
     Warned when a read finds files for the range but no data in them.
 
     ``get_obs`` and ``get_recent_obs`` issue it for a table with no rows, and
-    so does ``Network.get_obs``. The read did not fail: the archive has files
+    so do ``Network.get_obs`` and ``uataq.gsv.get_obs``. The read did not fail: the archive has files
     for the range, and nothing in them falls inside it. At a mobile site,
     ``get_obs`` also issues it when the files hold rows but none of them found
     a GPS fix. Silence it with
