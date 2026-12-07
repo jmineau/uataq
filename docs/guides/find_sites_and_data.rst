@@ -71,10 +71,9 @@ that have one: why its dates are what they are, and where its data end.
 Pollutant names are upper case (``NOx`` is ``'NOX'`` here), but you can type
 them in any case when you read data. To go the other way and find the sites that
 measure a pollutant, make a :class:`Network`. A ``Network`` is a list of sites
-and one pollutant, and it is how uataq asks a question across sites; ``"all"``
-is every site that measures the pollutant, and one site ID given as a string,
-``Network("WBB", "CO2")``, is the network of that site, the same as
-``Network(["WBB"], "CO2")``:
+and one pollutant, and it is how uataq asks a question across sites;
+``Network("all", "CH4")`` is every site that measures CH4 (the other ways to name
+sites, and what a network leaves out, are on :ref:`network-rules`):
 
 .. ipython:: python
 
@@ -208,38 +207,9 @@ How long it takes
 ``get_availability`` opens and reads every data file in the range. That is the
 only way to know a pollutant was measured: a file can exist and hold nothing for
 the pollutant you asked about. It is quick for a few sites and a short range, and
-slow for everything. These times are for WBB CO2, from one process on a CHPC
-compute node on 26 October 2026:
-
-.. list-table::
-   :header-rows: 1
-   :widths: 70 30
-
-   * - Call
-     - Time
-   * - Two years (2024 and 2025), all four levels, daily bins (the defaults)
-     - 146 s
-   * - The same, with ``levels=["final"]``
-     - 8.3 s
-   * - The same, with ``levels=["final"]`` and ``freq="W"``
-     - 8.3 s
-   * - The year 2025 alone, one level: ``final``, ``calibrated``, ``qaqc``, ``raw``
-     - 4 s, 10 s, 13 s, 31 s
-   * - The defaults again, with ``num_processes=4``
-     - 36 s
-
-So:
-
-- **Ask for the levels you need** with ``levels``. The ``raw`` level has far more
-  files than the others and takes about seven times as long as ``final``.
-- **Give a time range.** With no ``time_range`` the call covers every year the
-  site has data.
-- **The bin size hardly matters** for the time. Pick it for the question.
-- **Use more processes for many sites.** ``num_processes`` spreads the files
-  over that many processes, and ``"max"`` uses every core you were given.
-  Checking CO2 at all 19 sites that measure it, every year, final level only,
-  took 73 s with ``num_processes=8`` (11 October 2026). Do this in a Slurm job, not on a login
-  node.
+slow for everything. Ask for the levels you need, give a time range, and use
+``num_processes`` in a Slurm job for many sites; the timings are in
+:meth:`Network.get_availability`.
 
 The script below makes the figure in the next section. It has the ``__main__``
 guard (see :ref:`large-reads`). Save it as ``availability.py``:

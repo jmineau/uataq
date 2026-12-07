@@ -476,6 +476,18 @@ class Network:
         an instrument is checked (TRX01 ozone, for instance, is in both the
         lin and horel archives), not only the one ``get_obs`` would read.
 
+        Every data file in the range is opened, so a call is quick for a few
+        sites and a short range and slow for everything. For WBB CO2, from one
+        process on a compute node (26 October 2026): two years (2024 and 2025)
+        at all four levels with daily bins took 146 s, 36 s with
+        ``num_processes=4`` and 8.3 s with ``levels=["final"]`` (the bin size
+        hardly matters). The year 2025 alone took 4 s at ``final``, 10 s at
+        ``calibrated``, 13 s at ``qaqc`` and 31 s at ``raw``: ``raw`` has far
+        more files than the others. With no ``time_range`` the call covers every
+        year a site has data: CO2 at all 19 sites that measure it, every year,
+        ``final`` only, took 73 s with ``num_processes=8`` (11 October 2026).
+        Use a Slurm job, not a login node.
+
         Warns
         -----
         DataFileWarning

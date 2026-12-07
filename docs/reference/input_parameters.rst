@@ -74,9 +74,9 @@ With ``group=None`` (the default), each instrument picks its own: the lin group
 when it operates the instrument, otherwise the group that does. When two groups'
 archives cover different periods (the instrument's ``group_dates`` in the
 :doc:`configuration </reference/config>`), a range that crosses the boundary is
-read from each group in turn, and the pieces are joined in time. TRX01's ozone,
-for example, comes from lin through 27 October 2017 and from horel after that.
-Naming a group reads the whole range from that group.
+read from each group in turn, and the pieces are joined in time (TRX01's ozone
+is read from two groups: see :ref:`mobile-raw-only`). Naming a group reads the
+whole range from that group.
 
 .. _input-level:
 
@@ -127,7 +127,7 @@ A string
          - the tenth of a second from 12:30:45.5 (one unit of the last digit given)
 
     Dashes and colons may be left out (``"20200101"``), and a trailing ``Z`` or
-    ``+00:00`` is accepted. Any other offset raises a ``ValueError``.
+    ``+00:00`` is accepted (any other offset: `Time zones`_).
 
 Two times
     A list, tuple or slice of a start and a stop: ``datetime`` objects, pandas

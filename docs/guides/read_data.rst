@@ -6,9 +6,9 @@ Read data
 .. note::
 
     The output under each example on this page is from runs on CHPC on 26
-    October 2026, except under "One pollutant from several sites" (the HDP
-    example, 6 December 2026). See :ref:`why the output is recorded
-    <recorded-examples>`.
+    October 2026, except under "Which sites a network keeps" (the errors, 16
+    November 2026; the ``Network`` printout and the HDP example, 6 December
+    2026). See :ref:`why the output is recorded <recorded-examples>`.
 
 :doc:`/getting_started/first_data` reads one site. This page shows the other
 reads: several pollutants and several sites in one table, everything an
@@ -162,14 +162,53 @@ the height of the measurements above ground level. It takes one pollutant per ca
 several pollutants at sites with different instruments have no common shape.
 :meth:`Network.get_obs` does the same from a :class:`Network` you already made.
 
-A site with nothing in the range is left out without an error, and a
-``DroppedPollutantWarning`` says which one and why. HDP stopped in
-February 2025, so asking for June 2025 returns the other two sites:
+.. _network-rules:
+
+Which sites a network keeps
+---------------------------
+
+:func:`get_network_obs`, :class:`Network` and :meth:`Network.get_obs` share these
+rules:
+
+- **Naming sites.** A list of site IDs, or one ID as a string
+  (``Network("WBB", "CO2")`` is ``Network(["WBB"], "CO2")``), or ``"all"`` for
+  every site that measures the pollutant. Case does not matter, and a site named
+  twice (``"WBB"`` and ``"wbb"``) is read once.
+- **A site that does not exist** raises a ``ValueError`` that names it (every
+  misspelled ID), since a network that dropped it would return fewer sites than
+  you asked for and look complete.
+- **A site that does not measure the pollutant** is dropped without an error:
+  print the ``Network``, or read its ``sites`` attribute, to see the sites it
+  kept; a loop over ``net.sites`` reaches only those. If none is left you get the
+  last error, which names the sites you gave (only their number when there are
+  more than ten), then lists the sites in the configuration that measure the
+  pollutant, or says that none does.
+- **A site with nothing in the range**, no ``final`` data (such as a horel
+  vehicle in a month that is only ``raw``, see :ref:`mobile-raw-only`), is left
+  out without an error, and a ``DroppedPollutantWarning`` says which one and
+  why. ``sites="all"`` does not warn: most sites are expected to drop out. If no
+  site has data, the error is a ``ReaderError`` (see :doc:`/guides/errors`).
+
+.. code-block:: pycon
+
+    >>> Network(["WBB", "WBBB"], "CO2")
+    Traceback (most recent call last):
+      ...
+    ValueError: Site 'WBBB' not found in the configuration file. The site IDs are in uataq.laboratory.sites.
+    >>> Network(["WBB", "SUG"], "O3")
+    Network(sites=['WBB'], pollutant='O3')
+    >>> Network(["CSP"], "O3")
+    Traceback (most recent call last):
+      ...
+    ValueError: None of the sites given (CSP) measure O3. Sites that measure it: BUS01, BUS02, BUS03, BUS04, BUS05, BUS06, BUS07, BUS08, BUS09, BUS10, BUS11, BUS12, BUS13, BUS14, BUS15, TRX01, TRX02, TRX03, WBB.
+
+HDP stopped in February 2025, so asking for June 2025 returns the other two
+sites:
 
 .. code-block:: pycon
 
     >>> net = uataq.get_network_obs(["WBB", "HDP", "CSP"], "CO2", time_range="2025-06")
-    <stdin>:1: DroppedPollutantWarning: No CO2 data found at HDP (2025-06-01 00:00:00 to 2025-06-30 23:59:59.999999999), so the table leaves out HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP is inactive in given time_range.
+    <stdin>:1: DroppedPollutantWarning: No CO2 data found at HDP (2025-06-01 00:00:00 to 2025-06-30 23:59:59.999999999), so the table leaves out HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP is
     >>> sorted(net["SID"].unique())
     ['CSP', 'WBB']
 
