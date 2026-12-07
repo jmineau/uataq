@@ -364,7 +364,6 @@ class TestSplitReadOnRealFiles:
         with patch.dict(lin.DATA_CONFIG, {"2b_205": config}):
             data = site.read_data(
                 "2b_205",
-                level="final",
                 time_range=(datetime(2017, 10, 27, 12), datetime(2017, 10, 28, 12)),
             )["2b_205"]
 
