@@ -94,8 +94,9 @@ def read_data(
     ~uataq.errors.ReaderError
         If no instrument has data in the range (see :doc:`/guides/errors`).
     ~uataq.errors.InvalidGroupError
-        If ``group`` names a group that is unknown or does not operate the
-        instrument.
+        If ``group`` names a group that uataq does not know. A group that does
+        not log an instrument only skips that instrument, so you get a
+        ``ReaderError`` when none is left.
     ~uataq.errors.InstrumentNotFoundError
         If the site has no such instrument.
     ValueError

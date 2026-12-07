@@ -20,8 +20,9 @@ class ReaderError(Exception):
     """
     Base class for failures to read data.
 
-    :meth:`uataq.sites.Site.read_data` logs it per instrument and moves on,
-    except for :class:`InvalidGroupError`, which it raises.
+    :meth:`uataq.sites.Site.read_data` logs it per instrument and moves on. The
+    exception is an :class:`InvalidGroupError` for a group uataq does not know,
+    which it raises.
 
     Attributes
     ----------

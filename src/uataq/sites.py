@@ -270,9 +270,9 @@ class Site:
             first and last period it has files for, or the levels it has when
             it has none at ``level``.
         uataq.errors.InvalidGroupError
-            If ``group`` names a group that is unknown or does not operate the
-            instrument. It is raised, not skipped like the other
-            :class:`~uataq.errors.ReaderError` cases.
+            If ``group`` names a group that uataq does not know. A group that
+            does not log an instrument only skips that instrument, like the
+            other :class:`~uataq.errors.ReaderError` cases.
         uataq.errors.InstrumentNotFoundError
             If the site has no instrument you named.
         TypeError
