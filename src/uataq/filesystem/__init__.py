@@ -35,8 +35,8 @@ from .core import (
     cpu_count,
     filter_datafiles,
     groups,
+    levels,
     list_files,
-    lvls,
     parse_datafiles,
     worker_count,
 )
@@ -49,7 +49,7 @@ DEFAULT_GROUP: str = "lin"
 groups: dict
 
 #: Levels of data processing.
-lvls: dict
+levels: dict
 
 
 def get_group(group: str) -> str:
@@ -82,7 +82,7 @@ __all__ = [
     "GroupSpace",
     "cpu_count",
     "groups",
-    "lvls",
+    "levels",
     "list_files",
     "filter_datafiles",
     "parse_datafiles",

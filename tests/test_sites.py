@@ -152,7 +152,7 @@ class TestMobileSiteInstrumentColumn:
     def stamp(*times):
         return pd.DatetimeIndex(pd.to_datetime(list(times)), name="Time_UTC")
 
-    def fake_read_data(self, instruments, group=None, lvl=None, *args, **kwargs):
+    def fake_read_data(self, instruments, group=None, level=None, *args, **kwargs):
         """TRX01 CO2 from both LGR names, ozone from horel, and a lin GPS."""
         if instruments == "gps":
             index = self.stamp("2024-08-01 00:00:07", "2024-08-01 00:00:17")
@@ -271,7 +271,7 @@ class TestMobileSiteNoFix:
     SPAN = (datetime(2018, 9, 1), datetime(2018, 9, 2))
 
     @staticmethod
-    def fake_read_data(instruments, group=None, lvl=None, *args, **kwargs):
+    def fake_read_data(instruments, group=None, level=None, *args, **kwargs):
         """Methane in September; the GPS read finds only August's fixes."""
         if instruments == "gps":
             index = pd.DatetimeIndex(["2018-08-31 23:59:59"], name="Time_UTC")
@@ -491,7 +491,7 @@ class TestMobileSiteLocate:
     def fake_read_data(self, calls, fail=()):
         """Stand in for read_data: O3 as read across the cut, GPS per group."""
 
-        def read_data(instruments, group=None, lvl=None, time_range=None, *a, **k):
+        def read_data(instruments, group=None, level=None, time_range=None, *a, **k):
             if instruments == "gps":
                 calls.append((group, TimeRange(time_range)))
                 if group in fail:
@@ -616,7 +616,7 @@ class TestLocateWithPiClockOff:
         site = uataq.get_site("TRX01")
         gps = self.gps()
 
-        def read_data(instruments, group=None, lvl=None, time_range=None, *a, **k):
+        def read_data(instruments, group=None, level=None, time_range=None, *a, **k):
             # Select fixes by GPS time, both ends included, as a real read does
             start, stop = TimeRange(time_range)
             calls.append((start, stop))
@@ -876,7 +876,7 @@ class TestGetObsColumnOrder:
 
         return uataq.get_site("BUS01")
 
-    def read_data(self, instruments, group, lvl, time_range, num_processes):
+    def read_data(self, instruments, group, level, time_range, num_processes):
         """Return a frame per instrument in the order asked, as Site.read_data does."""
         return {
             name: pd.DataFrame(self.columns[name], self.times) for name in instruments
@@ -945,7 +945,7 @@ class TestGetObsColumnOrder:
             times = pd.DatetimeIndex(["2024-06-01"], name="Time_UTC")
 
 
-            def read_data(instruments, group, lvl, time_range, num_processes):
+            def read_data(instruments, group, level, time_range, num_processes):
                 # each instrument's values are its place in the config, so the
                 # order of the rows shows
                 return {
@@ -1000,7 +1000,7 @@ class TestGetObsRowOrder:
 
         return uataq.get_site("BUS01")
 
-    def read_data(self, instruments, group, lvl, time_range, num_processes):
+    def read_data(self, instruments, group, level, time_range, num_processes):
         """Give every instrument rows on the same timestamps, as co-located ones do."""
         times = pd.date_range("2024-06-01", periods=1000, freq="min", name="Time_UTC")
         return {
@@ -1313,7 +1313,7 @@ class TestEmptyResultWarning:
         """A range cut at a group_dates edge may be empty on one side only."""
         import uataq
 
-        def read_data(group, lvl=None, time_range=None, *args, **kwargs):
+        def read_data(group, level=None, time_range=None, *args, **kwargs):
             # TRX01 ozone: lin's portion (before 2017-10-28) is empty, horel's is not
             if group == "lin":
                 return no_rows()
@@ -1568,12 +1568,12 @@ class TestLevelTheInstrumentLacks:
         """WBB ozone with a calibrated month; the NO monitor has no such folder."""
         from uataq.filesystem.groupspaces import lin
 
-        for inst, lvls in [
+        for inst, levels in [
             ("teledyne_t400", ["raw", "qaqc", "calibrated", "final"]),
             ("teledyne_t200", ["raw", "qaqc", "final"]),
         ]:
-            for lvl in lvls:
-                (lin_data_dir / "wbb" / inst / lvl).mkdir(parents=True)
+            for level in levels:
+                (lin_data_dir / "wbb" / inst / level).mkdir(parents=True)
         (
             lin_data_dir
             / "wbb"
@@ -1645,11 +1645,11 @@ class TestLevelTheInstrumentLacks:
         levels = ["raw", "qaqc", "final"]
         with (
             patch(
-                "uataq.filesystem.groupspaces.lin.LinGroup.get_lvls",
+                "uataq.filesystem.groupspaces.lin.LinGroup.get_levels",
                 return_value=levels,
             ),
             patch(
-                "uataq.filesystem.groupspaces.horel.HorelGroup.get_lvls",
+                "uataq.filesystem.groupspaces.horel.HorelGroup.get_levels",
                 return_value=levels,
             ),
             pytest.raises(errors.ReaderError) as e,

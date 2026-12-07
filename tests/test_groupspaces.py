@@ -23,6 +23,7 @@ class TestNoticesUseLogging:
 
         assert capsys.readouterr().out == ""
         assert "pilot phase" in caplog.text
+        assert "level='raw'" in caplog.text  # the keyword read_data takes (#286)
 
     def test_lin_mobile_raw_notice(self, capsys, caplog):
         lin = groups["lin"]

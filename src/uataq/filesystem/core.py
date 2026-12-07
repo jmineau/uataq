@@ -23,7 +23,7 @@ _logger = logging.getLogger(__name__)
 HOME: str = "/uufs/chpc.utah.edu/common/home"
 
 
-lvls: dict = {"raw": 1, "qaqc": 2, "calibrated": 3, "final": 4}
+levels: dict = {"raw": 1, "qaqc": 2, "calibrated": 3, "final": 4}
 
 
 #: The value the loggers and the Horel archive write for "no value".
@@ -523,17 +523,17 @@ class GroupSpace(metaclass=ABCMeta):
 
     Methods
     -------
-    get_lvls(SID, instrument)
+    get_levels(SID, instrument)
         Get the data levels a given site and instrument has.
-    get_highest_lvl(SID, instrument)
+    get_highest_level(SID, instrument)
         Get the highest data level for a given site and instrument.
-    get_files(SID, instrument, lvl, logger)
+    get_files(SID, instrument, level, logger)
         Get list of file paths for a given site, instrument, and level.
-    get_datafile_key(instrument, lvl, logger)
+    get_datafile_key(instrument, level, logger)
         Get the datafile key based on the instrument, level, and logger.
-    get_datafile_class(instrument, lvl, logger)
+    get_datafile_class(instrument, level, logger)
         Get the DataFile class based on the instrument, level, and logger.
-    get_datafiles(SID, instrument, lvl, logger, time_range, file_pattern)
+    get_datafiles(SID, instrument, level, logger, time_range, file_pattern)
         Return a list of data files for a given level and time range.
     """
 
@@ -548,7 +548,7 @@ class GroupSpace(metaclass=ABCMeta):
 
     @staticmethod
     @abstractmethod
-    def get_lvls(SID: str, instrument: str) -> list[str]:
+    def get_levels(SID: str, instrument: str) -> list[str]:
         """
         Get the data levels the group has for a given site and instrument.
 
@@ -562,12 +562,12 @@ class GroupSpace(metaclass=ABCMeta):
         Returns
         -------
         list[str]
-            The levels, lowest first (the order of :data:`~uataq.filesystem.lvls`).
+            The levels, lowest first (the order of :data:`~uataq.filesystem.levels`).
         """
         raise NotImplementedError
 
     @classmethod
-    def get_highest_lvl(cls, SID: str, instrument: str) -> str:
+    def get_highest_level(cls, SID: str, instrument: str) -> str:
         """
         Get the highest data level for a given site and instrument.
 
@@ -583,10 +583,12 @@ class GroupSpace(metaclass=ABCMeta):
         str
             The highest data level.
         """
-        return cls.get_lvls(SID, instrument)[-1]
+        return cls.get_levels(SID, instrument)[-1]
 
     @abstractmethod
-    def get_files(self, SID: str, instrument: str, lvl: str, logger: str) -> list[str]:
+    def get_files(
+        self, SID: str, instrument: str, level: str, logger: str
+    ) -> list[str]:
         """
         Get list of file paths for a given site, instrument, and level.
 
@@ -596,7 +598,7 @@ class GroupSpace(metaclass=ABCMeta):
             The site ID.
         instrument : str
             The instrument name.
-        lvl : str
+        level : str
             The data level.
         logger : str
             The logger name.
@@ -609,7 +611,7 @@ class GroupSpace(metaclass=ABCMeta):
         raise NotImplementedError
 
     @abstractmethod
-    def get_datafile_key(self, instrument: str, lvl: str, logger: str) -> str:
+    def get_datafile_key(self, instrument: str, level: str, logger: str) -> str:
         """
         Get the datafile key based on the instrument, level, and logger.
 
@@ -617,7 +619,7 @@ class GroupSpace(metaclass=ABCMeta):
         ----------
         instrument : str
             The instrument name.
-        lvl : str
+        level : str
             The data level.
         logger : str
             The logger name.
@@ -630,7 +632,7 @@ class GroupSpace(metaclass=ABCMeta):
         raise NotImplementedError
 
     def get_datafile_class(
-        self, instrument: str, lvl: str, logger: str
+        self, instrument: str, level: str, logger: str
     ) -> type[DataFile]:
         """
         Get the DataFile class based on the instrument, level, and logger.
@@ -639,7 +641,7 @@ class GroupSpace(metaclass=ABCMeta):
         ----------
         instrument : str
             The instrument name.
-        lvl : str
+        level : str
             The data level.
         logger : str
             The logger name.
@@ -649,7 +651,7 @@ class GroupSpace(metaclass=ABCMeta):
         Type[DataFile]
             The DataFile class.
         """
-        key = self.get_datafile_key(instrument, lvl, logger)
+        key = self.get_datafile_key(instrument, level, logger)
         DataFileClass = self.datafiles.get(key)
         if DataFileClass is None:
             raise ValueError(
@@ -661,7 +663,7 @@ class GroupSpace(metaclass=ABCMeta):
         self,
         SID: str,
         instrument: str,
-        lvl: str,
+        level: str,
         logger: str,
         time_range: TimeRange,
         file_pattern: str | None = None,
@@ -675,7 +677,7 @@ class GroupSpace(metaclass=ABCMeta):
             The site ID.
         instrument : str
             The instrument name.
-        lvl : str
+        level : str
             The data level.
         logger : str
             The logger name.
@@ -689,9 +691,9 @@ class GroupSpace(metaclass=ABCMeta):
         list[DataFile]
             A list of DataFile objects.
         """
-        DataFileClass = self.get_datafile_class(instrument, lvl, logger)
+        DataFileClass = self.get_datafile_class(instrument, level, logger)
 
-        file_paths = self.get_files(SID, instrument, lvl, logger)
+        file_paths = self.get_files(SID, instrument, level, logger)
 
         # Initialize DataFile objects from file paths
         datafiles = init_datafiles(

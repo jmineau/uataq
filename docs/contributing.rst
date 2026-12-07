@@ -95,7 +95,7 @@ Module layout
                          DroppedPollutantWarning, DataFileWarning, ...
       filesystem/
         __init__.py      DEFAULT_GROUP, get_group; re-exports core
-        core.py          DataFile, GroupSpace, groups, lvls, NODATA, list_files,
+        core.py          DataFile, GroupSpace, groups, levels, NODATA, list_files,
                          init_datafiles, filter_datafiles, parse_datafiles,
                          cpu_count, worker_count
         groupspaces/     one module per research group's archive (lin, horel)
@@ -112,7 +112,7 @@ In one ``Site.read_data`` call, a file that several instruments read is parsed
 once (horel's finalized CSVs hold a whole platform): ``filesystem.core._parse_once``
 holds a dict, by path, until the call returns, and ``HorelCSVFile.parse`` keeps
 its parse there for the other instruments, which copy their own columns.
-``filesystem.lvls`` ranks the levels (``raw`` < ``qaqc`` < ``calibrated`` <
+``filesystem.levels`` ranks the levels (``raw`` < ``qaqc`` < ``calibrated`` <
 ``final``).
 
 Adding an instrument or a group space

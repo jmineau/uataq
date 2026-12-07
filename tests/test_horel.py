@@ -127,7 +127,7 @@ class TestHorelRoot:
             horel.UUTRAX_PILOT_DIR,
             horel.MESOWEST_DIR,
         )
-        assert horel.lvl_data_dirs == {
+        assert horel.level_data_dirs == {
             "raw": [str(tmp_path / "uutrax_pilot"), str(tmp_path / "uutrax")],
             "qaqc": [str(tmp_path / "uutrax")],
             "final": [str(tmp_path / "uutrax")],
@@ -158,7 +158,7 @@ class TestHorelRoot:
             "UUTRAX_DIR",
             "UUTRAX_PILOT_DIR",
             "MESOWEST_DIR",
-            "lvl_data_dirs",
+            "level_data_dirs",
         } <= set(dir(horel))
 
     def test_unknown_name_is_an_attribute_error(self):
@@ -393,16 +393,16 @@ class TestHorelGroup:
 
     def test_highest_level(self, archive):
         """Final if the site has a finalized file (BUS in the ebus dir)."""
-        assert horel.HorelGroup.get_highest_lvl("TRX01", "2b_205") == "final"
-        assert horel.HorelGroup.get_highest_lvl("BUS01", "2b_205") == "final"
-        assert horel.HorelGroup.get_highest_lvl("TRX02", "2b_205") == "raw"
-        assert horel.HorelGroup.get_highest_lvl("BUS02", "2b_205") == "raw"
+        assert horel.HorelGroup.get_highest_level("TRX01", "2b_205") == "final"
+        assert horel.HorelGroup.get_highest_level("BUS01", "2b_205") == "final"
+        assert horel.HorelGroup.get_highest_level("TRX02", "2b_205") == "raw"
+        assert horel.HorelGroup.get_highest_level("BUS02", "2b_205") == "raw"
 
     def test_levels(self):
         """Horel keeps raw, qaqc and final for every instrument."""
         group = horel.HorelGroup()
-        assert group.get_lvls("TRX01", "2b_205") == ["raw", "qaqc", "final"]
-        assert group.get_lvls("BUS02", "metone_es642") == ["raw", "qaqc", "final"]
+        assert group.get_levels("TRX01", "2b_205") == ["raw", "qaqc", "final"]
+        assert group.get_levels("BUS02", "metone_es642") == ["raw", "qaqc", "final"]
 
     def test_raw_files_span_pilot_and_main_archives(self, archive):
         """Both MetOne models live in the esampler dir."""
@@ -701,32 +701,32 @@ class TestParseOnce:
         yield horel_dir
 
     @staticmethod
-    def read(lvl: str, time_range="2024-06", instruments=None, num_processes=1):
+    def read(level: str, time_range="2024-06", instruments=None, num_processes=1):
         return get_site("TRX01").read_data(
             instruments or TestParseOnce.INSTRUMENTS,
             group="horel",
-            level=lvl,
+            level=level,
             time_range=time_range,
             num_processes=num_processes,
         )
 
-    @pytest.mark.parametrize("lvl", ["qaqc", "final"])
-    def test_each_call_parses_the_file_once(self, archive, lvl):
+    @pytest.mark.parametrize("level", ["qaqc", "final"])
+    def test_each_call_parses_the_file_once(self, archive, level):
         with patch.object(horel.pd, "read_csv", wraps=pd.read_csv) as read_csv:
-            data = self.read(lvl)
+            data = self.read(level)
             assert sorted(data) == sorted(self.INSTRUMENTS)
             assert read_csv.call_count == 1
 
             # Nothing is kept between calls: the next one parses again
-            self.read(lvl)
+            self.read(level)
             assert read_csv.call_count == 2
 
-    @pytest.mark.parametrize("lvl", ["qaqc", "final"])
-    def test_columns_are_those_of_a_read_on_its_own(self, archive, lvl):
+    @pytest.mark.parametrize("level", ["qaqc", "final"])
+    def test_columns_are_those_of_a_read_on_its_own(self, archive, level):
         """No instrument's columns depend on what the others did to the parse."""
-        together = self.read(lvl)
+        together = self.read(level)
         for name in self.INSTRUMENTS:
-            alone = self.read(lvl, instruments=[name])[name]
+            alone = self.read(level, instruments=[name])[name]
             pd.testing.assert_frame_equal(together[name], alone)
 
     def test_files_are_parsed_once_each(self, archive):
@@ -839,13 +839,13 @@ class TestES405UnderES642Names:
         yield horel_dir
 
     @staticmethod
-    def read(SID: str, lvl: str, time_range):
+    def read(SID: str, level: str, time_range):
         es405 = get_site(SID).instruments["metone_es405"]
-        return es405.read_data("horel", lvl, time_range)
+        return es405.read_data("horel", level, time_range)
 
-    @pytest.mark.parametrize("lvl", ["qaqc", "final"])
-    def test_bus01_reads_the_es642_names_as_its_own(self, archive, lvl):
-        data = self.read("BUS01", lvl, "2026-03")
+    @pytest.mark.parametrize("level", ["qaqc", "final"])
+    def test_bus01_reads_the_es642_names_as_its_own(self, archive, level):
+        data = self.read("BUS01", level, "2026-03")
         assert data["PM2.5_ugm3"].tolist() == [4.0, 5.0, 6.0]
         assert data.index[0] == pd.Timestamp("2026-03-02 20:21")
         assert not any(c.startswith("ES642_") for c in data.columns)
@@ -862,24 +862,24 @@ class TestES405UnderES642Names:
         assert data["QAQC_Flag"].tolist() == [0] * 3
         assert "PM1_ugm3" not in data.columns  # the ES642's files hold no PM1
 
-    @pytest.mark.parametrize("lvl", ["qaqc", "final"])
-    def test_es405_names_are_read_as_before(self, archive, lvl):
-        data = self.read("BUS01", lvl, "2026-04")
+    @pytest.mark.parametrize("level", ["qaqc", "final"])
+    def test_es405_names_are_read_as_before(self, archive, level):
+        data = self.read("BUS01", level, "2026-04")
         assert data["PM2.5_ugm3"].tolist() == [2.0, 2.5]
         assert data["PM1_ugm3"].tolist() == [1.0, 1.5]
 
-    @pytest.mark.parametrize("lvl", ["qaqc", "final"])
-    def test_a_read_across_the_stop_has_one_column_each(self, archive, lvl):
+    @pytest.mark.parametrize("level", ["qaqc", "final"])
+    def test_a_read_across_the_stop_has_one_column_each(self, archive, level):
         """March (ES642 names) and April (ES405 names) in one read."""
-        data = self.read("BUS01", lvl, ["2026-03-01", "2026-04-02"])
+        data = self.read("BUS01", level, ["2026-03-01", "2026-04-02"])
         assert data.columns.is_unique
         assert data["PM2.5_ugm3"].tolist() == [4.0, 5.0, 6.0, 2.0, 2.5]
         # PM1 exists only from April on
         assert data["PM1_ugm3"].isna().tolist() == [True] * 3 + [False] * 2
 
-    @pytest.mark.parametrize("lvl", ["qaqc", "final"])
-    def test_bus02_reads_its_window(self, archive, lvl):
-        data = self.read("BUS02", lvl, "2025-12")
+    @pytest.mark.parametrize("level", ["qaqc", "final"])
+    def test_bus02_reads_its_window(self, archive, level):
+        data = self.read("BUS02", level, "2025-12")
         assert data["PM2.5_ugm3"].tolist() == [9.0, 10.0]
 
     def test_bus02_qaqc_has_the_diagnostics_from_the_installation(self, archive):
@@ -903,13 +903,13 @@ class TestES405UnderES642Names:
     @pytest.mark.parametrize(
         ("SID", "month"), [("BUS02", "2025-02"), ("BUS03", "2025-02")]
     )
-    @pytest.mark.parametrize("lvl", ["qaqc", "final"])
+    @pytest.mark.parametrize("level", ["qaqc", "final"])
     def test_es642_names_outside_the_window_are_not_the_es405s(
-        self, archive, SID, month, lvl
+        self, archive, SID, month, level
     ):
         """BUS02 before its installation and BUS03, which has no window, read none."""
         try:
-            data = self.read(SID, lvl, month)
+            data = self.read(SID, level, month)
         except (ReaderError, InactiveInstrumentError):
             return  # not installed yet, or no row with an observation at final
         assert "PM2.5_ugm3" not in data.columns or data["PM2.5_ugm3"].isna().all()

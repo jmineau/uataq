@@ -377,7 +377,7 @@ class Instrument(metaclass=ABCMeta):
             raise errors.InvalidGroupError(f"{group} group invalid for {self}")
         return filesystem.groups[group]
 
-    def get_highest_lvl(self, group: str) -> str:
+    def get_highest_level(self, group: str) -> str:
         """
         Get the highest data level for the instrument.
 
@@ -393,26 +393,26 @@ class Instrument(metaclass=ABCMeta):
         """
         _logger.info("No level specified. Determining highest level...")
         groupspace = self._get_groupspace(group)
-        return groupspace.get_highest_lvl(self.SID, self.name)
+        return groupspace.get_highest_level(self.SID, self.name)
 
-    def _check_lvl(self, group: str, lvl: str) -> None:
+    def _check_level(self, group: str, level: str) -> None:
         """
-        Raise ReaderError, naming the levels it has, if the group keeps no ``lvl`` for this instrument.
+        Raise ReaderError, naming the levels it has, if the group keeps no ``level`` for this instrument.
 
         Not every instrument has every level: the lin archive keeps no
         ``calibrated`` folder for an instrument the pipeline does not
         calibrate, and horel has no ``calibrated`` at all.
         """
-        have = self._get_groupspace(group).get_lvls(self.SID, self.name)
-        if lvl not in have:
+        have = self._get_groupspace(group).get_levels(self.SID, self.name)
+        if level not in have:
             raise errors.ReaderError(
-                f"{self} has no {lvl} level (it has {_in_prose(have)})."
+                f"{self} has no {level} level (it has {_in_prose(have)})."
             )
 
     def get_datafiles(
         self,
         group: str,
-        lvl: str,
+        level: str,
         time_range: TimeRange | TimeRangeTypes,
         file_pattern: str | None = None,
         **kwargs: Any,
@@ -424,7 +424,7 @@ class Instrument(metaclass=ABCMeta):
         ----------
         group : str
             The research group whose data to retrieve.
-        lvl : str
+        level : str
             The level of the data to retrieve.
         time_range : TimeRange | TimeRangeTypes
             The time range of the data to retrieve, clipped to
@@ -448,22 +448,22 @@ class Instrument(metaclass=ABCMeta):
             says which levels it has), or no file is in the time range.
         """
         return self._get_datafiles(
-            group, lvl, self.clip_to_active(time_range), file_pattern, **kwargs
+            group, level, self.clip_to_active(time_range), file_pattern, **kwargs
         )
 
     def _get_datafiles(
         self,
         group: str,
-        lvl: str,
+        level: str,
         time_range: TimeRange,
         file_pattern: str | None = None,
     ) -> list[filesystem.DataFile]:
         """Get the files for a range already clipped to the installation; models override this."""
-        self._check_lvl(group, lvl)
+        self._check_level(group, level)
         groupspace = self._get_groupspace(group)
         logger = self._loggers[group]
         return groupspace.get_datafiles(
-            self.SID, self.name, lvl, logger, time_range, file_pattern
+            self.SID, self.name, level, logger, time_range, file_pattern
         )
 
     @property
@@ -597,7 +597,7 @@ class Instrument(metaclass=ABCMeta):
         ------
         ValueError
             If ``level`` is not one of the data levels in
-            :data:`uataq.filesystem.lvls`.
+            :data:`uataq.filesystem.levels`.
         ReaderError
             If the group has no such level for the instrument (the message
             says which levels it has), or no file is in the time range.
@@ -607,7 +607,7 @@ class Instrument(metaclass=ABCMeta):
     def _read_data(
         self,
         group: str,
-        lvl: str | None,
+        level: str | None,
         time_range: TimeRange | TimeRangeTypes,
         num_processes: int | Literal["max"],
         file_pattern: str | None,
@@ -616,20 +616,20 @@ class Instrument(metaclass=ABCMeta):
         """Read and parse the files; the options go on to ``_get_datafiles``."""
         _logger.info(f"Reading data for {self} from the {group} groupspace...")
 
-        # Format lvl & time_range
-        lvl = lvl.lower() if lvl else self.get_highest_lvl(group)
-        if lvl not in filesystem.lvls:
+        # Format level & time_range
+        level = level.lower() if level else self.get_highest_level(group)
+        if level not in filesystem.levels:
             raise ValueError(
-                f"Invalid data level '{lvl}'. Must be one of {filesystem.lvls}."
+                f"Invalid data level '{level}'. Must be one of {filesystem.levels}."
             )
         # Clip once, and use the clipped range for both file selection and the
         # row slice, so data logged after a swap cannot be read as this
         # instrument's (see clip_to_active).
         time_range = self.clip_to_active(time_range)
 
-        _logger.info(f"Getting {lvl} files...")
+        _logger.info(f"Getting {level} files...")
         datafiles = self._get_datafiles(
-            group, lvl, time_range, file_pattern, **get_datafiles_kwargs
+            group, level, time_range, file_pattern, **get_datafiles_kwargs
         )
         data = filesystem.parse_datafiles(datafiles, time_range, num_processes)
         _logger.info("Mapping columns to UATAQ names...")
@@ -649,7 +649,7 @@ def _covers(window: TimeRange, start, stop) -> bool:
 def _read_plan(
     instrument: Instrument,
     plan: ReadPlan,
-    lvl: str | None,
+    level: str | None,
     num_processes: int | Literal["max"],
     file_pattern: str | None,
 ) -> pd.DataFrame:
@@ -666,14 +666,14 @@ def _read_plan(
     """
     if len(plan) == 1:
         group, portion = plan[0]
-        return instrument.read_data(group, lvl, portion, num_processes, file_pattern)
+        return instrument.read_data(group, level, portion, num_processes, file_pattern)
 
     frames = []
     failures = []
     for group, portion in plan:
         try:
             frames.append(
-                instrument.read_data(group, lvl, portion, num_processes, file_pattern)
+                instrument.read_data(group, level, portion, num_processes, file_pattern)
             )
         except errors.ReaderError as e:
             _logger.warning(f"No {instrument} data from {group} for {portion}: {e}")
@@ -894,7 +894,7 @@ class GPS(Instrument):
     def _get_datafiles(
         self,
         group: str,
-        lvl: str,
+        level: str,
         time_range: TimeRange,
         file_pattern: str | None = None,
         sentence: Literal["gpgga", "gprmc"] = "gpgga",
@@ -910,7 +910,7 @@ class GPS(Instrument):
         ----------
         group : str
             The research group whose data to retrieve.
-        lvl : str
+        level : str
             The level of the data to retrieve.
         time_range : TimeRange
             The time range of the data to retrieve, already clipped.
@@ -933,10 +933,10 @@ class GPS(Instrument):
         """
         if sentence not in ("gpgga", "gprmc"):
             raise ValueError(f"sentence must be 'gpgga' or 'gprmc', not {sentence!r}.")
-        if group != "lin" or lvl != "raw":
-            return super()._get_datafiles(group, lvl, time_range, file_pattern)
+        if group != "lin" or level != "raw":
+            return super()._get_datafiles(group, level, time_range, file_pattern)
         # The groupspace's file_pattern slot picks the sentence; ours narrows after.
-        datafiles = super()._get_datafiles(group, lvl, time_range, sentence)
+        datafiles = super()._get_datafiles(group, level, time_range, sentence)
         if file_pattern:
             datafiles = [f for f in datafiles if file_pattern in f.path]
             if not datafiles:
@@ -1169,7 +1169,7 @@ class MetOne_ES405(Instrument):
     def _get_datafiles(
         self,
         group: str,
-        lvl: str,
+        level: str,
         time_range: TimeRange,
         file_pattern: str | None = None,
     ) -> list[filesystem.DataFile]:
@@ -1185,7 +1185,7 @@ class MetOne_ES405(Instrument):
         ----------
         group : str
             The research group whose data to retrieve.
-        lvl : str
+        level : str
             The level of the data to retrieve.
         time_range : TimeRange
             The time range of the data to retrieve, already clipped.
@@ -1197,7 +1197,7 @@ class MetOne_ES405(Instrument):
         list[DataFile]
             A list of data files.
         """
-        datafiles = super()._get_datafiles(group, lvl, time_range, file_pattern)
+        datafiles = super()._get_datafiles(group, level, time_range, file_pattern)
         window = self.es642_column_dates.get(group)
         for datafile in datafiles:
             # pyrefly: ignore[missing-attribute]
