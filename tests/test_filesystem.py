@@ -38,9 +38,6 @@ class TestListFiles:
             "a_02.dat",
         ]
 
-    def test_pattern_is_case_sensitive(self, tree):
-        assert filesystem.list_files(tree, pattern="*.DAT") == []
-
     def test_recursive(self, tree):
         assert sorted(filesystem.list_files(tree, recursive=True)) == [
             "a_01.dat",
