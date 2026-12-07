@@ -327,7 +327,7 @@ The SODAR archive
   ``/metagroup/variables``, the variables indexed by ``SHORTNAME`` with a ``MULT``
   scale factor each.
 - ``{SID}_{YYYY}_{MM}_sodar.h5``: the table ``/obsdata/observations``, with
-  ``STATION_ID``, ``DATTIM`` (epoch seconds) and one ``(n_levels,)`` integer column
+  ``STATION_ID``, ``DATTIM`` (epoch seconds) and one ``(n_gates,)`` integer column
   per profile field (``HEIGHT``, ``WS``, ``WD``, ``MXWS``). ``-9999`` becomes NaN,
   and each variable in the metadata log is divided by its ``MULT``.
 
@@ -340,7 +340,7 @@ timestamp.
 
 SODAR is standalone, outside ``config.json``, ``Instrument`` and ``GroupSpace``,
 because its stations are MesoWest stations rather than UATAQ sites, its output is
-two-dimensional ``(Time_UTC, level)``, which the pandas ``DataFile`` pipeline
+two-dimensional ``(Time_UTC, gate)``, which the pandas ``DataFile`` pipeline
 cannot carry, and its scale factors live in a per-station file outside the data
 file. It reads the raw files only and takes no level.
 
