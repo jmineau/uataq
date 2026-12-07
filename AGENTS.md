@@ -42,12 +42,12 @@ SODAR, the Street View tables) are in [docs/contributing.rst](docs/contributing.
   "The MetOne swap files"). A request that misses the window or starts at its
   removal raises `InactiveInstrumentError`.
 - **`uataq.__all__` is the public surface**: the six reading functions,
-  `laboratory` (the guides list sites from it), `Network`, `TimeRange` and the
-  `errors`, `gsv` and `sodar` modules. Everything else (`filesystem`,
-  `instruments`, `sites`, `pollutants`, `gps`, `Laboratory`) stays importable
-  and is internal: it may change in any release, and the docs
-  list it under "Internals". A new public name goes in `__all__` and in the
-  reference's public sections together.
+  `laboratory` (the guides list sites from it), `Network`, `Site`, `MobileSite`,
+  `concentration_columns`, `TimeRange` and the `errors`, `gsv` and `sodar`
+  modules. Everything else (`filesystem`, `instruments`, `gps`, `Laboratory`,
+  the rest of `sites` and `pollutants`) stays importable and is internal: it
+  may change in any release, and the docs list it under "Internals". A new
+  public name goes in `__all__` and in the reference's public sections together.
 - **Every read goes through a `GroupSpace`.** No raw filesystem walks outside
   `filesystem/`.
 - **`DEFAULT_GROUP = "lin"` is a tie-breaker, not a default for everything.**

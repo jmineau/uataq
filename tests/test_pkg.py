@@ -38,7 +38,7 @@ class TestPublicAPI:
     """Test public API functions."""
 
     def test_all_is_the_public_surface(self):
-        """__all__ names the readers, TimeRange and the public modules only."""
+        """__all__ names the readers, the site classes, TimeRange and the public modules."""
         assert sorted(uataq.__all__) == sorted(
             [
                 "laboratory",
@@ -49,6 +49,9 @@ class TestPublicAPI:
                 "Network",
                 "get_network_obs",
                 "TimeRange",
+                "Site",
+                "MobileSite",
+                "concentration_columns",
                 "errors",
                 "gsv",
                 "sodar",

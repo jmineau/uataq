@@ -16,7 +16,7 @@ import pandas as pd
 import pytest
 
 from uataq import errors, gsv
-from uataq.pollutants import concentration_columns, parse_column
+from uataq.pollutants import concentration_columns
 
 # The merged table's columns, in its order
 HEADER = [
@@ -196,9 +196,6 @@ def test_column_names_follow_uataq(table):
         # CH4 has two analyzers, the LGR's in ppm and the Picarro's in ppb
         assert columns == (["CH4d_ppm", "CH4d_ppb"] if pollutant == "CH4" else columns)
         assert len(columns) == (2 if pollutant == "CH4" else 1)
-        for column in columns:
-            parsed = parse_column(column)
-            assert parsed is not None and parsed.pollutant == pollutant
     assert "O3_ppb_ex" not in obs  # the table has no O3 enhancement
     assert {"BC6_ngm3", "BC6_ngm3_ex", "BC6_ngm3_base", "PM2.5_ugm3"} <= set(obs)
     assert len(obs) == len(ROWS)

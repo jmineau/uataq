@@ -74,8 +74,8 @@ Module layout
 
     src/uataq/
       __init__.py        read_data, get_obs, get_recent_obs, get_network_obs;
-                         re-exports laboratory, get_site, Laboratory, Network and
-                         TimeRange; it does not import sodar or gsv
+                         re-exports laboratory, get_site, Laboratory, Network,
+                         Site, MobileSite, concentration_columns and TimeRange; it does not import sodar or gsv
       config.json        sites and instruments; read at import (importlib.resources)
       _laboratory.py     Laboratory: builds sites and instruments from config.json
       sites.py           Site (stationary) and MobileSite (GPS-located rows)
@@ -83,7 +83,7 @@ Module layout
       network.py         Network: many sites, one pollutant (GeoDataFrame);
                          get_availability / plot_availability
       pollutants.py      column grammar {pollutant}[d|channel]_{units}[_cal|_raw]:
-                         concentration_columns, parse_column, POLLUTANTS
+                         concentration_columns, POLLUTANTS
       gps.py             haversine, bearing, estimate_speed_course,
                          gps_time_from_time_of_day
       sodar.py           Horel/MesoWest SODAR profiles (Sodar, list_stations);

@@ -29,7 +29,8 @@ logging.getLogger(__name__).addHandler(logging.NullHandler())
 from . import instruments  # noqa: E402
 from ._laboratory import Laboratory, get_site, laboratory  # noqa: E402
 from .network import Network  # noqa: E402
-from .sites import _all_or_mult_strs  # noqa: E402
+from .pollutants import concentration_columns  # noqa: E402
+from .sites import MobileSite, Site, _all_or_mult_strs  # noqa: E402
 from .timerange import TimeRange, TimeRangeTypes  # noqa: E402
 
 #: UATAQ Laboratory object.
@@ -351,6 +352,7 @@ def get_network_obs(
 
 # The public API. Other submodules (filesystem, instruments, sites, pollutants,
 # gps, ...) and `Laboratory` stay importable, but uataq may change them freely.
+# Site, MobileSite and concentration_columns are documented under their modules.
 __all__ = [
     "laboratory",
     "get_site",
@@ -360,6 +362,9 @@ __all__ = [
     "Network",
     "get_network_obs",
     "TimeRange",
+    "Site",
+    "MobileSite",
+    "concentration_columns",
     "errors",
     "gsv",
     "sodar",

@@ -4,7 +4,7 @@ How UATAQ names pollutant columns.
 UATAQ concentration columns follow ``{pollutant}[d|channel]_{units}[_cal|_raw]``:
 ``O3_ppb``, ``CO2d_ppm_cal`` (dry mole fraction, calibrated), ``CH4d_ppm_raw``
 (uncalibrated), ``PM2.5_ugm3``, ``BC6_ngm3`` (aethalometer channel 6). This
-module picks those columns out of a DataFrame and parses their names. What the
+module picks those columns out of a DataFrame. What the
 column names mean, with examples, is under :ref:`column-names` on the
 :doc:`columns </reference/columns>` page.
 
@@ -15,7 +15,6 @@ lair.
 
 import re
 from collections.abc import Iterable
-from dataclasses import dataclass
 
 from uataq.instruments import catalog
 
@@ -70,63 +69,3 @@ def concentration_columns(
     """
     pattern = _pattern(pollutant, raw)
     return [col for col in columns if pattern.match(col)]
-
-
-@dataclass(frozen=True)
-class ConcentrationColumn:
-    """
-    A parsed concentration column name.
-
-    Parameters
-    ----------
-    name : str
-        The column name, e.g. ``'CO2d_ppm_cal'``.
-    pollutant : str
-        The pollutant in declared case (see :data:`POLLUTANTS`), e.g. ``'CO2'``.
-    units : str
-        One of :data:`UNITS`.
-    dry : bool
-        Dry mole fraction (the ``d`` after the pollutant).
-    calibration : str | None
-        ``'cal'``, ``'raw'``, or None when the name carries no suffix.
-    channel : int | None
-        Aethalometer wavelength channel, for black carbon.
-    """
-
-    name: str
-    pollutant: str
-    units: str
-    dry: bool = False
-    calibration: str | None = None
-    channel: int | None = None
-
-
-def parse_column(column: str) -> ConcentrationColumn | None:
-    """
-    Parse a concentration column name.
-
-    Parameters
-    ----------
-    column : str
-        A column name, e.g. ``'CH4d_ppm_raw'`` or ``'BC6_ngm3'``.
-
-    Returns
-    -------
-    ConcentrationColumn | None
-        The parts of the name, or None if it is not a concentration column
-        of a known pollutant (``'Time_UTC'``, ``'O3_Meas_mV'``, ...).
-    """
-    # Longest names first, so NO2 is tried before NO and PM10 before PM1
-    for pollutant in sorted(POLLUTANTS, key=len, reverse=True):
-        match = _pattern(pollutant, raw=True).match(column)
-        if match:
-            parts = match.groupdict()
-            return ConcentrationColumn(
-                name=column,
-                pollutant=pollutant,
-                units=parts["units"].lower(),
-                dry=bool(parts.get("dry")),
-                calibration=(parts["calibration"] or "").lower() or None,
-                channel=int(parts["channel"]) if parts.get("channel") else None,
-            )
-    return None
