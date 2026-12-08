@@ -94,11 +94,11 @@ def write_month(mesowest_dir, SID, times, heights, ws, wd, name=None):
     """
     Write a monthly observation file.
 
-    ``heights``/``ws``/``wd`` are (time, level) arrays in physical units;
+    ``heights``/``ws``/``wd`` are (time, gate) arrays in physical units;
     NaN is written as the -9999 NoData value.
     """
     heights, ws, wd = (np.asarray(a, dtype=float) for a in (heights, ws, wd))
-    n_times, n_levels = heights.shape
+    n_times, n_gates = heights.shape
 
     def raw(values, mult):
         out = np.where(np.isnan(values), -9999, np.round(values * mult))
@@ -109,10 +109,10 @@ def write_month(mesowest_dir, SID, times, heights, ws, wd, name=None):
         dtype=[
             ("STATION_ID", "<u2"),
             ("DATTIM", "<i8"),
-            ("HEIGHT", "<i4", (n_levels,)),
-            ("MXWS", "<i4", (n_levels,)),
-            ("WD", "<i4", (n_levels,)),
-            ("WS", "<i4", (n_levels,)),
+            ("HEIGHT", "<i4", (n_gates,)),
+            ("MXWS", "<i4", (n_gates,)),
+            ("WD", "<i4", (n_gates,)),
+            ("WS", "<i4", (n_gates,)),
         ],
     )
     obs["STATION_ID"] = 5
@@ -134,10 +134,10 @@ def write_month(mesowest_dir, SID, times, heights, ws, wd, name=None):
 def write_hourly_month(mesowest_dir, SID, start, periods, heights=(10.0, 50.0)):
     """Hourly profiles with WS = hour-of-record and WD = 180, constant heights."""
     times = pd.date_range(start, periods=periods, freq="h")
-    n_levels = len(heights)
+    n_gates = len(heights)
     hs = np.tile(heights, (periods, 1))
-    ws = np.tile(np.arange(periods, dtype=float)[:, None], (1, n_levels))
-    wd = np.full((periods, n_levels), 180.0)
+    ws = np.tile(np.arange(periods, dtype=float)[:, None], (1, n_gates))
+    wd = np.full((periods, n_gates), 180.0)
     return write_month(mesowest_dir, SID, times, hs, ws, wd)
 
 
@@ -293,7 +293,7 @@ class TestGetFiles:
 
 
 class TestParse:
-    """parse() turns one HDF5 file into a (Time_UTC, level) Dataset."""
+    """parse() turns one HDF5 file into a (Time_UTC, gate) Dataset."""
 
     def test_structure_and_scaling(self, tmp_path):
         """Variables are scaled by MULT, NoData becomes NaN, HEIGHT is unscaled."""
@@ -311,8 +311,8 @@ class TestParse:
         ds = Sodar.parse(path, variables)
 
         assert isinstance(ds, xr.Dataset)
-        assert dict(ds.sizes) == {"Time_UTC": 2, "level": 3}
-        assert ds["level"].values.tolist() == [0, 1, 2]
+        assert dict(ds.sizes) == {"Time_UTC": 2, "gate": 3}
+        assert ds["gate"].values.tolist() == [0, 1, 2]
         assert (ds.indexes["Time_UTC"] == times).all()
         assert set(ds.data_vars) == {"STATION_ID", "HEIGHT", "MXWS", "WD", "WS"}
         assert ds["STATION_ID"].dims == ("Time_UTC",)
@@ -405,7 +405,7 @@ class TestReadData:
         s = Sodar("USDR1", mesowest_dir=str(mesowest))
         xr.testing.assert_identical(s.read_data(num_processes=2), s.read_data())
 
-    def test_level_count_change_is_padded(self, tmp_path):
+    def test_gate_count_change_is_padded(self, tmp_path):
         """Months with a different number of range gates are padded with NaN."""
         write_metadata(tmp_path, "USDR1")
         write_hourly_month(tmp_path, "USDR1", "2024-01-31", 2, heights=(10.0, 50.0))
@@ -413,7 +413,7 @@ class TestReadData:
             tmp_path, "USDR1", "2024-02-01", 2, heights=(10.0, 50.0, 90.0)
         )
         data = Sodar("USDR1", mesowest_dir=str(tmp_path)).read_data()
-        assert dict(data.sizes) == {"Time_UTC": 4, "level": 3}
+        assert dict(data.sizes) == {"Time_UTC": 4, "gate": 3}
         assert np.isnan(data["HEIGHT"].values[:2, 2]).all()
         np.testing.assert_allclose(data["HEIGHT"].values[2:, 2], 90.0)
 
@@ -422,7 +422,7 @@ class TestReadData:
 
 
 def profile(heights, wd, ws, times=None):
-    """Build a small (Time_UTC, level) SODAR-like Dataset."""
+    """Build a small (Time_UTC, gate) SODAR-like Dataset."""
     heights = np.asarray(heights, dtype=float)
     times = (
         times
@@ -431,19 +431,19 @@ def profile(heights, wd, ws, times=None):
     )
     return xr.Dataset(
         {
-            "HEIGHT": (("Time_UTC", "level"), heights),
-            "WD": (("Time_UTC", "level"), np.asarray(wd, dtype=float)),
-            "WS": (("Time_UTC", "level"), np.asarray(ws, dtype=float)),
+            "HEIGHT": (("Time_UTC", "gate"), heights),
+            "WD": (("Time_UTC", "gate"), np.asarray(wd, dtype=float)),
+            "WS": (("Time_UTC", "gate"), np.asarray(ws, dtype=float)),
         },
-        coords={"Time_UTC": times, "level": np.arange(heights.shape[1])},
+        coords={"Time_UTC": times, "gate": np.arange(heights.shape[1])},
     )
 
 
 class TestGetWindsAtHeight:
-    """get_winds_at_height() picks the level at a height at every timestamp."""
+    """get_winds_at_height() picks the gate at a height at every timestamp."""
 
-    def test_selects_level_and_renames(self):
-        """Selects the level matching a height and renames columns."""
+    def test_selects_gate_and_renames(self):
+        """Selects the gate matching a height and renames columns."""
         ds = profile(
             np.tile([10.0, 50.0], (3, 1)),
             wd=[[100, 200], [110, 210], [120, 220]],
@@ -456,7 +456,7 @@ class TestGetWindsAtHeight:
         assert winds["speed"].tolist() == [2.0, 4.0, 6.0]
 
     def test_missing_height_raises_value_error(self):
-        """A height with no level raises a clear ValueError, not IndexError."""
+        """A height with no gate raises a clear ValueError, not IndexError."""
         ds = profile(
             np.tile([10.0, 50.0], (2, 1)), wd=[[1, 2], [3, 4]], ws=[[1, 2], [3, 4]]
         )
@@ -466,7 +466,7 @@ class TestGetWindsAtHeight:
             Sodar.get_winds_at_height(ds, 75)
 
     def test_heights_change_over_time(self):
-        """The level is found per timestamp, not from the first record."""
+        """The gate is found per timestamp, not from the first record."""
         ds = profile(
             [[10.0, 50.0], [50.0, 90.0], [50.0, 90.0]],
             wd=[[100, 200], [300, 310], [320, 330]],
@@ -476,7 +476,7 @@ class TestGetWindsAtHeight:
         winds90 = Sodar.get_winds_at_height(ds, 90)
         assert winds90.index.tolist() == list(ds.indexes["Time_UTC"][1:])
         assert winds90["speed"].tolist() == [4.0, 6.0]
-        # 50 m is level 1 first, then level 0
+        # 50 m is gate 1 first, then gate 0
         winds50 = Sodar.get_winds_at_height(ds, 50)
         assert winds50["speed"].tolist() == [2.0, 3.0, 5.0]
         assert winds50["direction"].tolist() == [200.0, 300.0, 320.0]
@@ -491,12 +491,12 @@ class TestGetWindsAtHeight:
         winds = Sodar.get_winds_at_height(ds, 50)
         assert len(winds) == 2
 
-    def test_without_level_coordinate(self):
-        """Datasets without a level coordinate (old lair output) still work."""
+    def test_without_gate_coordinate(self):
+        """Datasets without a gate coordinate (old lair output) still work."""
         ds = profile(
             np.tile([10.0, 50.0], (2, 1)), wd=[[1, 2], [3, 4]], ws=[[5, 6], [7, 8]]
         )
-        winds = Sodar.get_winds_at_height(ds.drop_vars("level"), 10)
+        winds = Sodar.get_winds_at_height(ds.drop_vars("gate"), 10)
         assert winds["speed"].tolist() == [5.0, 7.0]
 
 

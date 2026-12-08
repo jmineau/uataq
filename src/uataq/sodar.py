@@ -15,7 +15,8 @@ The archive is located through the Horel group space
 SODAR stations are MesoWest stations, not UATAQ sites, so they are not part of
 the :doc:`configuration </reference/config>` and are read directly with :class:`Sodar`
 rather than through :func:`uataq.read_data`. Profiles are returned as an
-:class:`xarray.Dataset` with dimensions ``(Time_UTC, level)``.
+:class:`xarray.Dataset` with dimensions ``(Time_UTC, gate)``, where ``gate`` is the
+index of the range gate (the height is the ``HEIGHT`` variable).
 
 Examples
 --------
@@ -198,7 +199,7 @@ class Sodar:
         Returns
         -------
         xarray.Dataset
-            ``STATION_ID`` on ``Time_UTC`` and one ``(Time_UTC, level)``
+            ``STATION_ID`` on ``Time_UTC`` and one ``(Time_UTC, gate)``
             variable per profile field (e.g. ``HEIGHT``, ``WD``, ``WS``).
         """
         _logger.debug(f"Parsing {file}")
@@ -219,14 +220,14 @@ class Sodar:
             for name in data.dtype.names or ()
             if name not in ("DATTIM", "STATION_ID")
         ]
-        n_levels = data[profile_vars[0]].shape[1] if profile_vars else 0
+        n_gates = data[profile_vars[0]].shape[1] if profile_vars else 0
 
         ds = xr.Dataset(
             data_vars={
                 "STATION_ID": (["Time_UTC"], data["STATION_ID"]),
-                **{var: (["Time_UTC", "level"], data[var]) for var in profile_vars},
+                **{var: (["Time_UTC", "gate"], data[var]) for var in profile_vars},
             },
-            coords={"Time_UTC": time, "level": np.arange(n_levels)},
+            coords={"Time_UTC": time, "gate": np.arange(n_gates)},
         )
 
         ds = ds.where(ds != NODATA)
@@ -258,7 +259,7 @@ class Sodar:
         Returns
         -------
         xarray.Dataset
-            Profiles with dimensions ``(Time_UTC, level)``, sorted by time.
+            Profiles with dimensions ``(Time_UTC, gate)``, sorted by time.
 
         Raises
         ------
@@ -289,7 +290,7 @@ class Sodar:
             data_vars="all",
             coords="different",
             compat="equals",
-            join="outer",  # pads with NaN if the number of levels changes
+            join="outer",  # pads with NaN if the number of range gates changes
         ).sortby("Time_UTC")
 
         return data.isel(Time_UTC=time_range.mask(data.indexes["Time_UTC"]))
@@ -299,9 +300,9 @@ class Sodar:
         """
         Extract wind direction and speed at a given height.
 
-        The level is matched against ``HEIGHT`` at every timestamp, so the
+        The gate is matched against ``HEIGHT`` at every timestamp, so the
         result is correct even if the range gates change within ``data``.
-        Timestamps without a level at ``height`` are dropped.
+        Timestamps without a gate at ``height`` are dropped.
 
         Parameters
         ----------
@@ -318,23 +319,23 @@ class Sodar:
         Raises
         ------
         ValueError
-            If no level is at ``height`` anywhere in ``data``.
+            If no gate is at ``height`` anywhere in ``data``.
         """
         is_height = data["HEIGHT"] == height
-        has_height = is_height.any("level")
+        has_height = is_height.any("gate")
         if not bool(has_height.any()):
             heights = data["HEIGHT"].values
             available = np.unique(heights[np.isfinite(heights)]).tolist()
             raise ValueError(
-                f"No SODAR level at height {height}. Available heights: {available}"
+                f"No SODAR gate at height {height}. Available heights: {available}"
             )
 
-        level = is_height.argmax("level")  # matching level at each time
+        gate = is_height.argmax("gate")  # matching gate at each time
         winds = (
             data[["WD", "WS"]]
-            .isel(level=level)
+            .isel(gate=gate)
             .where(has_height)
-            .drop_vars("level", errors="ignore")
+            .drop_vars("gate", errors="ignore")
             .to_dataframe()
         )
 

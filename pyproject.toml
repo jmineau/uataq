@@ -28,7 +28,7 @@ dependencies = [
     "numpy>=1.24.1",  # geopandas 1.1 needs 1.24; 1.24.0 warns on casting NaN to str (the floors job)
     "pandas>=2.0",
     "tables>3.10",  # 3.10 compatible with numpy 2.0
-    "xarray>=2022.3.0",  # uataq.sodar returns (Time_UTC, level) profiles
+    "xarray>=2022.3.0",  # uataq.sodar returns (Time_UTC, gate) profiles
 ]
 
 [project.optional-dependencies]
