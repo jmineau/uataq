@@ -3,6 +3,7 @@ Tests for Network data availability (get_availability / plot_availability).
 """
 
 import sys
+import warnings
 from unittest.mock import patch
 
 import pandas as pd
@@ -96,6 +97,14 @@ class FakeDataFile:
         return self.data.copy()
 
 
+class WarningDataFile(FakeDataFile):
+    """A DataFile whose parse warns (module-level so a pool can pickle it)."""
+
+    def parse(self) -> pd.DataFrame:
+        warnings.warn("repeated header", errors.DataFileWarning, stacklevel=2)
+        return super().parse()
+
+
 class BrokenDataFile:
     """A DataFile whose parse fails."""
 
@@ -137,6 +146,7 @@ def fake_archive(monkeypatch):
     )
 
 
+@pytest.mark.filterwarnings("ignore::uataq.errors.DataFileWarning")
 class TestGetAvailability:
     """End-to-end over an in-memory archive."""
 
@@ -183,6 +193,56 @@ class TestGetAvailability:
         net = Network(["WBB"], "O3")
         availability = net.get_availability(levels=["raw"])
         assert set(availability["level"]) == {"raw"}
+
+    def test_a_skipped_file_warns_as_a_read_does(self, fake_archive):
+        """The corrupt raw file is skipped with a DataFileWarning (#297)."""
+        with pytest.warns(errors.DataFileWarning, match="Skipped .*corrupt"):
+            Network(["WBB"], "O3").get_availability(levels=["raw"])
+
+    def test_a_parse_warning_reaches_the_caller(self, fake_archive, monkeypatch):
+        """A warning raised in a pool worker is issued again here (#297)."""
+
+        class WorkerPool:
+            """Runs the tasks with the warnings off, as a worker process's are."""
+
+            def __init__(self, processes):
+                pass
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def map(self, func, iterable, chunksize=None):
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore")
+                    return [func(item) for item in iterable]
+
+        times = pd.to_datetime(["2024-01-01 12:00"])
+        datafiles = [
+            WarningDataFile(pd.DataFrame({"Time_UTC": times, "O3_ppb": [30.0]}))
+            for _ in range(2)
+        ]
+        monkeypatch.setattr(
+            instruments.Instrument, "get_datafiles", lambda self, *a, **k: datafiles
+        )
+        with (
+            patch("uataq.filesystem.core.cpu_count", return_value=2),
+            patch("uataq.network.multiprocessing.Pool", WorkerPool),
+            pytest.warns(errors.DataFileWarning, match="repeated header"),
+        ):
+            Network(["WBB"], "O3").get_availability(levels=["raw"], num_processes=2)
+
+    def test_a_standardize_bug_raises(self, fake_archive, monkeypatch):
+        """A bug is not a missing month: only a bad file is skipped (#297)."""
+
+        def broken(self, group, data):
+            raise KeyError("renamed column")
+
+        monkeypatch.setattr(instruments.Instrument, "standardize_data", broken)
+        with pytest.raises(KeyError):
+            Network(["WBB"], "O3").get_availability(levels=["final"])
 
     def test_invalid_level(self):
         with pytest.raises(ValueError, match="Invalid level"):

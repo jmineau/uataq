@@ -13,6 +13,7 @@ import geopandas as gpd
 import pandas as pd
 
 from uataq import _laboratory, errors, filesystem, sites
+from uataq.filesystem.core import _parse_datafile, _report_parse
 from uataq.instruments import GroupSelection, Instrument, check_group
 from uataq.pollutants import concentration_columns
 from uataq.sites import _is_all
@@ -32,7 +33,13 @@ LEVEL_COLORS: dict[str, str] = {
 
 def _datafile_coverage(
     task: tuple[str, Instrument, str, str, filesystem.DataFile, str, str, TimeRange],
-) -> tuple[str, str, pd.PeriodIndex | None]:
+) -> tuple[
+    str,
+    str,
+    pd.PeriodIndex | None,
+    str | None,
+    list[tuple[type[Warning], str]],
+]:
     """
     Find the time bins in which one data file has the pollutant.
 
@@ -46,21 +53,21 @@ def _datafile_coverage(
 
     Returns
     -------
-    tuple[str, str, pd.PeriodIndex | None]
-        ``(SID, level, bins)``: the bins holding at least one non-null
-        concentration, or None if the file could not be read.
+    tuple
+        ``(SID, level, bins, reason, notes)``: the bins holding at least one
+        non-null concentration, or None if the file could not be parsed, then
+        the last two values of ``filesystem.core._parse_datafile`` (why it
+        could not be, and the warnings its parse raised), for the caller to
+        report as a read of the file would.
     """
     SID, instrument, group, level, datafile, pollutant, freq, time_range = task
-    try:
-        data = datafile.parse()
-        # Stray header rows inside a file parse to NaT; drop them before
-        # standardizing, as parse_datafiles does, or unit conversions see text.
-        data = data.dropna(subset="Time_UTC")
-        data = instrument.standardize_data(group, data)
-    except Exception as e:
-        # A survey of thousands of files should report a bad one, not stop on it.
-        _logger.warning(f"Skipping {datafile} ({type(e).__name__}: {e})")
-        return SID, level, None
+    data, reason, notes = _parse_datafile(datafile)
+    if data is None:
+        return SID, level, None, reason, notes
+    # Stray header rows inside a file parse to NaT; drop them before
+    # standardizing, as parse_datafiles does, or unit conversions see text.
+    data = data.dropna(subset="Time_UTC")
+    data = instrument.standardize_data(group, data)
 
     # _raw counts: where an instrument is calibrated by hand (TRX01's
     # lgr_ugga_manual_cal) it is the only column with a value, as in get_obs
@@ -79,7 +86,7 @@ def _datafile_coverage(
     stop = now if stop is None else min(stop, now)
     times = times[times <= stop]
 
-    return SID, level, pd.DatetimeIndex(times).to_period(freq).unique()
+    return SID, level, pd.DatetimeIndex(times).to_period(freq).unique(), reason, notes
 
 
 def _coverage_to_segments(SID: str, coverage: dict[str, set[pd.Period]]) -> list[dict]:
@@ -468,6 +475,12 @@ class Network:
         If the network was built without a group, every group that operates
         an instrument is checked (TRX01 ozone, for instance, is in both the
         lin and horel archives), not only the one ``get_obs`` would read.
+
+        Warns
+        -----
+        DataFileWarning
+            For each file that could not be parsed (it is skipped), and for each
+            warning a parse raised, as a read of the same files would.
         """
         if isinstance(levels, str):  # one level, not a sequence of letters
             levels = [levels]
@@ -528,7 +541,8 @@ class Network:
             lambda: defaultdict(set)
         )
         skipped = 0
-        for SID, level, bins in results:
+        for SID, level, bins, reason, notes in results:
+            _report_parse(reason, notes)
             if bins is None:
                 skipped += 1
             else:

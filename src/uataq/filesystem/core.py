@@ -404,6 +404,18 @@ def _parse_datafile(
     return data, reason, [(w.category, str(w.message)) for w in caught]
 
 
+def _report_parse(reason: str | None, notes: list[tuple[type[Warning], str]]) -> None:
+    """
+    Issue, in this process, the warnings a file's parse raised and its skip.
+
+    Takes the last two values of :func:`_parse_datafile`.
+    """
+    for category, message in notes:
+        warnings.warn(message, category, stacklevel=3)
+    if reason is not None:
+        warnings.warn(f"Skipped {reason}", errors.DataFileWarning, stacklevel=3)
+
+
 def _warn_repeated_times(
     files: list[DataFile], datasets: list[pd.DataFrame | None], data: pd.DataFrame
 ) -> None:
@@ -489,10 +501,7 @@ def parse_datafiles(
         )
     # Say what the parses said, and which files were skipped, in this process
     for _, reason, notes in results:
-        for category, message in notes:
-            warnings.warn(message, category, stacklevel=2)
-        if reason is not None:
-            warnings.warn(f"Skipped {reason}", errors.DataFileWarning, stacklevel=2)
+        _report_parse(reason, notes)
 
     # Concatenate the datasets
     _logger.info("Concatenating datasets and reducing rows to time range...")
