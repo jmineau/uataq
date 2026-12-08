@@ -150,7 +150,7 @@ change that moves a fact, or renames or retitles a page, updates its row here.
      - Page
    * - What UATAQ is, a first example, how to cite the data
      - the front page (``docs/index.rst``)
-   * - Install, Jupyter on Open OnDemand, Slurm jobs, updating and pinning
+   * - Install, Jupyter on Open OnDemand, Slurm jobs, updating and pinning (the release tag is ``release_tag`` in ``docs/conf.py``)
      - :doc:`/getting_started/installation`
    * - A first read, UTC and local time, hourly means, what to write down
      - :doc:`/getting_started/first_data`
@@ -158,15 +158,15 @@ change that moves a fact, or renames or retitles a page, updates its row here.
      - :doc:`/getting_started/first_data`
    * - Which sites measure what, sites as objects, when a site has data, the newest data
      - :doc:`/guides/find_sites_and_data`
-   * - Several pollutants and sites, ``get_network_obs``, ``read_data``, large reads
+   * - Several pollutants and sites, ``get_network_obs`` and what a ``Network`` keeps, ``read_data``, large reads
      - :doc:`/guides/read_data`
    * - The SODAR wind profiles and the Street View cars: what they are and how to read them
      - the :mod:`uataq.sodar` and :mod:`uataq.gsv` module pages
    * - The data levels, which level a read gives, ``ID``, what ``final`` keeps, flags, empty ``_cal``
      - :doc:`/guides/data_levels_and_flags`
-   * - Mobile sites: positions, the two clocks, TRX01's two LGR names, raw-only months
+   * - Mobile sites: positions, the two clocks, TRX01's two LGR names, raw-only months, TRX01's ozone from two groups
      - :doc:`/guides/mobile_sites`
-   * - Errors, warnings, the log and empty results
+   * - Errors, warnings, the log and empty results (what a bad file does: the ``DataFileWarning`` and ``ParserError`` docstrings; how long ``get_availability`` takes: its docstring)
      - :doc:`/guides/errors`
    * - Sites, instruments, their dates, glossary
      - :doc:`/reference/sites_and_instruments`

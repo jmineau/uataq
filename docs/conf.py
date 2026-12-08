@@ -23,6 +23,10 @@ version = release
 # Builds from main (and local builds) are "dev"; release builds are their version.
 version_match = "dev" if (".dev" in release or "+" in release) else release
 
+#: The release the install commands name. A page writes it as ``|release_tag|``;
+#: change it here, and in README.md (which Sphinx does not read), at each release.
+release_tag = "v2026.11.1"
+
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
@@ -138,3 +142,13 @@ intersphinx_mapping = {
     "tables": ("https://www.pytables.org", None),
     "xarray": ("https://docs.xarray.dev/en/stable/", None),
 }
+
+
+def _insert_release_tag(app, docname, source):
+    """Write ``release_tag`` where a page says ``|release_tag|``, code blocks too."""
+    source[0] = source[0].replace("|release_tag|", release_tag)
+
+
+def setup(app):
+    """Register the Sphinx hooks."""
+    app.connect("source-read", _insert_release_tag)

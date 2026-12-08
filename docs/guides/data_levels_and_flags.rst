@@ -51,8 +51,7 @@ Which level a read gives
 - :func:`get_obs` and :func:`get_recent_obs` read ``final``. They take no level:
   one given raises an error (see :doc:`/guides/errors`).
 - :func:`get_network_obs` reads each site with :func:`get_obs`, so it reads
-  ``final`` too. A site with no ``final`` data in the range, such as a horel
-  vehicle in a month that is only ``raw``, is left out of the table.
+  ``final`` too (what it leaves out: :ref:`network-rules`).
 - :func:`read_data` reads the level you give as ``level``. With none, it reads the
   highest level the instrument has, ``final`` when it has one.
 
@@ -221,13 +220,12 @@ level is the ``qaqc`` rows that pass and have a value: an ozone or PM2.5
 concentration. The two particle monitors name the sampler's own temperature
 and pressure alike, ``Internal_T_C`` and ``Internal_P_hPa``: they are in
 ``qaqc`` and not in ``final``, which keeps only the PM2.5.
-For the ``2b_205`` on TRX01 on 1 June 2024:
+For the ``2b_205`` on TRX01 on 1 June 2024 (its columns are on
+:doc:`/reference/columns`):
 
 .. code-block:: pycon
 
     >>> o3 = uataq.read_data("TRX01", "2b_205", level="qaqc", group="horel", time_range="2024-06-01")["2b_205"]
-    >>> o3.columns.tolist()
-    ['O3_ppb', 'Flow_Lpm', 'Internal_T_C', 'Internal_P_hPa', 'QAQC_Flag']
     >>> o3["QAQC_Flag"].value_counts()
     QAQC_Flag
      0    39134

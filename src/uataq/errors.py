@@ -13,7 +13,17 @@ class DataFileInitializationError(Exception):
 
 
 class ParserError(Exception):
-    """Raised when a data file's contents cannot be parsed."""
+    """
+    Raised when a data file's contents cannot be parsed.
+
+    :func:`uataq.gsv.get_obs` and :class:`uataq.sodar.Sodar` raise it for a file
+    that is not the table they read: a Street View table without the columns
+    :func:`~uataq.gsv.get_obs` needs, or a SODAR file whose
+    ``/obsdata/observations`` is not a table. Unlike a file of the lin or horel
+    archive (see :class:`DataFileWarning`), it is not skipped with a warning:
+    the error ends the read. When no SODAR file covers the range, or there is no
+    Street View table, they raise :class:`ReaderError`, as the other reads do.
+    """
 
 
 class ReaderError(Exception):
@@ -110,4 +120,34 @@ class DataFileWarning(UserWarning):
     be read are dropped, or two rows of the files read share a time (the files
     may overlap, or repeat rows). The message names the file. Silence it with
     ``warnings.filterwarnings("ignore", category=uataq.errors.DataFileWarning)``.
+
+    Notes
+    -----
+    The lin group's pipeline writes one file a month, ``YYYY_MM_<level>.dat``,
+    in the folder of its level. uataq reads those and nothing else in the folder
+    (a copy kept as ``2024_06_final_old.dat`` or a ``README.dat`` is left
+    alone), and it checks each file against the pipeline's column list for the
+    instrument and level:
+
+    - A header that names other columns than the list (a renamed column, an
+      extra one, a missing one), or a file with no header and another number of
+      columns, cannot be read as that instrument's. The file is skipped with
+      this warning, which names it and says what differs, and the other months
+      are still read. When every file in the range is skipped, the read raises a
+      :class:`ReaderError` that names the first one. A header with the right
+      columns in another order is read by name.
+    - A file with no rows (empty, or a header alone) gives no rows, and the
+      empty result is an :class:`EmptyResultWarning` when nothing else in the
+      range has any.
+    - Rows whose ``Time_UTC`` is not ISO 8601 (``06/01/2024 01:00``) are
+      dropped, with this warning, which names the file and counts them.
+    - Rows that share a ``Time_UTC`` (two files that overlap, or rows repeated
+      in one file) are all returned, with this warning, which names the files.
+      Drop them with ``obs[~obs.index.duplicated()]`` when they are repeats.
+    - Any other file that cannot be set up as one of the instrument's (an
+      air-trend file whose name holds no date, a raw LGR file whose header
+      cannot be read) is skipped with this warning, which names it and says why.
+    - An instrument the config lists at a site but the archive has no folder for
+      gives a :class:`ReaderError` for that instrument, so a read of several
+      instruments or sites carries on with the others.
     """
