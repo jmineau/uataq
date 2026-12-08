@@ -172,7 +172,7 @@ class TestGetAvailability:
             patch("uataq.filesystem.core.cpu_count", return_value=2),
             patch("uataq.network.multiprocessing.Pool", RecordingPool),
         ):
-            net.get_availability(["2024-01-01", "2024-01-05"], num_processes=64)
+            net.get_availability(["2024-01-01", "2024-01-05"], workers=64)
         assert started == [2]
 
     def test_segments(self, fake_archive):
@@ -232,7 +232,7 @@ class TestGetAvailability:
             patch("uataq.network.multiprocessing.Pool", WorkerPool),
             pytest.warns(errors.DataFileWarning, match="repeated header"),
         ):
-            Network(["WBB"], "O3").get_availability(levels=["raw"], num_processes=2)
+            Network(["WBB"], "O3").get_availability(levels=["raw"], workers=2)
 
     def test_a_standardize_bug_raises(self, fake_archive, monkeypatch):
         """A bug is not a missing month: only a bad file is skipped (#297)."""

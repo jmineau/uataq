@@ -401,9 +401,9 @@ class TestReadData:
             s.read_data(time_range="2023")
 
     def test_parallel_matches_serial(self, mesowest):
-        """num_processes > 1 gives the same result as serial parsing."""
+        """Two workers give the same result as serial parsing."""
         s = Sodar("USDR1")
-        xr.testing.assert_identical(s.read_data(num_processes=2), s.read_data())
+        xr.testing.assert_identical(s.read_data(workers=2), s.read_data())
 
     def test_gate_count_change_is_padded(self, mesowest_dir):
         """Months with a different number of range gates are padded with NaN."""

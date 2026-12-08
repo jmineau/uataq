@@ -80,7 +80,7 @@ def _reject_kwargs(kwargs: Mapping[str, object]) -> None:
         raise TypeError(
             "get_obs() got unexpected keyword argument(s) "
             f"{', '.join(repr(name) for name in unknown)}. Its keywords are "
-            "pollutants, format, group, time_range, num_processes and "
+            "pollutants, format, group, time_range, workers and "
             "include_gps."
         )
 
@@ -222,7 +222,7 @@ class Site:
         group: instruments.GroupSelection = None,
         level: str | None = None,
         time_range: TimeRange | TimeRangeTypes = None,
-        num_processes: int | Literal["max"] = 1,
+        workers: int = 1,
         file_pattern: str | None = None,
     ) -> dict[str, pd.DataFrame]:
         """
@@ -252,8 +252,9 @@ class Site:
         time_range : TimeRange | TimeRangeTypes
             The time range to read data, in UTC (see :ref:`input-time-range`).
             Default is None which reads all available data.
-        num_processes : int or 'max'
-            The number of processes to use for reading data. Default is 1.
+        workers : int
+            The number of worker processes for reading data. Default is 1; -1 uses every
+            available core.
         file_pattern : str, optional
             Keep only the files whose path contains this text (a plain
             substring, not a glob or a regular expression). Default is None,
@@ -326,7 +327,7 @@ class Site:
 
                 try:
                     data[name] = _read_plan(
-                        instrument, plan, level, num_processes, file_pattern
+                        instrument, plan, level, workers, file_pattern
                     )
                 except errors.ReaderError as e:
                     _logger.warning(
@@ -347,7 +348,7 @@ class Site:
         format: Literal["wide", "long"] = "wide",
         group: instruments.GroupSelection = None,
         time_range: TimeRange | TimeRangeTypes = None,
-        num_processes: int | Literal["max"] = 1,
+        workers: int = 1,
         **kwargs,
     ) -> pd.DataFrame:
         """
@@ -367,8 +368,9 @@ class Site:
         time_range : TimeRange | TimeRangeTypes
             The time range to read data, in UTC (see :ref:`input-time-range`).
             Default is None which reads all available data.
-        num_processes : int, optional
-            Number of processes to use for reading data. Default is 1.
+        workers : int, optional
+            The number of worker processes for reading data. Default is 1; -1 uses every
+            available core.
         **kwargs
             Only ``include_gps`` is accepted, and a fixed site ignores it (it
             has no GPS); :meth:`MobileSite.get_obs` uses it. Any other keyword
@@ -425,7 +427,7 @@ class Site:
             :class:`~uataq.errors.ReaderError` instead.
         """
         _reject_kwargs(kwargs)
-        frames = self._read_obs(pollutants, format, group, time_range, num_processes)
+        frames = self._read_obs(pollutants, format, group, time_range, workers)
         return _stack_obs(frames)
 
     def _not_measured(self, asked: list[str]) -> ValueError:
@@ -456,7 +458,7 @@ class Site:
         format: Literal["wide", "long"],
         group: instruments.GroupSelection,
         time_range: TimeRange | TimeRangeTypes,
-        num_processes: int | Literal["max"],
+        workers: int,
     ) -> dict[str, pd.DataFrame]:
         """
         Read the instruments measuring ``pollutants`` at the final level.
@@ -506,7 +508,7 @@ class Site:
         # Read data
         try:
             data = self.read_data(
-                instruments_to_read, group, level, time_range, num_processes
+                instruments_to_read, group, level, time_range, workers
             )
         except errors.ReaderError as e:
             if not e.detail:  # not a read that found nothing
@@ -555,7 +557,7 @@ class Site:
         pollutants: _all_or_mult_strs = "all",
         format: Literal["wide", "long"] = "wide",
         group: instruments.GroupSelection = None,
-        num_processes: int | Literal["max"] = 1,
+        workers: int = 1,
         **kwargs,
     ) -> pd.DataFrame:
         """
@@ -574,8 +576,9 @@ class Site:
             instrument; a mapping of instrument name to group name sets it per
             instrument. Default None selects each instrument's group
             automatically (see :ref:`input-group`).
-        num_processes : int, optional
-            Number of processes to use for reading data. Default is 1.
+        workers : int, optional
+            The number of worker processes for reading data. Default is 1; -1 uses every
+            available core.
         **kwargs
             Passed to :meth:`get_obs`: only ``include_gps`` is accepted, and a
             fixed site ignores it.
@@ -607,7 +610,7 @@ class Site:
             recent = pd.to_timedelta(recent)
         start_time = dt.datetime.now(dt.UTC).replace(tzinfo=None) - recent
         return self.get_obs(
-            pollutants, format, group, [start_time, None], num_processes, **kwargs
+            pollutants, format, group, [start_time, None], workers, **kwargs
         )
 
 
@@ -735,7 +738,7 @@ class MobileSite(Site):
         format: Literal["wide", "long"] = "wide",
         group: instruments.GroupSelection = None,
         time_range: TimeRange | TimeRangeTypes = None,
-        num_processes: int | Literal["max"] = 1,
+        workers: int = 1,
         include_gps: bool = True,
         **kwargs,
     ) -> pd.DataFrame:
@@ -758,8 +761,9 @@ class MobileSite(Site):
             automatically (see :ref:`input-group`).
         time_range : TimeRange | TimeRangeTypes, optional
             Time range to read data, in UTC (see :ref:`input-time-range`). Default is None.
-        num_processes : int, optional
-            Number of processes to use for reading data. Default is 1.
+        workers : int, optional
+            The number of worker processes for reading data. Default is 1; -1 uses every
+            available core.
         include_gps : bool, optional
             Whether to include GPS data in the returned dataframe. Default is True.
 
@@ -806,12 +810,12 @@ class MobileSite(Site):
         GPS columns.
         """
         _reject_kwargs(kwargs)
-        frames = self._read_obs(pollutants, format, group, time_range, num_processes)
+        frames = self._read_obs(pollutants, format, group, time_range, workers)
         if not include_gps:
             return _stack_obs(frames)
         # Name the instrument on every row, as get_network_obs does
         obs = self.locate(
-            _label_instruments(frames), group, time_range, "final", num_processes
+            _label_instruments(frames), group, time_range, "final", workers
         )
         read = {name: len(frame) for name, frame in frames.items() if len(frame)}
         if obs.empty and read:
@@ -833,7 +837,7 @@ class MobileSite(Site):
         group: instruments.GroupSelection = None,
         time_range: TimeRange | TimeRangeTypes = None,
         level: str | None = "final",
-        num_processes: int | Literal["max"] = 1,
+        workers: int = 1,
     ) -> gpd.GeoDataFrame:
         """
         Merge GPS locations onto instrument data, joining each row on its own clock.
@@ -852,8 +856,9 @@ class MobileSite(Site):
         level : str or None, optional
             The GPS data level to read. Default 'final'; None reads the
             highest level available.
-        num_processes : int or 'max', optional
-            Number of processes to use for reading GPS data. Default is 1.
+        workers : int, optional
+            The number of worker processes for reading GPS data. Default is 1; -1 uses every
+            available core.
 
         Returns
         -------
@@ -917,9 +922,7 @@ class MobileSite(Site):
                 # reach far enough for the fixes of rows near the ends
                 span = _widen(span, _PI_CLOCK_MARGIN)
             try:
-                gps = self.read_data("gps", gps_group, level, span, num_processes)[
-                    "gps"
-                ]
+                gps = self.read_data("gps", gps_group, level, span, workers)["gps"]
             except errors.ReaderError as e:
                 n_rows = sum(len(rows) for _, rows, _ in group_pieces)
                 _logger.warning(

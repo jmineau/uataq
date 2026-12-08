@@ -283,16 +283,14 @@ class TestParseDatafilesOptions:
 
     files = [MonthFile("2024_01.dat"), MonthFile("2024_02.dat")]
 
-    @pytest.mark.parametrize("num_processes", ["max", 8])
-    def test_one_cpu_parses_sequentially(self, num_processes):
+    @pytest.mark.parametrize("workers", [-1, 8])
+    def test_one_cpu_parses_sequentially(self, workers):
         """More processes than CPUs is capped, not an error."""
         with (
             patch("uataq.filesystem.core.cpu_count", return_value=1),
             patch("uataq.filesystem.core.multiprocessing.Pool") as pool,
         ):
-            data = filesystem.parse_datafiles(
-                self.files, TimeRange("2024"), num_processes
-            )
+            data = filesystem.parse_datafiles(self.files, TimeRange("2024"), workers)
         pool.assert_not_called()
         assert len(data) == 4
 
@@ -308,12 +306,12 @@ def test_worker_count():
     """Capped by CPUs and tasks, never below 1; a bad request is an error."""
     with patch("uataq.filesystem.core.cpu_count", return_value=4):
         assert filesystem.worker_count(64, 100) == 4
-        assert filesystem.worker_count("max", 100) == 4
+        assert filesystem.worker_count(-1, 100) == 4
         assert filesystem.worker_count(8, 2) == 2
         assert filesystem.worker_count(3, 100) == 3
         assert filesystem.worker_count(4, 0) == 1  # nothing to do: never Pool(0)
-        for bad in (0, -1):
-            with pytest.raises(ValueError, match="num_processes"):
+        for bad in (0, -2):
+            with pytest.raises(ValueError, match="workers"):
                 filesystem.worker_count(bad, 3)
 
 
@@ -368,9 +366,7 @@ class TestRowOrder:
         # two files of one month, both with the same 1000 timestamps
         files = [TaggedFile("/a/2024_01_a.dat"), TaggedFile("/a/2024_01_b.dat")]
         with pytest.warns(errors.DataFileWarning, match="1000 rows repeat"):
-            data = filesystem.parse_datafiles(
-                files, TimeRange("2024-01"), num_processes=1
-            )
+            data = filesystem.parse_datafiles(files, TimeRange("2024-01"), workers=1)
         assert data.index.is_monotonic_increasing
         assert data["src"].tolist() == ["a", "b"] * 1000
 

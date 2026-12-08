@@ -243,9 +243,7 @@ class TestPlanReads:
 def fake_read(failing=()):
     """Stand in for Instrument.read_data: two samples per portion, tagged by group."""
 
-    def read_data(
-        group, level=None, time_range=None, num_processes=1, file_pattern=None
-    ):
+    def read_data(group, level=None, time_range=None, workers=1, file_pattern=None):
         if group in failing:
             raise errors.ReaderError(f"no {group} files")
         start = TimeRange(time_range).start

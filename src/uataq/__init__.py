@@ -51,7 +51,7 @@ def read_data(
     group: instruments.GroupSelection = None,
     level: str | None = None,
     time_range: TimeRange | TimeRangeTypes = None,
-    num_processes: int | Literal["max"] = 1,
+    workers: int = 1,
     file_pattern: str | None = None,
 ) -> dict[str, pd.DataFrame]:
     """
@@ -78,8 +78,8 @@ def read_data(
     time_range : str | list[Union[str, dt.datetime, None]] | tuple[Union[str, dt.datetime, None], Union[str, dt.datetime, None]] | slice | None
         The time range to read data, in UTC (see :ref:`input-time-range`).
         Default is None which reads all available data.
-    num_processes : int | 'max'
-        The number of processes to use. Default is 1.
+    workers : int
+        The number of worker processes. Default is 1; -1 uses every available core.
     file_pattern : str | None
         Keep only the files whose path contains this text (a plain substring,
         not a glob or a regular expression). Default None keeps every file. See
@@ -110,9 +110,7 @@ def read_data(
         all of it (see :doc:`/guides/errors`).
     """
     site = get_site(SID)
-    data = site.read_data(
-        instruments, group, level, time_range, num_processes, file_pattern
-    )
+    data = site.read_data(instruments, group, level, time_range, workers, file_pattern)
 
     return data
 
@@ -123,7 +121,7 @@ def get_obs(
     format: Literal["wide", "long"] = "wide",
     group: instruments.GroupSelection = None,
     time_range: TimeRange | TimeRangeTypes = None,
-    num_processes: int | Literal["max"] = 1,
+    workers: int = 1,
     **kwargs,
 ) -> pd.DataFrame:
     """
@@ -145,8 +143,8 @@ def get_obs(
     time_range : str | list[Union[str, dt.datetime, None]] | tuple[Union[str, dt.datetime, None], Union[str, dt.datetime, None]] | slice | None
         The time range to get observations, in UTC (see :ref:`input-time-range`).
         Default is None which gets all available data.
-    num_processes : int | 'max'
-        The number of processes to use. Default is 1.
+    workers : int
+        The number of worker processes. Default is 1; -1 uses every available core.
     kwargs
         Additional keyword arguments to pass to the site's `get_obs` method.
         The only one a site takes is ``include_gps`` (``False`` returns a
@@ -191,7 +189,7 @@ def get_obs(
         range, so the table leaves it out.
     """
     site = get_site(SID)
-    obs = site.get_obs(pollutants, format, group, time_range, num_processes, **kwargs)
+    obs = site.get_obs(pollutants, format, group, time_range, workers, **kwargs)
 
     return obs
 
@@ -202,7 +200,7 @@ def get_recent_obs(
     pollutants: _all_or_mult_strs = "all",
     format: Literal["wide", "long"] = "wide",
     group: instruments.GroupSelection = None,
-    num_processes: int | Literal["max"] = 1,
+    workers: int = 1,
     **kwargs,
 ) -> pd.DataFrame:
     """
@@ -223,8 +221,8 @@ def get_recent_obs(
         instrument; a mapping of instrument name to group name sets it per
         instrument. Default None selects each instrument's group
         automatically (see :ref:`input-group`).
-    num_processes : int | 'max'
-        The number of processes to use. Default is 1.
+    workers : int
+        The number of worker processes. Default is 1; -1 uses every available core.
     kwargs
         Additional keyword arguments to pass to the site's `get_obs` method.
         The only one a site takes is ``include_gps`` (``False`` returns a
@@ -255,9 +253,7 @@ def get_recent_obs(
         range, so the table leaves it out.
     """
     site = get_site(SID)
-    obs = site.get_recent_obs(
-        recent, pollutants, format, group, num_processes, **kwargs
-    )
+    obs = site.get_recent_obs(recent, pollutants, format, group, workers, **kwargs)
 
     return obs
 
@@ -267,7 +263,7 @@ def get_network_obs(
     pollutant: str,
     group: instruments.GroupSelection = None,
     time_range: TimeRange | TimeRangeTypes = None,
-    num_processes: int | Literal["max"] = 1,
+    workers: int = 1,
 ) -> gpd.GeoDataFrame:
     """
     Get observations for a network of sites for a single pollutant.
@@ -295,8 +291,9 @@ def get_network_obs(
     time_range : TimeRange | TimeRangeTypes, optional
         The time range to retrieve data for, in UTC (see :ref:`input-time-range`).
         Can be a TimeRange object, string, list, or None (all data). Default is None.
-    num_processes : int | Literal["max"], optional
-        Number of processes to use for parallel data reading. Default is 1.
+    workers : int, optional
+        The number of worker processes for parallel data reading. Default is 1; -1 uses every
+        available core.
 
     Returns
     -------
@@ -347,7 +344,7 @@ def get_network_obs(
     ... )
     """
     net = Network(sites=sites, pollutant=pollutant, group=group)
-    return net.get_obs(time_range=time_range, num_processes=num_processes)
+    return net.get_obs(time_range=time_range, workers=workers)
 
 
 # The public API. Other submodules (filesystem, instruments, sites, pollutants,

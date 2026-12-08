@@ -634,13 +634,13 @@ class TestParseOnce:
         yield horel_dir
 
     @staticmethod
-    def read(level: str, time_range="2024-06", instruments=None, num_processes=1):
+    def read(level: str, time_range="2024-06", instruments=None, workers=1):
         return get_site("TRX01").read_data(
             instruments or TestParseOnce.INSTRUMENTS,
             group="horel",
             level=level,
             time_range=time_range,
-            num_processes=num_processes,
+            workers=workers,
         )
 
     @pytest.mark.parametrize("level", ["qaqc", "final"])
@@ -671,7 +671,7 @@ class TestParseOnce:
         """Pool workers parse on their own; what they return is unchanged."""
         time_range = ["2024-05", "2024-07"]
         serial = self.read("final", time_range=time_range)
-        parallel = self.read("final", time_range=time_range, num_processes=2)
+        parallel = self.read("final", time_range=time_range, workers=2)
         for name in self.INSTRUMENTS:
             pd.testing.assert_frame_equal(parallel[name], serial[name])
 

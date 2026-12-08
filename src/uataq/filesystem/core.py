@@ -11,7 +11,6 @@ from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 from pathlib import Path
-from typing import Literal
 
 import pandas as pd
 
@@ -48,17 +47,17 @@ def cpu_count() -> int:
     return multiprocessing.cpu_count()
 
 
-def worker_count(num_processes: int | Literal["max"], n_items: int) -> int:
+def worker_count(workers: int, n_items: int) -> int:
     """
     Return the number of worker processes to start for ``n_items`` tasks.
 
-    The request (``"max"`` is every usable CPU) is capped by :func:`cpu_count`
+    The request (``-1`` is every usable CPU) is capped by :func:`cpu_count`
     and by the number of tasks, and is never less than 1.
 
     Parameters
     ----------
-    num_processes : int | 'max'
-        The number of processes requested.
+    workers : int
+        The number of processes requested; -1 is every usable CPU.
     n_items : int
         The number of tasks to share among the processes.
 
@@ -70,12 +69,12 @@ def worker_count(num_processes: int | Literal["max"], n_items: int) -> int:
     Raises
     ------
     ValueError
-        If ``num_processes`` is not 'max' or a positive integer.
+        If ``workers`` is not -1 or a positive integer.
     """
     cpus = cpu_count()
-    requested = cpus if num_processes == "max" else int(num_processes)
+    requested = cpus if workers == -1 else int(workers)
     if requested < 1:
-        raise ValueError(f"num_processes must be >= 1 or 'max', got {num_processes!r}")
+        raise ValueError(f"workers must be >= 1 or -1, got {workers!r}")
     return max(1, min(requested, cpus, n_items))
 
 
@@ -443,7 +442,7 @@ def _warn_repeated_times(
 def parse_datafiles(
     files: list[DataFile],
     time_range: TimeRange,
-    num_processes: int | Literal["max"] = 1,
+    workers: int = 1,
 ) -> pd.DataFrame:
     """
     Read and parse data files, in parallel, using multiple processes.
@@ -454,8 +453,8 @@ def parse_datafiles(
         A list of DataFile objects.
     time_range : TimeRange
         A TimeRange object representing the time range to filter by.
-    num_processes : int, optional
-        The number of processes to use. Defaults to 1.
+    workers : int, optional
+        The number of worker processes. Defaults to 1; -1 uses every available core.
 
     Returns
     -------
@@ -467,7 +466,7 @@ def parse_datafiles(
     ReaderError
         If none of the files could be parsed.
     """
-    processes = worker_count(num_processes, len(files))
+    processes = worker_count(workers, len(files))
 
     # If only one process is requested, execute the function sequentially
     if processes == 1:

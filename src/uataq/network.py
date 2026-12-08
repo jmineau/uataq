@@ -7,7 +7,6 @@ import multiprocessing
 import warnings
 from collections import defaultdict
 from collections.abc import Mapping
-from typing import Literal
 
 import geopandas as gpd
 import pandas as pd
@@ -302,7 +301,7 @@ class Network:
     def get_obs(
         self,
         time_range: TimeRange | TimeRangeTypes | None = None,
-        num_processes: int | Literal["max"] = 1,
+        workers: int = 1,
     ) -> gpd.GeoDataFrame:
         """
         Get observations for the network across all sites.
@@ -326,8 +325,9 @@ class Network:
             The time range to retrieve data for, in UTC (see :ref:`input-time-range`).
             Can be a TimeRange object, string, list, or None (all data).
             Default is None.
-        num_processes : int | Literal["max"], optional
-            Number of processes to use for parallel data reading. Default is 1.
+        workers : int, optional
+            The number of worker processes for parallel data reading. Default is 1; -1 uses every
+            available core.
 
         Returns
         -------
@@ -380,7 +380,7 @@ class Network:
         dropped = {}  # SID -> why the site gave no data
         for site in self.site_objects:
             try:
-                site_data = self._read_site_data(site, time_range, num_processes)
+                site_data = self._read_site_data(site, time_range, workers)
                 dataframes.append(site_data)
             except errors.ReaderError as e:
                 _logger.warning(f"Error reading data from {site.SID}: {e}")
@@ -435,7 +435,7 @@ class Network:
         time_range: TimeRange | TimeRangeTypes | None = None,
         freq: str = "D",
         levels: str | list[str] | None = None,
-        num_processes: int | Literal["max"] = 1,
+        workers: int = 1,
     ) -> pd.DataFrame:
         """
         Find when each site has data for the pollutant, and at what level.
@@ -459,8 +459,9 @@ class Network:
             The data levels to check; one level may be given as a string.
             Default is None, every level in :data:`uataq.filesystem.levels`.
             Checking fewer is faster.
-        num_processes : int | 'max', optional
-            Number of processes used to parse files. Default is 1. A whole
+        workers : int, optional
+            The number of worker processes. Default is 1; -1 uses every available
+            core. A whole
             network is thousands of files; use a compute node.
 
         Returns
@@ -480,12 +481,12 @@ class Network:
         sites and a short range and slow for everything. For WBB CO2, from one
         process on a compute node (26 October 2026): two years (2024 and 2025)
         at all four levels with daily bins took 146 s, 36 s with
-        ``num_processes=4`` and 8.3 s with ``levels=["final"]`` (the bin size
+        ``workers=4`` and 8.3 s with ``levels=["final"]`` (the bin size
         hardly matters). The year 2025 alone took 4 s at ``final``, 10 s at
         ``calibrated``, 13 s at ``qaqc`` and 31 s at ``raw``: ``raw`` has far
         more files than the others. With no ``time_range`` the call covers every
         year a site has data: CO2 at all 19 sites that measure it, every year,
-        ``final`` only, took 73 s with ``num_processes=8`` (11 October 2026).
+        ``final`` only, took 73 s with ``workers=8`` (11 October 2026).
         Use a Slurm job, not a login node.
 
         Warns
@@ -542,7 +543,7 @@ class Network:
             f"Checking {len(tasks)} files for {self.pollutant} "
             f"at {len(self.site_objects)} sites..."
         )
-        processes = filesystem.worker_count(num_processes, len(tasks))
+        processes = filesystem.worker_count(workers, len(tasks))
         if processes == 1:
             results = [_datafile_coverage(task) for task in tasks]
         else:
@@ -660,7 +661,7 @@ class Network:
         self,
         site: sites.Site,
         time_range: TimeRange | TimeRangeTypes | None = None,
-        num_processes: int | Literal["max"] = 1,
+        workers: int = 1,
     ) -> pd.DataFrame:
         """
         Read one site's final-level rows with its coordinates and height.
@@ -671,8 +672,8 @@ class Network:
             The site object to read data from.
         time_range : TimeRange | TimeRangeTypes | None
             Time range to filter data.
-        num_processes : int | Literal["max"]
-            Number of processes for parallel reading.
+        workers : int
+            The number of worker processes. -1 uses every available core.
 
         Returns
         -------
@@ -703,7 +704,7 @@ class Network:
             self.pollutant,
             group=group,
             time_range=time_range,
-            num_processes=num_processes,
+            workers=workers,
         )
 
         obs.insert(list(obs.columns).index("instrument") + 1, "SID", site.SID)

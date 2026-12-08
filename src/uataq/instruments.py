@@ -567,7 +567,7 @@ class Instrument(metaclass=ABCMeta):
         group: str,
         level: str | None = None,
         time_range: TimeRange | TimeRangeTypes = None,
-        num_processes: int | Literal["max"] = 1,
+        workers: int = 1,
         file_pattern: str | None = None,
     ) -> pd.DataFrame:
         """
@@ -583,8 +583,9 @@ class Instrument(metaclass=ABCMeta):
             The level of the data to read.
         time_range : TimeRange | TimeRangeTypes
             The time range to read data. Default is None which reads all available data.
-        num_processes : int | 'max'
-            The number of processes to use for parallelization.
+        workers : int
+            The number of worker processes. 1 reads in this process; -1 uses every
+            available core.
         file_pattern : str
             A string pattern to filter the file paths.
 
@@ -602,14 +603,14 @@ class Instrument(metaclass=ABCMeta):
             If the group has no such level for the instrument (the message
             says which levels it has), or no file is in the time range.
         """
-        return self._read_data(group, level, time_range, num_processes, file_pattern)
+        return self._read_data(group, level, time_range, workers, file_pattern)
 
     def _read_data(
         self,
         group: str,
         level: str | None,
         time_range: TimeRange | TimeRangeTypes,
-        num_processes: int | Literal["max"],
+        workers: int,
         file_pattern: str | None,
         **get_datafiles_kwargs: Any,
     ) -> pd.DataFrame:
@@ -631,7 +632,7 @@ class Instrument(metaclass=ABCMeta):
         datafiles = self._get_datafiles(
             group, level, time_range, file_pattern, **get_datafiles_kwargs
         )
-        data = filesystem.parse_datafiles(datafiles, time_range, num_processes)
+        data = filesystem.parse_datafiles(datafiles, time_range, workers)
         _logger.info("Mapping columns to UATAQ names...")
         data = self.standardize_data(group, data)
         _logger.info("done.")
@@ -650,7 +651,7 @@ def _read_plan(
     instrument: Instrument,
     plan: ReadPlan,
     level: str | None,
-    num_processes: int | Literal["max"],
+    workers: int,
     file_pattern: str | None,
 ) -> pd.DataFrame:
     """
@@ -666,14 +667,14 @@ def _read_plan(
     """
     if len(plan) == 1:
         group, portion = plan[0]
-        return instrument.read_data(group, level, portion, num_processes, file_pattern)
+        return instrument.read_data(group, level, portion, workers, file_pattern)
 
     frames = []
     failures = []
     for group, portion in plan:
         try:
             frames.append(
-                instrument.read_data(group, level, portion, num_processes, file_pattern)
+                instrument.read_data(group, level, portion, workers, file_pattern)
             )
         except errors.ReaderError as e:
             _logger.warning(f"No {instrument} data from {group} for {portion}: {e}")
@@ -950,7 +951,7 @@ class GPS(Instrument):
         group: str,
         level: str | None = None,
         time_range: TimeRange | TimeRangeTypes = None,
-        num_processes: int | Literal["max"] = 1,
+        workers: int = 1,
         file_pattern: str | None = None,
         estimate_motion: bool = True,
         sentence: Literal["gpgga", "gprmc"] = "gpgga",
@@ -996,7 +997,7 @@ class GPS(Instrument):
         """
         # Read GPS data
         data = self._read_data(
-            group, level, time_range, num_processes, file_pattern, sentence=sentence
+            group, level, time_range, workers, file_pattern, sentence=sentence
         )
 
         for col in ("Speed_kt", "Speed_m_s", "Course_deg"):
