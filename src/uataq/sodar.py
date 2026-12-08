@@ -9,8 +9,8 @@ group archives as monthly HDF5 files under
     {SID}_{YYYY}_{MM}_sodar.h5    one month of profiles
 
 The archive is located through the Horel group space
-(:data:`uataq.filesystem.groupspaces.horel.MESOWEST_DIR`); pass
-``mesowest_dir=...`` to read a copy elsewhere.
+(:data:`uataq.filesystem.groupspaces.horel.MESOWEST_DIR`); set ``UATAQ_HOREL_DIR``
+to read a copy elsewhere.
 
 SODAR stations are MesoWest stations, not UATAQ sites, so they are not part of
 the :doc:`configuration </reference/config>` and are read directly with :class:`Sodar`
@@ -53,30 +53,24 @@ _logger = logging.getLogger(__name__)
 _METAFILE_SUFFIX = "_full_metadata_log.h5"
 
 
-def _archive_dir(mesowest_dir: str | None = None) -> str:
-    """Return the SODAR HDF5 archive directory below ``mesowest_dir``."""
-    mesowest_dir = mesowest_dir or horel.MESOWEST_DIR
-    return os.path.join(mesowest_dir, "sodar_data", "hdf5archive")
+def _archive_dir() -> str:
+    """Return the SODAR HDF5 archive directory below the MesoWest directory."""
+    return os.path.join(horel.MESOWEST_DIR, "sodar_data", "hdf5archive")
 
 
-def list_stations(mesowest_dir: str | None = None) -> list[str]:
+def list_stations() -> list[str]:
     """
     List the SODAR station IDs available in the archive.
 
-    A station is available if it has a ``{SID}_full_metadata_log.h5`` file.
-
-    Parameters
-    ----------
-    mesowest_dir : str, optional
-        MesoWest data directory. Defaults to
-        :data:`uataq.filesystem.groupspaces.horel.MESOWEST_DIR`.
+    A station is available if it has a ``{SID}_full_metadata_log.h5`` file in the
+    archive under :data:`uataq.filesystem.groupspaces.horel.MESOWEST_DIR`.
 
     Returns
     -------
     list[str]
         Sorted station IDs.
     """
-    archive_dir = _archive_dir(mesowest_dir)
+    archive_dir = _archive_dir()
     return sorted(
         f[: -len(_METAFILE_SUFFIX)]
         for f in os.listdir(archive_dir)
@@ -92,18 +86,15 @@ class Sodar:
     ----------
     SID : str
         Station identifier, e.g. ``"USDR1"`` (case-insensitive).
-    mesowest_dir : str, optional
-        MesoWest data directory containing ``sodar_data/hdf5archive``.
-        Defaults to :data:`uataq.filesystem.groupspaces.horel.MESOWEST_DIR`.
 
     Attributes
     ----------
     SID : str
         Upper-case station identifier.
     sodar_dir : str
-        ``{mesowest_dir}/sodar_data``.
+        ``sodar_data`` in :data:`uataq.filesystem.groupspaces.horel.MESOWEST_DIR`.
     archive_dir : str
-        ``{mesowest_dir}/sodar_data/hdf5archive``.
+        ``sodar_data/hdf5archive`` in the same directory.
     metafile : str
         Path to the station's metadata log.
     meta : pandas.DataFrame
@@ -118,24 +109,23 @@ class Sodar:
         If the archive directory or the station's metadata log does not exist.
     """
 
-    def __init__(self, SID: str, mesowest_dir: str | None = None):
+    def __init__(self, SID: str):
         """Initialize the Sodar and read the station's metadata log."""
         self.SID = SID.upper()
 
-        mesowest_dir = mesowest_dir or horel.MESOWEST_DIR
-        self.archive_dir = _archive_dir(mesowest_dir)
+        self.archive_dir = _archive_dir()
         self.sodar_dir = os.path.dirname(self.archive_dir)
         if not os.path.isdir(self.archive_dir):
             raise FileNotFoundError(
                 f"SODAR archive not found: {self.archive_dir}. "
-                "Pass mesowest_dir=... to read a copy elsewhere."
+                "Set UATAQ_HOREL_DIR to read a copy elsewhere."
             )
 
         self.metafile = os.path.join(self.archive_dir, f"{self.SID}{_METAFILE_SUFFIX}")
         if not os.path.isfile(self.metafile):
             raise FileNotFoundError(
                 f"No SODAR metadata log for station '{self.SID}' ({self.metafile}). "
-                f"Available stations: {list_stations(mesowest_dir)}"
+                f"Available stations: {list_stations()}"
             )
         self.meta = pd.read_hdf(self.metafile, key="metagroup/metadata")
         variables = pd.read_hdf(self.metafile, key="metagroup/variables")

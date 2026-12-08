@@ -1,10 +1,10 @@
 """
 Tests for the Horel group SODAR reader (uataq.sodar).
 
-Synthetic archives are written with PyTables under ``tmp_path`` using the same
-layout as the real Horel archive::
+Synthetic archives are written with PyTables under ``UATAQ_HOREL_DIR`` (a temporary
+folder) using the same layout as the real Horel archive::
 
-    {mesowest_dir}/sodar_data/hdf5archive/
+    {UATAQ_HOREL_DIR}/oper/mesowest/sodar_data/hdf5archive/
         {SID}_full_metadata_log.h5   /metagroup/{metadata,variables}
         {SID}_{YYYY}_{MM}_sodar.h5   /obsdata/observations
 
@@ -142,13 +142,19 @@ def write_hourly_month(mesowest_dir, SID, start, periods, heights=(10.0, 50.0)):
 
 
 @pytest.fixture
-def mesowest(tmp_path):
+def mesowest_dir(horel_dir):
+    """Return the MesoWest dir below a temporary Horel root (UATAQ_HOREL_DIR)."""
+    return horel_dir / "oper" / "mesowest"
+
+
+@pytest.fixture
+def mesowest(mesowest_dir):
     """Make a MesoWest dir with station USDR1 and two months (Jan 31 + Feb 1)."""
-    write_metadata(tmp_path, "USDR1")
+    write_metadata(mesowest_dir, "USDR1")
     # Jan 31 00:00 .. 23:00 and Feb 1 00:00 .. 05:00
-    write_hourly_month(tmp_path, "USDR1", "2024-01-31 00:00", 24)
-    write_hourly_month(tmp_path, "USDR1", "2024-02-01 00:00", 6)
-    return tmp_path
+    write_hourly_month(mesowest_dir, "USDR1", "2024-01-31 00:00", 24)
+    write_hourly_month(mesowest_dir, "USDR1", "2024-02-01 00:00", 6)
+    return mesowest_dir
 
 
 def touch_files(mesowest_dir, names):
@@ -173,12 +179,12 @@ class TestModule:
         expected = os.path.join(horel.HOREL_DIR, "oper", "mesowest")
         assert expected == horel.MESOWEST_DIR
 
-    def test_list_stations(self, tmp_path):
+    def test_list_stations(self, mesowest_dir):
         """Stations are the SIDs with a metadata log."""
-        write_metadata(tmp_path, "USDR1")
-        write_metadata(tmp_path, "WSLSA")
-        touch_files(tmp_path, ["all_sodar_metadata.h5", "USDR1_2024_01_sodar.h5"])
-        assert list_stations(str(tmp_path)) == ["USDR1", "WSLSA"]
+        write_metadata(mesowest_dir, "USDR1")
+        write_metadata(mesowest_dir, "WSLSA")
+        touch_files(mesowest_dir, ["all_sodar_metadata.h5", "USDR1_2024_01_sodar.h5"])
+        assert list_stations() == ["USDR1", "WSLSA"]
 
 
 # -- Sodar() --------------------------------------------------------------------
@@ -187,33 +193,27 @@ class TestModule:
 class TestSodarInit:
     """Constructing a Sodar reads the station metadata log."""
 
-    def test_reads_metadata(self, tmp_path):
+    def test_reads_metadata(self, mesowest_dir):
         """Metadata and variable scale factors are loaded; SID is upper-cased."""
-        write_metadata(tmp_path, "USDR1")
-        s = Sodar("usdr1", mesowest_dir=str(tmp_path))
+        write_metadata(mesowest_dir, "USDR1")
+        s = Sodar("usdr1")
         assert s.SID == "USDR1"
-        assert s.archive_dir == archive_dir(tmp_path)
-        assert s.sodar_dir == os.path.join(str(tmp_path), "sodar_data")
+        assert s.archive_dir == archive_dir(mesowest_dir)
+        assert s.sodar_dir == os.path.join(str(mesowest_dir), "sodar_data")
         assert s.meta["STID"].iloc[0] == "USDR1"
         assert list(s.variables.index) == ["WS", "WD", "MXWS"]
         assert (s.variables["MULT"] == MULT).all()
 
-    def test_defaults_to_horel_mesowest_dir(self, horel_dir):
-        """Without mesowest_dir the Horel group space location is used."""
-        mesowest_dir = horel_dir / "oper" / "mesowest"
-        write_metadata(mesowest_dir, "USDR1")
-        assert Sodar("USDR1").archive_dir == archive_dir(mesowest_dir)
-
-    def test_missing_archive(self, tmp_path):
+    def test_missing_archive(self, horel_dir):
         """A missing archive directory fails clearly."""
         with pytest.raises(FileNotFoundError, match="SODAR archive not found"):
-            Sodar("USDR1", mesowest_dir=str(tmp_path / "nope"))
+            Sodar("USDR1")
 
-    def test_unknown_station(self, tmp_path):
+    def test_unknown_station(self, mesowest_dir):
         """An unknown station lists the available ones."""
-        write_metadata(tmp_path, "USDR1")
+        write_metadata(mesowest_dir, "USDR1")
         with pytest.raises(FileNotFoundError, match=r"Available stations: \['USDR1'\]"):
-            Sodar("XYZ", mesowest_dir=str(tmp_path))
+            Sodar("XYZ")
 
 
 # -- get_files ------------------------------------------------------------------
@@ -222,11 +222,11 @@ class TestSodarInit:
 class TestGetFiles:
     """get_files() filters by exact station id, file name, and time range."""
 
-    def test_filters_by_sid_and_name(self, tmp_path):
+    def test_filters_by_sid_and_name(self, mesowest_dir):
         """Only {SID}_{YYYY}_{MM}_sodar.h5 for this exact SID is returned."""
-        write_metadata(tmp_path, "USDR1")
+        write_metadata(mesowest_dir, "USDR1")
         touch_files(
-            tmp_path,
+            mesowest_dir,
             [
                 "USDR1_2024_01_sodar.h5",
                 "USDR1_2024_06_sodar.h5",
@@ -237,32 +237,36 @@ class TestGetFiles:
                 "USDR1_2024_13_sodar.h5",  # not a month
             ],
         )
-        files = Sodar("USDR1", mesowest_dir=str(tmp_path)).get_files()
+        files = Sodar("USDR1").get_files()
         assert names(files) == ["USDR1_2024_01_sodar.h5", "USDR1_2024_06_sodar.h5"]
-        assert all(os.path.dirname(f) == archive_dir(tmp_path) for f in files)
+        assert all(os.path.dirname(f) == archive_dir(mesowest_dir) for f in files)
 
     @pytest.mark.parametrize("SID", ["ABC", "ABCDEF", "KSLC1X"])
-    def test_sid_length_independent(self, tmp_path, SID):
+    def test_sid_length_independent(self, mesowest_dir, SID):
         """Dates are parsed from the name for SIDs that are not 5 characters."""
-        write_metadata(tmp_path, SID)
-        touch_files(tmp_path, [f"{SID}_2024_03_sodar.h5", f"{SID}_2024_09_sodar.h5"])
-        s = Sodar(SID, mesowest_dir=str(tmp_path))
+        write_metadata(mesowest_dir, SID)
+        touch_files(
+            mesowest_dir, [f"{SID}_2024_03_sodar.h5", f"{SID}_2024_09_sodar.h5"]
+        )
+        s = Sodar(SID)
         assert names(s.get_files(time_range="2024-03")) == [f"{SID}_2024_03_sodar.h5"]
 
-    def test_filters_by_time_range(self, tmp_path):
+    def test_filters_by_time_range(self, mesowest_dir):
         """Months overlapping [start, stop] are kept."""
-        write_metadata(tmp_path, "USDR1")
-        touch_files(tmp_path, [f"USDR1_2024_{m:02d}_sodar.h5" for m in (1, 4, 6, 8)])
-        s = Sodar("USDR1", mesowest_dir=str(tmp_path))
+        write_metadata(mesowest_dir, "USDR1")
+        touch_files(
+            mesowest_dir, [f"USDR1_2024_{m:02d}_sodar.h5" for m in (1, 4, 6, 8)]
+        )
+        s = Sodar("USDR1")
         # '2024-07' as an end means "through July": its last instant
         files = s.get_files(time_range=("2024-05", "2024-07"))
         assert names(files) == ["USDR1_2024_06_sodar.h5"]
 
-    def test_file_starting_at_stop_is_listed(self, tmp_path):
+    def test_file_starting_at_stop_is_listed(self, mesowest_dir):
         """A month that begins exactly at the end holds it, so it is listed (#241)."""
-        write_metadata(tmp_path, "USDR1")
-        touch_files(tmp_path, ["USDR1_2024_01_sodar.h5", "USDR1_2024_02_sodar.h5"])
-        s = Sodar("USDR1", mesowest_dir=str(tmp_path))
+        write_metadata(mesowest_dir, "USDR1")
+        touch_files(mesowest_dir, ["USDR1_2024_01_sodar.h5", "USDR1_2024_02_sodar.h5"])
+        s = Sodar("USDR1")
         files = s.get_files(time_range=["2024-01-15", dt.datetime(2024, 2, 1)])
         assert names(files) == ["USDR1_2024_01_sodar.h5", "USDR1_2024_02_sodar.h5"]
 
@@ -275,11 +279,11 @@ class TestGetFiles:
             ((None, dt.datetime(2024, 1, 1)), ["2023_12", "2024_01"]),  # stop included
         ],
     )
-    def test_december_rollover(self, tmp_path, time_range, expected):
+    def test_december_rollover(self, mesowest_dir, time_range, expected):
         """Month bounds roll over the year correctly."""
-        write_metadata(tmp_path, "USDR1")
-        touch_files(tmp_path, ["USDR1_2023_12_sodar.h5", "USDR1_2024_01_sodar.h5"])
-        s = Sodar("USDR1", mesowest_dir=str(tmp_path))
+        write_metadata(mesowest_dir, "USDR1")
+        touch_files(mesowest_dir, ["USDR1_2023_12_sodar.h5", "USDR1_2024_01_sodar.h5"])
+        s = Sodar("USDR1")
         files = s.get_files(time_range=time_range)
         assert names(files) == [f"USDR1_{e}_sodar.h5" for e in expected]
 
@@ -295,19 +299,19 @@ class TestGetFiles:
 class TestParse:
     """parse() turns one HDF5 file into a (Time_UTC, gate) Dataset."""
 
-    def test_structure_and_scaling(self, tmp_path):
+    def test_structure_and_scaling(self, mesowest_dir):
         """Variables are scaled by MULT, NoData becomes NaN, HEIGHT is unscaled."""
-        write_metadata(tmp_path, "USDR1")
+        write_metadata(mesowest_dir, "USDR1")
         times = pd.date_range("2024-01-01", periods=2, freq="min")
         path = write_month(
-            tmp_path,
+            mesowest_dir,
             "USDR1",
             times,
             heights=[[40, 60, 80], [40, 60, 80]],
             ws=[[5.79, 5.82, np.nan], [1.0, 2.0, 3.0]],
             wd=[[166.4, 168.2, 167.1], [90.0, np.nan, 270.0]],
         )
-        variables = Sodar("USDR1", mesowest_dir=str(tmp_path)).variables
+        variables = Sodar("USDR1").variables
         ds = Sodar.parse(path, variables)
 
         assert isinstance(ds, xr.Dataset)
@@ -320,11 +324,11 @@ class TestParse:
         np.testing.assert_allclose(ds["WS"].values[0], [5.79, 5.82, np.nan])
         np.testing.assert_allclose(ds["WD"].values[1], [90.0, np.nan, 270.0])
 
-    def test_logged_variable_missing_from_file(self, tmp_path):
+    def test_logged_variable_missing_from_file(self, mesowest_dir):
         """Variables in the metadata log but not in an (older) file are skipped."""
-        write_metadata(tmp_path, "USDR1", extra_vars=("SNR",))
-        path = write_hourly_month(tmp_path, "USDR1", "2024-01-01", 2)
-        variables = Sodar("USDR1", mesowest_dir=str(tmp_path)).variables
+        write_metadata(mesowest_dir, "USDR1", extra_vars=("SNR",))
+        path = write_hourly_month(mesowest_dir, "USDR1", "2024-01-01", 2)
+        variables = Sodar("USDR1").variables
         ds = Sodar.parse(path, variables)
         assert "SNR" not in ds
 
@@ -337,7 +341,7 @@ class TestReadData:
 
     def test_reads_all(self, mesowest):
         """All months are combined and sorted by time."""
-        data = Sodar("USDR1", mesowest_dir=str(mesowest)).read_data()
+        data = Sodar("USDR1").read_data()
         times = data.indexes["Time_UTC"]
         assert len(times) == 24 + 6
         assert times.is_monotonic_increasing
@@ -346,25 +350,21 @@ class TestReadData:
 
     def test_single_day_excludes_next_midnight(self, mesowest):
         """A date string covers that day only - no sample at the next 00:00."""
-        data = Sodar("USDR1", mesowest_dir=str(mesowest)).read_data(
-            time_range="2024-01-31"
-        )
+        data = Sodar("USDR1").read_data(time_range="2024-01-31")
         times = data.indexes["Time_UTC"]
         assert len(times) == 24
         assert times[-1] == pd.Timestamp("2024-01-31 23:00")
 
     def test_date_string_stop_includes_whole_day(self, mesowest):
         """A date string as stop includes that day, but not the next midnight."""
-        data = Sodar("USDR1", mesowest_dir=str(mesowest)).read_data(
-            time_range=("2024-01-31T12", "2024-01-31")
-        )
+        data = Sodar("USDR1").read_data(time_range=("2024-01-31T12", "2024-01-31"))
         times = data.indexes["Time_UTC"]
         assert times[0] == pd.Timestamp("2024-01-31 12:00")
         assert times[-1] == pd.Timestamp("2024-01-31 23:00")
 
     def test_datetime_stop_is_included(self, mesowest):
         """A datetime end is included, matching uataq.TimeRange semantics (#241)."""
-        data = Sodar("USDR1", mesowest_dir=str(mesowest)).read_data(
+        data = Sodar("USDR1").read_data(
             time_range=[dt.datetime(2024, 2, 1, 1), dt.datetime(2024, 2, 1, 3)]
         )
         assert data.indexes["Time_UTC"].tolist() == [
@@ -375,7 +375,7 @@ class TestReadData:
 
     def test_a_month_read_from_its_stop_shares_only_that_row(self, mesowest):
         """``[a, b]`` and ``[b, c]`` both hold the row at ``b``, and only it."""
-        s = Sodar("USDR1", mesowest_dir=str(mesowest))
+        s = Sodar("USDR1")
         b = dt.datetime(2024, 2, 1)
         first = s.read_data(time_range=["2024-01-31", b]).indexes["Time_UTC"]
         second = s.read_data(time_range=[b, "2024-02"]).indexes["Time_UTC"]
@@ -383,7 +383,7 @@ class TestReadData:
 
     def test_aware_range_reads_the_same_as_utc(self, mesowest):
         """A Mountain-time range reads what the equivalent naive UTC range does (#223)."""
-        s = Sodar("USDR1", mesowest_dir=str(mesowest))
+        s = Sodar("USDR1")
         mountain = [
             pd.Timestamp("2024-01-31 18:00", tz="America/Denver"),
             pd.Timestamp("2024-01-31 21:00", tz="America/Denver"),
@@ -396,23 +396,23 @@ class TestReadData:
 
     def test_no_files(self, mesowest):
         """No overlapping files raises ReaderError before any parsing."""
-        s = Sodar("USDR1", mesowest_dir=str(mesowest))
+        s = Sodar("USDR1")
         with pytest.raises(errors.ReaderError, match="No SODAR files for USDR1"):
             s.read_data(time_range="2023")
 
     def test_parallel_matches_serial(self, mesowest):
         """num_processes > 1 gives the same result as serial parsing."""
-        s = Sodar("USDR1", mesowest_dir=str(mesowest))
+        s = Sodar("USDR1")
         xr.testing.assert_identical(s.read_data(num_processes=2), s.read_data())
 
-    def test_gate_count_change_is_padded(self, tmp_path):
+    def test_gate_count_change_is_padded(self, mesowest_dir):
         """Months with a different number of range gates are padded with NaN."""
-        write_metadata(tmp_path, "USDR1")
-        write_hourly_month(tmp_path, "USDR1", "2024-01-31", 2, heights=(10.0, 50.0))
+        write_metadata(mesowest_dir, "USDR1")
+        write_hourly_month(mesowest_dir, "USDR1", "2024-01-31", 2, heights=(10.0, 50.0))
         write_hourly_month(
-            tmp_path, "USDR1", "2024-02-01", 2, heights=(10.0, 50.0, 90.0)
+            mesowest_dir, "USDR1", "2024-02-01", 2, heights=(10.0, 50.0, 90.0)
         )
-        data = Sodar("USDR1", mesowest_dir=str(tmp_path)).read_data()
+        data = Sodar("USDR1").read_data()
         assert dict(data.sizes) == {"Time_UTC": 4, "gate": 3}
         assert np.isnan(data["HEIGHT"].values[:2, 2]).all()
         np.testing.assert_allclose(data["HEIGHT"].values[2:, 2], 90.0)
@@ -502,7 +502,7 @@ class TestGetWindsAtHeight:
 
 def test_parse_then_winds_end_to_end(mesowest):
     """read_data() output feeds get_winds_at_height()."""
-    data = Sodar("USDR1", mesowest_dir=str(mesowest)).read_data(time_range="2024-02-01")
+    data = Sodar("USDR1").read_data(time_range="2024-02-01")
     winds = Sodar.get_winds_at_height(data, 50)
     assert winds["speed"].tolist() == [0.0, 1.0, 2.0, 3.0, 4.0, 5.0]
     assert (winds["direction"] == 180.0).all()
