@@ -2,7 +2,6 @@
 Shared fixtures, helpers and constants for UATAQ tests.
 """
 
-import datetime as dt
 import gzip
 import os
 from unittest.mock import patch
@@ -106,11 +105,3 @@ def write_t400_final(lin_data_dir):
     config = {"final": {"col_names": ["Time_UTC", "O3_ppb"], "col_types": "Td"}}
     with patch.dict(lin.DATA_CONFIG, {"teledyne_t400": config}):
         yield write
-
-
-@pytest.fixture
-def sample_datetime_range():
-    """Return a sample datetime range tuple."""
-    start = dt.datetime(2024, 1, 1, 0, 0, 0)
-    stop = dt.datetime(2024, 1, 31, 23, 59, 59)
-    return start, stop

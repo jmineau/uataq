@@ -14,6 +14,14 @@ from uataq.timerange import TimeRange
 NS = pd.Timedelta(1, "ns")
 
 
+@pytest.fixture
+def sample_datetime_range():
+    """Return a sample datetime range tuple."""
+    start = dt.datetime(2024, 1, 1, 0, 0, 0)
+    end = dt.datetime(2024, 1, 31, 23, 59, 59)
+    return start, end
+
+
 class TestTimeRangeInitialization:
     """Test TimeRange initialization with various input formats."""
 
@@ -33,12 +41,9 @@ class TestTimeRangeInitialization:
     def test_initialization_with_iso_string(self):
         """Test initialization with ISO8601 date string."""
         tr = TimeRange("2024-01-15")
-        assert tr.start is not None
-        assert tr.end is not None
-        # When given a single date, start and end should bracket the day
-        assert tr.start.date() == dt.date(2024, 1, 15)
-        # The end might be at start of next day when inclusive=True
-        assert tr.end.date() in [dt.date(2024, 1, 15), dt.date(2024, 1, 16)]
+        # A single date brackets the day: its last instant is the end
+        assert tr.start == pd.Timestamp("2024-01-15")
+        assert tr.end == pd.Timestamp("2024-01-16") - NS
 
     def test_initialization_with_tuple(self):
         """Test initialization with tuple of (start, end)."""
