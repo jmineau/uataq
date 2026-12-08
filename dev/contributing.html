@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=eaac0128"></script>
+    <script src="_static/documentation_options.js?v=41526da3"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -520,8 +520,8 @@ a new shell so your own copy comes first.</p>
 <h2>Module layout<a class="headerlink" href="#module-layout" title="Link to this heading">#</a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>src/uataq/
   __init__.py        read_data, get_obs, get_recent_obs, get_network_obs;
-                     re-exports laboratory, get_site, Network, TimeRange
-                     and the modules below
+                     re-exports laboratory, get_site, Laboratory, Network,
+                     Site, MobileSite, concentration_columns and TimeRange; it does not import sodar or gsv
   config.json        sites and instruments; read at import (importlib.resources)
   _laboratory.py     Laboratory: builds sites and instruments from config.json
   sites.py           Site (stationary) and MobileSite (GPS-located rows)
@@ -529,7 +529,7 @@ a new shell so your own copy comes first.</p>
   network.py         Network: many sites, one pollutant (GeoDataFrame);
                      get_availability / plot_availability
   pollutants.py      column grammar {pollutant}[d|channel]_{units}[_cal|_raw]:
-                     concentration_columns, parse_column, POLLUTANTS
+                     concentration_columns, POLLUTANTS
   gps.py             haversine, bearing, estimate_speed_course,
                      gps_time_from_time_of_day
   sodar.py           Horel/MesoWest SODAR profiles (Sodar, list_stations);
@@ -541,7 +541,7 @@ a new shell so your own copy comes first.</p>
                      DroppedPollutantWarning, DataFileWarning, ...
   filesystem/
     __init__.py      DEFAULT_GROUP, get_group; re-exports core
-    core.py          DataFile, GroupSpace, groups, lvls, NODATA, list_files,
+    core.py          DataFile, GroupSpace, groups, levels, NODATA, list_files,
                      init_datafiles, filter_datafiles, parse_datafiles,
                      cpu_count, worker_count
     groupspaces/     one module per research group's archive (lin, horel)
@@ -550,8 +550,8 @@ docs/                Sphinx; docs/_ext/ holds two local extensions
 </pre></div>
 </div>
 <p>How a read flows: <code class="docutils literal notranslate"><span class="pre">laboratory</span></code> (a process-wide singleton built at import) holds
-the <code class="docutils literal notranslate"><span class="pre">Site</span></code> objects; <code class="docutils literal notranslate"><span class="pre">get_site(SID)</span></code> returns one, and the top-level functions
-delegate to it. A <code class="docutils literal notranslate"><span class="pre">Site</span></code> asks each <code class="docutils literal notranslate"><span class="pre">Instrument</span></code> which group to read each part of
+the config; <code class="docutils literal notranslate"><span class="pre">get_site(SID)</span></code> builds a new <code class="docutils literal notranslate"><span class="pre">Site</span></code> from it on each call, and the
+top-level functions delegate to it. A <code class="docutils literal notranslate"><span class="pre">Site</span></code> asks each <code class="docutils literal notranslate"><span class="pre">Instrument</span></code> which group to read each part of
 the range from (<code class="docutils literal notranslate"><span class="pre">plan_reads</span></code>); the instrument gets its files from that group’s
 <code class="docutils literal notranslate"><span class="pre">GroupSpace</span></code> (<code class="docutils literal notranslate"><span class="pre">filesystem.groups[name]</span></code>), whose <code class="docutils literal notranslate"><span class="pre">DataFile</span></code> classes parse them;
 the frames are standardized to uataq’s column names and concatenated in time.
@@ -559,7 +559,7 @@ In one <code class="docutils literal notranslate"><span class="pre">Site.read_da
 once (horel’s finalized CSVs hold a whole platform): <code class="docutils literal notranslate"><span class="pre">filesystem.core._parse_once</span></code>
 holds a dict, by path, until the call returns, and <code class="docutils literal notranslate"><span class="pre">HorelCSVFile.parse</span></code> keeps
 its parse there for the other instruments, which copy their own columns.
-<code class="docutils literal notranslate"><span class="pre">filesystem.lvls</span></code> ranks the levels (<code class="docutils literal notranslate"><span class="pre">raw</span></code> &lt; <code class="docutils literal notranslate"><span class="pre">qaqc</span></code> &lt; <code class="docutils literal notranslate"><span class="pre">calibrated</span></code> &lt;
+<code class="docutils literal notranslate"><span class="pre">filesystem.levels</span></code> ranks the levels (<code class="docutils literal notranslate"><span class="pre">raw</span></code> &lt; <code class="docutils literal notranslate"><span class="pre">qaqc</span></code> &lt; <code class="docutils literal notranslate"><span class="pre">calibrated</span></code> &lt;
 <code class="docutils literal notranslate"><span class="pre">final</span></code>).</p>
 </section>
 <section id="adding-an-instrument-or-a-group-space">
@@ -598,7 +598,7 @@ change that moves a fact, or renames or retitles a page, updates its row here.</
 <tr class="row-even"><td><p>What UATAQ is, a first example, how to cite the data</p></td>
 <td><p>the front page (<code class="docutils literal notranslate"><span class="pre">docs/index.rst</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p>Install, Jupyter on Open OnDemand, Slurm jobs, updating and pinning</p></td>
+<tr class="row-odd"><td><p>Install, Jupyter on Open OnDemand, Slurm jobs, updating and pinning (the release tag is <code class="docutils literal notranslate"><span class="pre">release_tag</span></code> in <code class="docutils literal notranslate"><span class="pre">docs/conf.py</span></code>)</p></td>
 <td><p><a class="reference internal" href="getting_started/installation.html"><span class="doc">Installation</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>A first read, UTC and local time, hourly means, what to write down</p></td>
@@ -610,7 +610,7 @@ change that moves a fact, or renames or retitles a page, updates its row here.</
 <tr class="row-even"><td><p>Which sites measure what, sites as objects, when a site has data, the newest data</p></td>
 <td><p><a class="reference internal" href="guides/find_sites_and_data.html"><span class="doc">Find sites and data</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Several pollutants and sites, <code class="docutils literal notranslate"><span class="pre">get_network_obs</span></code>, <code class="docutils literal notranslate"><span class="pre">read_data</span></code>, large reads</p></td>
+<tr class="row-odd"><td><p>Several pollutants and sites, <code class="docutils literal notranslate"><span class="pre">get_network_obs</span></code> and what a <code class="docutils literal notranslate"><span class="pre">Network</span></code> keeps, <code class="docutils literal notranslate"><span class="pre">read_data</span></code>, large reads</p></td>
 <td><p><a class="reference internal" href="guides/read_data.html"><span class="doc">Read data</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>The SODAR wind profiles and the Street View cars: what they are and how to read them</p></td>
@@ -619,10 +619,10 @@ change that moves a fact, or renames or retitles a page, updates its row here.</
 <tr class="row-odd"><td><p>The data levels, which level a read gives, <code class="docutils literal notranslate"><span class="pre">ID</span></code>, what <code class="docutils literal notranslate"><span class="pre">final</span></code> keeps, flags, empty <code class="docutils literal notranslate"><span class="pre">_cal</span></code></p></td>
 <td><p><a class="reference internal" href="guides/data_levels_and_flags.html"><span class="doc">Data levels and flags</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>Mobile sites: positions, the two clocks, TRX01’s two LGR names, raw-only months</p></td>
+<tr class="row-even"><td><p>Mobile sites: positions, the two clocks, TRX01’s two LGR names, raw-only months, TRX01’s ozone from two groups</p></td>
 <td><p><a class="reference internal" href="guides/mobile_sites.html"><span class="doc">Mobile sites</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>Errors, warnings, the log and empty results</p></td>
+<tr class="row-odd"><td><p>Errors, warnings, the log and empty results (what a bad file does: the <code class="docutils literal notranslate"><span class="pre">DataFileWarning</span></code> and <code class="docutils literal notranslate"><span class="pre">ParserError</span></code> docstrings; how long <code class="docutils literal notranslate"><span class="pre">get_availability</span></code> takes: its docstring)</p></td>
 <td><p><a class="reference internal" href="guides/errors.html"><span class="doc">When there is nothing to read</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>Sites, instruments, their dates, glossary</p></td>
@@ -631,7 +631,7 @@ change that moves a fact, or renames or retitles a page, updates its row here.</
 <tr class="row-odd"><td><p>Columns of each instrument and level, column names, the <code class="docutils literal notranslate"><span class="pre">instrument</span></code> column</p></td>
 <td><p><a class="reference internal" href="reference/columns.html"><span class="doc">Columns</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>Arguments: site, instruments, pollutants, format, group, level, time range (every form), processes</p></td>
+<tr class="row-even"><td><p>Arguments: site, instruments, pollutants, format, group, level, time range (every form), workers</p></td>
 <td><p><a class="reference internal" href="reference/input_parameters.html"><span class="doc">Input parameters</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Config keys, environment variables</p></td>
@@ -740,7 +740,7 @@ the files.</p>
 <p>The pilot archive (<code class="docutils literal notranslate"><span class="pre">uutrax_pilot</span></code>) and the main one (<code class="docutils literal notranslate"><span class="pre">uutrax</span></code>) both have a raw
 file for November 2018, the month TRX01’s and TRX02’s pilot phase ended. The pilot
 file goes on to the end of the month with a copy of the main file’s row once a
-minute, so <code class="docutils literal notranslate"><span class="pre">HorelH5File.parse</span></code> keeps a pilot file’s rows only before the stop in
+minute, so <code class="docutils literal notranslate"><span class="pre">HorelH5File.parse</span></code> keeps a pilot file’s rows only before the end in
 <a class="reference internal" href="api/uataq.filesystem.groupspaces.horel.PILOT_PHASE.html#uataq.filesystem.groupspaces.horel.PILOT_PHASE" title="uataq.filesystem.groupspaces.horel.PILOT_PHASE"><code class="xref py py-data docutils literal notranslate"><span class="pre">uataq.filesystem.groupspaces.horel.PILOT_PHASE</span></code></a>.</p>
 </section>
 <section id="data-availability-internals">
@@ -769,7 +769,7 @@ colors levels by <code class="docutils literal notranslate"><span class="pre">ua
 dark (final). Compute the availability once and pass it in to restyle.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Network(&quot;all&quot;,</span> <span class="pre">pollutant)</span></code> is every configured site that measures it. Ozone at
 every site over every year is thousands of files: run it in a Slurm job with
-<code class="docutils literal notranslate"><span class="pre">num_processes=&quot;max&quot;</span></code>, from a script file (see <a class="reference internal" href="guides/read_data.html#large-reads"><span class="std std-ref">A year or more</span></a>).</p></li>
+<code class="docutils literal notranslate"><span class="pre">workers=-1</span></code>, from a script file (see <a class="reference internal" href="guides/read_data.html#large-reads"><span class="std std-ref">A year or more</span></a>).</p></li>
 </ul>
 </section>
 <section id="the-sodar-archive">
@@ -782,7 +782,7 @@ every site over every year is thousands of files: run it in a Slurm job with
 <code class="docutils literal notranslate"><span class="pre">/metagroup/variables</span></code>, the variables indexed by <code class="docutils literal notranslate"><span class="pre">SHORTNAME</span></code> with a <code class="docutils literal notranslate"><span class="pre">MULT</span></code>
 scale factor each.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">{SID}_{YYYY}_{MM}_sodar.h5</span></code>: the table <code class="docutils literal notranslate"><span class="pre">/obsdata/observations</span></code>, with
-<code class="docutils literal notranslate"><span class="pre">STATION_ID</span></code>, <code class="docutils literal notranslate"><span class="pre">DATTIM</span></code> (epoch seconds) and one <code class="docutils literal notranslate"><span class="pre">(n_levels,)</span></code> integer column
+<code class="docutils literal notranslate"><span class="pre">STATION_ID</span></code>, <code class="docutils literal notranslate"><span class="pre">DATTIM</span></code> (epoch seconds) and one <code class="docutils literal notranslate"><span class="pre">(n_gates,)</span></code> integer column
 per profile field (<code class="docutils literal notranslate"><span class="pre">HEIGHT</span></code>, <code class="docutils literal notranslate"><span class="pre">WS</span></code>, <code class="docutils literal notranslate"><span class="pre">WD</span></code>, <code class="docutils literal notranslate"><span class="pre">MXWS</span></code>). <code class="docutils literal notranslate"><span class="pre">-9999</span></code> becomes NaN,
 and each variable in the metadata log is divided by its <code class="docutils literal notranslate"><span class="pre">MULT</span></code>.</p></li>
 </ul>
@@ -794,7 +794,7 @@ changes; <a class="reference internal" href="api/uataq.sodar.Sodar.get_winds_at_
 timestamp.</p>
 <p>SODAR is standalone, outside <code class="docutils literal notranslate"><span class="pre">config.json</span></code>, <code class="docutils literal notranslate"><span class="pre">Instrument</span></code> and <code class="docutils literal notranslate"><span class="pre">GroupSpace</span></code>,
 because its stations are MesoWest stations rather than UATAQ sites, its output is
-two-dimensional <code class="docutils literal notranslate"><span class="pre">(Time_UTC,</span> <span class="pre">level)</span></code>, which the pandas <code class="docutils literal notranslate"><span class="pre">DataFile</span></code> pipeline
+two-dimensional <code class="docutils literal notranslate"><span class="pre">(Time_UTC,</span> <span class="pre">gate)</span></code>, which the pandas <code class="docutils literal notranslate"><span class="pre">DataFile</span></code> pipeline
 cannot carry, and its scale factors live in a per-station file outside the data
 file. It reads the raw files only and takes no level.</p>
 </section>

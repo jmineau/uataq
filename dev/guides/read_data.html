@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../_static/documentation_options.js?v=41526da3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -474,8 +474,9 @@
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The output under each example on this page is from runs on CHPC on 26
-October 2026, except under “One pollutant from several sites” (the HDP
-example, 14 October 2026). See <a class="reference internal" href="../getting_started/first_data.html#recorded-examples"><span class="std std-ref">why the output is recorded</span></a>.</p>
+October 2026, except under “Which sites a network keeps” (the errors, 16
+November 2026; the <code class="docutils literal notranslate"><span class="pre">Network</span></code> printout and the HDP example, 6 December
+2026). See <a class="reference internal" href="../getting_started/first_data.html#recorded-examples"><span class="std std-ref">why the output is recorded</span></a>.</p>
 </div>
 <p><a class="reference internal" href="../getting_started/first_data.html"><span class="doc">Your first data</span></a> reads one site. This page shows the other
 reads: several pollutants and several sites in one table, everything an
@@ -620,9 +621,47 @@ position (<code class="docutils literal notranslate"><span class="pre">Latitude_
 the height of the measurements above ground level. It takes one pollutant per call:
 several pollutants at sites with different instruments have no common shape.
 <a class="reference internal" href="../api/uataq.Network.get_obs.html#uataq.Network.get_obs" title="uataq.Network.get_obs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_obs()</span></code></a> does the same from a <a class="reference internal" href="../api/uataq.Network.html#uataq.Network" title="uataq.Network"><code class="xref py py-class docutils literal notranslate"><span class="pre">Network</span></code></a> you already made.</p>
-<p>A site with nothing in the range is left out without an error. HDP stopped in
-February 2025, so asking for June 2025 returns the other two sites:</p>
+</section>
+<section id="which-sites-a-network-keeps">
+<span id="network-rules"></span><h2>Which sites a network keeps<a class="headerlink" href="#which-sites-a-network-keeps" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a>, <a class="reference internal" href="../api/uataq.Network.html#uataq.Network" title="uataq.Network"><code class="xref py py-class docutils literal notranslate"><span class="pre">Network</span></code></a> and <a class="reference internal" href="../api/uataq.Network.get_obs.html#uataq.Network.get_obs" title="uataq.Network.get_obs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_obs()</span></code></a> share these
+rules:</p>
+<ul class="simple">
+<li><p><strong>Naming sites.</strong> A list of site IDs, or one ID as a string
+(<code class="docutils literal notranslate"><span class="pre">Network(&quot;WBB&quot;,</span> <span class="pre">&quot;CO2&quot;)</span></code> is <code class="docutils literal notranslate"><span class="pre">Network([&quot;WBB&quot;],</span> <span class="pre">&quot;CO2&quot;)</span></code>), or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> for
+every site that measures the pollutant. Case does not matter, and a site named
+twice (<code class="docutils literal notranslate"><span class="pre">&quot;WBB&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;wbb&quot;</span></code>) is read once.</p></li>
+<li><p><strong>A site that does not exist</strong> raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> that names it (every
+misspelled ID), since a network that dropped it would return fewer sites than
+you asked for and look complete.</p></li>
+<li><p><strong>A site that does not measure the pollutant</strong> is dropped without an error:
+print the <code class="docutils literal notranslate"><span class="pre">Network</span></code>, or read its <code class="docutils literal notranslate"><span class="pre">sites</span></code> attribute, to see the sites it
+kept; a loop over <code class="docutils literal notranslate"><span class="pre">net.sites</span></code> reaches only those. If none is left you get the
+last error, which names the sites you gave (only their number when there are
+more than ten), then lists the sites in the configuration that measure the
+pollutant, or says that none does.</p></li>
+<li><p><strong>A site with nothing in the range</strong>, no <code class="docutils literal notranslate"><span class="pre">final</span></code> data (such as a horel
+vehicle in a month that is only <code class="docutils literal notranslate"><span class="pre">raw</span></code>, see <a class="reference internal" href="mobile_sites.html#mobile-raw-only"><span class="std std-ref">Months that are only raw</span></a>), is left
+out without an error, and a <code class="docutils literal notranslate"><span class="pre">DroppedPollutantWarning</span></code> says which one and
+why. <code class="docutils literal notranslate"><span class="pre">sites=&quot;all&quot;</span></code> does not warn: most sites are expected to drop out. If no
+site has data, the error is a <code class="docutils literal notranslate"><span class="pre">ReaderError</span></code> (see <a class="reference internal" href="errors.html"><span class="doc">When there is nothing to read</span></a>).</p></li>
+</ul>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Network</span><span class="p">([</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"WBBB"</span><span class="p">],</span> <span class="s2">"CO2"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="w">  </span><span class="c">...</span>
+<span class="gr">ValueError</span>: <span class="n">Site 'WBBB' not found in the configuration file. The site IDs are in uataq.laboratory.sites.</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Network</span><span class="p">([</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"SUG"</span><span class="p">],</span> <span class="s2">"O3"</span><span class="p">)</span>
+<span class="go">Network(sites=['WBB'], pollutant='O3')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">Network</span><span class="p">([</span><span class="s2">"CSP"</span><span class="p">],</span> <span class="s2">"O3"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="w">  </span><span class="c">...</span>
+<span class="gr">ValueError</span>: <span class="n">None of the sites given (CSP) measure O3. Sites that measure it: BUS01, BUS02, BUS03, BUS04, BUS05, BUS06, BUS07, BUS08, BUS09, BUS10, BUS11, BUS12, BUS13, BUS14, BUS15, TRX01, TRX02, TRX03, WBB.</span>
+</pre></div>
+</div>
+<p>HDP stopped in February 2025, so asking for June 2025 returns the other two
+sites:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_network_obs</span><span class="p">([</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"HDP"</span><span class="p">,</span> <span class="s2">"CSP"</span><span class="p">],</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06"</span><span class="p">)</span>
+<span class="go">&lt;stdin&gt;:1: DroppedPollutantWarning: No CO2 data found at HDP (2025-06-01 00:00:00 to 2025-06-30 23:59:59.999999999), so the table leaves out HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP is inactive in given time_range.</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="s2">"SID"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
 <span class="go">['CSP', 'WBB']</span>
 </pre></div>
@@ -680,8 +719,8 @@ the log says why (see <a class="reference internal" href="errors.html"><span cla
 sites, run your script in a Slurm job (see <a class="reference internal" href="../getting_started/installation.html#install-slurm"><span class="std std-ref">Use uataq in a Slurm job</span></a>), not on a login
 node, and average to hourly means as you read each site, as above, so the
 table you keep stays small.</p>
-<p><code class="docutils literal notranslate"><span class="pre">num_processes</span></code> reads an instrument’s files in several processes at once (see
-<a class="reference internal" href="../reference/input_parameters.html#input-num-processes"><span class="std std-ref">Number of processes</span></a>). It helps most when there are many files, as at
+<p><code class="docutils literal notranslate"><span class="pre">workers</span></code> reads an instrument’s files in several processes at once (see
+<a class="reference internal" href="../reference/input_parameters.html#input-workers"><span class="std std-ref">Workers</span></a>). It helps most when there are many files, as at
 the <code class="docutils literal notranslate"><span class="pre">raw</span></code> level and in <a class="reference internal" href="../api/uataq.Network.get_availability.html#uataq.Network.get_availability" title="uataq.Network.get_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_availability()</span></code></a> (see
 <a class="reference internal" href="find_sites_and_data.html"><span class="doc">Find sites and data</span></a>), and it also speeds up the <code class="docutils literal notranslate"><span class="pre">final</span></code> level.
 On a compute node on 29 October 2026, WBB’s CO2 and CH4 for 2024 (2.8 million
@@ -695,7 +734,7 @@ from stdin cannot spawn them, so run a script file):</p>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
-    <span class="n">obs</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">num_processes</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+    <span class="n">obs</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024"</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
     <span class="o">...</span>
 
 
@@ -775,6 +814,7 @@ measurement was.</p></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#several-pollutants-from-one-site">Several pollutants from one site</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#several-sites-and-pollutants">Several sites and pollutants</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#one-pollutant-from-several-sites">One pollutant from several sites</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-sites-a-network-keeps">Which sites a network keeps</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#which-instrument-a-row-came-from">Which instrument a row came from</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#everything-an-instrument-logged">Everything an instrument logged</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-year-or-more">A year or more</a></li>

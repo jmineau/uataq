@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../_static/documentation_options.js?v=41526da3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -548,7 +548,7 @@ which instruments it has had:</p>
 <span class="go"> 'teom_1400ab']</span>
 
 <span class="gp">In [7]: </span><span class="n">site</span><span class="o">.</span><span class="n">instruments</span><span class="p">[</span><span class="s2">"teledyne_t400"</span><span class="p">]</span><span class="o">.</span><span class="n">active_range</span>
-<span class="gh">Out[7]: </span><span class="go">TimeRange(start=2016-08-29 00:00:00, stop=None)</span>
+<span class="gh">Out[7]: </span><span class="go">TimeRange(start=2016-08-29 00:00:00, end=None)</span>
 
 <span class="gp">In [8]: </span><span class="nb">type</span><span class="p">(</span><span class="n">site</span><span class="o">.</span><span class="n">instruments</span><span class="p">[</span><span class="s2">"teledyne_t400"</span><span class="p">])</span><span class="o">.</span><span class="vm">__name__</span>
 <span class="gh">Out[8]: </span><span class="go">'Teledyne_T400'</span>
@@ -564,10 +564,9 @@ that have one: why its dates are what they are, and where its data end.</p>
 <p>Pollutant names are upper case (<code class="docutils literal notranslate"><span class="pre">NOx</span></code> is <code class="docutils literal notranslate"><span class="pre">'NOX'</span></code> here), but you can type
 them in any case when you read data. To go the other way and find the sites that
 measure a pollutant, make a <a class="reference internal" href="../api/uataq.Network.html#uataq.Network" title="uataq.Network"><code class="xref py py-class docutils literal notranslate"><span class="pre">Network</span></code></a>. A <code class="docutils literal notranslate"><span class="pre">Network</span></code> is a list of sites
-and one pollutant, and it is how uataq asks a question across sites; <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>
-is every site that measures the pollutant, and one site ID given as a string,
-<code class="docutils literal notranslate"><span class="pre">Network(&quot;WBB&quot;,</span> <span class="pre">&quot;CO2&quot;)</span></code>, is the network of that site, the same as
-<code class="docutils literal notranslate"><span class="pre">Network([&quot;WBB&quot;],</span> <span class="pre">&quot;CO2&quot;)</span></code>:</p>
+and one pollutant, and it is how uataq asks a question across sites;
+<code class="docutils literal notranslate"><span class="pre">Network(&quot;all&quot;,</span> <span class="pre">&quot;CH4&quot;)</span></code> is every site that measures CH4 (the other ways to name
+sites, and what a network leaves out, are on <a class="reference internal" href="read_data.html#network-rules"><span class="std std-ref">Which sites a network keeps</span></a>):</p>
 <div class="highlight-ipython notranslate"><div class="highlight"><pre><span></span><span class="gp">In [9]: </span><span class="n">Network</span><span class="p">(</span><span class="s2">"all"</span><span class="p">,</span> <span class="s2">"CH4"</span><span class="p">)</span>
 <span class="gh">Out[9]: </span><span class="go">Network(sites=['CSP', 'FRU', 'HDP', 'HPL', 'LDF', 'ROO', 'TRX01', 'WBB'], pollutant='CH4')</span>
 </pre></div>
@@ -618,7 +617,7 @@ time that has data:</p>
 </pre></div>
 </div>
 <p>Each row is one site (<code class="docutils literal notranslate"><span class="pre">SID</span></code>), one data level (<code class="docutils literal notranslate"><span class="pre">level</span></code>) and one stretch from
-<code class="docutils literal notranslate"><span class="pre">start</span></code> up to, but not including, <code class="docutils literal notranslate"><span class="pre">stop</span></code> (a <code class="docutils literal notranslate"><span class="pre">time_range</span></code> includes its stop,
+<code class="docutils literal notranslate"><span class="pre">start</span></code> up to, but not including, <code class="docutils literal notranslate"><span class="pre">stop</span></code> (a <code class="docutils literal notranslate"><span class="pre">time_range</span></code> includes its end,
 so read a stretch with <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">stop</span> <span class="pre">-</span> <span class="pre">pd.Timedelta(1,</span> <span class="pre">&quot;ns&quot;)]</span></code>). The times are
 UTC, like the data.
 Between two rows of the same site there is a gap with no data: WBB has none for
@@ -688,50 +687,9 @@ months count as <code class="docutils literal notranslate"><span class="pre">fin
 <p><code class="docutils literal notranslate"><span class="pre">get_availability</span></code> opens and reads every data file in the range. That is the
 only way to know a pollutant was measured: a file can exist and hold nothing for
 the pollutant you asked about. It is quick for a few sites and a short range, and
-slow for everything. These times are for WBB CO2, from one process on a CHPC
-compute node on 26 October 2026:</p>
-<div class="pst-scrollable-table-container"><table class="table">
-<colgroup>
-<col style="width: 70.0%" />
-<col style="width: 30.0%" />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Call</p></th>
-<th class="head"><p>Time</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Two years (2024 and 2025), all four levels, daily bins (the defaults)</p></td>
-<td><p>146 s</p></td>
-</tr>
-<tr class="row-odd"><td><p>The same, with <code class="docutils literal notranslate"><span class="pre">levels=[&quot;final&quot;]</span></code></p></td>
-<td><p>8.3 s</p></td>
-</tr>
-<tr class="row-even"><td><p>The same, with <code class="docutils literal notranslate"><span class="pre">levels=[&quot;final&quot;]</span></code> and <code class="docutils literal notranslate"><span class="pre">freq=&quot;W&quot;</span></code></p></td>
-<td><p>8.3 s</p></td>
-</tr>
-<tr class="row-odd"><td><p>The year 2025 alone, one level: <code class="docutils literal notranslate"><span class="pre">final</span></code>, <code class="docutils literal notranslate"><span class="pre">calibrated</span></code>, <code class="docutils literal notranslate"><span class="pre">qaqc</span></code>, <code class="docutils literal notranslate"><span class="pre">raw</span></code></p></td>
-<td><p>4 s, 10 s, 13 s, 31 s</p></td>
-</tr>
-<tr class="row-even"><td><p>The defaults again, with <code class="docutils literal notranslate"><span class="pre">num_processes=4</span></code></p></td>
-<td><p>36 s</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>So:</p>
-<ul class="simple">
-<li><p><strong>Ask for the levels you need</strong> with <code class="docutils literal notranslate"><span class="pre">levels</span></code>. The <code class="docutils literal notranslate"><span class="pre">raw</span></code> level has far more
-files than the others and takes about seven times as long as <code class="docutils literal notranslate"><span class="pre">final</span></code>.</p></li>
-<li><p><strong>Give a time range.</strong> With no <code class="docutils literal notranslate"><span class="pre">time_range</span></code> the call covers every year the
-site has data.</p></li>
-<li><p><strong>The bin size hardly matters</strong> for the time. Pick it for the question.</p></li>
-<li><p><strong>Use more processes for many sites.</strong> <code class="docutils literal notranslate"><span class="pre">num_processes</span></code> spreads the files
-over that many processes, and <code class="docutils literal notranslate"><span class="pre">&quot;max&quot;</span></code> uses every core you were given.
-Checking CO2 at all 19 sites that measure it, every year, final level only,
-took 73 s with <code class="docutils literal notranslate"><span class="pre">num_processes=8</span></code> (11 October 2026). Do this in a Slurm job, not on a login
-node.</p></li>
-</ul>
+slow for everything. Ask for the levels you need, give a time range, and use
+<code class="docutils literal notranslate"><span class="pre">workers</span></code> in a Slurm job for many sites; the timings are in
+<a class="reference internal" href="../api/uataq.Network.get_availability.html#uataq.Network.get_availability" title="uataq.Network.get_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_availability()</span></code></a>.</p>
 <p>The script below makes the figure in the next section. It has the <code class="docutils literal notranslate"><span class="pre">__main__</span></code>
 guard (see <a class="reference internal" href="read_data.html#large-reads"><span class="std std-ref">A year or more</span></a>). Save it as <code class="docutils literal notranslate"><span class="pre">availability.py</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">uataq</span>
@@ -739,7 +697,7 @@ guard (see <a class="reference internal" href="read_data.html#large-reads"><span
 
 <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
     <span class="n">net</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">Network</span><span class="p">(</span><span class="s2">"all"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">)</span>
-    <span class="n">avail</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">get_availability</span><span class="p">(</span><span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="s2">"qaqc"</span><span class="p">,</span> <span class="s2">"final"</span><span class="p">],</span> <span class="n">num_processes</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+    <span class="n">avail</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">get_availability</span><span class="p">(</span><span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="s2">"qaqc"</span><span class="p">,</span> <span class="s2">"final"</span><span class="p">],</span> <span class="n">workers</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
     <span class="n">ax</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">plot_availability</span><span class="p">(</span><span class="n">avail</span><span class="p">)</span>
     <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"co2_availability.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
 

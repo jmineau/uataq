@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../_static/documentation_options.js?v=41526da3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,13 +58,13 @@
     <link rel="icon" href="../_static/uataq-icon-light.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="uataq.timerange.TimeRange.start" href="uataq.timerange.TimeRange.start.html" />
+    <link rel="next" title="uataq.timerange.TimeRange.end" href="uataq.timerange.TimeRange.end.html" />
     <link rel="prev" title="uataq.timerange.TimeRangeTypes" href="uataq.timerange.TimeRangeTypes.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -421,6 +421,19 @@
 <li class="toctree-l3"><a class="reference internal" href="uataq.Network.plot_availability.html">uataq.Network.plot_availability</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="uataq.sites.Site.html">uataq.sites.Site</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.Site.get_obs.html">uataq.sites.Site.get_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.Site.get_recent_obs.html">uataq.sites.Site.get_recent_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.Site.read_data.html">uataq.sites.Site.read_data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="uataq.sites.MobileSite.html">uataq.sites.MobileSite</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.MobileSite.get_obs.html">uataq.sites.MobileSite.get_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.MobileSite.locate.html">uataq.sites.MobileSite.locate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.MobileSite.merge_gps.html">uataq.sites.MobileSite.merge_gps</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="uataq.pollutants.concentration_columns.html">uataq.pollutants.concentration_columns</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="uataq.errors.html">uataq.errors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="uataq.errors.DataFileInitializationError.html">uataq.errors.DataFileInitializationError</a></li>
 <li class="toctree-l3"><a class="reference internal" href="uataq.errors.DataFileWarning.html">uataq.errors.DataFileWarning</a></li>
@@ -439,8 +452,8 @@
 <li class="toctree-l3"><a class="reference internal" href="uataq.timerange.TimeRangeList.html">uataq.timerange.TimeRangeList</a></li>
 <li class="toctree-l3"><a class="reference internal" href="uataq.timerange.TimeRangeTypes.html">uataq.timerange.TimeRangeTypes</a></li>
 <li class="toctree-l3 current active has-children"><a aria-current="page" class="current reference internal" href="#">uataq.timerange.TimeRange</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.end.html">uataq.timerange.TimeRange.end</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.start.html">uataq.timerange.TimeRange.start</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.stop.html">uataq.timerange.TimeRange.stop</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.total_seconds.html">uataq.timerange.TimeRange.total_seconds</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.mask.html">uataq.timerange.TimeRange.mask</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.overlaps.html">uataq.timerange.TimeRange.overlaps</a></li>
@@ -471,29 +484,6 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="uataq.Laboratory.html">uataq.Laboratory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="uataq.Laboratory.get_site.html">uataq.Laboratory.get_site</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="uataq.sites.html">uataq.sites</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3 has-children"><a class="reference internal" href="uataq.sites.MobileSite.html">uataq.sites.MobileSite</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.MobileSite.get_obs.html">uataq.sites.MobileSite.get_obs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.MobileSite.locate.html">uataq.sites.MobileSite.locate</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.MobileSite.merge_gps.html">uataq.sites.MobileSite.merge_gps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="uataq.sites.Site.html">uataq.sites.Site</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.Site.get_obs.html">uataq.sites.Site.get_obs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.Site.get_recent_obs.html">uataq.sites.Site.get_recent_obs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.Site.read_data.html">uataq.sites.Site.read_data</a></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="uataq.pollutants.html">uataq.pollutants</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.UNITS.html">uataq.pollutants.UNITS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.POLLUTANTS.html">uataq.pollutants.POLLUTANTS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.concentration_columns.html">uataq.pollutants.concentration_columns</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.parse_column.html">uataq.pollutants.parse_column</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.ConcentrationColumn.html">uataq.pollutants.ConcentrationColumn</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="uataq.instruments.html">uataq.instruments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -528,7 +518,7 @@
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.pollutants.html">uataq.instruments.Instrument.pollutants</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.clip_to_active.html">uataq.instruments.Instrument.clip_to_active</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.get_datafiles.html">uataq.instruments.Instrument.get_datafiles</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.get_highest_lvl.html">uataq.instruments.Instrument.get_highest_lvl</a></li>
+<li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.get_highest_level.html">uataq.instruments.Instrument.get_highest_level</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.plan_reads.html">uataq.instruments.Instrument.plan_reads</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.read_data.html">uataq.instruments.Instrument.read_data</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.resolve_group.html">uataq.instruments.Instrument.resolve_group</a></li>
@@ -617,7 +607,7 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="uataq.filesystem.html">uataq.filesystem</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.DEFAULT_GROUP.html">uataq.filesystem.DEFAULT_GROUP</a></li>
 <li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.groups.html">uataq.filesystem.groups</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.lvls.html">uataq.filesystem.lvls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.levels.html">uataq.filesystem.levels</a></li>
 <li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.get_group.html">uataq.filesystem.get_group</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="uataq.filesystem.core.html">uataq.filesystem.core</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="uataq.filesystem.core.NODATA.html">uataq.filesystem.core.NODATA</a></li>
@@ -718,23 +708,33 @@
 <h1>uataq.timerange.TimeRange<a class="headerlink" href="#uataq-timerange-timerange" title="Link to this heading">#</a></h1>
 <dl class="py class">
 <dt class="sig sig-object py" id="uataq.timerange.TimeRange">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uataq.timerange.</span></span><span class="sig-name descname"><span class="pre">TimeRange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/timerange.html#TimeRange"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.timerange.TimeRange" title="Link to this definition">#</a></dt>
-<dd><p>TimeRange class to represent a time range with start and stop times.</p>
-<p>The range includes both ends, <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">&lt;=</span> <span class="pre">t</span> <span class="pre">&lt;=</span> <span class="pre">stop</span></code>, so a sample exactly
-at the stop is in it. A string stop is the last instant of the period it
-names: <code class="docutils literal notranslate"><span class="pre">TimeRange(&quot;2024-06&quot;)</span></code> stops at <code class="docutils literal notranslate"><span class="pre">2024-06-30</span> <span class="pre">23:59:59.999999999</span></code>,
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uataq.timerange.</span></span><span class="sig-name descname"><span class="pre">TimeRange</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/timerange.html#TimeRange"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.timerange.TimeRange" title="Link to this definition">#</a></dt>
+<dd><p>TimeRange class to represent a time range with start and end times.</p>
+<p>The range includes both ends, <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">&lt;=</span> <span class="pre">t</span> <span class="pre">&lt;=</span> <span class="pre">end</span></code>, so a sample exactly
+at the end is in it. A string end is the last instant of the period it
+names: <code class="docutils literal notranslate"><span class="pre">TimeRange(&quot;2024-06&quot;)</span></code> ends at <code class="docutils literal notranslate"><span class="pre">2024-06-30</span> <span class="pre">23:59:59.999999999</span></code>,
 so it holds all of June and nothing of July. Two ranges that meet at an
 instant, <code class="docutils literal notranslate"><span class="pre">[a,</span> <span class="pre">b]</span></code> and <code class="docutils literal notranslate"><span class="pre">[b,</span> <span class="pre">c]</span></code>, both hold a sample at <code class="docutils literal notranslate"><span class="pre">b</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>time_range</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference internal" href="#uataq.timerange.TimeRange" title="uataq.timerange.TimeRange"><code class="xref py py-class docutils literal notranslate"><span class="pre">TimeRange</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.date" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">date</span></code></a> | <a class="reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.datetime64" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime64</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.date" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">date</span></code></a> | <a class="reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.datetime64" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime64</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span>] | <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.date" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">date</span></code></a> | <a class="reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.datetime64" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime64</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span>] | <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#slice" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">slice</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – The whole range in one argument (see <a class="reference internal" href="../reference/input_parameters.html#input-time-range"><span class="std std-ref">Time range</span></a>). Cannot
+be combined with <code class="docutils literal notranslate"><span class="pre">start</span></code> or <code class="docutils literal notranslate"><span class="pre">end</span></code>.</p></li>
+<li><p><strong>start</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.date" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">date</span></code></a> | <a class="reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.datetime64" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime64</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – The start, when the two ends are given apart from <code class="docutils literal notranslate"><span class="pre">time_range</span></code>.</p></li>
+<li><p><strong>end</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.date" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">date</span></code></a> | <a class="reference external" href="https://numpy.org/doc/stable/reference/arrays.scalars.html#numpy.datetime64" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">datetime64</span></code></a> | <span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code></a></span></span>) – The end, when the two ends are given apart from <code class="docutils literal notranslate"><span class="pre">time_range</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="uataq.timerange.TimeRange.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/timerange.html#TimeRange.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.timerange.TimeRange.__init__" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time_range</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/timerange.html#TimeRange.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.timerange.TimeRange.__init__" title="Link to this definition">#</a></dt>
 <dd><p>Initialize a TimeRange object with the specified time range.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">time_range</span></code> is given together with <code class="docutils literal notranslate"><span class="pre">start</span></code> or <code class="docutils literal notranslate"><span class="pre">stop</span></code>, or
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">time_range</span></code> is given together with <code class="docutils literal notranslate"><span class="pre">start</span></code> or <code class="docutils literal notranslate"><span class="pre">end</span></code>, or
     it is not a string, a pair, a slice or a <code class="docutils literal notranslate"><span class="pre">TimeRange</span></code> (an empty
     string or list is not “everything”: pass None for that), or the
-    start is after the stop.</p>
+    start is after the end.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -744,11 +744,11 @@ instant, <code class="docutils literal notranslate"><span class="pre">[a,</span>
 <p class="rubric">Attributes</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="uataq.timerange.TimeRange.start.html#uataq.timerange.TimeRange.start" title="uataq.timerange.TimeRange.start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">start</span></code></a></p></td>
-<td><p>Start of the range, or None when unbounded.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="uataq.timerange.TimeRange.stop.html#uataq.timerange.TimeRange.stop" title="uataq.timerange.TimeRange.stop"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stop</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="uataq.timerange.TimeRange.end.html#uataq.timerange.TimeRange.end" title="uataq.timerange.TimeRange.end"><code class="xref py py-obj docutils literal notranslate"><span class="pre">end</span></code></a></p></td>
 <td><p>End of the range, included in it, or None when unbounded.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="uataq.timerange.TimeRange.start.html#uataq.timerange.TimeRange.start" title="uataq.timerange.TimeRange.start"><code class="xref py py-obj docutils literal notranslate"><span class="pre">start</span></code></a></p></td>
+<td><p>Start of the range, or None when unbounded.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="uataq.timerange.TimeRange.total_seconds.html#uataq.timerange.TimeRange.total_seconds" title="uataq.timerange.TimeRange.total_seconds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">total_seconds</span></code></a></p></td>
 <td><p>Length of the range in seconds.</p></td>
@@ -762,8 +762,8 @@ instant, <code class="docutils literal notranslate"><span class="pre">[a,</span>
 <tr class="row-odd"><td><p><a class="reference internal" href="uataq.timerange.TimeRange.mask.html#uataq.timerange.TimeRange.mask" title="uataq.timerange.TimeRange.mask"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mask</span></code></a>(times)</p></td>
 <td><p>Return a boolean array that is True where a time is in the range.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="uataq.timerange.TimeRange.overlaps.html#uataq.timerange.TimeRange.overlaps" title="uataq.timerange.TimeRange.overlaps"><code class="xref py py-obj docutils literal notranslate"><span class="pre">overlaps</span></code></a>(start, stop)</p></td>
-<td><p>Return whether the span <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">stop)</span></code> has a moment in the range.</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="uataq.timerange.TimeRange.overlaps.html#uataq.timerange.TimeRange.overlaps" title="uataq.timerange.TimeRange.overlaps"><code class="xref py py-obj docutils literal notranslate"><span class="pre">overlaps</span></code></a>(start, end)</p></td>
+<td><p>Return whether the span <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">end)</span></code> has a moment in the range.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="uataq.timerange.TimeRange.parse_iso.html#uataq.timerange.TimeRange.parse_iso" title="uataq.timerange.TimeRange.parse_iso"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_iso</span></code></a>(string[, inclusive])</p></td>
 <td><p>Parse an ISO 8601 time string into a datetime.</p></td>
@@ -793,11 +793,11 @@ instant, <code class="docutils literal notranslate"><span class="pre">[a,</span>
       </div>
     </a>
     <a class="right-next"
-       href="uataq.timerange.TimeRange.start.html"
+       href="uataq.timerange.TimeRange.end.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">uataq.timerange.TimeRange.start</p>
+        <p class="prev-next-title">uataq.timerange.TimeRange.end</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

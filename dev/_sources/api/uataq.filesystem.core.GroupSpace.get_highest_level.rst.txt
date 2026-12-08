@@ -1,0 +1,5 @@
+uataq.filesystem.core.GroupSpace.get\_highest\_level
+====================================================
+
+.. currentmodule:: uataq.filesystem.core
+.. automethod:: GroupSpace.get_highest_level

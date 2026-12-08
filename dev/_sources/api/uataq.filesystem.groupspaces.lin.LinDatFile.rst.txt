@@ -31,7 +31,7 @@ uataq.filesystem.groupspaces.lin.LinDatFile
    :toctree:
 
    ~LinDatFile.get_instrument_name
-   ~LinDatFile.get_lvl
+   ~LinDatFile.get_level
    ~LinDatFile.is_own_file
    ~LinDatFile.parse
 

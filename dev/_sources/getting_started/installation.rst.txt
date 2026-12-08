@@ -64,12 +64,13 @@ Install
 
 4. **Install uataq.** ``pip`` is Python's installer. uataq is not on PyPI (the
    usual package index), so you point pip at its GitHub repository. The
-   ``@v2026.11.1`` at the end names a release, the newest when this page was
-   written (:ref:`install-update` shows how to find a newer one).
+   tag at the end of the address (``@|release_tag|``) names a release, the newest
+   when this page was written (:ref:`install-update` shows how to find a newer
+   one).
 
    .. code-block:: bash
 
-      pip install git+https://github.com/jmineau/uataq.git@v2026.11.1
+      pip install git+https://github.com/jmineau/uataq.git@|release_tag|
 
    pip prints a long list while it works (about two minutes). The last line
    that matters starts with ``Successfully installed``. A notice about a new
@@ -179,7 +180,7 @@ needs the quotes around the name):
 
 .. code-block:: bash
 
-   pip install "uataq[viz] @ git+https://github.com/jmineau/uataq.git@v2026.11.1"
+   pip install "uataq[viz] @ git+https://github.com/jmineau/uataq.git@|release_tag|"
 
 Without it, ``plot_availability`` raises an ``ImportError`` that says so. If
 uataq is already installed, ``pip install matplotlib`` is enough.

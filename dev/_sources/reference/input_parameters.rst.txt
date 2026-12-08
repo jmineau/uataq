@@ -74,9 +74,9 @@ With ``group=None`` (the default), each instrument picks its own: the lin group
 when it operates the instrument, otherwise the group that does. When two groups'
 archives cover different periods (the instrument's ``group_dates`` in the
 :doc:`configuration </reference/config>`), a range that crosses the boundary is
-read from each group in turn, and the pieces are joined in time. TRX01's ozone,
-for example, comes from lin through 27 October 2017 and from horel after that.
-Naming a group reads the whole range from that group.
+read from each group in turn, and the pieces are joined in time (TRX01's ozone
+is read from two groups: see :ref:`mobile-raw-only`). Naming a group reads the
+whole range from that group.
 
 .. _input-level:
 
@@ -95,7 +95,7 @@ Time range
 ----------
 
 ``time_range`` is the time to read, in UTC, like the times in the data. A range
-includes both its start and its stop: a sample at exactly the stop is returned.
+includes both its start and its end: a sample at exactly the end is returned.
 To read in local time, see :ref:`first-data-local-month`. It takes three forms.
 
 ``None`` (the default)
@@ -127,14 +127,16 @@ A string
          - the tenth of a second from 12:30:45.5 (one unit of the last digit given)
 
     Dashes and colons may be left out (``"20200101"``), and a trailing ``Z`` or
-    ``+00:00`` is accepted. Any other offset raises a ``ValueError``.
+    ``+00:00`` is accepted (any other offset: `Time zones`_).
 
 Two times
-    A list, tuple or slice of a start and a stop: ``datetime`` objects, pandas
-    ``Timestamp`` objects or strings as above. A stop given as a string is the
-    end of the period it names, so ``["2020-01-01", "2020-01-31"]`` includes all
-    of 31 January. ``None`` for either end leaves that side open. A start
-    after the stop raises a ``ValueError``.
+    A list, tuple or slice of a start and an end: ``datetime`` objects, pandas
+    ``Timestamp`` objects, ``date`` objects, NumPy ``datetime64`` or strings as
+    above. An end given as a string or a ``date`` is the end of the day or
+    period it names, so ``["2020-01-01", "2020-01-31"]`` and
+    ``[datetime.date(2020, 1, 1), datetime.date(2020, 1, 31)]`` include all of
+    31 January. ``None`` for either end leaves that side open. A start
+    after the end raises a ``ValueError``.
 
 An empty string, an empty list or any other form raises a ``ValueError``: only
 ``None`` means everything.
@@ -183,17 +185,17 @@ give it as a ``Timestamp``.
 Because both ends are included, two ranges that meet at an instant, ``[a, b]``
 and ``[b, c]``, both return a sample at ``b``, and joining the two reads repeats
 that row. To cut a long read into pieces that share no row, give each piece as
-a string (``"2025-06"`` and ``"2025-07"`` share nothing), or stop each piece one
+a string (``"2025-06"`` and ``"2025-07"`` share nothing), or end each piece one
 nanosecond before the next starts: ``[a, b - pd.Timedelta(1, "ns")]``.
 
-.. _input-num-processes:
+.. _input-workers:
 
-Number of processes
--------------------
+Workers
+-------
 
-``num_processes`` is how many processes read an instrument's files at once.
+``workers`` is how many processes read an instrument's files at once.
 The default, 1, reads them one after another. A larger number uses at most one
-process per file, and ``"max"`` uses every core this process may run on (in a
+process per file, and ``-1`` uses every core this process may run on (in a
 Slurm job, the cores you asked for). Keep it at 1 on a login node, which you
 share with everyone logged in. A script that uses more than one process has its own
 setup: see :ref:`large-reads`.
@@ -244,7 +246,7 @@ Include GPS
 -----------
 
 ``include_gps`` (a mobile site's :meth:`~uataq.sites.MobileSite.get_obs`, which
-:func:`get_obs` passes it to) is ``True`` by default: each row gets the position
+:func:`get_obs` and :func:`get_recent_obs` pass it to) is ``True`` by default: each row gets the position
 of the vehicle, and a row the GPS cannot place is left out (see
 :ref:`mobile-no-gps`). ``include_gps=False`` returns the measurements alone, as
 a plain ``DataFrame``, with every row. A fixed site has no GPS and ignores it.

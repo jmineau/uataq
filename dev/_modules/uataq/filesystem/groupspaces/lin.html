@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../../../../_static/documentation_options.js?v=41526da3"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -617,7 +617,7 @@
 <span class="sd">        The file extension.</span>
 <span class="sd">    instrument : str</span>
 <span class="sd">        The instrument name, read from the file path.</span>
-<span class="sd">    lvl : str</span>
+<span class="sd">    level : str</span>
 <span class="sd">        The data level, read from the file path.</span>
 
 <span class="sd">    Methods</span>
@@ -641,9 +641,9 @@
             <span class="p">)</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
 
-        <span class="c1"># Get instrument name and lvl from file path</span>
+        <span class="c1"># Get instrument name and level from file path</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">instrument</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_instrument_name</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">lvl</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_lvl</span><span class="p">()</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">level</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_level</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="LinDatFile.is_own_file">
@@ -658,8 +658,8 @@
 <span class="sd">        ``2024_06_final_old.dat``, a ``README.dat``) is not one of its files:</span>
 <span class="sd">        reading it would repeat rows or fail on a name that is no period.</span>
 <span class="sd">        """</span>
-        <span class="n">lvl</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
-        <span class="n">pattern</span> <span class="o">=</span> <span class="sa">rf</span><span class="s2">"\d</span><span class="se">{{</span><span class="s2">4</span><span class="se">}}</span><span class="s2">_\d</span><span class="se">{{</span><span class="s2">2</span><span class="se">}}</span><span class="s2">_</span><span class="si">{</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">lvl</span><span class="p">)</span><span class="si">}</span><span class="s2">\.dat"</span>
+        <span class="n">level</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+        <span class="n">pattern</span> <span class="o">=</span> <span class="sa">rf</span><span class="s2">"\d</span><span class="se">{{</span><span class="s2">4</span><span class="se">}}</span><span class="s2">_\d</span><span class="se">{{</span><span class="s2">2</span><span class="se">}}</span><span class="s2">_</span><span class="si">{</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">level</span><span class="p">)</span><span class="si">}</span><span class="s2">\.dat"</span>
         <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">fullmatch</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span></div>
 
 
@@ -678,9 +678,9 @@
         <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">)))</span></div>
 
 
-<div class="viewcode-block" id="LinDatFile.get_lvl">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinDatFile.get_lvl.html#uataq.filesystem.groupspaces.lin.LinDatFile.get_lvl">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_lvl</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<div class="viewcode-block" id="LinDatFile.get_level">
+<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinDatFile.get_level.html#uataq.filesystem.groupspaces.lin.LinDatFile.get_level">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_level</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the data level from the file path.</span>
 
@@ -760,10 +760,10 @@
 <span class="sd">        logger files have none: then the config names the columns by position.</span>
 <span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">config</span> <span class="o">=</span> <span class="n">DATA_CONFIG</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">instrument</span><span class="p">][</span><span class="bp">self</span><span class="o">.</span><span class="n">lvl</span><span class="p">]</span>
+            <span class="n">config</span> <span class="o">=</span> <span class="n">DATA_CONFIG</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">instrument</span><span class="p">][</span><span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="p">]</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ParserError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"the pipeline config has no columns for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">lvl</span><span class="si">}</span><span class="s2">"</span>
+                <span class="sa">f</span><span class="s2">"the pipeline config has no columns for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
         <span class="c1"># The config calls the time column TIMESTAMP at some levels; the files'</span>
         <span class="c1"># header, when there is one, Time_UTC</span>
@@ -787,7 +787,7 @@
         <span class="k">elif</span> <span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">col_names</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ParserError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"it has no header and </span><span class="si">{</span><span class="n">data</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> columns, but the pipeline "</span>
-                <span class="sa">f</span><span class="s2">"config lists </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">col_names</span><span class="p">)</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">lvl</span><span class="si">}</span><span class="s2">"</span>
+                <span class="sa">f</span><span class="s2">"config lists </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">col_names</span><span class="p">)</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">level</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">data</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="n">col_names</span>
@@ -839,7 +839,7 @@
 <span class="sd">    -------</span>
 <span class="sd">    get_meta(path)</span>
 <span class="sd">        Get meta data from UGGA file.</span>
-<span class="sd">    get_files(SID, instrument='lgr_ugga', lvl='raw', time_range=None)</span>
+<span class="sd">    get_files(SID, instrument='lgr_ugga', level='raw', time_range=None)</span>
 <span class="sd">        Get list of UGGA files for a given site.</span>
 <span class="sd">    parse()</span>
 <span class="sd">        Parse files transferred directly from LGR software.</span>
@@ -961,7 +961,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">get_files</span><span class="p">(</span>
         <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"lgr_ugga"</span><span class="p">,</span>
-        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raw"</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"raw"</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -973,7 +973,7 @@
 <span class="sd">            The site ID.</span>
 <span class="sd">        instrument : str</span>
 <span class="sd">            The instrument name. Defaults to 'lgr_ugga'.</span>
-<span class="sd">        lvl : str</span>
+<span class="sd">        level : str</span>
 <span class="sd">            The data level. Defaults to 'raw'.</span>
 <span class="sd">        time_range : TimeRange, optional</span>
 <span class="sd">            Skip the folders of days that do not overlap this range. The</span>
@@ -990,11 +990,11 @@
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If ``lvl`` is not ``"raw"``.</span>
+<span class="sd">            If ``level`` is not ``"raw"``.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">lvl</span> <span class="o">!=</span> <span class="s2">"raw"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">level</span> <span class="o">!=</span> <span class="s2">"raw"</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Only raw data is stored in UGGA files"</span><span class="p">)</span>
-        <span class="n">data_path</span> <span class="o">=</span> <span class="n">LinGroup</span><span class="o">.</span><span class="n">data_path</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">lvl</span><span class="p">)</span>
+        <span class="n">data_path</span> <span class="o">=</span> <span class="n">LinGroup</span><span class="o">.</span><span class="n">data_path</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
         <span class="n">pattern</span> <span class="o">=</span> <span class="s2">"*f????.txt"</span>
         <span class="k">if</span> <span class="n">time_range</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">list_files</span><span class="p">(</span>
@@ -1216,7 +1216,7 @@
                 <span class="sa">f</span><span class="s2">"Unexpected air-trend file name: </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span>
         <span class="n">air_trend_ext</span> <span class="o">=</span> <span class="n">ext_match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"lvl"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="s2">"air_trend"</span> <span class="k">if</span> <span class="n">air_trend_ext</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"air_trend_</span><span class="si">{</span><span class="n">air_trend_ext</span><span class="si">}</span><span class="s2">"</span>
         <span class="p">)</span>
 
@@ -1247,11 +1247,11 @@
         <span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Parsing </span><span class="si">{</span><span class="n">filesystem</span><span class="o">.</span><span class="n">_relpath</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="n">_data_dir</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">try</span><span class="p">:</span>
-            <span class="n">data_config</span> <span class="o">=</span> <span class="n">DATA_CONFIG</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"instrument"</span><span class="p">]][</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"lvl"</span><span class="p">]]</span>
+            <span class="n">data_config</span> <span class="o">=</span> <span class="n">DATA_CONFIG</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"instrument"</span><span class="p">]][</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"level"</span><span class="p">]]</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ParserError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"the pipeline config has no columns for </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s1">'instrument'</span><span class="p">]</span><span class="si">}</span><span class="s2"> "</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s1">'lvl'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s1">'level'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
             <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
 
         <span class="n">col_names</span> <span class="o">=</span> <span class="n">data_config</span><span class="p">[</span><span class="s2">"col_names"</span><span class="p">]</span>
@@ -1309,17 +1309,17 @@
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
-<span class="sd">    get_lvls(SID, instrument)</span>
+<span class="sd">    get_levels(SID, instrument)</span>
 <span class="sd">        Get the levels of data for a given site and instrument.</span>
-<span class="sd">    get_highest_lvl(SID, instrument)</span>
+<span class="sd">    get_highest_level(SID, instrument)</span>
 <span class="sd">        Get the highest level of data for a given site and instrument.</span>
-<span class="sd">    data_path(SID, instrument, lvl)</span>
+<span class="sd">    data_path(SID, instrument, level)</span>
 <span class="sd">        Get the path to the data directory for a given site, instrument, and level.</span>
-<span class="sd">    get_files(SID, instrument, lvl, logger)</span>
+<span class="sd">    get_files(SID, instrument, level, logger)</span>
 <span class="sd">        Get list of file paths for a given site, instrument, and level.</span>
-<span class="sd">    get_datafile_key(instrument, lvl, logger)</span>
+<span class="sd">    get_datafile_key(instrument, level, logger)</span>
 <span class="sd">        Get the datafile key based on the instrument, level, and logger.</span>
-<span class="sd">    get_datafiles(SID, instrument, lvl, logger, time_range, file_pattern)</span>
+<span class="sd">    get_datafiles(SID, instrument, level, logger, time_range, file_pattern)</span>
 <span class="sd">        Get list of data files for a given level and time range.</span>
 <span class="sd">    """</span>
 
@@ -1337,10 +1337,10 @@
 <span class="w">        </span><span class="sd">"""The Lin group data directory, under ``LINGROUP_MEASUREMENTS_DIR`` when it is set."""</span>
         <span class="k">return</span> <span class="n">_data_dir</span><span class="p">()</span>
 
-<div class="viewcode-block" id="LinGroup.get_lvls">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinGroup.get_lvls.html#uataq.filesystem.groupspaces.lin.LinGroup.get_lvls">[docs]</a>
+<div class="viewcode-block" id="LinGroup.get_levels">
+<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinGroup.get_levels.html#uataq.filesystem.groupspaces.lin.LinGroup.get_levels">[docs]</a>
     <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_lvls</span><span class="p">(</span><span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_levels</span><span class="p">(</span><span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the levels with a folder on disk for the instrument, lowest first.</span>
 
@@ -1356,14 +1356,14 @@
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"the lin archive has no folder for </span><span class="si">{</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="n">SID</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">)"</span>
             <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
-        <span class="n">inst_lvls</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">lvls</span><span class="p">]</span>
-        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">inst_lvls</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">filesystem</span><span class="o">.</span><span class="n">lvls</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">)</span></div>
+        <span class="n">inst_levels</span> <span class="o">=</span> <span class="p">[</span><span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">levels</span><span class="p">]</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">inst_levels</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="n">filesystem</span><span class="o">.</span><span class="n">levels</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="LinGroup.data_path">
 <a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinGroup.data_path.html#uataq.filesystem.groupspaces.lin.LinGroup.data_path">[docs]</a>
     <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">data_path</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">lvl</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">data_path</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the path to the data directory for a given site, instrument, and level.</span>
 
@@ -1373,7 +1373,7 @@
 <span class="sd">            The site ID.</span>
 <span class="sd">        instrument : str</span>
 <span class="sd">            The instrument name.</span>
-<span class="sd">        lvl : str</span>
+<span class="sd">        level : str</span>
 <span class="sd">            The data level.</span>
 
 <span class="sd">        Returns</span>
@@ -1381,13 +1381,13 @@
 <span class="sd">        str</span>
 <span class="sd">            The path to the data directory.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_data_dir</span><span class="p">(),</span> <span class="n">SID</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">lvl</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_data_dir</span><span class="p">(),</span> <span class="n">SID</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="LinGroup.get_files">
 <a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinGroup.get_files.html#uataq.filesystem.groupspaces.lin.LinGroup.get_files">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_files</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"campbellsci"</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"campbellsci"</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        List lin files for the instrument and level.</span>
@@ -1396,22 +1396,22 @@
 <span class="sd">        handling because they sit in subdirectories alongside other files.</span>
 <span class="sd">        """</span>
         <span class="c1"># Raw lgr_ugga files are stored subdirectories with other files</span>
-        <span class="k">if</span> <span class="n">lvl</span> <span class="o">==</span> <span class="s2">"raw"</span> <span class="ow">and</span> <span class="n">logger</span> <span class="o">==</span> <span class="s2">"lgr_ugga"</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">LGR_UGGA_File</span><span class="o">.</span><span class="n">get_files</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">lvl</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="s2">"raw"</span> <span class="ow">and</span> <span class="n">logger</span> <span class="o">==</span> <span class="s2">"lgr_ugga"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">LGR_UGGA_File</span><span class="o">.</span><span class="n">get_files</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
 
-        <span class="n">data_path</span> <span class="o">=</span> <span class="n">LinGroup</span><span class="o">.</span><span class="n">data_path</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">lvl</span><span class="p">)</span>
+        <span class="n">data_path</span> <span class="o">=</span> <span class="n">LinGroup</span><span class="o">.</span><span class="n">data_path</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">list_files</span><span class="p">(</span><span class="n">data_path</span><span class="p">,</span> <span class="n">full_names</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="LinGroup.get_datafile_key">
 <a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinGroup.get_datafile_key.html#uataq.filesystem.groupspaces.lin.LinGroup.get_datafile_key">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_datafile_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_datafile_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the data file key.</span>
 
 <span class="sd">        The logger for raw files, otherwise the data pipeline's own format.</span>
 <span class="sd">        """</span>
-        <span class="n">key</span> <span class="o">=</span> <span class="n">logger</span> <span class="k">if</span> <span class="n">lvl</span> <span class="o">==</span> <span class="s2">"raw"</span> <span class="k">else</span> <span class="s2">"data-pipeline"</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="n">logger</span> <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="s2">"raw"</span> <span class="k">else</span> <span class="s2">"data-pipeline"</span>
         <span class="k">return</span> <span class="n">key</span></div>
 
 
@@ -1421,7 +1421,7 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
         <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -1440,7 +1440,7 @@
 <span class="sd">        to the ``gpgga`` sentence files.</span>
 <span class="sd">        """</span>
         <span class="c1"># Custom handling for raw Lin files</span>
-        <span class="k">if</span> <span class="n">lvl</span> <span class="o">==</span> <span class="s2">"raw"</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="s2">"raw"</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">SID</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"TRX"</span><span class="p">):</span>
                 <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"Time_UTC may not be accurate in raw lin data for mobile site </span><span class="si">{</span><span class="n">SID</span><span class="si">}</span><span class="s2">."</span>
@@ -1461,8 +1461,8 @@
                     <span class="c1"># later: so it can reach into the day after the next.</span>
                     <span class="n">start_pad</span> <span class="o">+=</span> <span class="n">LGR_UGGA_File</span><span class="o">.</span><span class="n">max_utc_shift</span>
                 <span class="n">start</span> <span class="o">=</span> <span class="n">time_range</span><span class="o">.</span><span class="n">start</span> <span class="o">-</span> <span class="n">start_pad</span> <span class="k">if</span> <span class="n">time_range</span><span class="o">.</span><span class="n">start</span> <span class="k">else</span> <span class="kc">None</span>
-                <span class="n">stop</span> <span class="o">=</span> <span class="n">time_range</span><span class="o">.</span><span class="n">stop</span> <span class="o">+</span> <span class="n">one_day</span> <span class="k">if</span> <span class="n">time_range</span><span class="o">.</span><span class="n">stop</span> <span class="k">else</span> <span class="kc">None</span>
-                <span class="n">time_range</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">stop</span><span class="p">)</span>
+                <span class="n">stop</span> <span class="o">=</span> <span class="n">time_range</span><span class="o">.</span><span class="n">end</span> <span class="o">+</span> <span class="n">one_day</span> <span class="k">if</span> <span class="n">time_range</span><span class="o">.</span><span class="n">end</span> <span class="k">else</span> <span class="kc">None</span>
+                <span class="n">time_range</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">stop</span><span class="p">)</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_lgr_datafiles</span><span class="p">(</span>
                         <span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span>
@@ -1477,7 +1477,7 @@
                 <span class="n">file_pattern</span> <span class="o">=</span> <span class="n">file_pattern</span> <span class="ow">or</span> <span class="s2">"gpgga"</span>
 
         <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_datafiles</span><span class="p">(</span>
-            <span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">logger</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span>
+            <span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">logger</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span>
         <span class="p">)</span></div>
 
 

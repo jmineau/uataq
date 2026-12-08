@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../../_static/documentation_options.js?v=41526da3"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -490,16 +490,18 @@
     <span class="k">return</span> <span class="s2">" and "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> groupspace (</span><span class="si">{</span><span class="n">portion</span><span class="si">}</span><span class="s2">)"</span> <span class="k">for</span> <span class="n">group</span><span class="p">,</span> <span class="n">portion</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_no_data</span><span class="p">(</span><span class="n">asked</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">detail</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_no_data</span><span class="p">(</span>
+    <span class="n">asked</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">detail</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Build the error for a read at a site that found no data.</span>
 
 <span class="sd">    ``asked`` is what the caller asked for: the instruments of a ``read_data``,</span>
 <span class="sd">    the pollutants of a ``get_obs``. ``detail`` says what became of each</span>
-<span class="sd">    instrument, and ``lvl`` is the level that was read, if one was named.</span>
+<span class="sd">    instrument, and ``level`` is the level that was read, if one was named.</span>
 <span class="sd">    """</span>
-    <span class="n">level</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lvl</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2"> "</span> <span class="k">if</span> <span class="n">lvl</span> <span class="k">else</span> <span class="s2">""</span>
-    <span class="n">error</span> <span class="o">=</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">data found for </span><span class="si">{</span><span class="n">asked</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="n">SID</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">detail</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
+    <span class="n">named</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">level</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="si">}</span><span class="s2"> "</span> <span class="k">if</span> <span class="n">level</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="n">error</span> <span class="o">=</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">named</span><span class="si">}</span><span class="s2">data found for </span><span class="si">{</span><span class="n">asked</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="n">SID</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">detail</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span>
     <span class="n">error</span><span class="o">.</span><span class="n">detail</span> <span class="o">=</span> <span class="n">detail</span>
     <span class="k">return</span> <span class="n">error</span>
 
@@ -524,7 +526,7 @@
         <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
             <span class="s2">"get_obs() got unexpected keyword argument(s) "</span>
             <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">unknown</span><span class="p">)</span><span class="si">}</span><span class="s2">. Its keywords are "</span>
-            <span class="s2">"pollutants, format, group, time_range, num_processes and "</span>
+            <span class="s2">"pollutants, format, group, time_range, workers and "</span>
             <span class="s2">"include_gps."</span>
         <span class="p">)</span>
 
@@ -673,7 +675,7 @@
         <span class="n">group</span><span class="p">:</span> <span class="n">instruments</span><span class="o">.</span><span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
         <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -703,8 +705,9 @@
 <span class="sd">        time_range : TimeRange | TimeRangeTypes</span>
 <span class="sd">            The time range to read data, in UTC (see :ref:`input-time-range`).</span>
 <span class="sd">            Default is None which reads all available data.</span>
-<span class="sd">        num_processes : int or 'max'</span>
-<span class="sd">            The number of processes to use for reading data. Default is 1.</span>
+<span class="sd">        workers : int</span>
+<span class="sd">            The number of worker processes for reading data. Default is 1; -1 uses every</span>
+<span class="sd">            available core.</span>
 <span class="sd">        file_pattern : str, optional</span>
 <span class="sd">            Keep only the files whose path contains this text (a plain</span>
 <span class="sd">            substring, not a glob or a regular expression). Default is None,</span>
@@ -722,11 +725,23 @@
 <span class="sd">            says, for each, why it gave none: the files it looked for, and the</span>
 <span class="sd">            first and last period it has files for, or the levels it has when</span>
 <span class="sd">            it has none at ``level``.</span>
+<span class="sd">        uataq.errors.InvalidGroupError</span>
+<span class="sd">            If ``group`` names a group that uataq does not know. A group that</span>
+<span class="sd">            does not log an instrument only skips that instrument, like the</span>
+<span class="sd">            other :class:`~uataq.errors.ReaderError` cases.</span>
+<span class="sd">        uataq.errors.InstrumentNotFoundError</span>
+<span class="sd">            If the site has no instrument you named.</span>
 <span class="sd">        TypeError</span>
 <span class="sd">            If ``group`` is not a str, a mapping or None.</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If ``group`` is a mapping with a key that is not an instrument at</span>
-<span class="sd">            the site.</span>
+<span class="sd">            the site, or ``level`` is not one of the data levels.</span>
+
+<span class="sd">        Warns</span>
+<span class="sd">        -----</span>
+<span class="sd">        DataFileWarning</span>
+<span class="sd">            If a data file is not what the reader expects and the read went on</span>
+<span class="sd">            without all of it (see :doc:`/guides/errors`).</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_check_group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
 
@@ -765,7 +780,7 @@
 
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">data</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">_read_plan</span><span class="p">(</span>
-                        <span class="n">instrument</span><span class="p">,</span> <span class="n">plan</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">,</span> <span class="n">file_pattern</span>
+                        <span class="n">instrument</span><span class="p">,</span> <span class="n">plan</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="n">file_pattern</span>
                     <span class="p">)</span>
                 <span class="k">except</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                     <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>
@@ -789,7 +804,7 @@
         <span class="nb">format</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"wide"</span><span class="p">,</span> <span class="s2">"long"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"wide"</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="n">instruments</span><span class="o">.</span><span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -809,8 +824,9 @@
 <span class="sd">        time_range : TimeRange | TimeRangeTypes</span>
 <span class="sd">            The time range to read data, in UTC (see :ref:`input-time-range`).</span>
 <span class="sd">            Default is None which reads all available data.</span>
-<span class="sd">        num_processes : int, optional</span>
-<span class="sd">            Number of processes to use for reading data. Default is 1.</span>
+<span class="sd">        workers : int, optional</span>
+<span class="sd">            The number of worker processes for reading data. Default is 1; -1 uses every</span>
+<span class="sd">            available core.</span>
 <span class="sd">        **kwargs</span>
 <span class="sd">            Only ``include_gps`` is accepted, and a fixed site ignores it (it</span>
 <span class="sd">            has no GPS); :meth:`MobileSite.get_obs` uses it. Any other keyword</span>
@@ -851,6 +867,9 @@
 
 <span class="sd">        Warns</span>
 <span class="sd">        -----</span>
+<span class="sd">        DataFileWarning</span>
+<span class="sd">            If a data file is not what the reader expects and the read went on without</span>
+<span class="sd">            all of it (see :doc:`/guides/errors`).</span>
 <span class="sd">        EmptyResultWarning</span>
 <span class="sd">            If the instruments have files for the range but no data in it, so</span>
 <span class="sd">            the table has no rows. A range with no files raises</span>
@@ -864,7 +883,7 @@
 <span class="sd">            :class:`~uataq.errors.ReaderError` instead.</span>
 <span class="sd">        """</span>
         <span class="n">_reject_kwargs</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="n">frames</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_obs</span><span class="p">(</span><span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">)</span>
+        <span class="n">frames</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_obs</span><span class="p">(</span><span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">_stack_obs</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span></div>
 
 
@@ -896,7 +915,7 @@
         <span class="nb">format</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"wide"</span><span class="p">,</span> <span class="s2">"long"</span><span class="p">],</span>
         <span class="n">group</span><span class="p">:</span> <span class="n">instruments</span><span class="o">.</span><span class="n">GroupSelection</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span><span class="p">,</span>
-        <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">],</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Read the instruments measuring ``pollutants`` at the final level.</span>
@@ -905,7 +924,7 @@
 <span class="sd">        Instruments are kept apart, keyed by name, so a caller can still tell</span>
 <span class="sd">        which instrument (and so which group's clock) each row came from.</span>
 <span class="sd">        """</span>
-        <span class="n">lvl</span> <span class="o">=</span> <span class="s2">"final"</span>
+        <span class="n">level</span> <span class="o">=</span> <span class="s2">"final"</span>
 
         <span class="k">if</span> <span class="nb">format</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"wide"</span><span class="p">,</span> <span class="s2">"long"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Invalid format '</span><span class="si">{</span><span class="nb">format</span><span class="si">}</span><span class="s2">'. Must be 'wide' or 'long'."</span><span class="p">)</span>
@@ -946,12 +965,12 @@
         <span class="c1"># Read data</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span>
-                <span class="n">instruments_to_read</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span>
+                <span class="n">instruments_to_read</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span>
             <span class="p">)</span>
         <span class="k">except</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">e</span><span class="o">.</span><span class="n">detail</span><span class="p">:</span>  <span class="c1"># not a read that found nothing</span>
                 <span class="k">raise</span>
-            <span class="k">raise</span> <span class="n">_no_data</span><span class="p">(</span><span class="n">asked</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">detail</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+            <span class="k">raise</span> <span class="n">_no_data</span><span class="p">(</span><span class="n">asked</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="n">e</span><span class="o">.</span><span class="n">detail</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
 
         <span class="c1"># read_data logged each instrument it could not read and went on: a</span>
         <span class="c1"># pollutant with none of its instruments in data is left out of the table</span>
@@ -966,7 +985,7 @@
         <span class="k">if</span> <span class="n">left_out</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">everything</span><span class="p">:</span>
             <span class="n">gave_none</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">n</span> <span class="k">for</span> <span class="n">names</span> <span class="ow">in</span> <span class="n">left_out</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">names</span><span class="p">)</span>
             <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">lvl</span><span class="si">}</span><span class="s2"> data found for </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">left_out</span><span class="p">)</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2"> "</span>
+                <span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2"> data found for </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">left_out</span><span class="p">)</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2"> "</span>
                 <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">TimeRange</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">gave_none</span><span class="p">)</span><span class="si">}</span><span class="s2"> gave none, "</span>
                 <span class="sa">f</span><span class="s2">"so the table leaves out </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">left_out</span><span class="p">)</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
                 <span class="n">errors</span><span class="o">.</span><span class="n">DroppedPollutantWarning</span><span class="p">,</span>
@@ -981,7 +1000,7 @@
             <span class="c1"># and went on), so each one here has files, and none has data in</span>
             <span class="c1"># the range</span>
             <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">lvl</span><span class="si">}</span><span class="s2"> data found for </span><span class="si">{</span><span class="n">asked</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2"> "</span>
+                <span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2"> data found for </span><span class="si">{</span><span class="n">asked</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2"> "</span>
                 <span class="sa">f</span><span class="s2">"(</span><span class="si">{</span><span class="n">TimeRange</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span><span class="si">}</span><span class="s2">): the files for </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="si">}</span><span class="s2"> exist "</span>
                 <span class="s2">"but hold no data in that range."</span><span class="p">,</span>
                 <span class="n">errors</span><span class="o">.</span><span class="n">EmptyResultWarning</span><span class="p">,</span>
@@ -997,6 +1016,8 @@
         <span class="n">pollutants</span><span class="p">:</span> <span class="n">_all_or_mult_strs</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
         <span class="nb">format</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"wide"</span><span class="p">,</span> <span class="s2">"long"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"wide"</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="n">instruments</span><span class="o">.</span><span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get recent observations from site instruments.</span>
@@ -1014,14 +1035,29 @@
 <span class="sd">            instrument; a mapping of instrument name to group name sets it per</span>
 <span class="sd">            instrument. Default None selects each instrument's group</span>
 <span class="sd">            automatically (see :ref:`input-group`).</span>
+<span class="sd">        workers : int, optional</span>
+<span class="sd">            The number of worker processes for reading data. Default is 1; -1 uses every</span>
+<span class="sd">            available core.</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">            Passed to :meth:`get_obs`: only ``include_gps`` is accepted, and a</span>
+<span class="sd">            fixed site ignores it.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        pandas.DataFrame</span>
 <span class="sd">            A dataframe containing recent observations from site instruments.</span>
 
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        uataq.errors.ReaderError</span>
+<span class="sd">            If no instrument has data in the range, as at a site that has</span>
+<span class="sd">            stopped (see :doc:`/guides/errors`).</span>
+
 <span class="sd">        Warns</span>
 <span class="sd">        -----</span>
+<span class="sd">        DataFileWarning</span>
+<span class="sd">            If a data file is not what the reader expects and the read went on without</span>
+<span class="sd">            all of it (see :doc:`/guides/errors`).</span>
 <span class="sd">        EmptyResultWarning</span>
 <span class="sd">            If nothing in the files falls in the range, so the table has no</span>
 <span class="sd">            rows (see :meth:`get_obs`).</span>
@@ -1032,7 +1068,9 @@
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">recent</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">recent</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_timedelta</span><span class="p">(</span><span class="n">recent</span><span class="p">)</span>
         <span class="n">start_time</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">dt</span><span class="o">.</span><span class="n">UTC</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tzinfo</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-</span> <span class="n">recent</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="p">[</span><span class="n">start_time</span><span class="p">,</span> <span class="kc">None</span><span class="p">])</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span>
+            <span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="p">[</span><span class="n">start_time</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">workers</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span></div>
 </div>
 
 
@@ -1048,18 +1086,11 @@
 <span class="sd">    SID : str</span>
 <span class="sd">        The site identifier.</span>
 <span class="sd">    config : dict</span>
-<span class="sd">        A dictionary containing configuration information for the site:</span>
-
-<span class="sd">        .. code-block:: python</span>
-
-<span class="sd">            {</span>
-<span class="sd">                ...</span>
-<span class="sd">                is_mobile: True,</span>
-<span class="sd">                instruments: {</span>
-<span class="sd">                    instrument: {...}</span>
-<span class="sd">                }</span>
-<span class="sd">                ...</span>
-<span class="sd">            }</span>
+<span class="sd">        The site's entry in ``config.json`` without its ``instruments`` and</span>
+<span class="sd">        ``loggers`` keys, which ``Laboratory.get_site`` takes out; it has</span>
+<span class="sd">        ``is_mobile: True``.</span>
+<span class="sd">    instruments : InstrumentEnsemble</span>
+<span class="sd">        The instruments on the vehicle.</span>
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="MobileSite.merge_gps">
@@ -1175,7 +1206,7 @@
         <span class="nb">format</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"wide"</span><span class="p">,</span> <span class="s2">"long"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"wide"</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="n">instruments</span><span class="o">.</span><span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
         <span class="n">include_gps</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
@@ -1198,8 +1229,9 @@
 <span class="sd">            automatically (see :ref:`input-group`).</span>
 <span class="sd">        time_range : TimeRange | TimeRangeTypes, optional</span>
 <span class="sd">            Time range to read data, in UTC (see :ref:`input-time-range`). Default is None.</span>
-<span class="sd">        num_processes : int, optional</span>
-<span class="sd">            Number of processes to use for reading data. Default is 1.</span>
+<span class="sd">        workers : int, optional</span>
+<span class="sd">            The number of worker processes for reading data. Default is 1; -1 uses every</span>
+<span class="sd">            available core.</span>
 <span class="sd">        include_gps : bool, optional</span>
 <span class="sd">            Whether to include GPS data in the returned dataframe. Default is True.</span>
 
@@ -1225,6 +1257,9 @@
 
 <span class="sd">        Warns</span>
 <span class="sd">        -----</span>
+<span class="sd">        DataFileWarning</span>
+<span class="sd">            If a data file is not what the reader expects and the read went on without</span>
+<span class="sd">            all of it (see :doc:`/guides/errors`).</span>
 <span class="sd">        EmptyResultWarning</span>
 <span class="sd">            If the instruments' files hold no data in the range (see</span>
 <span class="sd">            :meth:`Site.get_obs`), or, with ``include_gps``, if they do but no</span>
@@ -1243,12 +1278,12 @@
 <span class="sd">        GPS columns.</span>
 <span class="sd">        """</span>
         <span class="n">_reject_kwargs</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="n">frames</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_obs</span><span class="p">(</span><span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">)</span>
+        <span class="n">frames</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_obs</span><span class="p">(</span><span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">include_gps</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">_stack_obs</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span>
         <span class="c1"># Name the instrument on every row, as get_network_obs does</span>
         <span class="n">obs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">locate</span><span class="p">(</span>
-            <span class="n">_label_instruments</span><span class="p">(</span><span class="n">frames</span><span class="p">),</span> <span class="n">group</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="s2">"final"</span><span class="p">,</span> <span class="n">num_processes</span>
+            <span class="n">_label_instruments</span><span class="p">(</span><span class="n">frames</span><span class="p">),</span> <span class="n">group</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="s2">"final"</span><span class="p">,</span> <span class="n">workers</span>
         <span class="p">)</span>
         <span class="n">read</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">frames</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">)}</span>
         <span class="k">if</span> <span class="n">obs</span><span class="o">.</span><span class="n">empty</span> <span class="ow">and</span> <span class="n">read</span><span class="p">:</span>
@@ -1273,7 +1308,7 @@
         <span class="n">group</span><span class="p">:</span> <span class="n">instruments</span><span class="o">.</span><span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"final"</span><span class="p">,</span>
-        <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Merge GPS locations onto instrument data, joining each row on its own clock.</span>
@@ -1292,8 +1327,9 @@
 <span class="sd">        level : str or None, optional</span>
 <span class="sd">            The GPS data level to read. Default 'final'; None reads the</span>
 <span class="sd">            highest level available.</span>
-<span class="sd">        num_processes : int or 'max', optional</span>
-<span class="sd">            Number of processes to use for reading GPS data. Default is 1.</span>
+<span class="sd">        workers : int, optional</span>
+<span class="sd">            The number of worker processes for reading GPS data. Default is 1; -1 uses every</span>
+<span class="sd">            available core.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -1357,9 +1393,7 @@
                 <span class="c1"># reach far enough for the fixes of rows near the ends</span>
                 <span class="n">span</span> <span class="o">=</span> <span class="n">_widen</span><span class="p">(</span><span class="n">span</span><span class="p">,</span> <span class="n">_PI_CLOCK_MARGIN</span><span class="p">)</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">gps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"gps"</span><span class="p">,</span> <span class="n">gps_group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">span</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">)[</span>
-                    <span class="s2">"gps"</span>
-                <span class="p">]</span>
+                <span class="n">gps</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"gps"</span><span class="p">,</span> <span class="n">gps_group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">span</span><span class="p">,</span> <span class="n">workers</span><span class="p">)[</span><span class="s2">"gps"</span><span class="p">]</span>
             <span class="k">except</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                 <span class="n">n_rows</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">rows</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">group_pieces</span><span class="p">)</span>
                 <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span>

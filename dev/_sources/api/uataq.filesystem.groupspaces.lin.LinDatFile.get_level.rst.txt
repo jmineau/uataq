@@ -1,0 +1,5 @@
+uataq.filesystem.groupspaces.lin.LinDatFile.get\_level
+======================================================
+
+.. currentmodule:: uataq.filesystem.groupspaces.lin
+.. automethod:: LinDatFile.get_level

@@ -30,7 +30,7 @@ uataq.instruments.Instrument
 
    ~Instrument.clip_to_active
    ~Instrument.get_datafiles
-   ~Instrument.get_highest_lvl
+   ~Instrument.get_highest_level
    ~Instrument.plan_reads
    ~Instrument.read_data
    ~Instrument.resolve_group

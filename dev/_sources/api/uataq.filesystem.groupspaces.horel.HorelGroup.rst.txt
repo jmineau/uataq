@@ -31,8 +31,8 @@ uataq.filesystem.groupspaces.horel.HorelGroup
    ~HorelGroup.get_datafile_key
    ~HorelGroup.get_datafiles
    ~HorelGroup.get_files
-   ~HorelGroup.get_highest_lvl
-   ~HorelGroup.get_lvls
+   ~HorelGroup.get_highest_level
+   ~HorelGroup.get_levels
    ~HorelGroup.standardize_data
 
 

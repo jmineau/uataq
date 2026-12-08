@@ -61,13 +61,11 @@ Concentration columns follow ``{pollutant}[d|channel]_{units}[_cal|_raw]``:
 .. code-block:: python
 
    import uataq
-   from uataq.pollutants import concentration_columns, parse_column
 
    obs = uataq.get_obs("WBB", "CO2", time_range="2024-01")
-   obs[concentration_columns("CO2", obs.columns)]  # CO2d_ppm_cal, not diagnostics
-   parse_column("CH4d_ppm_raw")  # pollutant='CH4', units='ppm', dry=True, calibration='raw'
+   obs[uataq.concentration_columns("CO2", obs.columns)]  # CO2d_ppm_cal, not diagnostics
 
-The two functions are documented on the :mod:`uataq.pollutants` page.
+:func:`~uataq.pollutants.concentration_columns` is documented on its own page.
 
 ``_cal`` vs ``_raw``: in lin final data ``_cal`` is the calibrated value and
 ``_raw`` the uncalibrated one. For where that is not so, and for rows where
@@ -290,5 +288,5 @@ Next
 
 - :doc:`/guides/data_levels_and_flags`: what each level is for, what ``final``
   keeps, the flags, and the rows where ``_cal`` is empty.
-- :mod:`uataq.pollutants`: the functions that pick the concentration columns out of a
-  table and parse their names.
+- :func:`~uataq.pollutants.concentration_columns`: picks the concentration columns
+  out of a table.

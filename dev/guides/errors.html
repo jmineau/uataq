@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../_static/documentation_options.js?v=41526da3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -477,8 +477,8 @@
 October 2026, except under “Pollutant or site not found” and “A level asked
 of get_obs” (19 October 2026), under “A group that does not log the
 instrument” (2 December 2026) and under “Network surprises” (16 November
-2026). The archive keeps growing, so what a read
-returns will have moved on by the time you read this (<a class="reference internal" href="../getting_started/first_data.html#recorded-examples"><span class="std std-ref">why the output
+2026). The archive keeps growing, so
+what a read returns will have moved on by the time you read this (<a class="reference internal" href="../getting_started/first_data.html#recorded-examples"><span class="std std-ref">why the output
 is recorded</span></a>).</p>
 </div>
 <p>The archive has gaps. Sites close, instruments are removed or break, and some
@@ -540,9 +540,11 @@ whether the instrument measured at all.</p>
 </pre></div>
 </div>
 <p>The instrument was not installed at the site in that range
-(<a class="reference internal" href="../reference/sites_and_instruments.html"><span class="doc">Sites and instruments</span></a> lists every instrument’s dates). A range that only touches the window, such
-as one that ends the day the instrument was installed, counts as outside it. A
-range that overlaps the window only in part is cut down to it, with no error.</p>
+(<a class="reference internal" href="../reference/sites_and_instruments.html"><span class="doc">Sites and instruments</span></a> lists every instrument’s dates). A range
+that starts at or after the instrument’s removal date counts as outside the
+window. A range includes its end, so one that ends on the installation day
+is inside it. A range that overlaps the window only in part is cut down to it,
+with no error.</p>
 <p>Dates after a site was taken down give this error too: HDP after 7 February
 2025, and SUG’s CO2 after 22 August 2025. That includes
 <code class="docutils literal notranslate"><span class="pre">get_recent_obs(&quot;HDP&quot;,</span> <span class="pre">pollutants=&quot;CO2&quot;)</span></code>: nothing is recent at a site that
@@ -726,47 +728,13 @@ has it:</p>
 </section>
 <section id="a-file-that-is-not-what-the-reader-expects">
 <h2>A file that is not what the reader expects<a class="headerlink" href="#a-file-that-is-not-what-the-reader-expects" title="Link to this heading">#</a></h2>
-<p>The lin group’s pipeline writes one file a month, <code class="docutils literal notranslate"><span class="pre">YYYY_MM_&lt;level&gt;.dat</span></code>, in
-the folder of its level. uataq reads those and nothing else in the folder (a
-copy kept as <code class="docutils literal notranslate"><span class="pre">2024_06_final_old.dat</span></code> or a <code class="docutils literal notranslate"><span class="pre">README.dat</span></code> is left alone), and
-it checks each file against the pipeline’s column list for the instrument and
-level:</p>
-<ul class="simple">
-<li><p>A header that names other columns than the list (a renamed column, an extra
-one, a missing one), or a file with no header and another number of columns,
-cannot be read as that instrument’s. The file is skipped with a
-<code class="docutils literal notranslate"><span class="pre">uataq.errors.DataFileWarning</span></code> that names it and says what differs, and the
-other months are still read. When every file in the range is skipped, you get
-a <code class="docutils literal notranslate"><span class="pre">ReaderError</span></code> that names the first one. A header with the right columns in
-another order is read by name.</p></li>
-<li><p>A file with no rows (empty, or a header alone) gives no rows, and the empty
-result is the <a class="reference internal" href="#zero-rows"><span class="std std-ref">warning above</span></a> when nothing else in the range
-has any.</p></li>
-<li><p>Rows whose <code class="docutils literal notranslate"><span class="pre">Time_UTC</span></code> is not ISO 8601 (<code class="docutils literal notranslate"><span class="pre">06/01/2024</span> <span class="pre">01:00</span></code>) are dropped,
-with a <code class="docutils literal notranslate"><span class="pre">DataFileWarning</span></code> that names the file and counts them.</p></li>
-<li><p>Rows that share a <code class="docutils literal notranslate"><span class="pre">Time_UTC</span></code> (two files that overlap, or rows repeated in
-one file) are all returned, with a <code class="docutils literal notranslate"><span class="pre">DataFileWarning</span></code> that names the files.
-Drop them with <code class="docutils literal notranslate"><span class="pre">obs[~obs.index.duplicated()]</span></code> when they are repeats.</p></li>
-<li><p>Any other file that cannot be set up as one of the instrument’s (an air-trend
-file whose name holds no date, a raw LGR file whose header cannot be read) is
-skipped with a <code class="docutils literal notranslate"><span class="pre">DataFileWarning</span></code> that names it and says why.</p></li>
-<li><p>An instrument the config lists at a site but the archive has no folder for
-gives a <code class="docutils literal notranslate"><span class="pre">ReaderError</span></code> for that instrument, so a read of several instruments
-or sites carries on with the others.</p></li>
-</ul>
-<p>Like the empty-result warning, a <code class="docutils literal notranslate"><span class="pre">DataFileWarning</span></code> shows without the log, and
-silences with <code class="docutils literal notranslate"><span class="pre">warnings.filterwarnings(&quot;ignore&quot;,</span>
-<span class="pre">category=uataq.errors.DataFileWarning)</span></code>.</p>
-</section>
-<section id="a-file-that-is-not-the-table-it-should-be">
-<h2>A file that is not the table it should be<a class="headerlink" href="#a-file-that-is-not-the-table-it-should-be" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/uataq.gsv.get_obs.html#uataq.gsv.get_obs" title="uataq.gsv.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">uataq.gsv.get_obs()</span></code></a> and <a class="reference internal" href="../api/uataq.sodar.Sodar.html#uataq.sodar.Sodar" title="uataq.sodar.Sodar"><code class="xref py py-class docutils literal notranslate"><span class="pre">uataq.sodar.Sodar</span></code></a> raise
-<code class="docutils literal notranslate"><span class="pre">uataq.errors.ParserError</span></code> for a file that is not the table they read: a Street
-View table without the columns <a class="reference internal" href="../api/uataq.gsv.get_obs.html#uataq.gsv.get_obs" title="uataq.gsv.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> needs, or a SODAR file
-whose <code class="docutils literal notranslate"><span class="pre">/obsdata/observations</span></code> is not a table. Unlike a file of the lin or horel
-archive (above), it is not skipped with a warning: the error ends the read. When
-no SODAR file covers the range, or there is no Street View table, they raise
-<code class="docutils literal notranslate"><span class="pre">ReaderError</span></code>, as the other reads do (<a class="reference internal" href="#no-data-found">No data found</a>).</p>
+<p>A file that cannot be read as the instrument’s is skipped with a
+<code class="docutils literal notranslate"><span class="pre">uataq.errors.DataFileWarning</span></code> that names it and says why, and the other months
+are still read; like the empty-result warning, it shows without the log. What
+counts as such a file, and what the read does for each case, is in
+<a class="reference internal" href="../api/uataq.errors.DataFileWarning.html#uataq.errors.DataFileWarning" title="uataq.errors.DataFileWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFileWarning</span></code></a>. <a class="reference internal" href="../api/uataq.gsv.get_obs.html#uataq.gsv.get_obs" title="uataq.gsv.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">uataq.gsv.get_obs()</span></code></a> and
+<a class="reference internal" href="../api/uataq.sodar.Sodar.html#uataq.sodar.Sodar" title="uataq.sodar.Sodar"><code class="xref py py-class docutils literal notranslate"><span class="pre">uataq.sodar.Sodar</span></code></a> raise <a class="reference internal" href="../api/uataq.errors.ParserError.html#uataq.errors.ParserError" title="uataq.errors.ParserError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParserError</span></code></a> instead (see
+its page).</p>
 </section>
 <section id="network-surprises">
 <h2>Network surprises<a class="headerlink" href="#network-surprises" title="Link to this heading">#</a></h2>
@@ -775,39 +743,14 @@ no SODAR file covers the range, or there is no Street View table, they raise
 <span class="go">WARNING:uataq.network:Error reading data from HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP is inactive in given time_range.</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="w">  </span><span class="c">...</span>
-<span class="gr">uataq.errors.ReaderError</span>: <span class="n">No data found for CO2 in any site.</span>
+<span class="gr">uataq.errors.ReaderError</span>: <span class="n">No data found for CO2 in any site. HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP is inactive in given time_range</span>
 </pre></div>
 </div>
-<p>None of the sites had data in the range. The log says why for each site.</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">uataq</span><span class="o">.</span><span class="n">get_network_obs</span><span class="p">([</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"ROO"</span><span class="p">],</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">)</span><span class="o">.</span><span class="n">SID</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
-<span class="go">&lt;stdin&gt;:1: DroppedPollutantWarning: No CO2 data found at ROO (2024-06-01 00:00:00 to 2024-06-01 23:59:59.999999999), so the table leaves out ROO: No final data found for CO2 at ROO: lgr_ugga not read: lgr_ugga@ROO is inactive in given time_range.</span>
-<span class="go">array(['WBB'], dtype=object)</span>
-</pre></div>
-</div>
-<p>When some of the sites you named have data and one does not, the sites with data
-come back and a <code class="docutils literal notranslate"><span class="pre">DroppedPollutantWarning</span></code> names the one that does not and why.
-<code class="docutils literal notranslate"><span class="pre">sites=&quot;all&quot;</span></code> does not warn: most sites are expected to drop out.</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Network</span><span class="p">([</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"WBBB"</span><span class="p">],</span> <span class="s2">"CO2"</span><span class="p">)</span>
-<span class="gt">Traceback (most recent call last):</span>
-<span class="w">  </span><span class="c">...</span>
-<span class="gr">ValueError</span>: <span class="n">Site 'WBBB' not found in the configuration file. The site IDs are in uataq.laboratory.sites.</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Network</span><span class="p">([</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"SUG"</span><span class="p">],</span> <span class="s2">"O3"</span><span class="p">)</span>
-<span class="go">Network: O3 at ['WBB']</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Network</span><span class="p">([</span><span class="s2">"CSP"</span><span class="p">],</span> <span class="s2">"O3"</span><span class="p">)</span>
-<span class="gt">Traceback (most recent call last):</span>
-<span class="w">  </span><span class="c">...</span>
-<span class="gr">ValueError</span>: <span class="n">None of the sites given (CSP) measure O3. Sites that measure it: BUS01, BUS02, BUS03, BUS04, BUS05, BUS06, BUS07, BUS08, BUS09, BUS10, BUS11, BUS12, BUS13, BUS14, BUS15, TRX01, TRX02, TRX03, WBB.</span>
-</pre></div>
-</div>
-<p>A misspelled site raises an error that names it (every misspelled ID is named),
-since a network that dropped it would return fewer sites than you asked for and
-look complete. A site that does not measure the pollutant is dropped without an
-error, as SUG is above: print the <code class="docutils literal notranslate"><span class="pre">Network</span></code>, or read its <code class="docutils literal notranslate"><span class="pre">sites</span></code> attribute,
-to see the sites it kept; a loop over <code class="docutils literal notranslate"><span class="pre">net.sites</span></code> reaches only those. If none
-is left you get the last error, which names the sites you gave (only their
-number when there are more than ten), then lists the sites in the configuration
-that measure the pollutant, or says that none does. A site named twice, in any
-case (<code class="docutils literal notranslate"><span class="pre">&quot;WBB&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;wbb&quot;</span></code>), is read once.</p>
+<p>None of the sites had data in the range. The error gives each site’s reason, up
+to three sites and then “and N more”; the log has them all.</p>
+<p>A site among those you named that has no data is left out of the table with a
+<code class="docutils literal notranslate"><span class="pre">DroppedPollutantWarning</span></code>, and a misspelled site raises an error: these and the
+other rules of a network are on <a class="reference internal" href="read_data.html#network-rules"><span class="std std-ref">Which sites a network keeps</span></a>.</p>
 <p>If the error is about <code class="docutils literal notranslate"><span class="pre">time_range</span></code> itself, see <a class="reference internal" href="../reference/input_parameters.html#input-time-range"><span class="std std-ref">Time range</span></a>.</p>
 </section>
 </section>
@@ -868,7 +811,6 @@ case (<code class="docutils literal notranslate"><span class="pre">&quot;WBB&quo
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-group-that-does-not-log-the-instrument">A group that does not log the instrument</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-level-the-instrument-does-not-have">A level the instrument does not have</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-file-that-is-not-what-the-reader-expects">A file that is not what the reader expects</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-file-that-is-not-the-table-it-should-be">A file that is not the table it should be</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#network-surprises">Network surprises</a></li>
 </ul>
   </nav></div>

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../_static/documentation_options.js?v=41526da3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,13 +58,13 @@
     <link rel="icon" href="../_static/uataq-icon-light.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="uataq.pollutants.parse_column" href="uataq.pollutants.parse_column.html" />
-    <link rel="prev" title="uataq.pollutants.POLLUTANTS" href="uataq.pollutants.POLLUTANTS.html" />
+    <link rel="next" title="uataq.errors" href="uataq.errors.html" />
+    <link rel="prev" title="uataq.sites.MobileSite.merge_gps" href="uataq.sites.MobileSite.merge_gps.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -421,6 +421,19 @@
 <li class="toctree-l3"><a class="reference internal" href="uataq.Network.plot_availability.html">uataq.Network.plot_availability</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="uataq.sites.Site.html">uataq.sites.Site</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.Site.get_obs.html">uataq.sites.Site.get_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.Site.get_recent_obs.html">uataq.sites.Site.get_recent_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.Site.read_data.html">uataq.sites.Site.read_data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="uataq.sites.MobileSite.html">uataq.sites.MobileSite</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.MobileSite.get_obs.html">uataq.sites.MobileSite.get_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.MobileSite.locate.html">uataq.sites.MobileSite.locate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.MobileSite.merge_gps.html">uataq.sites.MobileSite.merge_gps</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">uataq.pollutants.concentration_columns</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="uataq.errors.html">uataq.errors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="uataq.errors.DataFileInitializationError.html">uataq.errors.DataFileInitializationError</a></li>
 <li class="toctree-l3"><a class="reference internal" href="uataq.errors.DataFileWarning.html">uataq.errors.DataFileWarning</a></li>
@@ -439,8 +452,8 @@
 <li class="toctree-l3"><a class="reference internal" href="uataq.timerange.TimeRangeList.html">uataq.timerange.TimeRangeList</a></li>
 <li class="toctree-l3"><a class="reference internal" href="uataq.timerange.TimeRangeTypes.html">uataq.timerange.TimeRangeTypes</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="uataq.timerange.TimeRange.html">uataq.timerange.TimeRange</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.end.html">uataq.timerange.TimeRange.end</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.start.html">uataq.timerange.TimeRange.start</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.stop.html">uataq.timerange.TimeRange.stop</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.total_seconds.html">uataq.timerange.TimeRange.total_seconds</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.mask.html">uataq.timerange.TimeRange.mask</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.overlaps.html">uataq.timerange.TimeRange.overlaps</a></li>
@@ -471,29 +484,6 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="uataq.Laboratory.html">uataq.Laboratory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="uataq.Laboratory.get_site.html">uataq.Laboratory.get_site</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="uataq.sites.html">uataq.sites</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3 has-children"><a class="reference internal" href="uataq.sites.MobileSite.html">uataq.sites.MobileSite</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.MobileSite.get_obs.html">uataq.sites.MobileSite.get_obs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.MobileSite.locate.html">uataq.sites.MobileSite.locate</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.MobileSite.merge_gps.html">uataq.sites.MobileSite.merge_gps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="uataq.sites.Site.html">uataq.sites.Site</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.Site.get_obs.html">uataq.sites.Site.get_obs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.Site.get_recent_obs.html">uataq.sites.Site.get_recent_obs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.Site.read_data.html">uataq.sites.Site.read_data</a></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
-<li class="toctree-l2 current active has-children"><a class="reference internal" href="uataq.pollutants.html">uataq.pollutants</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.UNITS.html">uataq.pollutants.UNITS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.POLLUTANTS.html">uataq.pollutants.POLLUTANTS</a></li>
-<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">uataq.pollutants.concentration_columns</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.parse_column.html">uataq.pollutants.parse_column</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.ConcentrationColumn.html">uataq.pollutants.ConcentrationColumn</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="uataq.instruments.html">uataq.instruments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -528,7 +518,7 @@
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.pollutants.html">uataq.instruments.Instrument.pollutants</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.clip_to_active.html">uataq.instruments.Instrument.clip_to_active</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.get_datafiles.html">uataq.instruments.Instrument.get_datafiles</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.get_highest_lvl.html">uataq.instruments.Instrument.get_highest_lvl</a></li>
+<li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.get_highest_level.html">uataq.instruments.Instrument.get_highest_level</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.plan_reads.html">uataq.instruments.Instrument.plan_reads</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.read_data.html">uataq.instruments.Instrument.read_data</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.resolve_group.html">uataq.instruments.Instrument.resolve_group</a></li>
@@ -617,7 +607,7 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="uataq.filesystem.html">uataq.filesystem</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.DEFAULT_GROUP.html">uataq.filesystem.DEFAULT_GROUP</a></li>
 <li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.groups.html">uataq.filesystem.groups</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.lvls.html">uataq.filesystem.lvls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.levels.html">uataq.filesystem.levels</a></li>
 <li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.get_group.html">uataq.filesystem.get_group</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="uataq.filesystem.core.html">uataq.filesystem.core</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="uataq.filesystem.core.NODATA.html">uataq.filesystem.core.NODATA</a></li>
@@ -694,9 +684,6 @@
     
     <li class="breadcrumb-item"><a href="../reference/functions_and_modules.html" class="nav-link">Functions and modules</a></li>
     
-    
-    <li class="breadcrumb-item"><a href="uataq.pollutants.html" class="nav-link">uataq.pollutants</a></li>
-    
     <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">uataq.pollutants.concentration_columns</span></li>
   </ul>
 </nav>
@@ -757,20 +744,20 @@ diagnostics that share the prefix (<code class="docutils literal notranslate"><s
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="uataq.pollutants.POLLUTANTS.html"
+       href="uataq.sites.MobileSite.merge_gps.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">uataq.pollutants.POLLUTANTS</p>
+        <p class="prev-next-title">uataq.sites.MobileSite.merge_gps</p>
       </div>
     </a>
     <a class="right-next"
-       href="uataq.pollutants.parse_column.html"
+       href="uataq.errors.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">uataq.pollutants.parse_column</p>
+        <p class="prev-next-title">uataq.errors</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

@@ -17,8 +17,8 @@ uataq.timerange.TimeRange
    :toctree:
    :nosignatures:
 
+   ~TimeRange.end
    ~TimeRange.start
-   ~TimeRange.stop
    ~TimeRange.total_seconds
 
 

@@ -13,7 +13,7 @@
 
    DEFAULT_GROUP
    groups
-   lvls
+   levels
 
 
 

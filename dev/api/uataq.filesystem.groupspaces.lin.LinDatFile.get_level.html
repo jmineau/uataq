@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>uataq.filesystem.groupspaces.horel.HorelGroup.get_lvls &#8212; UATAQ dev</title>
+    <title>uataq.filesystem.groupspaces.lin.LinDatFile.get_level &#8212; UATAQ dev</title>
   
   
   
@@ -41,12 +41,12 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../_static/documentation_options.js?v=41526da3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
-    <script>DOCUMENTATION_OPTIONS.pagename = 'api/uataq.filesystem.groupspaces.horel.HorelGroup.get_lvls';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'api/uataq.filesystem.groupspaces.lin.LinDatFile.get_level';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/uataq/switcher.json';
@@ -58,13 +58,13 @@
     <link rel="icon" href="../_static/uataq-icon-light.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="uataq.filesystem.groupspaces.horel.HorelGroup.standardize_data" href="uataq.filesystem.groupspaces.horel.HorelGroup.standardize_data.html" />
-    <link rel="prev" title="uataq.filesystem.groupspaces.horel.HorelGroup.get_highest_lvl" href="uataq.filesystem.groupspaces.horel.HorelGroup.get_highest_lvl.html" />
+    <link rel="next" title="uataq.filesystem.groupspaces.lin.LinDatFile.is_own_file" href="uataq.filesystem.groupspaces.lin.LinDatFile.is_own_file.html" />
+    <link rel="prev" title="uataq.filesystem.groupspaces.lin.LinDatFile.get_instrument_name" href="uataq.filesystem.groupspaces.lin.LinDatFile.get_instrument_name.html" />
   
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -73,7 +73,7 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="UATAQ">
-  <meta property="og:title" content="uataq.filesystem.groupspaces.horel.HorelGroup.get_lvls">
+  <meta property="og:title" content="uataq.filesystem.groupspaces.lin.LinDatFile.get_level">
   <meta property="og:description" content="Read UATAQ data">
 
   </head>
@@ -421,6 +421,19 @@
 <li class="toctree-l3"><a class="reference internal" href="uataq.Network.plot_availability.html">uataq.Network.plot_availability</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="uataq.sites.Site.html">uataq.sites.Site</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.Site.get_obs.html">uataq.sites.Site.get_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.Site.get_recent_obs.html">uataq.sites.Site.get_recent_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.Site.read_data.html">uataq.sites.Site.read_data</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="uataq.sites.MobileSite.html">uataq.sites.MobileSite</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.MobileSite.get_obs.html">uataq.sites.MobileSite.get_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.MobileSite.locate.html">uataq.sites.MobileSite.locate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.sites.MobileSite.merge_gps.html">uataq.sites.MobileSite.merge_gps</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="uataq.pollutants.concentration_columns.html">uataq.pollutants.concentration_columns</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="uataq.errors.html">uataq.errors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="uataq.errors.DataFileInitializationError.html">uataq.errors.DataFileInitializationError</a></li>
 <li class="toctree-l3"><a class="reference internal" href="uataq.errors.DataFileWarning.html">uataq.errors.DataFileWarning</a></li>
@@ -439,8 +452,8 @@
 <li class="toctree-l3"><a class="reference internal" href="uataq.timerange.TimeRangeList.html">uataq.timerange.TimeRangeList</a></li>
 <li class="toctree-l3"><a class="reference internal" href="uataq.timerange.TimeRangeTypes.html">uataq.timerange.TimeRangeTypes</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="uataq.timerange.TimeRange.html">uataq.timerange.TimeRange</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.end.html">uataq.timerange.TimeRange.end</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.start.html">uataq.timerange.TimeRange.start</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.stop.html">uataq.timerange.TimeRange.stop</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.total_seconds.html">uataq.timerange.TimeRange.total_seconds</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.mask.html">uataq.timerange.TimeRange.mask</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.timerange.TimeRange.overlaps.html">uataq.timerange.TimeRange.overlaps</a></li>
@@ -471,29 +484,6 @@
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="uataq.Laboratory.html">uataq.Laboratory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="uataq.Laboratory.get_site.html">uataq.Laboratory.get_site</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="uataq.sites.html">uataq.sites</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3 has-children"><a class="reference internal" href="uataq.sites.MobileSite.html">uataq.sites.MobileSite</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.MobileSite.get_obs.html">uataq.sites.MobileSite.get_obs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.MobileSite.locate.html">uataq.sites.MobileSite.locate</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.MobileSite.merge_gps.html">uataq.sites.MobileSite.merge_gps</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="uataq.sites.Site.html">uataq.sites.Site</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.Site.get_obs.html">uataq.sites.Site.get_obs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.Site.get_recent_obs.html">uataq.sites.Site.get_recent_obs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.sites.Site.read_data.html">uataq.sites.Site.read_data</a></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="uataq.pollutants.html">uataq.pollutants</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.UNITS.html">uataq.pollutants.UNITS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.POLLUTANTS.html">uataq.pollutants.POLLUTANTS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.concentration_columns.html">uataq.pollutants.concentration_columns</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.parse_column.html">uataq.pollutants.parse_column</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.pollutants.ConcentrationColumn.html">uataq.pollutants.ConcentrationColumn</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="uataq.instruments.html">uataq.instruments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -528,7 +518,7 @@
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.pollutants.html">uataq.instruments.Instrument.pollutants</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.clip_to_active.html">uataq.instruments.Instrument.clip_to_active</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.get_datafiles.html">uataq.instruments.Instrument.get_datafiles</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.get_highest_lvl.html">uataq.instruments.Instrument.get_highest_lvl</a></li>
+<li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.get_highest_level.html">uataq.instruments.Instrument.get_highest_level</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.plan_reads.html">uataq.instruments.Instrument.plan_reads</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.read_data.html">uataq.instruments.Instrument.read_data</a></li>
 <li class="toctree-l4"><a class="reference internal" href="uataq.instruments.Instrument.resolve_group.html">uataq.instruments.Instrument.resolve_group</a></li>
@@ -617,7 +607,7 @@
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="uataq.filesystem.html">uataq.filesystem</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.DEFAULT_GROUP.html">uataq.filesystem.DEFAULT_GROUP</a></li>
 <li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.groups.html">uataq.filesystem.groups</a></li>
-<li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.lvls.html">uataq.filesystem.lvls</a></li>
+<li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.levels.html">uataq.filesystem.levels</a></li>
 <li class="toctree-l3"><a class="reference internal" href="uataq.filesystem.get_group.html">uataq.filesystem.get_group</a></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="uataq.filesystem.core.html">uataq.filesystem.core</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="uataq.filesystem.core.NODATA.html">uataq.filesystem.core.NODATA</a></li>
@@ -632,8 +622,8 @@
 </ul>
 </details></li>
 <li class="toctree-l3 current active has-children"><a class="reference internal" href="uataq.filesystem.groupspaces.html">uataq.filesystem.groupspaces</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
-<li class="toctree-l4 current active"><a class="reference internal" href="uataq.filesystem.groupspaces.horel.html">uataq.filesystem.groupspaces.horel</a></li>
-<li class="toctree-l4"><a class="reference internal" href="uataq.filesystem.groupspaces.lin.html">uataq.filesystem.groupspaces.lin</a></li>
+<li class="toctree-l4"><a class="reference internal" href="uataq.filesystem.groupspaces.horel.html">uataq.filesystem.groupspaces.horel</a></li>
+<li class="toctree-l4 current active"><a class="reference internal" href="uataq.filesystem.groupspaces.lin.html">uataq.filesystem.groupspaces.lin</a></li>
 </ul>
 </details></li>
 </ul>
@@ -701,12 +691,12 @@
     <li class="breadcrumb-item"><a href="uataq.filesystem.groupspaces.html" class="nav-link">uataq.filesystem.groupspaces</a></li>
     
     
-    <li class="breadcrumb-item"><a href="uataq.filesystem.groupspaces.horel.html" class="nav-link">uataq.filesystem.groupspaces.horel</a></li>
+    <li class="breadcrumb-item"><a href="uataq.filesystem.groupspaces.lin.html" class="nav-link">uataq.filesystem.groupspaces.lin</a></li>
     
     
-    <li class="breadcrumb-item"><a href="uataq.filesystem.groupspaces.horel.HorelGroup.html" class="nav-link">uataq.filesystem.groupspaces.horel.HorelGroup</a></li>
+    <li class="breadcrumb-item"><a href="uataq.filesystem.groupspaces.lin.LinDatFile.html" class="nav-link">uataq.filesystem.groupspaces.lin.LinDatFile</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">uataq.filesystem.groupspaces.horel.HorelGroup.get_lvls</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">uataq.filesystem.groupspaces.lin.LinDatFile.get_level</span></li>
   </ul>
 </nav>
 </div>
@@ -723,15 +713,18 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="uataq-filesystem-groupspaces-horel-horelgroup-get-lvls">
-<h1>uataq.filesystem.groupspaces.horel.HorelGroup.get_lvls<a class="headerlink" href="#uataq-filesystem-groupspaces-horel-horelgroup-get-lvls" title="Link to this heading">#</a></h1>
+  <section id="uataq-filesystem-groupspaces-lin-lindatfile-get-level">
+<h1>uataq.filesystem.groupspaces.lin.LinDatFile.get_level<a class="headerlink" href="#uataq-filesystem-groupspaces-lin-lindatfile-get-level" title="Link to this heading">#</a></h1>
 <dl class="py method">
-<dt class="sig sig-object py" id="uataq.filesystem.groupspaces.horel.HorelGroup.get_lvls">
-<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">HorelGroup.</span></span><span class="sig-name descname"><span class="pre">get_lvls</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">SID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">instrument</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/filesystem/groupspaces/horel.html#HorelGroup.get_lvls"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.filesystem.groupspaces.horel.HorelGroup.get_lvls" title="Link to this definition">#</a></dt>
-<dd><p>Return the levels horel keeps: raw, qaqc and final.</p>
+<dt class="sig sig-object py" id="uataq.filesystem.groupspaces.lin.LinDatFile.get_level">
+<span class="sig-prename descclassname"><span class="pre">LinDatFile.</span></span><span class="sig-name descname"><span class="pre">get_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/filesystem/groupspaces/lin.html#LinDatFile.get_level"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.filesystem.groupspaces.lin.LinDatFile.get_level" title="Link to this definition">#</a></dt>
+<dd><p>Get the data level from the file path.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>]</span></p>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The data level.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span></p>
 </dd>
 </dl>
 </dd></dl>
@@ -749,20 +742,20 @@
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="uataq.filesystem.groupspaces.horel.HorelGroup.get_highest_lvl.html"
+       href="uataq.filesystem.groupspaces.lin.LinDatFile.get_instrument_name.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">uataq.filesystem.groupspaces.horel.HorelGroup.get_highest_lvl</p>
+        <p class="prev-next-title">uataq.filesystem.groupspaces.lin.LinDatFile.get_instrument_name</p>
       </div>
     </a>
     <a class="right-next"
-       href="uataq.filesystem.groupspaces.horel.HorelGroup.standardize_data.html"
+       href="uataq.filesystem.groupspaces.lin.LinDatFile.is_own_file.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">uataq.filesystem.groupspaces.horel.HorelGroup.standardize_data</p>
+        <p class="prev-next-title">uataq.filesystem.groupspaces.lin.LinDatFile.is_own_file</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -785,14 +778,14 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uataq.filesystem.groupspaces.horel.HorelGroup.get_lvls"><code class="docutils literal notranslate"><span class="pre">HorelGroup.get_lvls()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#uataq.filesystem.groupspaces.lin.LinDatFile.get_level"><code class="docutils literal notranslate"><span class="pre">LinDatFile.get_level()</span></code></a></li>
 </ul>
   </nav></div>
 
   <div class="sidebar-secondary-item">
 
   <div class="tocsection sourcelink">
-    <a href="../_sources/api/uataq.filesystem.groupspaces.horel.HorelGroup.get_lvls.rst.txt">
+    <a href="../_sources/api/uataq.filesystem.groupspaces.lin.LinDatFile.get_level.rst.txt">
       <i class="fa-solid fa-file-lines"></i> Show Source
     </a>
   </div>

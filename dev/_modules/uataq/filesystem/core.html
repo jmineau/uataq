@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../../../_static/documentation_options.js?v=41526da3"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -460,7 +460,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextvars</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextVar</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
@@ -472,7 +471,7 @@
 <span class="n">HOME</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"/uufs/chpc.utah.edu/common/home"</span>
 
 
-<span class="n">lvls</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"raw"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"qaqc"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"calibrated"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"final"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span>
+<span class="n">levels</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"raw"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"qaqc"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"calibrated"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"final"</span><span class="p">:</span> <span class="mi">4</span><span class="p">}</span>
 
 
 <span class="c1">#: The value the loggers and the Horel archive write for "no value".</span>
@@ -502,17 +501,17 @@
 
 <div class="viewcode-block" id="worker_count">
 <a class="viewcode-back" href="../../../api/uataq.filesystem.core.worker_count.html#uataq.filesystem.core.worker_count">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">worker_count</span><span class="p">(</span><span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">],</span> <span class="n">n_items</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">worker_count</span><span class="p">(</span><span class="n">workers</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_items</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Return the number of worker processes to start for ``n_items`` tasks.</span>
 
-<span class="sd">    The request (``"max"`` is every usable CPU) is capped by :func:`cpu_count`</span>
+<span class="sd">    The request (``-1`` is every usable CPU) is capped by :func:`cpu_count`</span>
 <span class="sd">    and by the number of tasks, and is never less than 1.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    num_processes : int | 'max'</span>
-<span class="sd">        The number of processes requested.</span>
+<span class="sd">    workers : int</span>
+<span class="sd">        The number of processes requested; -1 is every usable CPU.</span>
 <span class="sd">    n_items : int</span>
 <span class="sd">        The number of tasks to share among the processes.</span>
 
@@ -524,12 +523,12 @@
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If ``num_processes`` is not 'max' or a positive integer.</span>
+<span class="sd">        If ``workers`` is not -1 or a positive integer.</span>
 <span class="sd">    """</span>
     <span class="n">cpus</span> <span class="o">=</span> <span class="n">cpu_count</span><span class="p">()</span>
-    <span class="n">requested</span> <span class="o">=</span> <span class="n">cpus</span> <span class="k">if</span> <span class="n">num_processes</span> <span class="o">==</span> <span class="s2">"max"</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">num_processes</span><span class="p">)</span>
+    <span class="n">requested</span> <span class="o">=</span> <span class="n">cpus</span> <span class="k">if</span> <span class="n">workers</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">workers</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">requested</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"num_processes must be &gt;= 1 or 'max', got </span><span class="si">{</span><span class="n">num_processes</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"workers must be &gt;= 1 or -1, got </span><span class="si">{</span><span class="n">workers</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">requested</span><span class="p">,</span> <span class="n">cpus</span><span class="p">,</span> <span class="n">n_items</span><span class="p">))</span></div>
 
 
@@ -571,7 +570,6 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">list_files</span><span class="p">(</span>
     <span class="n">path</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">=</span> <span class="s2">"."</span><span class="p">,</span>
     <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">ignore_case</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">full_names</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">recursive</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -586,8 +584,6 @@
 <span class="sd">        The directory to search for files. Defaults to the current directory.</span>
 <span class="sd">    pattern : str, optional</span>
 <span class="sd">        The glob-style pattern to match against file names. Defaults to None, which matches all files.</span>
-<span class="sd">    ignore_case : bool, optional</span>
-<span class="sd">        Whether to ignore case when matching file names. Defaults to False.</span>
 <span class="sd">    full_names : bool, optional</span>
 <span class="sd">        Whether to return the full path of each file. Defaults to False.</span>
 <span class="sd">    recursive : bool, optional</span>
@@ -610,15 +606,11 @@
         <span class="k">with</span> <span class="n">os</span><span class="o">.</span><span class="n">scandir</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="k">as</span> <span class="n">entries</span><span class="p">:</span>
             <span class="n">walk</span> <span class="o">=</span> <span class="p">[(</span><span class="n">path</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="p">[</span><span class="n">e</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">entries</span> <span class="k">if</span> <span class="n">e</span><span class="o">.</span><span class="n">is_file</span><span class="p">()])]</span>
 
-    <span class="k">if</span> <span class="n">ignore_case</span> <span class="ow">and</span> <span class="n">pattern</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">pattern</span> <span class="o">=</span> <span class="n">pattern</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
-
     <span class="k">for</span> <span class="n">root</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">files</span> <span class="ow">in</span> <span class="n">walk</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">file</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">file</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"."</span><span class="p">):</span>
                 <span class="k">continue</span>
-            <span class="n">fn</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="n">ignore_case</span> <span class="k">else</span> <span class="n">file</span>
-            <span class="k">if</span> <span class="n">pattern</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">fnmatch</span><span class="o">.</span><span class="n">fnmatch</span><span class="p">(</span><span class="n">fn</span><span class="p">,</span> <span class="n">pattern</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">pattern</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">fnmatch</span><span class="o">.</span><span class="n">fnmatch</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">pattern</span><span class="p">):</span>
                 <span class="k">if</span> <span class="n">full_names</span><span class="p">:</span>
                     <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">file</span><span class="p">)))</span>
                 <span class="k">else</span><span class="p">:</span>
@@ -797,8 +789,8 @@
     <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"period"</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
 
     <span class="c1"># Filter by time range; both ends are included, so a file that starts</span>
-    <span class="c1"># exactly at the stop is kept for its first instant</span>
-    <span class="n">filtered_files</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">time_range</span><span class="o">.</span><span class="n">start</span> <span class="p">:</span> <span class="n">time_range</span><span class="o">.</span><span class="n">stop</span><span class="p">,</span> <span class="s2">"file"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="c1"># exactly at the end is kept for its first instant</span>
+    <span class="n">filtered_files</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">time_range</span><span class="o">.</span><span class="n">start</span> <span class="p">:</span> <span class="n">time_range</span><span class="o">.</span><span class="n">end</span><span class="p">,</span> <span class="s2">"file"</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">filtered_files</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
@@ -880,6 +872,18 @@
     <span class="k">return</span> <span class="n">data</span><span class="p">,</span> <span class="n">reason</span><span class="p">,</span> <span class="p">[(</span><span class="n">w</span><span class="o">.</span><span class="n">category</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">message</span><span class="p">))</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">caught</span><span class="p">]</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_report_parse</span><span class="p">(</span><span class="n">reason</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">notes</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">type</span><span class="p">[</span><span class="ne">Warning</span><span class="p">],</span> <span class="nb">str</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Issue, in this process, the warnings a file's parse raised and its skip.</span>
+
+<span class="sd">    Takes the last two values of :func:`_parse_datafile`.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">category</span><span class="p">,</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">notes</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">category</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">reason</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Skipped </span><span class="si">{</span><span class="n">reason</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">errors</span><span class="o">.</span><span class="n">DataFileWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_warn_repeated_times</span><span class="p">(</span>
     <span class="n">files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DataFile</span><span class="p">],</span> <span class="n">datasets</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span> <span class="o">|</span> <span class="kc">None</span><span class="p">],</span> <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -916,7 +920,7 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_datafiles</span><span class="p">(</span>
     <span class="n">files</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">DataFile</span><span class="p">],</span>
     <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
-    <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Read and parse data files, in parallel, using multiple processes.</span>
@@ -927,8 +931,8 @@
 <span class="sd">        A list of DataFile objects.</span>
 <span class="sd">    time_range : TimeRange</span>
 <span class="sd">        A TimeRange object representing the time range to filter by.</span>
-<span class="sd">    num_processes : int, optional</span>
-<span class="sd">        The number of processes to use. Defaults to 1.</span>
+<span class="sd">    workers : int, optional</span>
+<span class="sd">        The number of worker processes. Defaults to 1; -1 uses every available core.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -940,7 +944,7 @@
 <span class="sd">    ReaderError</span>
 <span class="sd">        If none of the files could be parsed.</span>
 <span class="sd">    """</span>
-    <span class="n">processes</span> <span class="o">=</span> <span class="n">worker_count</span><span class="p">(</span><span class="n">num_processes</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">))</span>
+    <span class="n">processes</span> <span class="o">=</span> <span class="n">worker_count</span><span class="p">(</span><span class="n">workers</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">files</span><span class="p">))</span>
 
     <span class="c1"># If only one process is requested, execute the function sequentially</span>
     <span class="k">if</span> <span class="n">processes</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
@@ -967,10 +971,7 @@
         <span class="p">)</span>
     <span class="c1"># Say what the parses said, and which files were skipped, in this process</span>
     <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">reason</span><span class="p">,</span> <span class="n">notes</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
-        <span class="k">for</span> <span class="n">category</span><span class="p">,</span> <span class="n">message</span> <span class="ow">in</span> <span class="n">notes</span><span class="p">:</span>
-            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">category</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">reason</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Skipped </span><span class="si">{</span><span class="n">reason</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">errors</span><span class="o">.</span><span class="n">DataFileWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">_report_parse</span><span class="p">(</span><span class="n">reason</span><span class="p">,</span> <span class="n">notes</span><span class="p">)</span>
 
     <span class="c1"># Concatenate the datasets</span>
     <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Concatenating datasets and reducing rows to time range..."</span><span class="p">)</span>
@@ -982,7 +983,7 @@
         <span class="n">data</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="s2">"Time_UTC"</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"Time_UTC"</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
     <span class="p">)</span>
     <span class="c1"># .loc includes both ends, as a time range does</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">time_range</span><span class="o">.</span><span class="n">start</span> <span class="p">:</span> <span class="n">time_range</span><span class="o">.</span><span class="n">stop</span><span class="p">]</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">time_range</span><span class="o">.</span><span class="n">start</span> <span class="p">:</span> <span class="n">time_range</span><span class="o">.</span><span class="n">end</span><span class="p">]</span>
     <span class="n">_warn_repeated_times</span><span class="p">(</span><span class="n">files</span><span class="p">,</span> <span class="n">datasets</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">data</span></div>
@@ -1004,17 +1005,17 @@
 
 <span class="sd">    Methods</span>
 <span class="sd">    -------</span>
-<span class="sd">    get_lvls(SID, instrument)</span>
+<span class="sd">    get_levels(SID, instrument)</span>
 <span class="sd">        Get the data levels a given site and instrument has.</span>
-<span class="sd">    get_highest_lvl(SID, instrument)</span>
+<span class="sd">    get_highest_level(SID, instrument)</span>
 <span class="sd">        Get the highest data level for a given site and instrument.</span>
-<span class="sd">    get_files(SID, instrument, lvl, logger)</span>
+<span class="sd">    get_files(SID, instrument, level, logger)</span>
 <span class="sd">        Get list of file paths for a given site, instrument, and level.</span>
-<span class="sd">    get_datafile_key(instrument, lvl, logger)</span>
+<span class="sd">    get_datafile_key(instrument, level, logger)</span>
 <span class="sd">        Get the datafile key based on the instrument, level, and logger.</span>
-<span class="sd">    get_datafile_class(instrument, lvl, logger)</span>
+<span class="sd">    get_datafile_class(instrument, level, logger)</span>
 <span class="sd">        Get the DataFile class based on the instrument, level, and logger.</span>
-<span class="sd">    get_datafiles(SID, instrument, lvl, logger, time_range, file_pattern)</span>
+<span class="sd">    get_datafiles(SID, instrument, level, logger, time_range, file_pattern)</span>
 <span class="sd">        Return a list of data files for a given level and time range.</span>
 <span class="sd">    """</span>
 
@@ -1027,11 +1028,11 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">capitalize</span><span class="p">()</span><span class="si">}</span><span class="s2"> GroupSpace"</span>
 
-<div class="viewcode-block" id="GroupSpace.get_lvls">
-<a class="viewcode-back" href="../../../api/uataq.filesystem.core.GroupSpace.get_lvls.html#uataq.filesystem.core.GroupSpace.get_lvls">[docs]</a>
+<div class="viewcode-block" id="GroupSpace.get_levels">
+<a class="viewcode-back" href="../../../api/uataq.filesystem.core.GroupSpace.get_levels.html#uataq.filesystem.core.GroupSpace.get_levels">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_lvls</span><span class="p">(</span><span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_levels</span><span class="p">(</span><span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the data levels the group has for a given site and instrument.</span>
 
@@ -1045,15 +1046,15 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        list[str]</span>
-<span class="sd">            The levels, lowest first (the order of :data:`~uataq.filesystem.lvls`).</span>
+<span class="sd">            The levels, lowest first (the order of :data:`~uataq.filesystem.levels`).</span>
 <span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
 
 
-<div class="viewcode-block" id="GroupSpace.get_highest_lvl">
-<a class="viewcode-back" href="../../../api/uataq.filesystem.core.GroupSpace.get_highest_lvl.html#uataq.filesystem.core.GroupSpace.get_highest_lvl">[docs]</a>
+<div class="viewcode-block" id="GroupSpace.get_highest_level">
+<a class="viewcode-back" href="../../../api/uataq.filesystem.core.GroupSpace.get_highest_level.html#uataq.filesystem.core.GroupSpace.get_highest_level">[docs]</a>
     <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_highest_lvl</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_highest_level</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the highest data level for a given site and instrument.</span>
 
@@ -1069,13 +1070,15 @@
 <span class="sd">        str</span>
 <span class="sd">            The highest data level.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_lvls</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></div>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_levels</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="GroupSpace.get_files">
 <a class="viewcode-back" href="../../../api/uataq.filesystem.core.GroupSpace.get_files.html#uataq.filesystem.core.GroupSpace.get_files">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_files</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get list of file paths for a given site, instrument, and level.</span>
 
@@ -1085,7 +1088,7 @@
 <span class="sd">            The site ID.</span>
 <span class="sd">        instrument : str</span>
 <span class="sd">            The instrument name.</span>
-<span class="sd">        lvl : str</span>
+<span class="sd">        level : str</span>
 <span class="sd">            The data level.</span>
 <span class="sd">        logger : str</span>
 <span class="sd">            The logger name.</span>
@@ -1101,7 +1104,7 @@
 <div class="viewcode-block" id="GroupSpace.get_datafile_key">
 <a class="viewcode-back" href="../../../api/uataq.filesystem.core.GroupSpace.get_datafile_key.html#uataq.filesystem.core.GroupSpace.get_datafile_key">[docs]</a>
     <span class="nd">@abstractmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_datafile_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_datafile_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the datafile key based on the instrument, level, and logger.</span>
 
@@ -1109,7 +1112,7 @@
 <span class="sd">        ----------</span>
 <span class="sd">        instrument : str</span>
 <span class="sd">            The instrument name.</span>
-<span class="sd">        lvl : str</span>
+<span class="sd">        level : str</span>
 <span class="sd">            The data level.</span>
 <span class="sd">        logger : str</span>
 <span class="sd">            The logger name.</span>
@@ -1125,7 +1128,7 @@
 <div class="viewcode-block" id="GroupSpace.get_datafile_class">
 <a class="viewcode-back" href="../../../api/uataq.filesystem.core.GroupSpace.get_datafile_class.html#uataq.filesystem.core.GroupSpace.get_datafile_class">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_datafile_class</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">type</span><span class="p">[</span><span class="n">DataFile</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the DataFile class based on the instrument, level, and logger.</span>
@@ -1134,7 +1137,7 @@
 <span class="sd">        ----------</span>
 <span class="sd">        instrument : str</span>
 <span class="sd">            The instrument name.</span>
-<span class="sd">        lvl : str</span>
+<span class="sd">        level : str</span>
 <span class="sd">            The data level.</span>
 <span class="sd">        logger : str</span>
 <span class="sd">            The logger name.</span>
@@ -1144,7 +1147,7 @@
 <span class="sd">        Type[DataFile]</span>
 <span class="sd">            The DataFile class.</span>
 <span class="sd">        """</span>
-        <span class="n">key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_datafile_key</span><span class="p">(</span><span class="n">instrument</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_datafile_key</span><span class="p">(</span><span class="n">instrument</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
         <span class="n">DataFileClass</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">datafiles</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">DataFileClass</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
@@ -1159,7 +1162,7 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
         <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -1173,7 +1176,7 @@
 <span class="sd">            The site ID.</span>
 <span class="sd">        instrument : str</span>
 <span class="sd">            The instrument name.</span>
-<span class="sd">        lvl : str</span>
+<span class="sd">        level : str</span>
 <span class="sd">            The data level.</span>
 <span class="sd">        logger : str</span>
 <span class="sd">            The logger name.</span>
@@ -1187,9 +1190,9 @@
 <span class="sd">        list[DataFile]</span>
 <span class="sd">            A list of DataFile objects.</span>
 <span class="sd">        """</span>
-        <span class="n">DataFileClass</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_datafile_class</span><span class="p">(</span><span class="n">instrument</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
+        <span class="n">DataFileClass</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_datafile_class</span><span class="p">(</span><span class="n">instrument</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
 
-        <span class="n">file_paths</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_files</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
+        <span class="n">file_paths</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_files</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span>
 
         <span class="c1"># Initialize DataFile objects from file paths</span>
         <span class="n">datafiles</span> <span class="o">=</span> <span class="n">init_datafiles</span><span class="p">(</span>

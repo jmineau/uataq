@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../../_static/documentation_options.js?v=41526da3"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -464,7 +464,17 @@
 <div class="viewcode-block" id="ParserError">
 <a class="viewcode-back" href="../../api/uataq.errors.ParserError.html#uataq.errors.ParserError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ParserError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Raised when a data file's contents cannot be parsed."""</span></div>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Raised when a data file's contents cannot be parsed.</span>
+
+<span class="sd">    :func:`uataq.gsv.get_obs` and :class:`uataq.sodar.Sodar` raise it for a file</span>
+<span class="sd">    that is not the table they read: a Street View table without the columns</span>
+<span class="sd">    :func:`~uataq.gsv.get_obs` needs, or a SODAR file whose</span>
+<span class="sd">    ``/obsdata/observations`` is not a table. Unlike a file of the lin or horel</span>
+<span class="sd">    archive (see :class:`DataFileWarning`), it is not skipped with a warning:</span>
+<span class="sd">    the error ends the read. When no SODAR file covers the range, or there is no</span>
+<span class="sd">    Street View table, they raise :class:`ReaderError`, as the other reads do.</span>
+<span class="sd">    """</span></div>
 
 
 
@@ -474,8 +484,9 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Base class for failures to read data.</span>
 
-<span class="sd">    Caught per instrument by :meth:`uataq.sites.Site.read_data`, which warns</span>
-<span class="sd">    and moves on.</span>
+<span class="sd">    :meth:`uataq.sites.Site.read_data` logs it per instrument and moves on. The</span>
+<span class="sd">    exception is an :class:`InvalidGroupError` for a group uataq does not know,</span>
+<span class="sd">    which it raises.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
@@ -549,7 +560,7 @@
 <span class="sd">    Warned when a read finds files for the range but no data in them.</span>
 
 <span class="sd">    ``get_obs`` and ``get_recent_obs`` issue it for a table with no rows, and</span>
-<span class="sd">    so does ``Network.get_obs``. The read did not fail: the archive has files</span>
+<span class="sd">    so do ``Network.get_obs`` and ``uataq.gsv.get_obs``. The read did not fail: the archive has files</span>
 <span class="sd">    for the range, and nothing in them falls inside it. At a mobile site,</span>
 <span class="sd">    ``get_obs`` also issues it when the files hold rows but none of them found</span>
 <span class="sd">    a GPS fix. Silence it with</span>
@@ -587,6 +598,36 @@
 <span class="sd">    be read are dropped, or two rows of the files read share a time (the files</span>
 <span class="sd">    may overlap, or repeat rows). The message names the file. Silence it with</span>
 <span class="sd">    ``warnings.filterwarnings("ignore", category=uataq.errors.DataFileWarning)``.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The lin group's pipeline writes one file a month, ``YYYY_MM_&lt;level&gt;.dat``,</span>
+<span class="sd">    in the folder of its level. uataq reads those and nothing else in the folder</span>
+<span class="sd">    (a copy kept as ``2024_06_final_old.dat`` or a ``README.dat`` is left</span>
+<span class="sd">    alone), and it checks each file against the pipeline's column list for the</span>
+<span class="sd">    instrument and level:</span>
+
+<span class="sd">    - A header that names other columns than the list (a renamed column, an</span>
+<span class="sd">      extra one, a missing one), or a file with no header and another number of</span>
+<span class="sd">      columns, cannot be read as that instrument's. The file is skipped with</span>
+<span class="sd">      this warning, which names it and says what differs, and the other months</span>
+<span class="sd">      are still read. When every file in the range is skipped, the read raises a</span>
+<span class="sd">      :class:`ReaderError` that names the first one. A header with the right</span>
+<span class="sd">      columns in another order is read by name.</span>
+<span class="sd">    - A file with no rows (empty, or a header alone) gives no rows, and the</span>
+<span class="sd">      empty result is an :class:`EmptyResultWarning` when nothing else in the</span>
+<span class="sd">      range has any.</span>
+<span class="sd">    - Rows whose ``Time_UTC`` is not ISO 8601 (``06/01/2024 01:00``) are</span>
+<span class="sd">      dropped, with this warning, which names the file and counts them.</span>
+<span class="sd">    - Rows that share a ``Time_UTC`` (two files that overlap, or rows repeated</span>
+<span class="sd">      in one file) are all returned, with this warning, which names the files.</span>
+<span class="sd">      Drop them with ``obs[~obs.index.duplicated()]`` when they are repeats.</span>
+<span class="sd">    - Any other file that cannot be set up as one of the instrument's (an</span>
+<span class="sd">      air-trend file whose name holds no date, a raw LGR file whose header</span>
+<span class="sd">      cannot be read) is skipped with this warning, which names it and says why.</span>
+<span class="sd">    - An instrument the config lists at a site but the archive has no folder for</span>
+<span class="sd">      gives a :class:`ReaderError` for that instrument, so a read of several</span>
+<span class="sd">      instruments or sites carries on with the others.</span>
 <span class="sd">    """</span></div>
 
 </pre></div>

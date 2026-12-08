@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../../_static/documentation_options.js?v=41526da3"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -450,7 +450,7 @@
 <span class="sd">UATAQ concentration columns follow ``{pollutant}[d|channel]_{units}[_cal|_raw]``:</span>
 <span class="sd">``O3_ppb``, ``CO2d_ppm_cal`` (dry mole fraction, calibrated), ``CH4d_ppm_raw``</span>
 <span class="sd">(uncalibrated), ``PM2.5_ugm3``, ``BC6_ngm3`` (aethalometer channel 6). This</span>
-<span class="sd">module picks those columns out of a DataFrame and parses their names. What the</span>
+<span class="sd">module picks those columns out of a DataFrame. What the</span>
 <span class="sd">column names mean, with examples, is under :ref:`column-names` on the</span>
 <span class="sd">:doc:`columns &lt;/reference/columns&gt;` page.</span>
 
@@ -461,7 +461,6 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">uataq.instruments</span><span class="w"> </span><span class="kn">import</span> <span class="n">catalog</span>
 
@@ -518,72 +517,6 @@
 <span class="sd">    """</span>
     <span class="n">pattern</span> <span class="o">=</span> <span class="n">_pattern</span><span class="p">(</span><span class="n">pollutant</span><span class="p">,</span> <span class="n">raw</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">[</span><span class="n">col</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">columns</span> <span class="k">if</span> <span class="n">pattern</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">col</span><span class="p">)]</span></div>
-
-
-
-<div class="viewcode-block" id="ConcentrationColumn">
-<a class="viewcode-back" href="../../api/uataq.pollutants.ConcentrationColumn.html#uataq.pollutants.ConcentrationColumn">[docs]</a>
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">ConcentrationColumn</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    A parsed concentration column name.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    name : str</span>
-<span class="sd">        The column name, e.g. ``'CO2d_ppm_cal'``.</span>
-<span class="sd">    pollutant : str</span>
-<span class="sd">        The pollutant in declared case (see :data:`POLLUTANTS`), e.g. ``'CO2'``.</span>
-<span class="sd">    units : str</span>
-<span class="sd">        One of :data:`UNITS`.</span>
-<span class="sd">    dry : bool</span>
-<span class="sd">        Dry mole fraction (the ``d`` after the pollutant).</span>
-<span class="sd">    calibration : str | None</span>
-<span class="sd">        ``'cal'``, ``'raw'``, or None when the name carries no suffix.</span>
-<span class="sd">    channel : int | None</span>
-<span class="sd">        Aethalometer wavelength channel, for black carbon.</span>
-<span class="sd">    """</span>
-
-    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">pollutant</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">units</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">dry</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
-    <span class="n">calibration</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="n">channel</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span></div>
-
-
-
-<div class="viewcode-block" id="parse_column">
-<a class="viewcode-back" href="../../api/uataq.pollutants.parse_column.html#uataq.pollutants.parse_column">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">parse_column</span><span class="p">(</span><span class="n">column</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ConcentrationColumn</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Parse a concentration column name.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    column : str</span>
-<span class="sd">        A column name, e.g. ``'CH4d_ppm_raw'`` or ``'BC6_ngm3'``.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    ConcentrationColumn | None</span>
-<span class="sd">        The parts of the name, or None if it is not a concentration column</span>
-<span class="sd">        of a known pollutant (``'Time_UTC'``, ``'O3_Meas_mV'``, ...).</span>
-<span class="sd">    """</span>
-    <span class="c1"># Longest names first, so NO2 is tried before NO and PM10 before PM1</span>
-    <span class="k">for</span> <span class="n">pollutant</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">POLLUTANTS</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="nb">len</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-        <span class="n">match</span> <span class="o">=</span> <span class="n">_pattern</span><span class="p">(</span><span class="n">pollutant</span><span class="p">,</span> <span class="n">raw</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">column</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
-            <span class="n">parts</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">groupdict</span><span class="p">()</span>
-            <span class="k">return</span> <span class="n">ConcentrationColumn</span><span class="p">(</span>
-                <span class="n">name</span><span class="o">=</span><span class="n">column</span><span class="p">,</span>
-                <span class="n">pollutant</span><span class="o">=</span><span class="n">pollutant</span><span class="p">,</span>
-                <span class="n">units</span><span class="o">=</span><span class="n">parts</span><span class="p">[</span><span class="s2">"units"</span><span class="p">]</span><span class="o">.</span><span class="n">lower</span><span class="p">(),</span>
-                <span class="n">dry</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">parts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"dry"</span><span class="p">)),</span>
-                <span class="n">calibration</span><span class="o">=</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="s2">"calibration"</span><span class="p">]</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">or</span> <span class="kc">None</span><span class="p">,</span>
-                <span class="n">channel</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">parts</span><span class="p">[</span><span class="s2">"channel"</span><span class="p">])</span> <span class="k">if</span> <span class="n">parts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"channel"</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
-            <span class="p">)</span>
-    <span class="k">return</span> <span class="kc">None</span></div>
 
 </pre></div>
 

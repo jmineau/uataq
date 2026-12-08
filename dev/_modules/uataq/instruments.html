@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../../_static/documentation_options.js?v=41526da3"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -586,17 +586,17 @@
 <span class="sd">        Parse a config key of windows by group into a TimeRange per group.</span>
 
 <span class="sd">        The key is ``group_dates``, or ``es642_column_dates`` for the ES405.</span>
-<span class="sd">        Each entry is ``group: [start, stop]``, a half-open ``[start, stop)``</span>
+<span class="sd">        Each entry is ``group: [start, end]``, a half-open ``[start, end)``</span>
 <span class="sd">        window. Either end may be null for unbounded (in practice, the</span>
 <span class="sd">        instrument's installation or removal). Dates are read as exact</span>
-<span class="sd">        instants, like ``installation_date``/``removal_date``: a stop of</span>
+<span class="sd">        instants, like ``installation_date``/``removal_date``: an end of</span>
 <span class="sd">        ``"2017-10-28"`` means ``2017-10-28 00:00``, not the end of that day.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If a group does not operate the instrument, an entry is not a</span>
-<span class="sd">            ``[start, stop]`` pair, or a window ends before it starts.</span>
+<span class="sd">            ``[start, end]`` pair, or a window ends before it starts.</span>
 <span class="sd">        """</span>
         <span class="n">windows</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">group</span><span class="p">,</span> <span class="n">dates</span> <span class="ow">in</span> <span class="p">(</span><span class="n">group_dates</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -607,14 +607,14 @@
                 <span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dates</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">dates</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">['</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2">'] for </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> must be [start, stop], got </span><span class="si">{</span><span class="n">dates</span><span class="si">!r}</span><span class="s2">."</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">['</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2">'] for </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> must be [start, end], got </span><span class="si">{</span><span class="n">dates</span><span class="si">!r}</span><span class="s2">."</span>
                 <span class="p">)</span>
-            <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">if</span> <span class="n">d</span> <span class="k">else</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dates</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">start</span> <span class="o">&gt;=</span> <span class="n">stop</span><span class="p">:</span>
+            <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">if</span> <span class="n">d</span> <span class="k">else</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dates</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">start</span> <span class="o">&gt;=</span> <span class="n">end</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">['</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2">'] for </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> ends before it starts: </span><span class="si">{</span><span class="n">dates</span><span class="si">!r}</span><span class="s2">."</span>
                 <span class="p">)</span>
-            <span class="n">windows</span><span class="p">[</span><span class="n">group</span><span class="p">]</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">stop</span><span class="p">)</span>
+            <span class="n">windows</span><span class="p">[</span><span class="n">group</span><span class="p">]</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">windows</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -735,7 +735,7 @@
 <span class="sd">        -------</span>
 <span class="sd">        list[tuple[str, TimeRange]]</span>
 <span class="sd">            ``(group, portion)`` pairs in time order. Each portion includes</span>
-<span class="sd">            its stop, as every time range does; one ends the instant before</span>
+<span class="sd">            its end, as every time range does; one ends the instant before</span>
 <span class="sd">            the next starts, so no two share a sample. They lie within the</span>
 <span class="sd">            requested range clipped to :attr:`active_range`. Usually a single</span>
 <span class="sd">            pair.</span>
@@ -766,10 +766,10 @@
             <span class="k">return</span> <span class="p">[(</span><span class="bp">self</span><span class="o">.</span><span class="n">resolve_group</span><span class="p">(</span><span class="n">group</span><span class="p">),</span> <span class="n">time_range</span><span class="p">)]</span>
 
         <span class="n">windows</span> <span class="o">=</span> <span class="p">{</span><span class="n">g</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_dates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">())</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">}</span>
-        <span class="c1"># The windows are half-open, [start, stop), and the range includes its</span>
-        <span class="c1"># stop: work half-open, ending the range one step after its stop</span>
-        <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="n">time_range</span>
-        <span class="n">end</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">stop</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">stop</span><span class="p">)</span> <span class="o">+</span> <span class="n">_NS</span>
+        <span class="c1"># The windows are half-open, [start, end), and the range includes its</span>
+        <span class="c1"># end: work half-open, ending the range one step after its end</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">time_range</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">last</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">last</span><span class="p">)</span> <span class="o">+</span> <span class="n">_NS</span>
         <span class="c1"># Cut the range at every window edge that falls inside it</span>
         <span class="n">cuts</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
             <span class="p">{</span>
@@ -798,9 +798,9 @@
                 <span class="n">pieces</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="n">pieces</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">hi</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
                 <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">chosen</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">))</span>
-        <span class="c1"># Each portion stops the instant before the next begins</span>
+        <span class="c1"># Each portion ends the instant before the next begins</span>
         <span class="n">plan</span><span class="p">:</span> <span class="n">ReadPlan</span> <span class="o">=</span> <span class="p">[</span>
-            <span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">lo</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">hi</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">hi</span> <span class="o">-</span> <span class="n">_NS</span><span class="p">))</span>
+            <span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">lo</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">hi</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">hi</span> <span class="o">-</span> <span class="n">_NS</span><span class="p">))</span>
             <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">pieces</span>
         <span class="p">]</span>
 
@@ -837,9 +837,9 @@
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">InvalidGroupError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> group invalid for </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">groups</span><span class="p">[</span><span class="n">group</span><span class="p">]</span>
 
-<div class="viewcode-block" id="Instrument.get_highest_lvl">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.get_highest_lvl.html#uataq.instruments.Instrument.get_highest_lvl">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_highest_lvl</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<div class="viewcode-block" id="Instrument.get_highest_level">
+<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.get_highest_level.html#uataq.instruments.Instrument.get_highest_level">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_highest_level</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the highest data level for the instrument.</span>
 
@@ -855,21 +855,21 @@
 <span class="sd">        """</span>
         <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"No level specified. Determining highest level..."</span><span class="p">)</span>
         <span class="n">groupspace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_groupspace</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">groupspace</span><span class="o">.</span><span class="n">get_highest_lvl</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">groupspace</span><span class="o">.</span><span class="n">get_highest_level</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_check_lvl</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_level</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Raise ReaderError, naming the levels it has, if the group keeps no ``lvl`` for this instrument.</span>
+<span class="sd">        Raise ReaderError, naming the levels it has, if the group keeps no ``level`` for this instrument.</span>
 
 <span class="sd">        Not every instrument has every level: the lin archive keeps no</span>
 <span class="sd">        ``calibrated`` folder for an instrument the pipeline does not</span>
 <span class="sd">        calibrate, and horel has no ``calibrated`` at all.</span>
 <span class="sd">        """</span>
-        <span class="n">have</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_groupspace</span><span class="p">(</span><span class="n">group</span><span class="p">)</span><span class="o">.</span><span class="n">get_lvls</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">lvl</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">have</span><span class="p">:</span>
+        <span class="n">have</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_groupspace</span><span class="p">(</span><span class="n">group</span><span class="p">)</span><span class="o">.</span><span class="n">get_levels</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">level</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">have</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> has no </span><span class="si">{</span><span class="n">lvl</span><span class="si">}</span><span class="s2"> level (it has </span><span class="si">{</span><span class="n">_in_prose</span><span class="p">(</span><span class="n">have</span><span class="p">)</span><span class="si">}</span><span class="s2">)."</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> has no </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2"> level (it has </span><span class="si">{</span><span class="n">_in_prose</span><span class="p">(</span><span class="n">have</span><span class="p">)</span><span class="si">}</span><span class="s2">)."</span>
             <span class="p">)</span>
 
 <div class="viewcode-block" id="Instrument.get_datafiles">
@@ -877,7 +877,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">get_datafiles</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span><span class="p">,</span>
         <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
@@ -889,7 +889,7 @@
 <span class="sd">        ----------</span>
 <span class="sd">        group : str</span>
 <span class="sd">            The research group whose data to retrieve.</span>
-<span class="sd">        lvl : str</span>
+<span class="sd">        level : str</span>
 <span class="sd">            The level of the data to retrieve.</span>
 <span class="sd">        time_range : TimeRange | TimeRangeTypes</span>
 <span class="sd">            The time range of the data to retrieve, clipped to</span>
@@ -913,23 +913,23 @@
 <span class="sd">            says which levels it has), or no file is in the time range.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span>
-            <span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">clip_to_active</span><span class="p">(</span><span class="n">time_range</span><span class="p">),</span> <span class="n">file_pattern</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
+            <span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">clip_to_active</span><span class="p">(</span><span class="n">time_range</span><span class="p">),</span> <span class="n">file_pattern</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
         <span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_datafiles</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
         <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Get the files for a range already clipped to the installation; models override this."""</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_lvl</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_level</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
         <span class="n">groupspace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_groupspace</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loggers</span><span class="p">[</span><span class="n">group</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">groupspace</span><span class="o">.</span><span class="n">get_datafiles</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">logger</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">logger</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span>
         <span class="p">)</span>
 
     <span class="nd">@property</span>
@@ -937,16 +937,16 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        When this instrument was installed at the site and when it was removed.</span>
 
-<span class="sd">        An instrument still installed has no stop. Built from the site</span>
+<span class="sd">        An instrument still installed has no end. Built from the site</span>
 <span class="sd">        configuration's ``installation_date`` / ``removal_date``. Unlike a</span>
-<span class="sd">        requested time range this window is half-open: the stop is the</span>
+<span class="sd">        requested time range this window is half-open: the end is the</span>
 <span class="sd">        removal instant, which belongs to the replacement, not to this</span>
 <span class="sd">        instrument (:meth:`clip_to_active`).</span>
 <span class="sd">        """</span>
         <span class="n">removal_date</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"removal_date"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">TimeRange</span><span class="p">(</span>
             <span class="n">start</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"installation_date"</span><span class="p">]),</span>
-            <span class="n">stop</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">removal_date</span><span class="p">)</span> <span class="k">if</span> <span class="n">removal_date</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">end</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">removal_date</span><span class="p">)</span> <span class="k">if</span> <span class="n">removal_date</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
         <span class="p">)</span>
 
 <div class="viewcode-block" id="Instrument.clip_to_active">
@@ -965,15 +965,15 @@
 <span class="sd">        TimeRange</span>
 <span class="sd">            The requested range intersected with :attr:`active_range`. Never</span>
 <span class="sd">            wider than what was asked for. A range reaching the removal date</span>
-<span class="sd">            stops one nanosecond before it, the last instant installed.</span>
+<span class="sd">            ends one nanosecond before it, the last instant installed.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        InactiveInstrumentError</span>
 <span class="sd">            If the requested range does not overlap the active range at all.</span>
-<span class="sd">            The request includes its stop and the active range excludes its</span>
+<span class="sd">            The request includes its end and the active range excludes its</span>
 <span class="sd">            removal date, so a range starting at the removal date misses it,</span>
-<span class="sd">            while one stopping at the installation date holds that instant.</span>
+<span class="sd">            while one ending at the installation date holds that instant.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
@@ -984,26 +984,26 @@
 <span class="sd">        them, but the installation and removal dates can.</span>
 <span class="sd">        """</span>
         <span class="n">time_range</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
-        <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="n">time_range</span>
-        <span class="n">active_start</span><span class="p">,</span> <span class="n">active_stop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_range</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">time_range</span>
+        <span class="n">active_start</span><span class="p">,</span> <span class="n">active_end</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_range</span>
 
-        <span class="c1"># The request [start, stop] includes its stop; the installation</span>
-        <span class="c1"># [active_start, active_stop) excludes its removal instant, which</span>
+        <span class="c1"># The request [start, end] includes its end; the installation</span>
+        <span class="c1"># [active_start, active_end) excludes its removal instant, which</span>
         <span class="c1"># belongs to the replacement. A request starting at removal misses the</span>
         <span class="c1"># installation and must not clip to an empty range (#37).</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">stop</span> <span class="o">&lt;</span> <span class="n">active_start</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
-            <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">start</span> <span class="o">&gt;=</span> <span class="n">active_stop</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">end</span> <span class="o">&lt;</span> <span class="n">active_start</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
+            <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">start</span> <span class="o">&gt;=</span> <span class="n">active_end</span>
         <span class="p">):</span>
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">InactiveInstrumentError</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
-        <span class="n">last</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">active_stop</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">active_stop</span><span class="p">)</span> <span class="o">-</span> <span class="n">_NS</span>
+        <span class="n">last</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">active_end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">active_end</span><span class="p">)</span> <span class="o">-</span> <span class="n">_NS</span>
         <span class="n">clipped</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span>
             <span class="n">start</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">active_start</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">start</span> <span class="ow">and</span> <span class="n">active_start</span>
             <span class="k">else</span> <span class="p">(</span><span class="n">start</span> <span class="ow">or</span> <span class="n">active_start</span><span class="p">),</span>
-            <span class="n">stop</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">stop</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span> <span class="k">if</span> <span class="n">stop</span> <span class="ow">and</span> <span class="n">last</span> <span class="k">else</span> <span class="p">(</span><span class="n">stop</span> <span class="ow">or</span> <span class="n">last</span><span class="p">),</span>
+            <span class="n">end</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span> <span class="k">if</span> <span class="n">end</span> <span class="ow">and</span> <span class="n">last</span> <span class="k">else</span> <span class="p">(</span><span class="n">end</span> <span class="ow">or</span> <span class="n">last</span><span class="p">),</span>
         <span class="p">)</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">clipped</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">clipped</span><span class="o">.</span><span class="n">stop</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">clipped</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">clipped</span><span class="o">.</span><span class="n">end</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">):</span>
             <span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"Clipped </span><span class="si">{</span><span class="n">time_range</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">clipped</span><span class="si">}</span><span class="s2"> -- when </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> was installed."</span>
             <span class="p">)</span>
@@ -1041,7 +1041,7 @@
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
         <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -1057,8 +1057,9 @@
 <span class="sd">            The level of the data to read.</span>
 <span class="sd">        time_range : TimeRange | TimeRangeTypes</span>
 <span class="sd">            The time range to read data. Default is None which reads all available data.</span>
-<span class="sd">        num_processes : int | 'max'</span>
-<span class="sd">            The number of processes to use for parallelization.</span>
+<span class="sd">        workers : int</span>
+<span class="sd">            The number of worker processes. 1 reads in this process; -1 uses every</span>
+<span class="sd">            available core.</span>
 <span class="sd">        file_pattern : str</span>
 <span class="sd">            A string pattern to filter the file paths.</span>
 
@@ -1071,42 +1072,42 @@
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If ``level`` is not one of the data levels in</span>
-<span class="sd">            :data:`uataq.filesystem.lvls`.</span>
+<span class="sd">            :data:`uataq.filesystem.levels`.</span>
 <span class="sd">        ReaderError</span>
 <span class="sd">            If the group has no such level for the instrument (the message</span>
 <span class="sd">            says which levels it has), or no file is in the time range.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_data</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_data</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_read_data</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span><span class="p">,</span>
-        <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">],</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
         <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
         <span class="o">**</span><span class="n">get_datafiles_kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Read and parse the files; the options go on to ``_get_datafiles``."""</span>
         <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Reading data for </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> from the </span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> groupspace..."</span><span class="p">)</span>
 
-        <span class="c1"># Format lvl &amp; time_range</span>
-        <span class="n">lvl</span> <span class="o">=</span> <span class="n">lvl</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="n">lvl</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_highest_lvl</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">lvl</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">lvls</span><span class="p">:</span>
+        <span class="c1"># Format level &amp; time_range</span>
+        <span class="n">level</span> <span class="o">=</span> <span class="n">level</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="n">level</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_highest_level</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">level</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">levels</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"Invalid data level '</span><span class="si">{</span><span class="n">lvl</span><span class="si">}</span><span class="s2">'. Must be one of </span><span class="si">{</span><span class="n">filesystem</span><span class="o">.</span><span class="n">lvls</span><span class="si">}</span><span class="s2">."</span>
+                <span class="sa">f</span><span class="s2">"Invalid data level '</span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">'. Must be one of </span><span class="si">{</span><span class="n">filesystem</span><span class="o">.</span><span class="n">levels</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
         <span class="c1"># Clip once, and use the clipped range for both file selection and the</span>
         <span class="c1"># row slice, so data logged after a swap cannot be read as this</span>
         <span class="c1"># instrument's (see clip_to_active).</span>
         <span class="n">time_range</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clip_to_active</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
 
-        <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Getting </span><span class="si">{</span><span class="n">lvl</span><span class="si">}</span><span class="s2"> files..."</span><span class="p">)</span>
+        <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Getting </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2"> files..."</span><span class="p">)</span>
         <span class="n">datafiles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span>
-            <span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">,</span> <span class="o">**</span><span class="n">get_datafiles_kwargs</span>
+            <span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">,</span> <span class="o">**</span><span class="n">get_datafiles_kwargs</span>
         <span class="p">)</span>
-        <span class="n">data</span> <span class="o">=</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">parse_datafiles</span><span class="p">(</span><span class="n">datafiles</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">parse_datafiles</span><span class="p">(</span><span class="n">datafiles</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span><span class="p">)</span>
         <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Mapping columns to UATAQ names..."</span><span class="p">)</span>
         <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">standardize_data</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
         <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"done."</span><span class="p">)</span>
@@ -1114,19 +1115,19 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_covers</span><span class="p">(</span><span class="n">window</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Whether ``window`` covers ``[start, stop)``. A None end is unbounded."""</span>
-    <span class="n">window_start</span><span class="p">,</span> <span class="n">window_stop</span> <span class="o">=</span> <span class="n">window</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_covers</span><span class="p">(</span><span class="n">window</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether ``window`` covers ``[start, end)``. A None end is unbounded."""</span>
+    <span class="n">window_start</span><span class="p">,</span> <span class="n">window_end</span> <span class="o">=</span> <span class="n">window</span>
     <span class="n">starts_in</span> <span class="o">=</span> <span class="n">window_start</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="p">(</span><span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">window_start</span> <span class="o">&lt;=</span> <span class="n">start</span><span class="p">)</span>
-    <span class="n">stops_in</span> <span class="o">=</span> <span class="n">window_stop</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="p">(</span><span class="n">stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">stop</span> <span class="o">&lt;=</span> <span class="n">window_stop</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">starts_in</span> <span class="ow">and</span> <span class="n">stops_in</span>
+    <span class="n">ends_in</span> <span class="o">=</span> <span class="n">window_end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="p">(</span><span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">end</span> <span class="o">&lt;=</span> <span class="n">window_end</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">starts_in</span> <span class="ow">and</span> <span class="n">ends_in</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_read_plan</span><span class="p">(</span>
     <span class="n">instrument</span><span class="p">:</span> <span class="n">Instrument</span><span class="p">,</span>
     <span class="n">plan</span><span class="p">:</span> <span class="n">ReadPlan</span><span class="p">,</span>
-    <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">],</span>
+    <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
     <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -1142,14 +1143,14 @@
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">plan</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
         <span class="n">group</span><span class="p">,</span> <span class="n">portion</span> <span class="o">=</span> <span class="n">plan</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">instrument</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">portion</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">instrument</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">portion</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
 
     <span class="n">frames</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="n">failures</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="k">for</span> <span class="n">group</span><span class="p">,</span> <span class="n">portion</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">:</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
-                <span class="n">instrument</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">portion</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
+                <span class="n">instrument</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">portion</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
             <span class="p">)</span>
         <span class="k">except</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
             <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> data from </span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">portion</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -1189,17 +1190,17 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_span</span><span class="p">(</span><span class="n">portions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TimeRange</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">TimeRange</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return the smallest range covering every portion; a None bound is unbounded."""</span>
     <span class="n">starts</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">start</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">portions</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
-    <span class="n">stops</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">stop</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">portions</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">ends</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">end</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">portions</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
     <span class="n">start</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">starts</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">starts</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">portions</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
-    <span class="n">stop</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">stops</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">stops</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">portions</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
-    <span class="k">return</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">stop</span><span class="p">)</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">ends</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ends</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">portions</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_widen</span><span class="p">(</span><span class="n">span</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">margin</span><span class="p">:</span> <span class="n">dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TimeRange</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Return ``span`` reaching ``margin`` further on each bounded side."""</span>
     <span class="n">start</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">span</span><span class="o">.</span><span class="n">start</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">span</span><span class="o">.</span><span class="n">start</span> <span class="o">-</span> <span class="n">margin</span>
-    <span class="n">stop</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">span</span><span class="o">.</span><span class="n">stop</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">span</span><span class="o">.</span><span class="n">stop</span> <span class="o">+</span> <span class="n">margin</span>
-    <span class="k">return</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">stop</span><span class="p">)</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">span</span><span class="o">.</span><span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">span</span><span class="o">.</span><span class="n">end</span> <span class="o">+</span> <span class="n">margin</span>
+    <span class="k">return</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="configure_instrument">
@@ -1390,7 +1391,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_datafiles</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
         <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">sentence</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"gpgga"</span><span class="p">,</span> <span class="s2">"gprmc"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"gpgga"</span><span class="p">,</span>
@@ -1406,7 +1407,7 @@
 <span class="sd">        ----------</span>
 <span class="sd">        group : str</span>
 <span class="sd">            The research group whose data to retrieve.</span>
-<span class="sd">        lvl : str</span>
+<span class="sd">        level : str</span>
 <span class="sd">            The level of the data to retrieve.</span>
 <span class="sd">        time_range : TimeRange</span>
 <span class="sd">            The time range of the data to retrieve, already clipped.</span>
@@ -1429,10 +1430,10 @@
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">sentence</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"gpgga"</span><span class="p">,</span> <span class="s2">"gprmc"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sentence must be 'gpgga' or 'gprmc', not </span><span class="si">{</span><span class="n">sentence</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">group</span> <span class="o">!=</span> <span class="s2">"lin"</span> <span class="ow">or</span> <span class="n">lvl</span> <span class="o">!=</span> <span class="s2">"raw"</span><span class="p">:</span>
-            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">group</span> <span class="o">!=</span> <span class="s2">"lin"</span> <span class="ow">or</span> <span class="n">level</span> <span class="o">!=</span> <span class="s2">"raw"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
         <span class="c1"># The groupspace's file_pattern slot picks the sentence; ours narrows after.</span>
-        <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">sentence</span><span class="p">)</span>
+        <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">sentence</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">file_pattern</span><span class="p">:</span>
             <span class="n">datafiles</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">datafiles</span> <span class="k">if</span> <span class="n">file_pattern</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">path</span><span class="p">]</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">datafiles</span><span class="p">:</span>
@@ -1448,7 +1449,7 @@
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
         <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">estimate_motion</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
         <span class="n">sentence</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"gpgga"</span><span class="p">,</span> <span class="s2">"gprmc"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"gpgga"</span><span class="p">,</span>
@@ -1494,7 +1495,7 @@
 <span class="sd">        """</span>
         <span class="c1"># Read GPS data</span>
         <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_data</span><span class="p">(</span>
-            <span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">,</span> <span class="n">sentence</span><span class="o">=</span><span class="n">sentence</span>
+            <span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">,</span> <span class="n">sentence</span><span class="o">=</span><span class="n">sentence</span>
         <span class="p">)</span>
 
         <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Speed_kt"</span><span class="p">,</span> <span class="s2">"Speed_m_s"</span><span class="p">,</span> <span class="s2">"Course_deg"</span><span class="p">):</span>
@@ -1695,7 +1696,7 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_datafiles</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
         <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
@@ -1711,7 +1712,7 @@
 <span class="sd">        ----------</span>
 <span class="sd">        group : str</span>
 <span class="sd">            The research group whose data to retrieve.</span>
-<span class="sd">        lvl : str</span>
+<span class="sd">        level : str</span>
 <span class="sd">            The level of the data to retrieve.</span>
 <span class="sd">        time_range : TimeRange</span>
 <span class="sd">            The time range of the data to retrieve, already clipped.</span>
@@ -1723,7 +1724,7 @@
 <span class="sd">        list[DataFile]</span>
 <span class="sd">            A list of data files.</span>
 <span class="sd">        """</span>
-        <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
+        <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
         <span class="n">window</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">es642_column_dates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">datafile</span> <span class="ow">in</span> <span class="n">datafiles</span><span class="p">:</span>
             <span class="c1"># pyrefly: ignore[missing-attribute]</span>

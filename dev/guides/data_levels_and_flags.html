@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../_static/documentation_options.js?v=41526da3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -512,8 +512,7 @@ instruments, are on <a class="reference internal" href="../reference/columns.htm
 <li><p><a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> and <a class="reference internal" href="../api/uataq.get_recent_obs.html#uataq.get_recent_obs" title="uataq.get_recent_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_recent_obs()</span></code></a> read <code class="docutils literal notranslate"><span class="pre">final</span></code>. They take no level:
 one given raises an error (see <a class="reference internal" href="errors.html"><span class="doc">When there is nothing to read</span></a>).</p></li>
 <li><p><a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a> reads each site with <a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>, so it reads
-<code class="docutils literal notranslate"><span class="pre">final</span></code> too. A site with no <code class="docutils literal notranslate"><span class="pre">final</span></code> data in the range, such as a horel
-vehicle in a month that is only <code class="docutils literal notranslate"><span class="pre">raw</span></code>, is left out of the table.</p></li>
+<code class="docutils literal notranslate"><span class="pre">final</span></code> too (what it leaves out: <a class="reference internal" href="read_data.html#network-rules"><span class="std std-ref">Which sites a network keeps</span></a>).</p></li>
 <li><p><a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a> reads the level you give as <code class="docutils literal notranslate"><span class="pre">level</span></code>. With none, it reads the
 highest level the instrument has, <code class="docutils literal notranslate"><span class="pre">final</span></code> when it has one.</p></li>
 </ul>
@@ -666,10 +665,9 @@ level is the <code class="docutils literal notranslate"><span class="pre">qaqc</
 concentration. The two particle monitors name the sampler’s own temperature
 and pressure alike, <code class="docutils literal notranslate"><span class="pre">Internal_T_C</span></code> and <code class="docutils literal notranslate"><span class="pre">Internal_P_hPa</span></code>: they are in
 <code class="docutils literal notranslate"><span class="pre">qaqc</span></code> and not in <code class="docutils literal notranslate"><span class="pre">final</span></code>, which keeps only the PM2.5.
-For the <code class="docutils literal notranslate"><span class="pre">2b_205</span></code> on TRX01 on 1 June 2024:</p>
+For the <code class="docutils literal notranslate"><span class="pre">2b_205</span></code> on TRX01 on 1 June 2024 (its columns are on
+<a class="reference internal" href="../reference/columns.html"><span class="doc">Columns</span></a>):</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">o3</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"TRX01"</span><span class="p">,</span> <span class="s2">"2b_205"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"qaqc"</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="s2">"horel"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">)[</span><span class="s2">"2b_205"</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">o3</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
-<span class="go">['O3_ppb', 'Flow_Lpm', 'Internal_T_C', 'Internal_P_hPa', 'QAQC_Flag']</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">o3</span><span class="p">[</span><span class="s2">"QAQC_Flag"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span>
 <span class="go">QAQC_Flag</span>
 <span class="go"> 0    39134</span>

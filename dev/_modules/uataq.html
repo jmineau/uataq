@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=eaac0128"></script>
+    <script src="../_static/documentation_options.js?v=41526da3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev52+g277988530" />
+  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -472,7 +472,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">instruments</span>  <span class="c1"># noqa: E402</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._laboratory</span><span class="w"> </span><span class="kn">import</span> <span class="n">Laboratory</span><span class="p">,</span> <span class="n">get_site</span><span class="p">,</span> <span class="n">laboratory</span>  <span class="c1"># noqa: E402</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.network</span><span class="w"> </span><span class="kn">import</span> <span class="n">Network</span>  <span class="c1"># noqa: E402</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.sites</span><span class="w"> </span><span class="kn">import</span> <span class="n">_all_or_mult_strs</span>  <span class="c1"># noqa: E402</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.pollutants</span><span class="w"> </span><span class="kn">import</span> <span class="n">concentration_columns</span>  <span class="c1"># noqa: E402</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.sites</span><span class="w"> </span><span class="kn">import</span> <span class="n">MobileSite</span><span class="p">,</span> <span class="n">Site</span><span class="p">,</span> <span class="n">_all_or_mult_strs</span>  <span class="c1"># noqa: E402</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.timerange</span><span class="w"> </span><span class="kn">import</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">TimeRangeTypes</span>  <span class="c1"># noqa: E402</span>
 
 <span class="c1">#: UATAQ Laboratory object.</span>
@@ -495,7 +496,7 @@
     <span class="n">group</span><span class="p">:</span> <span class="n">instruments</span><span class="o">.</span><span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -522,8 +523,8 @@
 <span class="sd">    time_range : str | list[Union[str, dt.datetime, None]] | tuple[Union[str, dt.datetime, None], Union[str, dt.datetime, None]] | slice | None</span>
 <span class="sd">        The time range to read data, in UTC (see :ref:`input-time-range`).</span>
 <span class="sd">        Default is None which reads all available data.</span>
-<span class="sd">    num_processes : int | 'max'</span>
-<span class="sd">        The number of processes to use. Default is 1.</span>
+<span class="sd">    workers : int</span>
+<span class="sd">        The number of worker processes. Default is 1; -1 uses every available core.</span>
 <span class="sd">    file_pattern : str | None</span>
 <span class="sd">        Keep only the files whose path contains this text (a plain substring,</span>
 <span class="sd">        not a glob or a regular expression). Default None keeps every file. See</span>
@@ -533,11 +534,28 @@
 <span class="sd">    -------</span>
 <span class="sd">    dict[str, pd.DataFrame]</span>
 <span class="sd">        One table for each instrument, keyed by the instrument's name.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ~uataq.errors.ReaderError</span>
+<span class="sd">        If no instrument has data in the range (see :doc:`/guides/errors`).</span>
+<span class="sd">    ~uataq.errors.InvalidGroupError</span>
+<span class="sd">        If ``group`` names a group that uataq does not know. A group that does</span>
+<span class="sd">        not log an instrument only skips that instrument, so you get a</span>
+<span class="sd">        ``ReaderError`` when none is left.</span>
+<span class="sd">    ~uataq.errors.InstrumentNotFoundError</span>
+<span class="sd">        If the site has no such instrument.</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``level`` is not one of the data levels.</span>
+
+<span class="sd">    Warns</span>
+<span class="sd">    -----</span>
+<span class="sd">    DataFileWarning</span>
+<span class="sd">        If a data file is not what the reader expects and the read went on without</span>
+<span class="sd">        all of it (see :doc:`/guides/errors`).</span>
 <span class="sd">    """</span>
     <span class="n">site</span> <span class="o">=</span> <span class="n">get_site</span><span class="p">(</span><span class="n">SID</span><span class="p">)</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span>
-        <span class="n">instruments</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">,</span> <span class="n">file_pattern</span>
-    <span class="p">)</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="n">instruments</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">data</span></div>
 
@@ -551,7 +569,7 @@
     <span class="nb">format</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"wide"</span><span class="p">,</span> <span class="s2">"long"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"wide"</span><span class="p">,</span>
     <span class="n">group</span><span class="p">:</span> <span class="n">instruments</span><span class="o">.</span><span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
     <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
@@ -573,8 +591,8 @@
 <span class="sd">    time_range : str | list[Union[str, dt.datetime, None]] | tuple[Union[str, dt.datetime, None], Union[str, dt.datetime, None]] | slice | None</span>
 <span class="sd">        The time range to get observations, in UTC (see :ref:`input-time-range`).</span>
 <span class="sd">        Default is None which gets all available data.</span>
-<span class="sd">    num_processes : int | 'max'</span>
-<span class="sd">        The number of processes to use. Default is 1.</span>
+<span class="sd">    workers : int</span>
+<span class="sd">        The number of worker processes. Default is 1; -1 uses every available core.</span>
 <span class="sd">    kwargs</span>
 <span class="sd">        Additional keyword arguments to pass to the site's `get_obs` method.</span>
 <span class="sd">        The only one a site takes is ``include_gps`` (``False`` returns a</span>
@@ -598,7 +616,7 @@
 <span class="sd">        If a pollutant is not measured at the site (the message says which</span>
 <span class="sd">        pollutants the site does measure), if ``group`` is a mapping with a</span>
 <span class="sd">        key that is not an instrument at the site, or if ``time_range`` is</span>
-<span class="sd">        empty (``""`` or ``[]``) or starts after it stops.</span>
+<span class="sd">        empty (``""`` or ``[]``) or starts after it ends.</span>
 <span class="sd">    TypeError</span>
 <span class="sd">        If you pass ``lvl`` or ``level`` (``get_obs`` always reads the</span>
 <span class="sd">        ``final`` level; use :func:`uataq.read_data` to read another), any</span>
@@ -607,6 +625,9 @@
 
 <span class="sd">    Warns</span>
 <span class="sd">    -----</span>
+<span class="sd">    DataFileWarning</span>
+<span class="sd">        If a data file is not what the reader expects and the read went on without</span>
+<span class="sd">        all of it (see :doc:`/guides/errors`).</span>
 <span class="sd">    EmptyResultWarning</span>
 <span class="sd">        If the site has files for the range but no data in them, so the table</span>
 <span class="sd">        has no rows; at a mobile site also when there are rows but none found</span>
@@ -616,7 +637,7 @@
 <span class="sd">        range, so the table leaves it out.</span>
 <span class="sd">    """</span>
     <span class="n">site</span> <span class="o">=</span> <span class="n">get_site</span><span class="p">(</span><span class="n">SID</span><span class="p">)</span>
-    <span class="n">obs</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">obs</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">obs</span></div>
 
@@ -630,6 +651,8 @@
     <span class="n">pollutants</span><span class="p">:</span> <span class="n">_all_or_mult_strs</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
     <span class="nb">format</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"wide"</span><span class="p">,</span> <span class="s2">"long"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"wide"</span><span class="p">,</span>
     <span class="n">group</span><span class="p">:</span> <span class="n">instruments</span><span class="o">.</span><span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get recent observations from a site.</span>
@@ -649,6 +672,12 @@
 <span class="sd">        instrument; a mapping of instrument name to group name sets it per</span>
 <span class="sd">        instrument. Default None selects each instrument's group</span>
 <span class="sd">        automatically (see :ref:`input-group`).</span>
+<span class="sd">    workers : int</span>
+<span class="sd">        The number of worker processes. Default is 1; -1 uses every available core.</span>
+<span class="sd">    kwargs</span>
+<span class="sd">        Additional keyword arguments to pass to the site's `get_obs` method.</span>
+<span class="sd">        The only one a site takes is ``include_gps`` (``False`` returns a</span>
+<span class="sd">        mobile site's rows without a position; see :ref:`input-include-gps`).</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -656,8 +685,17 @@
 <span class="sd">        The recent observations, from the final level, in the form</span>
 <span class="sd">        :func:`get_obs` returns.</span>
 
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ~uataq.errors.ReaderError</span>
+<span class="sd">        If no instrument at the site has data in the range, as at a site that</span>
+<span class="sd">        has stopped (see :doc:`/guides/errors`).</span>
+
 <span class="sd">    Warns</span>
 <span class="sd">    -----</span>
+<span class="sd">    DataFileWarning</span>
+<span class="sd">        If a data file is not what the reader expects and the read went on without</span>
+<span class="sd">        all of it (see :doc:`/guides/errors`).</span>
 <span class="sd">    EmptyResultWarning</span>
 <span class="sd">        If nothing in the site's files falls in the range, so the table has no</span>
 <span class="sd">        rows.</span>
@@ -666,7 +704,7 @@
 <span class="sd">        range, so the table leaves it out.</span>
 <span class="sd">    """</span>
     <span class="n">site</span> <span class="o">=</span> <span class="n">get_site</span><span class="p">(</span><span class="n">SID</span><span class="p">)</span>
-    <span class="n">obs</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">get_recent_obs</span><span class="p">(</span><span class="n">recent</span><span class="p">,</span> <span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">)</span>
+    <span class="n">obs</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">get_recent_obs</span><span class="p">(</span><span class="n">recent</span><span class="p">,</span> <span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">obs</span></div>
 
@@ -679,7 +717,7 @@
     <span class="n">pollutant</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
     <span class="n">group</span><span class="p">:</span> <span class="n">instruments</span><span class="o">.</span><span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">gpd</span><span class="o">.</span><span class="n">GeoDataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get observations for a network of sites for a single pollutant.</span>
@@ -707,8 +745,9 @@
 <span class="sd">    time_range : TimeRange | TimeRangeTypes, optional</span>
 <span class="sd">        The time range to retrieve data for, in UTC (see :ref:`input-time-range`).</span>
 <span class="sd">        Can be a TimeRange object, string, list, or None (all data). Default is None.</span>
-<span class="sd">    num_processes : int | Literal["max"], optional</span>
-<span class="sd">        Number of processes to use for parallel data reading. Default is 1.</span>
+<span class="sd">    workers : int, optional</span>
+<span class="sd">        The number of worker processes for parallel data reading. Default is 1; -1 uses every</span>
+<span class="sd">        available core.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -716,7 +755,7 @@
 <span class="sd">        A GeoDataFrame with the following structure:</span>
 
 <span class="sd">        - Index: Time_UTC (datetime)</span>
-<span class="sd">        - Columns: SID, instrument, [pollutant columns], Latitude_deg,</span>
+<span class="sd">        - Columns: [pollutant columns], instrument, SID, Latitude_deg,</span>
 <span class="sd">          Longitude_deg, zagl_m, geometry; mobile sites also have their speed,</span>
 <span class="sd">          course and ``GPS_Group`` (see :doc:`/guides/mobile_sites`)</span>
 <span class="sd">        - CRS: EPSG:4326</span>
@@ -724,7 +763,9 @@
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ~uataq.errors.ReaderError</span>
-<span class="sd">        If none of the sites has data for the pollutant in the range.</span>
+<span class="sd">        If none of the sites has data for the pollutant in the range. The</span>
+<span class="sd">        message gives the reason for the first three sites (see</span>
+<span class="sd">        :doc:`/guides/errors`).</span>
 <span class="sd">    ValueError</span>
 <span class="sd">        If ``group`` is a mapping with a key that is not an instrument at any</span>
 <span class="sd">        of the sites.</span>
@@ -733,6 +774,9 @@
 
 <span class="sd">    Warns</span>
 <span class="sd">    -----</span>
+<span class="sd">    DataFileWarning</span>
+<span class="sd">        If a data file is not what the reader expects and the read went on without</span>
+<span class="sd">        all of it (see :doc:`/guides/errors`).</span>
 <span class="sd">    EmptyResultWarning</span>
 <span class="sd">        From each site whose files hold no rows in the range.</span>
 <span class="sd">    DroppedPollutantWarning</span>
@@ -754,12 +798,13 @@
 <span class="sd">    ... )</span>
 <span class="sd">    """</span>
     <span class="n">net</span> <span class="o">=</span> <span class="n">Network</span><span class="p">(</span><span class="n">sites</span><span class="o">=</span><span class="n">sites</span><span class="p">,</span> <span class="n">pollutant</span><span class="o">=</span><span class="n">pollutant</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="n">group</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">net</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="n">time_range</span><span class="o">=</span><span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span><span class="o">=</span><span class="n">num_processes</span><span class="p">)</span></div>
+    <span class="k">return</span> <span class="n">net</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="n">time_range</span><span class="o">=</span><span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span><span class="o">=</span><span class="n">workers</span><span class="p">)</span></div>
 
 
 
 <span class="c1"># The public API. Other submodules (filesystem, instruments, sites, pollutants,</span>
 <span class="c1"># gps, ...) and `Laboratory` stay importable, but uataq may change them freely.</span>
+<span class="c1"># Site, MobileSite and concentration_columns are documented under their modules.</span>
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"laboratory"</span><span class="p">,</span>
     <span class="s2">"get_site"</span><span class="p">,</span>
@@ -769,6 +814,9 @@
     <span class="s2">"Network"</span><span class="p">,</span>
     <span class="s2">"get_network_obs"</span><span class="p">,</span>
     <span class="s2">"TimeRange"</span><span class="p">,</span>
+    <span class="s2">"Site"</span><span class="p">,</span>
+    <span class="s2">"MobileSite"</span><span class="p">,</span>
+    <span class="s2">"concentration_columns"</span><span class="p">,</span>
     <span class="s2">"errors"</span><span class="p">,</span>
     <span class="s2">"gsv"</span><span class="p">,</span>
     <span class="s2">"sodar"</span><span class="p">,</span>

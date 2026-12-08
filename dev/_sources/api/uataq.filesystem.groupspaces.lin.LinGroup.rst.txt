@@ -33,7 +33,7 @@ uataq.filesystem.groupspaces.lin.LinGroup
    ~LinGroup.get_datafile_key
    ~LinGroup.get_datafiles
    ~LinGroup.get_files
-   ~LinGroup.get_lvls
+   ~LinGroup.get_levels
    ~LinGroup.standardize_data
 
 
@@ -42,6 +42,6 @@ uataq.filesystem.groupspaces.lin.LinGroup
 .. rubric:: Inherited
 
 
-From :class:`~.GroupSpace`: :py:obj:`~.GroupSpace.get_datafile_class`, :py:obj:`~.GroupSpace.get_highest_lvl`
+From :class:`~.GroupSpace`: :py:obj:`~.GroupSpace.get_datafile_class`, :py:obj:`~.GroupSpace.get_highest_level`
 
 

@@ -1,4 +1,4 @@
-uataq.sites.MobileSite
+﻿uataq.sites.MobileSite
 ======================
 
 .. currentmodule:: uataq.sites

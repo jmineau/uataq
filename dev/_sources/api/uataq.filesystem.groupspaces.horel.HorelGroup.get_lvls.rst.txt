@@ -1,5 +1,0 @@
-uataq.filesystem.groupspaces.horel.HorelGroup.get\_lvls
-=======================================================
-
-.. currentmodule:: uataq.filesystem.groupspaces.horel
-.. automethod:: HorelGroup.get_lvls

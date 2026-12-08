@@ -15,7 +15,7 @@ uataq.filesystem.groupspaces.horel
    UUTRAX_DIR
    UUTRAX_PILOT_DIR
    MESOWEST_DIR
-   lvl_data_dirs
+   level_data_dirs
    PILOT_PHASE
    PRIOR_405_SUFFIX
    column_mapping
