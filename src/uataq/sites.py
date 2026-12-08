@@ -269,11 +269,23 @@ class Site:
             says, for each, why it gave none: the files it looked for, and the
             first and last period it has files for, or the levels it has when
             it has none at ``level``.
+        uataq.errors.InvalidGroupError
+            If ``group`` names a group that uataq does not know. A group that
+            does not log an instrument only skips that instrument, like the
+            other :class:`~uataq.errors.ReaderError` cases.
+        uataq.errors.InstrumentNotFoundError
+            If the site has no instrument you named.
         TypeError
             If ``group`` is not a str, a mapping or None.
         ValueError
             If ``group`` is a mapping with a key that is not an instrument at
-            the site.
+            the site, or ``level`` is not one of the data levels.
+
+        Warns
+        -----
+        DataFileWarning
+            If a data file is not what the reader expects and the read went on
+            without all of it (see :doc:`/guides/errors`).
         """
         self._check_group(group)
 
@@ -395,6 +407,9 @@ class Site:
 
         Warns
         -----
+        DataFileWarning
+            If a data file is not what the reader expects and the read went on without
+            all of it (see :doc:`/guides/errors`).
         EmptyResultWarning
             If the instruments have files for the range but no data in it, so
             the table has no rows. A range with no files raises
@@ -561,8 +576,17 @@ class Site:
         pandas.DataFrame
             A dataframe containing recent observations from site instruments.
 
+        Raises
+        ------
+        uataq.errors.ReaderError
+            If no instrument has data in the range, as at a site that has
+            stopped (see :doc:`/guides/errors`).
+
         Warns
         -----
+        DataFileWarning
+            If a data file is not what the reader expects and the read went on without
+            all of it (see :doc:`/guides/errors`).
         EmptyResultWarning
             If nothing in the files falls in the range, so the table has no
             rows (see :meth:`get_obs`).
@@ -757,6 +781,9 @@ class MobileSite(Site):
 
         Warns
         -----
+        DataFileWarning
+            If a data file is not what the reader expects and the read went on without
+            all of it (see :doc:`/guides/errors`).
         EmptyResultWarning
             If the instruments' files hold no data in the range (see
             :meth:`Site.get_obs`), or, with ``include_gps``, if they do but no
