@@ -24,6 +24,31 @@ What each argument means is written once, on :doc:`/reference/input_parameters`.
    laboratory
    Network
 
+Sites and pollutant columns
+---------------------------
+
+The site objects :func:`get_site` returns, and the function that picks a
+pollutant's columns out of a table.
+
+.. currentmodule:: uataq.sites
+
+.. autosummary::
+   :toctree: ../api
+   :nosignatures:
+
+   Site
+   MobileSite
+
+.. currentmodule:: uataq.pollutants
+
+.. autosummary::
+   :toctree: ../api
+   :nosignatures:
+
+   concentration_columns
+
+.. currentmodule:: uataq
+
 Time ranges, errors and warnings
 --------------------------------
 
@@ -66,9 +91,8 @@ Internals
 
 These are not part of the public API (``uataq.__all__`` leaves them out): they
 stay importable, but they can change in any release. They are how uataq finds
-and parses the files: the site objects :func:`get_site` returns, the functions
-that pick and parse column names, the configuration the sites are built from,
-the instrument classes, each research group's archive (``uataq.filesystem``,
+and parses the files: the configuration the sites are built from, the instrument
+classes, each research group's archive (``uataq.filesystem``,
 which is internal), the GPS helpers, and the ``uataq.network`` module (``Network``
 itself is public; the module also holds the colors ``plot_availability`` uses).
 You need these only to change uataq.
@@ -83,8 +107,6 @@ You need these only to change uataq.
    :toctree: ../api
    :recursive:
 
-   sites
-   pollutants
    instruments
    network
    filesystem
