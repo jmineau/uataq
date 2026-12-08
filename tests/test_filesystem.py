@@ -13,8 +13,8 @@ from uataq import errors, filesystem
 from uataq.timerange import TimeRange
 
 
-def test_lvls_are_the_four_levels_in_order():
-    assert filesystem.lvls == {"raw": 1, "qaqc": 2, "calibrated": 3, "final": 4}
+def test_levels_are_the_four_levels_in_order():
+    assert filesystem.levels == {"raw": 1, "qaqc": 2, "calibrated": 3, "final": 4}
 
 
 class TestListFiles:

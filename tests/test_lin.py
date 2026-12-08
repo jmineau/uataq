@@ -2,8 +2,8 @@
 Tests for the lin group space.
 
 Archive files are mimicked with a few synthetic lines in ``tmp_path``, laid
-out like ``measurements/data/{sid}/{instrument}/{lvl}/``: pipeline
-``YYYY_MM_{lvl}.dat`` files, air-trend ``YYYY-MM-DD[_sentence].csv`` files and
+out like ``measurements/data/{sid}/{instrument}/{level}/``: pipeline
+``YYYY_MM_{level}.dat`` files, air-trend ``YYYY-MM-DD[_sentence].csv`` files and
 LGR software ``gga*_f0000.txt`` files. The pipeline config entries the parsers
 read are patched with small stand-ins, so the tests don't depend on its
 current contents.
@@ -134,7 +134,7 @@ class TestMeasurementsRoot:
         (lin_data_dir / "wbb" / "lgr_ugga" / "final").mkdir(parents=True)
         group = lin.LinGroup()
         assert group.data_dir == str(lin_data_dir)
-        assert group.get_lvls("WBB", "lgr_ugga") == ["final"]
+        assert group.get_levels("WBB", "lgr_ugga") == ["final"]
         assert group.data_path("WBB", "lgr_ugga", "final") == str(
             lin_data_dir / "wbb" / "lgr_ugga" / "final"
         )
@@ -223,7 +223,7 @@ class TestLinDatFile:
         path.touch()
         datafile = lin.LinDatFile(str(path))
         assert datafile.instrument == "teledyne_t400"
-        assert datafile.lvl == "final"
+        assert datafile.level == "final"
         assert datafile.period == pd.Period("2024-06", freq="M")
 
     def test_pipeline_header_gets_config_names(self, write_t400_final):
@@ -658,7 +658,7 @@ class TestAirTrendFile:
             datafile = lin.AirTrendFile(path)
             data = datafile.parse()
 
-        assert datafile.config == {"instrument": "gps", "lvl": "air_trend_gpgga"}
+        assert datafile.config == {"instrument": "gps", "level": "air_trend_gpgga"}
         assert datafile.period == pd.Period("2026-10-03", freq="D")
         assert list(data.columns) == [
             "Time_UTC",
@@ -763,7 +763,7 @@ class TestAirTrendFile:
         """lgr_ugga_manual_cal files have the lgr_ugga layout."""
         path = self.write(tmp_path, "lgr_ugga_manual_cal", "2024-08-27.csv", "")
         config = lin.AirTrendFile(path).config
-        assert config["lvl"] == "air_trend"
+        assert config["level"] == "air_trend"
         assert lin.DATA_CONFIG[config["instrument"]] is lin.DATA_CONFIG["lgr_ugga"]
 
     def test_instrument_is_not_matched_by_a_shorter_name(self, tmp_path):
@@ -815,15 +815,15 @@ class TestLinGroup:
         for d in ["raw", "qaqc"]:
             (data_dir / "trx01" / "2b_205" / d).mkdir(parents=True)
 
-        assert lin.LinGroup.get_highest_lvl("WBB", "lgr_ugga") == "final"
-        assert lin.LinGroup.get_highest_lvl("TRX01", "2b_205") == "qaqc"
+        assert lin.LinGroup.get_highest_level("WBB", "lgr_ugga") == "final"
+        assert lin.LinGroup.get_highest_level("TRX01", "2b_205") == "qaqc"
 
     def test_levels_are_the_level_folders_lowest_first(self, data_dir):
         for d in ["final", "raw", "qaqc", "raw_frozen_multiLGRproblem_230202"]:
             (data_dir / "wbb" / "lgr_ugga" / d).mkdir(parents=True)
         (data_dir / "wbb" / "lgr_ugga" / "notes.txt").touch()
 
-        assert lin.LinGroup.get_lvls("WBB", "lgr_ugga") == ["raw", "qaqc", "final"]
+        assert lin.LinGroup.get_levels("WBB", "lgr_ugga") == ["raw", "qaqc", "final"]
 
     def test_data_path_lowercases_the_site(self, data_dir):
         assert lin.LinGroup.data_path("WBB", "lgr_ugga", "final") == str(

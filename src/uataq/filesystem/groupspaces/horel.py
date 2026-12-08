@@ -22,7 +22,7 @@ _logger = logging.getLogger(__name__)
 # The Horel group's root directory. ``UATAQ_HOREL_DIR`` overrides the default,
 # and is read each time a path is needed (not at import), so setting it after
 # ``import uataq`` works. HOREL_DIR, UUTRAX_DIR, UUTRAX_PILOT_DIR,
-# MESOWEST_DIR and lvl_data_dirs are module attributes computed by
+# MESOWEST_DIR and level_data_dirs are module attributes computed by
 # ``__getattr__`` below, so they follow the variable; the annotations keep
 # their documentation. Unlike the Lin group, no group-wide variable is
 # exported for this root at login, so uataq names its own.
@@ -55,7 +55,7 @@ def _mesowest_dir() -> str:
     return os.path.join(_horel_dir(), "oper", "mesowest")
 
 
-def _lvl_data_dirs() -> dict[str, list[str]]:
+def _level_data_dirs() -> dict[str, list[str]]:
     """Return the UUTRAX data directories for each level, from the current roots."""
     uutrax_dir = _uutrax_dir()
     return {
@@ -77,14 +77,14 @@ UUTRAX_PILOT_DIR: str
 #: :mod:`uataq.sodar`), ``oper/mesowest`` under ``HOREL_DIR``.
 MESOWEST_DIR: str
 #: Directories to search for each data level, from the current UUTRAX roots.
-lvl_data_dirs: dict[str, list]
+level_data_dirs: dict[str, list]
 
 _DIRS = {
     "HOREL_DIR": _horel_dir,
     "UUTRAX_DIR": _uutrax_dir,
     "UUTRAX_PILOT_DIR": _uutrax_pilot_dir,
     "MESOWEST_DIR": _mesowest_dir,
-    "lvl_data_dirs": _lvl_data_dirs,
+    "level_data_dirs": _level_data_dirs,
 }
 
 
@@ -695,15 +695,15 @@ class HorelGroup(filesystem.GroupSpace):
 
     Methods
     -------
-    get_lvls(SID, instrument)
+    get_levels(SID, instrument)
         Get the data levels for a given site and instrument.
-    get_highest_lvl(SID, instrument)
+    get_highest_level(SID, instrument)
         Get the highest data level for a given site and instrument.
-    get_files(SID, instrument, lvl, logger)
+    get_files(SID, instrument, level, logger)
         Get list of file paths for a given site, instrument, and level.
-    get_datafile_key(instrument, lvl, logger)
+    get_datafile_key(instrument, level, logger)
         Get the datafile key based on the instrument, level, and logger.
-    get_datafiles(SID, instrument, lvl, logger, time_range, file_pattern=None)
+    get_datafiles(SID, instrument, level, logger, time_range, file_pattern=None)
         Returns a list of data files for a given level and time range.
     """
 
@@ -716,12 +716,12 @@ class HorelGroup(filesystem.GroupSpace):
     }
 
     @staticmethod
-    def get_lvls(SID: str, instrument: str) -> list[str]:
+    def get_levels(SID: str, instrument: str) -> list[str]:
         """Return the levels horel keeps: raw, qaqc and final."""
-        return list(_lvl_data_dirs())
+        return list(_level_data_dirs())
 
     @staticmethod
-    def get_highest_lvl(SID: str, instrument: str) -> str:
+    def get_highest_level(SID: str, instrument: str) -> str:
         """Return "final" when the site has finalized files, else "raw"."""
         # UUTRAX_PILOT_DIR is the pilot phase which does not have qaqc/final data
         site_files = filesystem.list_files(
@@ -730,7 +730,7 @@ class HorelGroup(filesystem.GroupSpace):
         return "final" if len(site_files) > 0 else "raw"
 
     def get_files(
-        self, SID: str, instrument: str, lvl: str, logger: str = "campbellsci"
+        self, SID: str, instrument: str, level: str, logger: str = "campbellsci"
     ) -> list[str]:
         """
         List horel files for the instrument.
@@ -749,13 +749,13 @@ class HorelGroup(filesystem.GroupSpace):
         }
         instrument = instrument_mapper.get(instrument, instrument)
 
-        data_dirs = _lvl_data_dirs().get(lvl)
+        data_dirs = _level_data_dirs().get(level)
         if data_dirs is None:
-            raise ValueError(f"Invalid data level: {lvl} for group: {self.name}")
+            raise ValueError(f"Invalid data level: {level} for group: {self.name}")
 
         files = []
         for data_dir in data_dirs:
-            if lvl == "raw":
+            if level == "raw":
                 data_path = os.path.join(data_dir, instrument)
             else:
                 data_path = os.path.join(data_dir, _finalized_dir(SID))
@@ -771,7 +771,7 @@ class HorelGroup(filesystem.GroupSpace):
 
         return files
 
-    def get_datafile_key(self, instrument: str, lvl: str, logger: str) -> str:
+    def get_datafile_key(self, instrument: str, level: str, logger: str) -> str:
         """
         Return the data file key.
 
@@ -780,13 +780,13 @@ class HorelGroup(filesystem.GroupSpace):
         """
         # The only logger for Horel data is campbellsci
         # The datafile key is based only on the level
-        return lvl
+        return level
 
     def get_datafiles(
         self,
         SID: str,
         instrument: str,
-        lvl: str,
+        level: str,
         logger: str,
         time_range: TimeRange,
         file_pattern: str | None = None,
@@ -804,7 +804,7 @@ class HorelGroup(filesystem.GroupSpace):
             The site ID.
         instrument : str
             The instrument name.
-        lvl : str
+        level : str
             The data level.
         logger : str
             The logger name.
@@ -821,22 +821,22 @@ class HorelGroup(filesystem.GroupSpace):
         # Pilot Phase Warning
         pilot_stop = PILOT_PHASE[SID].stop if SID in PILOT_PHASE else None
         if (
-            lvl != "raw"
+            level != "raw"
             and pilot_stop is not None
             and (time_range.start is None or time_range.start <= pilot_stop)
         ):
             # info, not warning: this fires on every unbounded read of the site
             _logger.info(
-                f"No {lvl} data for {SID} during the pilot phase "
-                f"({PILOT_PHASE[SID].start} ~ {pilot_stop}); read lvl='raw' for it."
+                f"No {level} data for {SID} during the pilot phase "
+                f"({PILOT_PHASE[SID].start} ~ {pilot_stop}); read level='raw' for it."
             )
 
-        DataFileClass = self.get_datafile_class(instrument, lvl, logger)
+        DataFileClass = self.get_datafile_class(instrument, level, logger)
 
-        files = self.get_files(SID, instrument, lvl, logger)
+        files = self.get_files(SID, instrument, level, logger)
 
         exts = (DataFileClass.ext,)
-        if lvl == "raw" and instrument != "metone_es405":
+        if level == "raw" and instrument != "metone_es405":
             # The month's rows before the ES405 swap (see PRIOR_405_SUFFIX)
             exts += (DataFileClass.ext + PRIOR_405_SUFFIX,)
 

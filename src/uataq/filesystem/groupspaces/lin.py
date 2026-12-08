@@ -166,7 +166,7 @@ class LinDatFile(filesystem.DataFile):
         The file extension.
     instrument : str
         The instrument name, read from the file path.
-    lvl : str
+    level : str
         The data level, read from the file path.
 
     Methods
@@ -188,9 +188,9 @@ class LinDatFile(filesystem.DataFile):
             )
         super().__init__(path)
 
-        # Get instrument name and lvl from file path
+        # Get instrument name and level from file path
         self.instrument = self.get_instrument_name()
-        self.lvl = self.get_lvl()
+        self.level = self.get_level()
 
     @classmethod
     def is_own_file(cls, path: str) -> bool:
@@ -202,8 +202,8 @@ class LinDatFile(filesystem.DataFile):
         ``2024_06_final_old.dat``, a ``README.dat``) is not one of its files:
         reading it would repeat rows or fail on a name that is no period.
         """
-        lvl = os.path.basename(os.path.dirname(path))
-        pattern = rf"\d{{4}}_\d{{2}}_{re.escape(lvl)}\.dat"
+        level = os.path.basename(os.path.dirname(path))
+        pattern = rf"\d{{4}}_\d{{2}}_{re.escape(level)}\.dat"
         return re.fullmatch(pattern, os.path.basename(path)) is not None
 
     def get_instrument_name(self) -> str:
@@ -218,7 +218,7 @@ class LinDatFile(filesystem.DataFile):
         # Instrument name is the name of the directory two levels up from the file path
         return os.path.basename(os.path.dirname(os.path.dirname(self.path)))
 
-    def get_lvl(self) -> str:
+    def get_level(self) -> str:
         """
         Get the data level from the file path.
 
@@ -294,10 +294,10 @@ class LinDatFile(filesystem.DataFile):
         logger files have none: then the config names the columns by position.
         """
         try:
-            config = DATA_CONFIG[self.instrument][self.lvl]
+            config = DATA_CONFIG[self.instrument][self.level]
         except KeyError:
             raise errors.ParserError(
-                f"the pipeline config has no columns for {self.instrument} {self.lvl}"
+                f"the pipeline config has no columns for {self.instrument} {self.level}"
             ) from None
         # The config calls the time column TIMESTAMP at some levels; the files'
         # header, when there is one, Time_UTC
@@ -321,7 +321,7 @@ class LinDatFile(filesystem.DataFile):
         elif data.shape[1] != len(col_names):
             raise errors.ParserError(
                 f"it has no header and {data.shape[1]} columns, but the pipeline "
-                f"config lists {len(col_names)} for {self.instrument} {self.lvl}"
+                f"config lists {len(col_names)} for {self.instrument} {self.level}"
             )
         else:
             data.columns = col_names
@@ -370,7 +370,7 @@ class LGR_UGGA_File(filesystem.DataFile):
     -------
     get_meta(path)
         Get meta data from UGGA file.
-    get_files(SID, instrument='lgr_ugga', lvl='raw', time_range=None)
+    get_files(SID, instrument='lgr_ugga', level='raw', time_range=None)
         Get list of UGGA files for a given site.
     parse()
         Parse files transferred directly from LGR software.
@@ -484,7 +484,7 @@ class LGR_UGGA_File(filesystem.DataFile):
     def get_files(
         SID: str,
         instrument: str = "lgr_ugga",
-        lvl: str = "raw",
+        level: str = "raw",
         time_range: TimeRange | None = None,
     ) -> list[str]:
         """
@@ -496,7 +496,7 @@ class LGR_UGGA_File(filesystem.DataFile):
             The site ID.
         instrument : str
             The instrument name. Defaults to 'lgr_ugga'.
-        lvl : str
+        level : str
             The data level. Defaults to 'raw'.
         time_range : TimeRange, optional
             Skip the folders of days that do not overlap this range. The
@@ -513,11 +513,11 @@ class LGR_UGGA_File(filesystem.DataFile):
         Raises
         ------
         ValueError
-            If ``lvl`` is not ``"raw"``.
+            If ``level`` is not ``"raw"``.
         """
-        if lvl != "raw":
+        if level != "raw":
             raise ValueError("Only raw data is stored in UGGA files")
-        data_path = LinGroup.data_path(SID, instrument, lvl)
+        data_path = LinGroup.data_path(SID, instrument, level)
         pattern = "*f????.txt"
         if time_range is None:
             return filesystem.list_files(
@@ -730,7 +730,7 @@ class AirTrendFile(filesystem.DataFile):
                 f"Unexpected air-trend file name: {os.path.basename(path)}"
             )
         air_trend_ext = ext_match.group(1)
-        self.config["lvl"] = (
+        self.config["level"] = (
             "air_trend" if air_trend_ext is None else f"air_trend_{air_trend_ext}"
         )
 
@@ -758,11 +758,11 @@ class AirTrendFile(filesystem.DataFile):
         _logger.debug(f"Parsing {filesystem._relpath(self.path, _data_dir())}")
 
         try:
-            data_config = DATA_CONFIG[self.config["instrument"]][self.config["lvl"]]
+            data_config = DATA_CONFIG[self.config["instrument"]][self.config["level"]]
         except KeyError:
             raise errors.ParserError(
                 f"the pipeline config has no columns for {self.config['instrument']} "
-                f"{self.config['lvl']}"
+                f"{self.config['level']}"
             ) from None
 
         col_names = data_config["col_names"]
@@ -816,17 +816,17 @@ class LinGroup(filesystem.GroupSpace):
 
     Methods
     -------
-    get_lvls(SID, instrument)
+    get_levels(SID, instrument)
         Get the levels of data for a given site and instrument.
-    get_highest_lvl(SID, instrument)
+    get_highest_level(SID, instrument)
         Get the highest level of data for a given site and instrument.
-    data_path(SID, instrument, lvl)
+    data_path(SID, instrument, level)
         Get the path to the data directory for a given site, instrument, and level.
-    get_files(SID, instrument, lvl, logger)
+    get_files(SID, instrument, level, logger)
         Get list of file paths for a given site, instrument, and level.
-    get_datafile_key(instrument, lvl, logger)
+    get_datafile_key(instrument, level, logger)
         Get the datafile key based on the instrument, level, and logger.
-    get_datafiles(SID, instrument, lvl, logger, time_range, file_pattern)
+    get_datafiles(SID, instrument, level, logger, time_range, file_pattern)
         Get list of data files for a given level and time range.
     """
 
@@ -845,7 +845,7 @@ class LinGroup(filesystem.GroupSpace):
         return _data_dir()
 
     @staticmethod
-    def get_lvls(SID: str, instrument: str) -> list[str]:
+    def get_levels(SID: str, instrument: str) -> list[str]:
         """
         Return the levels with a folder on disk for the instrument, lowest first.
 
@@ -861,11 +861,11 @@ class LinGroup(filesystem.GroupSpace):
             raise errors.ReaderError(
                 f"the lin archive has no folder for {instrument} at {SID} ({path})"
             ) from None
-        inst_lvls = [d for d in names if d in filesystem.lvls]
-        return sorted(inst_lvls, key=filesystem.lvls.__getitem__)
+        inst_levels = [d for d in names if d in filesystem.levels]
+        return sorted(inst_levels, key=filesystem.levels.__getitem__)
 
     @staticmethod
-    def data_path(SID, instrument, lvl) -> str:
+    def data_path(SID, instrument, level) -> str:
         """
         Get the path to the data directory for a given site, instrument, and level.
 
@@ -875,7 +875,7 @@ class LinGroup(filesystem.GroupSpace):
             The site ID.
         instrument : str
             The instrument name.
-        lvl : str
+        level : str
             The data level.
 
         Returns
@@ -883,10 +883,10 @@ class LinGroup(filesystem.GroupSpace):
         str
             The path to the data directory.
         """
-        return os.path.join(_data_dir(), SID.lower(), instrument, lvl)
+        return os.path.join(_data_dir(), SID.lower(), instrument, level)
 
     def get_files(
-        self, SID: str, instrument: str, lvl: str, logger: str = "campbellsci"
+        self, SID: str, instrument: str, level: str, logger: str = "campbellsci"
     ) -> list[str]:
         """
         List lin files for the instrument and level.
@@ -895,26 +895,26 @@ class LinGroup(filesystem.GroupSpace):
         handling because they sit in subdirectories alongside other files.
         """
         # Raw lgr_ugga files are stored subdirectories with other files
-        if lvl == "raw" and logger == "lgr_ugga":
-            return LGR_UGGA_File.get_files(SID, instrument, lvl)
+        if level == "raw" and logger == "lgr_ugga":
+            return LGR_UGGA_File.get_files(SID, instrument, level)
 
-        data_path = LinGroup.data_path(SID, instrument, lvl)
+        data_path = LinGroup.data_path(SID, instrument, level)
         return filesystem.list_files(data_path, full_names=True)
 
-    def get_datafile_key(self, instrument: str, lvl: str, logger: str) -> str:
+    def get_datafile_key(self, instrument: str, level: str, logger: str) -> str:
         """
         Return the data file key.
 
         The logger for raw files, otherwise the data pipeline's own format.
         """
-        key = logger if lvl == "raw" else "data-pipeline"
+        key = logger if level == "raw" else "data-pipeline"
         return key
 
     def get_datafiles(
         self,
         SID: str,
         instrument: str,
-        lvl: str,
+        level: str,
         logger: str,
         time_range: TimeRange,
         file_pattern: str | None = None,
@@ -933,7 +933,7 @@ class LinGroup(filesystem.GroupSpace):
         to the ``gpgga`` sentence files.
         """
         # Custom handling for raw Lin files
-        if lvl == "raw":
+        if level == "raw":
             if SID.startswith("TRX"):
                 _logger.warning(
                     f"Time_UTC may not be accurate in raw lin data for mobile site {SID}."
@@ -970,7 +970,7 @@ class LinGroup(filesystem.GroupSpace):
                 file_pattern = file_pattern or "gpgga"
 
         return super().get_datafiles(
-            SID, instrument, lvl, logger, time_range, file_pattern
+            SID, instrument, level, logger, time_range, file_pattern
         )
 
     def _get_lgr_datafiles(

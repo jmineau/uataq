@@ -126,10 +126,10 @@ def fake_archive(monkeypatch):
         ],
     }
 
-    def get_datafiles(self, group, lvl, time_range, file_pattern=None):
-        if lvl not in files:
-            raise errors.ReaderError(lvl)
-        return files[lvl]
+    def get_datafiles(self, group, level, time_range, file_pattern=None):
+        if level not in files:
+            raise errors.ReaderError(level)
+        return files[level]
 
     monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)
     monkeypatch.setattr(
@@ -232,10 +232,10 @@ class TestRawOnlyConcentration:
             ],
         }
 
-        def get_datafiles(self, group, lvl, time_range, file_pattern=None):
-            if lvl not in files:
-                raise errors.ReaderError(lvl)
-            return files[lvl]
+        def get_datafiles(self, group, level, time_range, file_pattern=None):
+            if level not in files:
+                raise errors.ReaderError(level)
+            return files[level]
 
         monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)
         monkeypatch.setattr(
@@ -267,10 +267,10 @@ class TestRawOnlyConcentration:
             ]
         }
 
-        def get_datafiles(self, group, lvl, time_range, file_pattern=None):
-            if lvl not in files:
-                raise errors.ReaderError(lvl)
-            return files[lvl]
+        def get_datafiles(self, group, level, time_range, file_pattern=None):
+            if level not in files:
+                raise errors.ReaderError(level)
+            return files[level]
 
         monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)
         net = Network(["WBB"], "CO2")

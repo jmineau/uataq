@@ -734,7 +734,7 @@ class TestAvailabilityGroups:
     def groups_checked(self, monkeypatch, **network_kwargs) -> set[str]:
         calls = []
 
-        def get_datafiles(self, group, lvl, time_range, file_pattern=None):
+        def get_datafiles(self, group, level, time_range, file_pattern=None):
             calls.append(group)
             return []
 
@@ -755,16 +755,16 @@ class TestAvailabilityGroups:
 class TestAvailabilityLevels:
     """The levels get_availability checks."""
 
-    def levels_checked(self, monkeypatch, lvls) -> set[str]:
+    def levels_checked(self, monkeypatch, levels) -> set[str]:
         calls = []
 
-        def get_datafiles(self, group, lvl, time_range, file_pattern=None):
-            calls.append(lvl)
+        def get_datafiles(self, group, level, time_range, file_pattern=None):
+            calls.append(level)
             return []
 
         monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)
         Network(["WBB"], "CO2").get_availability(
-            ["2024-06-01", "2024-06-02"], levels=lvls
+            ["2024-06-01", "2024-06-02"], levels=levels
         )
         return set(calls)
 
@@ -794,9 +794,9 @@ def test_coverage_drops_rows_stamped_in_the_future(caplog):
     task = ("WBB", instrument, "lin", "raw", datafile, "O3", "D", TimeRange())
 
     with caplog.at_level(logging.WARNING, logger="uataq"):
-        SID, lvl, bins = _datafile_coverage(task)
+        SID, level, bins = _datafile_coverage(task)
 
-    assert (SID, lvl) == ("WBB", "raw")
+    assert (SID, level) == ("WBB", "raw")
     assert list(bins) == [pd.Period("2024-06-01", freq="D")]
     assert "after now" in caplog.text
 

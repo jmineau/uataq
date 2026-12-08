@@ -181,7 +181,7 @@ class TestConcreteInstrumentImplementation:
         class CustomInstrument(instruments.Instrument):
             model = "CustomModel"
 
-            def read_data(self, group, lvl, time_range, num_processes, file_pattern):
+            def read_data(self, group, level, time_range, num_processes, file_pattern):
                 """Mock implementation."""
                 return None
 
@@ -461,7 +461,7 @@ class TestActiveRangeBoundaries:
 
 
 @pytest.mark.parametrize(
-    ("cls", "group", "lvl"),
+    ("cls", "group", "level"),
     [
         (instruments.GPS, "lin", "raw"),  # the sentence branch
         (instruments.GPS, "horel", "qaqc"),
@@ -470,12 +470,12 @@ class TestActiveRangeBoundaries:
 )
 @pytest.mark.parametrize("entry", ["get_datafiles", "read_data"])
 def test_model_file_selection_gets_the_clipped_range(
-    monkeypatch, cls, group, lvl, entry
+    monkeypatch, cls, group, level, entry
 ):
     """The models that override _get_datafiles still get only the installed window (#237)."""
     seen = []
 
-    def fake(self, group, lvl, time_range, file_pattern=None):
+    def fake(self, group, level, time_range, file_pattern=None):
         seen.append(tuple(time_range))
         return []
 
@@ -489,7 +489,7 @@ def test_model_file_selection_gets_the_clipped_range(
         config={"installation_date": "2016-02-04", "removal_date": "2025-01-03"},
     )
     wide = ("2010-01-01", "2030-01-01")
-    getattr(inst, entry)(group, lvl, wide)
+    getattr(inst, entry)(group, level, wide)
     assert seen == [tuple(inst.clip_to_active(wide))]
 
 
@@ -514,8 +514,8 @@ class TestLevelTheInstrumentLacks:
         """WBB's ozone monitor over a lin tree with raw, qaqc and final folders."""
         import uataq
 
-        for lvl in ["raw", "qaqc", "final"]:
-            (lin_data_dir / "wbb" / "teledyne_t400" / lvl).mkdir(parents=True)
+        for level in ["raw", "qaqc", "final"]:
+            (lin_data_dir / "wbb" / "teledyne_t400" / level).mkdir(parents=True)
         return uataq.get_site("WBB").instruments["teledyne_t400"]
 
     def test_get_datafiles_names_the_levels_it_has(self, t400):
@@ -536,7 +536,7 @@ class TestLevelTheInstrumentLacks:
             t400.get_datafiles("lin", "final", "2025-06")
 
     def test_the_highest_level_is_the_last_it_has(self, t400):
-        assert t400.get_highest_lvl("lin") == "final"
+        assert t400.get_highest_level("lin") == "final"
 
     def test_a_level_that_does_not_exist_is_a_value_error(self, t400):
         with pytest.raises(ValueError, match="Invalid data level"):

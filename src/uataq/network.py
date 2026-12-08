@@ -103,7 +103,7 @@ def _coverage_to_segments(SID: str, coverage: dict[str, set[pd.Period]]) -> list
     best: dict[pd.Period, str] = {}
     for level, bins in coverage.items():
         for b in bins:
-            if b not in best or filesystem.lvls[level] > filesystem.lvls[best[b]]:
+            if b not in best or filesystem.levels[level] > filesystem.levels[best[b]]:
                 best[b] = level
 
     runs: list[list] = []  # [level, first bin, last bin]
@@ -450,7 +450,7 @@ class Network:
             'M', ... Default is 'D'.
         levels : str | list[str], optional
             The data levels to check; one level may be given as a string.
-            Default is None, every level in :data:`uataq.filesystem.lvls`.
+            Default is None, every level in :data:`uataq.filesystem.levels`.
             Checking fewer is faster.
         num_processes : int | 'max', optional
             Number of processes used to parse files. Default is 1. A whole
@@ -471,10 +471,10 @@ class Network:
         """
         if isinstance(levels, str):  # one level, not a sequence of letters
             levels = [levels]
-        levels = levels or list(filesystem.lvls)
-        if invalid := set(levels) - set(filesystem.lvls):
+        levels = levels or list(filesystem.levels)
+        if invalid := set(levels) - set(filesystem.levels):
             raise ValueError(
-                f"Invalid level(s) {invalid}. Must be in {list(filesystem.lvls)}."
+                f"Invalid level(s) {invalid}. Must be in {list(filesystem.levels)}."
             )
         time_range = TimeRange(time_range)
 
@@ -615,7 +615,7 @@ class Network:
             ax.spines[side].set_visible(False)
 
         present = [
-            level for level in filesystem.lvls if level in set(availability["level"])
+            level for level in filesystem.levels if level in set(availability["level"])
         ]
         ax.legend(
             handles=[

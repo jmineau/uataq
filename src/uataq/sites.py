@@ -44,16 +44,18 @@ def _describe_plan(plan: instruments.ReadPlan) -> str:
     return " and ".join(f"{group} groupspace ({portion})" for group, portion in plan)
 
 
-def _no_data(asked: str, lvl: str | None, SID: str, detail: str) -> errors.ReaderError:
+def _no_data(
+    asked: str, level: str | None, SID: str, detail: str
+) -> errors.ReaderError:
     """
     Build the error for a read at a site that found no data.
 
     ``asked`` is what the caller asked for: the instruments of a ``read_data``,
     the pollutants of a ``get_obs``. ``detail`` says what became of each
-    instrument, and ``lvl`` is the level that was read, if one was named.
+    instrument, and ``level`` is the level that was read, if one was named.
     """
-    level = f"{lvl.lower()} " if lvl else ""
-    error = errors.ReaderError(f"No {level}data found for {asked} at {SID}: {detail}.")
+    named = f"{level.lower()} " if level else ""
+    error = errors.ReaderError(f"No {named}data found for {asked} at {SID}: {detail}.")
     error.detail = detail
     return error
 
@@ -463,7 +465,7 @@ class Site:
         Instruments are kept apart, keyed by name, so a caller can still tell
         which instrument (and so which group's clock) each row came from.
         """
-        lvl = "final"
+        level = "final"
 
         if format not in ("wide", "long"):
             raise ValueError(f"Invalid format '{format}'. Must be 'wide' or 'long'.")
@@ -504,12 +506,12 @@ class Site:
         # Read data
         try:
             data = self.read_data(
-                instruments_to_read, group, lvl, time_range, num_processes
+                instruments_to_read, group, level, time_range, num_processes
             )
         except errors.ReaderError as e:
             if not e.detail:  # not a read that found nothing
                 raise
-            raise _no_data(asked, lvl, self.SID, e.detail) from None
+            raise _no_data(asked, level, self.SID, e.detail) from None
 
         # read_data logged each instrument it could not read and went on: a
         # pollutant with none of its instruments in data is left out of the table
@@ -524,7 +526,7 @@ class Site:
         if left_out and not everything:
             gave_none = dict.fromkeys(n for names in left_out.values() for n in names)
             warnings.warn(
-                f"No {lvl} data found for {', '.join(left_out)} at {self.SID} "
+                f"No {level} data found for {', '.join(left_out)} at {self.SID} "
                 f"({TimeRange(time_range)}): {', '.join(gave_none)} gave none, "
                 f"so the table leaves out {', '.join(left_out)}.",
                 errors.DroppedPollutantWarning,
@@ -539,7 +541,7 @@ class Site:
             # and went on), so each one here has files, and none has data in
             # the range
             warnings.warn(
-                f"No {lvl} data found for {asked} at {self.SID} "
+                f"No {level} data found for {asked} at {self.SID} "
                 f"({TimeRange(time_range)}): the files for {', '.join(data)} exist "
                 "but hold no data in that range.",
                 errors.EmptyResultWarning,
