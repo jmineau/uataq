@@ -897,12 +897,27 @@ class TestSiteGetObs:
         site = uataq.get_site("WBB")  # stationary: Site.get_obs is its own
         before = pd.Timestamp.now("UTC").tz_localize(None)
         with patch.object(sites.Site, "get_obs") as get_obs:
-            site.get_recent_obs("2D", "O3", "long", "horel")
+            site.get_recent_obs("2D", "O3", "long", "horel", 3, include_gps=False)
         after = pd.Timestamp.now("UTC").tz_localize(None)
 
-        pollutants, format, group, (start, stop) = get_obs.call_args.args
-        assert (pollutants, format, group, stop) == ("O3", "long", "horel", None)
+        pollutants, format, group, (start, stop), num_processes = get_obs.call_args.args
+        assert (pollutants, format, group, stop, num_processes) == (
+            "O3",
+            "long",
+            "horel",
+            None,
+            3,
+        )
+        assert get_obs.call_args.kwargs == {"include_gps": False}
         assert before - pd.Timedelta("2D") <= start <= after - pd.Timedelta("2D")
+
+    def test_recent_obs_passes_include_gps_to_a_mobile_site(self):
+        import uataq
+
+        site = uataq.get_site("TRX01")
+        with patch.object(sites.MobileSite, "get_obs") as get_obs:
+            site.get_recent_obs("2D", "CO2", include_gps=False)
+        assert get_obs.call_args.kwargs == {"include_gps": False}
 
 
 class TestGetObsColumnOrder:

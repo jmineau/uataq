@@ -118,9 +118,17 @@ class TestTopLevelHelpers:
 
     def test_get_recent_obs(self, site):
         out = uataq.get_recent_obs(
-            "WBB", recent="2D", pollutants="CO2", format="long", group="lin"
+            "WBB",
+            recent="2D",
+            pollutants="CO2",
+            format="long",
+            group="lin",
+            num_processes=3,
+            include_gps=False,
         )
-        site.get_recent_obs.assert_called_once_with("2D", "CO2", "long", "lin")
+        site.get_recent_obs.assert_called_once_with(
+            "2D", "CO2", "long", "lin", 3, include_gps=False
+        )
         assert out is site.get_recent_obs.return_value
 
     def test_get_network_obs(self):

@@ -201,6 +201,8 @@ def get_recent_obs(
     pollutants: _all_or_mult_strs = "all",
     format: Literal["wide", "long"] = "wide",
     group: instruments.GroupSelection = None,
+    num_processes: int | Literal["max"] = 1,
+    **kwargs,
 ) -> pd.DataFrame:
     """
     Get recent observations from a site.
@@ -220,6 +222,12 @@ def get_recent_obs(
         instrument; a mapping of instrument name to group name sets it per
         instrument. Default None selects each instrument's group
         automatically (see :ref:`input-group`).
+    num_processes : int | 'max'
+        The number of processes to use. Default is 1.
+    kwargs
+        Additional keyword arguments to pass to the site's `get_obs` method.
+        The only one a site takes is ``include_gps`` (``False`` returns a
+        mobile site's rows without a position; see :ref:`input-include-gps`).
 
     Returns
     -------
@@ -246,7 +254,9 @@ def get_recent_obs(
         range, so the table leaves it out.
     """
     site = get_site(SID)
-    obs = site.get_recent_obs(recent, pollutants, format, group)
+    obs = site.get_recent_obs(
+        recent, pollutants, format, group, num_processes, **kwargs
+    )
 
     return obs
 
