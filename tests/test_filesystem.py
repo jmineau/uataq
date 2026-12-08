@@ -3,7 +3,6 @@ Tests for filesystem utilities.
 """
 
 import gzip
-from pathlib import Path
 from unittest.mock import patch
 
 import pandas as pd
@@ -18,71 +17,45 @@ def test_levels_are_the_four_levels_in_order():
 
 
 class TestListFiles:
-    """Test the list_files function."""
+    """list_files lists the files of one folder, or of the tree under it."""
 
-    def test_list_files_basic(self, temp_test_dir):
-        """Test listing files in a directory."""
-        raw_dir = temp_test_dir / "raw" / "2024" / "01"
-        files = filesystem.list_files(path=raw_dir)
+    @pytest.fixture
+    def tree(self, tmp_path):
+        """Two data files, a hidden one, a folder, and a file in the folder."""
+        for name in ["a_01.dat", "a_02.dat", "b.txt", ".hidden.dat"]:
+            (tmp_path / name).write_text("x")
+        (tmp_path / "sub").mkdir()
+        (tmp_path / "sub" / "c_03.dat").write_text("x")
+        return tmp_path
 
-        assert len(files) > 0
-        # Check that all results are strings or Paths
-        for f in files:
-            assert isinstance(f, (str, Path))
+    def test_one_folder(self, tree):
+        """Hidden files and folders are not listed."""
+        assert sorted(filesystem.list_files(tree)) == ["a_01.dat", "a_02.dat", "b.txt"]
 
-    def test_list_files_with_pattern(self, temp_test_dir):
-        """Test listing files with a glob pattern."""
-        raw_dir = temp_test_dir / "raw" / "2024" / "01"
-        files = filesystem.list_files(path=raw_dir, pattern="*.dat")
+    def test_pattern(self, tree):
+        assert sorted(filesystem.list_files(tree, pattern="a_*.dat")) == [
+            "a_01.dat",
+            "a_02.dat",
+        ]
 
-        assert len(files) > 0
-        for f in files:
-            assert str(f).endswith(".dat")
+    def test_recursive(self, tree):
+        assert sorted(filesystem.list_files(tree, recursive=True)) == [
+            "a_01.dat",
+            "a_02.dat",
+            "b.txt",
+            "c_03.dat",
+        ]
 
-    def test_list_files_full_names(self, temp_test_dir):
-        """Test listing files with full_names=True."""
-        raw_dir = temp_test_dir / "raw" / "2024" / "01"
-        files = filesystem.list_files(path=raw_dir, full_names=True)
+    def test_full_names(self, tree):
+        assert sorted(filesystem.list_files(tree, full_names=True, recursive=True)) == [
+            str(tree / "a_01.dat"),
+            str(tree / "a_02.dat"),
+            str(tree / "b.txt"),
+            str(tree / "sub" / "c_03.dat"),
+        ]
 
-        if files:
-            # With full_names=True, paths should be absolute or contain directory
-            for f in files:
-                assert "/" in str(f) or "\\" in str(f)
-
-    def test_list_files_recursive(self, temp_test_dir):
-        """Test recursive file listing."""
-        base_dir = temp_test_dir / "raw"
-        files_non_recursive = filesystem.list_files(path=base_dir, recursive=False)
-        files_recursive = filesystem.list_files(path=base_dir, recursive=True)
-
-        # Recursive should find more or equal files
-        assert len(files_recursive) >= len(files_non_recursive)
-
-    def test_list_files_default_path(self):
-        """Test list_files with default path (current directory)."""
-        # Should not raise an error
-        files = filesystem.list_files()
-        assert isinstance(files, list)
-
-    def test_list_files_empty_directory(self, tmp_path):
-        """Test listing files in an empty directory."""
-        empty_dir = tmp_path / "empty"
-        empty_dir.mkdir()
-        files = filesystem.list_files(path=empty_dir)
-        assert files == []
-
-    def test_list_files_case_insensitive(self, temp_test_dir):
-        """Test case-insensitive pattern matching."""
-        raw_dir = temp_test_dir / "raw" / "2024" / "01"
-        files_lower = filesystem.list_files(
-            path=raw_dir, pattern="*.dat", ignore_case=False
-        )
-        files_upper = filesystem.list_files(
-            path=raw_dir, pattern="*.DAT", ignore_case=True
-        )
-
-        # At least one should find results (assuming lowercase files exist)
-        assert len(files_lower) + len(files_upper) > 0
+    def test_an_empty_folder_has_no_files(self, tmp_path):
+        assert filesystem.list_files(tmp_path) == []
 
     def test_a_folder_is_not_listed(self, tmp_path):
         """A folder named like a data file is not one (#206)."""
@@ -94,18 +67,6 @@ class TestListFiles:
         """Callers tell a missing folder by FileNotFoundError."""
         with pytest.raises(FileNotFoundError):
             filesystem.list_files(tmp_path / "missing")
-
-
-class TestFileSystemIntegration:
-    """Integration tests for filesystem functions."""
-
-    def test_list_files_with_multiple_patterns(self, temp_test_dir):
-        """Test listing files matching multiple patterns."""
-        raw_dir = temp_test_dir / "raw" / "2024" / "01"
-
-        # List dat files
-        dat_files = filesystem.list_files(path=raw_dir, pattern="*.dat")
-        assert len(dat_files) > 0
 
 
 class TestParseDatafiles:

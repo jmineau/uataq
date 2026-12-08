@@ -114,7 +114,6 @@ def _relpath(path: str, start: str) -> str:
 def list_files(
     path: str | Path = ".",
     pattern: str | None = None,
-    ignore_case: bool = False,
     full_names: bool = False,
     recursive: bool = False,
 ) -> list[str]:
@@ -129,8 +128,6 @@ def list_files(
         The directory to search for files. Defaults to the current directory.
     pattern : str, optional
         The glob-style pattern to match against file names. Defaults to None, which matches all files.
-    ignore_case : bool, optional
-        Whether to ignore case when matching file names. Defaults to False.
     full_names : bool, optional
         Whether to return the full path of each file. Defaults to False.
     recursive : bool, optional
@@ -153,15 +150,11 @@ def list_files(
         with os.scandir(path) as entries:
             walk = [(path, None, [e.name for e in entries if e.is_file()])]
 
-    if ignore_case and pattern is not None:
-        pattern = pattern.lower()
-
     for root, _, files in walk:
         for file in files:
             if file.startswith("."):
                 continue
-            fn = file.lower() if ignore_case else file
-            if pattern is None or fnmatch.fnmatch(fn, pattern):
+            if pattern is None or fnmatch.fnmatch(file, pattern):
                 if full_names:
                     result.append(os.path.abspath(os.path.join(root, file)))
                 else:

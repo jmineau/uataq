@@ -19,7 +19,6 @@ import pandas as pd
 import pytest
 
 from uataq import errors, filesystem
-from uataq.filesystem import core
 from uataq.filesystem.groupspaces import lin
 from uataq.timerange import TimeRange
 
@@ -92,43 +91,7 @@ def test_read_lines_matches_head_and_tail(tmp_path, content, expected):
 
 
 class TestMeasurementsRoot:
-    """LINGROUP_MEASUREMENTS_DIR sets the Lin group root, read when it is used."""
-
-    ENV = "LINGROUP_MEASUREMENTS_DIR"
-    DEFAULT = os.path.join(core.HOME, "lin-group25", "measurements")
-
-    def test_default_is_the_dedicated_space(self, monkeypatch):
-        monkeypatch.delenv(self.ENV, raising=False)
-        assert (
-            self.DEFAULT,
-            os.path.join(self.DEFAULT, "pipeline", "config"),
-            os.path.join(self.DEFAULT, "data"),
-        ) == (lin.MEASUREMENTS_DIR, lin.CONFIG_DIR, lin.DATA_DIR)
-
-    def test_empty_variable_is_unset(self, monkeypatch):
-        monkeypatch.setenv(self.ENV, "")
-        assert lin.MEASUREMENTS_DIR == self.DEFAULT
-
-    def test_variable_moves_all_three_names(self, tmp_path, monkeypatch):
-        monkeypatch.setenv(self.ENV, str(tmp_path))
-        assert (
-            str(tmp_path),
-            str(tmp_path / "pipeline" / "config"),
-            str(tmp_path / "data"),
-        ) == (lin.MEASUREMENTS_DIR, lin.CONFIG_DIR, lin.DATA_DIR)
-
-    def test_set_after_import_takes_effect(self, tmp_path, monkeypatch):
-        """The names are not fixed at import: each read follows the variable."""
-        monkeypatch.delenv(self.ENV, raising=False)
-        before = lin.DATA_DIR
-        monkeypatch.setenv(self.ENV, str(tmp_path))
-        moved = lin.DATA_DIR
-        monkeypatch.delenv(self.ENV)
-        assert (before, moved, lin.DATA_DIR) == (
-            before,
-            str(tmp_path / "data"),
-            before,
-        )
+    """What LINGROUP_MEASUREMENTS_DIR moves (the names: test_group_roots.py)."""
 
     def test_readers_use_the_variable(self, lin_data_dir):
         (lin_data_dir / "wbb" / "lgr_ugga" / "final").mkdir(parents=True)
@@ -139,20 +102,10 @@ class TestMeasurementsRoot:
             lin_data_dir / "wbb" / "lgr_ugga" / "final"
         )
 
-    def test_missing_directory_names_the_variable(self, tmp_path, monkeypatch):
-        monkeypatch.setenv(self.ENV, str(tmp_path / "nowhere"))
-        with pytest.raises(FileNotFoundError, match=self.ENV) as err:
-            _ = lin.DATA_DIR
-        assert "nowhere" in str(err.value)
-        with pytest.raises(FileNotFoundError, match=self.ENV):
-            lin._read_config("data_config.json")  # no fetch instead
-
-    def test_names_are_listed(self):
-        assert {"MEASUREMENTS_DIR", "CONFIG_DIR", "DATA_DIR"} <= set(dir(lin))
-
-    def test_unknown_name_is_an_attribute_error(self):
-        with pytest.raises(AttributeError):
-            _ = lin.NOT_A_NAME
+    def test_a_missing_directory_is_not_fetched_instead(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("LINGROUP_MEASUREMENTS_DIR", str(tmp_path / "nowhere"))
+        with pytest.raises(FileNotFoundError, match="LINGROUP_MEASUREMENTS_DIR"):
+            lin._read_config("data_config.json")
 
 
 class TestReadConfig:
