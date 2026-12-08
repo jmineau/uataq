@@ -349,7 +349,8 @@ class Network:
         Raises
         ------
         ReaderError
-            If no data is found for any site.
+            If no data is found for any site. The message gives the reason for
+            the first three sites (see :doc:`/guides/errors`).
 
         Warns
         -----
@@ -376,7 +377,13 @@ class Network:
                 dropped[site.SID] = str(e)
 
         if not dataframes:
-            raise errors.ReaderError(f"No data found for {self.pollutant} in any site.")
+            reasons = [f"{SID}: {why.rstrip('.')}" for SID, why in dropped.items()]
+            more = f"; and {len(reasons) - 3} more" if len(reasons) > 3 else ""
+            raise errors.ReaderError(
+                f"No data found for {self.pollutant} in any site. "
+                + "; ".join(reasons[:3])
+                + more
+            )
 
         if self._named:
             for SID, reason in dropped.items():
