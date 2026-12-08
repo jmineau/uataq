@@ -131,9 +131,11 @@ A string
 
 Two times
     A list, tuple or slice of a start and a stop: ``datetime`` objects, pandas
-    ``Timestamp`` objects or strings as above. A stop given as a string is the
-    end of the period it names, so ``["2020-01-01", "2020-01-31"]`` includes all
-    of 31 January. ``None`` for either end leaves that side open. A start
+    ``Timestamp`` objects, ``date`` objects, NumPy ``datetime64`` or strings as
+    above. A stop given as a string or a ``date`` is the end of the day or
+    period it names, so ``["2020-01-01", "2020-01-31"]`` and
+    ``[datetime.date(2020, 1, 1), datetime.date(2020, 1, 31)]`` include all of
+    31 January. ``None`` for either end leaves that side open. A start
     after the stop raises a ``ValueError``.
 
 An empty string, an empty list or any other form raises a ``ValueError``: only

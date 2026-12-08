@@ -16,8 +16,9 @@ import pandas as pd
 # Type Aliases for TimeRange inputs
 
 #: One end of a time range. It is a string, a ``datetime`` (time zone-aware
-#: ones are converted to UTC), a ``numpy.datetime64``, or None for no bound.
-TimeObject: TypeAlias = str | dt.datetime | np.datetime64 | None
+#: ones are converted to UTC), a ``date`` (read as the string of that day is),
+#: a ``numpy.datetime64``, or None for no bound.
+TimeObject: TypeAlias = str | dt.datetime | dt.date | np.datetime64 | None
 
 #: A ``(start, stop)`` tuple of two time objects.
 TimeRangeTuple: TypeAlias = tuple[TimeObject, TimeObject]
@@ -66,6 +67,14 @@ def _scalar_naive_utc(time: dt.datetime) -> dt.datetime:
 #: The finest step pandas times resolve. An included end one step before an
 #: instant takes everything up to, but not including, that instant.
 _NS = pd.Timedelta(1, "ns")
+
+
+def _invalid_time(end: str, value: object) -> str:
+    """Return the error message for a start or stop of an unsupported type."""
+    return (
+        f"Invalid {end} time {value!r}: use a string such as '2024-06', a "
+        "datetime, a date, a numpy datetime64, or None"
+    )
 
 
 class TimeRange:
@@ -175,9 +184,9 @@ class TimeRange:
         """
         Start of the range, or None when unbounded.
 
-        Assigning a string parses it; a date-only string is taken as the
-        beginning of that day. A time zone-aware ``datetime`` is converted to
-        UTC and its time zone dropped.
+        Assigning a string parses it; a date-only string, or a ``date``, is
+        taken as the beginning of that day. A time zone-aware ``datetime`` is
+        converted to UTC and its time zone dropped.
         """
         return self._start
 
@@ -187,20 +196,22 @@ class TimeRange:
             self._start = None
         elif isinstance(start, dt.datetime):
             self._start = _scalar_naive_utc(start)
+        elif isinstance(start, dt.date):
+            self._start = TimeRange.parse_iso(start.isoformat())
         elif isinstance(start, str):
             self._start = TimeRange.parse_iso(start)
         elif isinstance(start, np.datetime64):
             self._start = pd.to_datetime(start).to_pydatetime()
         else:
-            raise ValueError("Invalid start time format")
+            raise ValueError(_invalid_time("start", start))
 
     @property
     def stop(self) -> dt.datetime | None:
         """
         End of the range, included in it, or None when unbounded.
 
-        Assigning a string parses it **inclusively**: a date-only string is
-        taken as the last instant of that day, so ``"2024-01-01"`` stops at
+        Assigning a string parses it **inclusively**: a date-only string, or a
+        ``date``, is taken as the last instant of that day, so ``"2024-01-01"`` stops at
         ``2024-01-01 23:59:59.999999999``. A ``datetime`` is that instant, so a
         sample at exactly ``2024-01-02 00:00`` is in a range that stops there.
         A time zone-aware ``datetime`` is converted to UTC and its time zone
@@ -214,12 +225,14 @@ class TimeRange:
             self._stop = None
         elif isinstance(stop, dt.datetime):
             self._stop = _scalar_naive_utc(stop)
+        elif isinstance(stop, dt.date):
+            self._stop = TimeRange.parse_iso(stop.isoformat(), inclusive=True)
         elif isinstance(stop, str):
             self._stop = TimeRange.parse_iso(stop, inclusive=True)
         elif isinstance(stop, np.datetime64):
             self._stop = pd.to_datetime(stop).to_pydatetime()
         else:
-            raise ValueError("Invalid stop time format")
+            raise ValueError(_invalid_time("stop", stop))
 
     @property
     def total_seconds(self) -> float:
