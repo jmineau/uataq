@@ -86,7 +86,7 @@ class TestTopLevelHelpers:
             group="lin",
             level="final",
             time_range="2024-06",
-            num_processes=2,
+            workers=2,
             file_pattern="2024_06",
         )
         site.read_data.assert_called_once_with(
@@ -101,7 +101,7 @@ class TestTopLevelHelpers:
             format="long",
             group="lin",
             time_range="2024-06",
-            num_processes=3,
+            workers=3,
             include_gps=False,
         )
         site.get_obs.assert_called_once_with(
@@ -116,7 +116,7 @@ class TestTopLevelHelpers:
             pollutants="CO2",
             format="long",
             group="lin",
-            num_processes=3,
+            workers=3,
             include_gps=False,
         )
         site.get_recent_obs.assert_called_once_with(
@@ -127,20 +127,20 @@ class TestTopLevelHelpers:
     def test_get_network_obs(self):
         with patch.object(uataq.Network, "get_obs") as get_obs:
             out = uataq.get_network_obs(
-                ["wbb"], "co2", time_range="2024-06", group="lin", num_processes=4
+                ["wbb"], "co2", time_range="2024-06", group="lin", workers=4
             )
-        get_obs.assert_called_once_with(time_range="2024-06", num_processes=4)
+        get_obs.assert_called_once_with(time_range="2024-06", workers=4)
         assert out is get_obs.return_value
 
     def test_get_network_obs_takes_arguments_in_network_order(self):
         # Network(sites, pollutant, group), then what Network.get_obs adds
         names = list(inspect.signature(uataq.get_network_obs).parameters)
-        assert names == ["sites", "pollutant", "group", "time_range", "num_processes"]
+        assert names == ["sites", "pollutant", "group", "time_range", "workers"]
 
     def test_get_network_obs_builds_the_network(self):
         built = []
 
-        def get_obs(self, time_range=None, num_processes=1):
+        def get_obs(self, time_range=None, workers=1):
             built.append(self)
 
         with patch.object(uataq.Network, "get_obs", get_obs):
@@ -151,7 +151,7 @@ class TestTopLevelHelpers:
     def test_get_network_obs_takes_one_site_id_as_a_string(self):
         built = []
 
-        def get_obs(self, time_range=None, num_processes=1):
+        def get_obs(self, time_range=None, workers=1):
             built.append(self)
 
         with patch.object(uataq.Network, "get_obs", get_obs):

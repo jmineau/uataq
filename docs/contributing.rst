@@ -172,7 +172,7 @@ change that moves a fact, or renames or retitles a page, updates its row here.
      - :doc:`/reference/sites_and_instruments`
    * - Columns of each instrument and level, column names, the ``instrument`` column
      - :doc:`/reference/columns`
-   * - Arguments: site, instruments, pollutants, format, group, level, time range (every form), processes
+   * - Arguments: site, instruments, pollutants, format, group, level, time range (every form), workers
      - :doc:`/reference/input_parameters`
    * - Config keys, environment variables
      - :doc:`/reference/config`
@@ -314,7 +314,7 @@ a month while the raw 2B file is full).
   dark (final). Compute the availability once and pass it in to restyle.
 - ``Network("all", pollutant)`` is every configured site that measures it. Ozone at
   every site over every year is thousands of files: run it in a Slurm job with
-  ``num_processes="max"``, from a script file (see :ref:`large-reads`).
+  ``workers=-1``, from a script file (see :ref:`large-reads`).
 
 The SODAR archive
 -----------------

@@ -9,7 +9,7 @@ other pages.
 - :doc:`columns`: the columns of each instrument and data level, and their
   names
 - :doc:`input_parameters`: the arguments of the reading functions: site,
-  instruments, pollutants, format, group, level, time range, processes, how
+  instruments, pollutants, format, group, level, time range, workers, how
   far back to read, file pattern and GPS
 - :doc:`config`: the keys of uataq's configuration file, and the environment
   variables that point it at a copy of the archive

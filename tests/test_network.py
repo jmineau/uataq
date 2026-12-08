@@ -324,11 +324,11 @@ class TestNetworkDataRetrieval:
         # The end of the day on 2024-01-02 is included (23:59:58)
         assert obs.index.max() < pd.Timestamp("2024-01-03")
 
-    def test_num_processes_parameter(self):
-        """Test that num_processes parameter is accepted."""
+    def test_workers_parameter(self):
+        """Test that workers parameter is accepted."""
         net = Network(sites=["WBB"], pollutant="CO2")
         # Just test that it doesn't error
-        obs = net.get_obs(time_range="2024-01-01", num_processes=2)
+        obs = net.get_obs(time_range="2024-01-01", workers=2)
         assert isinstance(obs, gpd.GeoDataFrame)
 
 
@@ -363,7 +363,7 @@ class TestNetworkGetObsErrors:
         )
 
     def test_unreadable_site_is_skipped(self, caplog):
-        def read(self, site, time_range=None, num_processes=1):
+        def read(self, site, time_range=None, workers=1):
             if site.SID == "SUG":
                 raise errors.ReaderError("no files")
             return TestNetworkGetObsErrors.frame(420.0).assign(SID=site.SID)
@@ -405,7 +405,7 @@ class TestNetworkGetObsErrors:
 
     @pytest.mark.parametrize("sites", [["WBB", "SUG"], "all"])
     def test_a_site_with_no_data_warns_only_when_named(self, sites):
-        def read(self, site, time_range=None, num_processes=1):
+        def read(self, site, time_range=None, workers=1):
             if site.SID != "WBB":
                 raise errors.ReaderError("no files")
             return TestNetworkGetObsErrors.frame(420.0).assign(SID=site.SID)
@@ -434,7 +434,7 @@ class TestNetworkGetObsErrors:
             patch.object(
                 Network,
                 "_read_site_data",
-                lambda self, site, time_range=None, num_processes=1: (
+                lambda self, site, time_range=None, workers=1: (
                     TestNetworkGetObsErrors.frame(420.0).assign(SID=site.SID)
                 ),
             ),
@@ -456,7 +456,7 @@ class TestNetworkGetObsErrors:
     def test_no_readable_site_says_why(self):
         """The error carries each site's reason, the first three of them (#285)."""
 
-        def read(self, site, time_range=None, num_processes=1):
+        def read(self, site, time_range=None, workers=1):
             raise errors.ReaderError(f"{site.SID} reason")
 
         net = Network(["WBB", "SUG", "CSP", "HPL"], "CO2")
@@ -540,7 +540,7 @@ class TestNetworkRowOrder:
         """The default sort (quicksort) swaps tied rows; a stable one cannot."""
         times = pd.date_range("2024-06-01", periods=1000, freq="min", name="Time_UTC")
 
-        def read_site_data(site, time_range=None, num_processes=1):
+        def read_site_data(site, time_range=None, workers=1):
             return pd.DataFrame(
                 {
                     "SID": site.SID,
@@ -563,7 +563,7 @@ class TestNetworkRowOrder:
     def test_get_obs_builds_the_geodataframe(self):
         """Geometry is longitude, latitude in EPSG:4326, sorted by time."""
 
-        def read_site_data(site, time_range=None, num_processes=1):
+        def read_site_data(site, time_range=None, workers=1):
             lon = {"WBB": -111.85, "SUG": -111.9}[site.SID]
             times = pd.to_datetime(["2024-06-01 00:02", "2024-06-01 00:01"])
             return pd.DataFrame(

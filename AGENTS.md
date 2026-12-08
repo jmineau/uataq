@@ -189,8 +189,8 @@ its row in the table in `docs/contributing.rst` ("Writing the docs").
 - The top-level `uataq.read_data` does not forward `estimate_motion=False`
   (what the estimate fills, and its flags, are in the `GPS` docstring).
 - **Use `filesystem.cpu_count()`**, not `multiprocessing.cpu_count()`, for
-  `num_processes="max"`: it respects the CPU affinity a scheduler sets. A
-  script that uses `num_processes > 1` needs a `__main__` guard (Python 3.14
+  `workers=-1`: it respects the CPU affinity a scheduler sets. A
+  script that uses `workers > 1` needs a `__main__` guard (Python 3.14
   defaults to forkserver).
 - `Network.get_availability` parses every file, so a whole network is
   thousands of files: run it on a compute node.

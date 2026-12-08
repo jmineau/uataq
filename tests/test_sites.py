@@ -868,8 +868,8 @@ class TestSiteGetObs:
             site.get_recent_obs("2D", "O3", "long", "horel", 3, include_gps=False)
         after = pd.Timestamp.now("UTC").tz_localize(None)
 
-        pollutants, format, group, (start, stop), num_processes = get_obs.call_args.args
-        assert (pollutants, format, group, stop, num_processes) == (
+        pollutants, format, group, (start, stop), workers = get_obs.call_args.args
+        assert (pollutants, format, group, stop, workers) == (
             "O3",
             "long",
             "horel",
@@ -899,7 +899,7 @@ class TestGetObsColumnOrder:
         "metone_es405": {"PM10_ugm3": [7.0, 8.0]},
     }
 
-    def read_data(self, instruments, group, level, time_range, num_processes):
+    def read_data(self, instruments, group, level, time_range, workers):
         """Return a frame per instrument in the order asked, as Site.read_data does."""
         return {
             name: pd.DataFrame(self.columns[name], self.times) for name in instruments
@@ -968,7 +968,7 @@ class TestGetObsColumnOrder:
             times = pd.DatetimeIndex(["2024-06-01"], name="Time_UTC")
 
 
-            def read_data(instruments, group, level, time_range, num_processes):
+            def read_data(instruments, group, level, time_range, workers):
                 # each instrument's values are its place in the config, so the
                 # order of the rows shows
                 return {
@@ -1017,7 +1017,7 @@ class TestGetObsRowOrder:
         "metone_es405": "PM2.5_ugm3",
     }
 
-    def read_data(self, instruments, group, level, time_range, num_processes):
+    def read_data(self, instruments, group, level, time_range, workers):
         """Give every instrument rows on the same timestamps, as co-located ones do."""
         times = pd.date_range("2024-06-01", periods=1000, freq="min", name="Time_UTC")
         return {

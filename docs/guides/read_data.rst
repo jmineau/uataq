@@ -276,8 +276,8 @@ sites, run your script in a Slurm job (see :ref:`install-slurm`), not on a login
 node, and average to hourly means as you read each site, as above, so the
 table you keep stays small.
 
-``num_processes`` reads an instrument's files in several processes at once (see
-:ref:`input-num-processes`). It helps most when there are many files, as at
+``workers`` reads an instrument's files in several processes at once (see
+:ref:`input-workers`). It helps most when there are many files, as at
 the ``raw`` level and in :meth:`Network.get_availability` (see
 :doc:`/guides/find_sites_and_data`), and it also speeds up the ``final`` level.
 On a compute node on 29 October 2026, WBB's CO2 and CH4 for 2024 (2.8 million
@@ -294,7 +294,7 @@ from stdin cannot spawn them, so run a script file):
 
 
     def main():
-        obs = uataq.get_obs("WBB", "CO2", time_range="2024", num_processes=4)
+        obs = uataq.get_obs("WBB", "CO2", time_range="2024", workers=4)
         ...
 
 

@@ -208,7 +208,7 @@ How long it takes
 only way to know a pollutant was measured: a file can exist and hold nothing for
 the pollutant you asked about. It is quick for a few sites and a short range, and
 slow for everything. Ask for the levels you need, give a time range, and use
-``num_processes`` in a Slurm job for many sites; the timings are in
+``workers`` in a Slurm job for many sites; the timings are in
 :meth:`Network.get_availability`.
 
 The script below makes the figure in the next section. It has the ``__main__``
@@ -221,7 +221,7 @@ guard (see :ref:`large-reads`). Save it as ``availability.py``:
 
     def main():
         net = uataq.Network("all", "CO2")
-        avail = net.get_availability(freq="M", levels=["qaqc", "final"], num_processes=8)
+        avail = net.get_availability(freq="M", levels=["qaqc", "final"], workers=8)
         ax = net.plot_availability(avail)
         ax.figure.savefig("co2_availability.png", dpi=100, bbox_inches="tight")
 

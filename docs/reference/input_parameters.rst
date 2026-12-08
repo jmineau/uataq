@@ -188,14 +188,14 @@ that row. To cut a long read into pieces that share no row, give each piece as
 a string (``"2025-06"`` and ``"2025-07"`` share nothing), or end each piece one
 nanosecond before the next starts: ``[a, b - pd.Timedelta(1, "ns")]``.
 
-.. _input-num-processes:
+.. _input-workers:
 
-Number of processes
--------------------
+Workers
+-------
 
-``num_processes`` is how many processes read an instrument's files at once.
+``workers`` is how many processes read an instrument's files at once.
 The default, 1, reads them one after another. A larger number uses at most one
-process per file, and ``"max"`` uses every core this process may run on (in a
+process per file, and ``-1`` uses every core this process may run on (in a
 Slurm job, the cores you asked for). Keep it at 1 on a login node, which you
 share with everyone logged in. A script that uses more than one process has its own
 setup: see :ref:`large-reads`.

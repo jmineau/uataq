@@ -35,7 +35,6 @@ import logging
 import multiprocessing
 import os
 import re
-from typing import Literal
 
 import numpy as np
 import pandas as pd
@@ -232,7 +231,7 @@ class Sodar:
     def read_data(
         self,
         time_range: TimeRange | TimeRangeTypes = None,
-        num_processes: int | Literal["max"] = 1,
+        workers: int = 1,
     ) -> xr.Dataset:
         """
         Read and combine SODAR profiles over a time range.
@@ -243,8 +242,8 @@ class Sodar:
             Time range to read, ``start <= Time_UTC <= end`` (see
             :class:`uataq.timerange.TimeRange`). A date string as the end
             includes that whole day. Default is None which reads all data.
-        num_processes : int | 'max', optional
-            Number of processes used to parse files. Default is 1.
+        workers : int, optional
+            The number of worker processes. Default is 1; -1 uses every available core.
 
         Returns
         -------
@@ -264,7 +263,7 @@ class Sodar:
                 f"overlapping {time_range}"
             )
 
-        processes = filesystem.worker_count(num_processes, len(files))
+        processes = filesystem.worker_count(workers, len(files))
         if processes > 1:
             _logger.debug(f"Parsing {len(files)} files with {processes} processes...")
             with multiprocessing.Pool(processes=processes) as pool:
