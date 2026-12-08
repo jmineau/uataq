@@ -9,8 +9,8 @@ When there is nothing to read
     October 2026, except under "Pollutant or site not found" and "A level asked
     of get_obs" (19 October 2026), under "A group that does not log the
     instrument" (2 December 2026) and under "Network surprises" (16 November
-    2026). The archive keeps growing, so what a read
-    returns will have moved on by the time you read this (:ref:`why the output
+    2026; the ``Network`` printout, 6 December 2026). The archive keeps growing, so
+    what a read returns will have moved on by the time you read this (:ref:`why the output
     is recorded <recorded-examples>`).
 
 The archive has gaps. Sites close, instruments are removed or break, and some
@@ -83,9 +83,11 @@ Instrument inactive
     uataq.errors.ReaderError: No final data found for CO2 at WBB: lgr_ugga not read: lgr_ugga@WBB is inactive in given time_range.
 
 The instrument was not installed at the site in that range
-(:doc:`/reference/sites_and_instruments` lists every instrument's dates). A range that only touches the window, such
-as one that ends the day the instrument was installed, counts as outside it. A
-range that overlaps the window only in part is cut down to it, with no error.
+(:doc:`/reference/sites_and_instruments` lists every instrument's dates). A range
+that starts at or after the instrument's removal date counts as outside the
+window. A range includes its stop, so one that ends on the installation day
+is inside it. A range that overlaps the window only in part is cut down to it,
+with no error.
 
 Dates after a site was taken down give this error too: HDP after 7 February
 2025, and SUG's CO2 after 22 August 2025. That includes
@@ -374,7 +376,7 @@ come back and a ``DroppedPollutantWarning`` names the one that does not and why.
       ...
     ValueError: Site 'WBBB' not found in the configuration file. The site IDs are in uataq.laboratory.sites.
     >>> Network(["WBB", "SUG"], "O3")
-    Network: O3 at ['WBB']
+    Network(sites=['WBB'], pollutant='O3')
     >>> Network(["CSP"], "O3")
     Traceback (most recent call last):
       ...

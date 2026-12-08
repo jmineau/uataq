@@ -328,7 +328,7 @@ class Network:
             A GeoDataFrame with the following structure:
 
             - Index: Time_UTC (datetime)
-            - Columns: SID, instrument, [pollutant columns], Latitude_deg,
+            - Columns: [pollutant columns], instrument, SID, Latitude_deg,
               Longitude_deg, zagl_m, geometry (mobile sites also carry the GPS
               motion columns)
             - CRS: EPSG:4326

@@ -262,7 +262,7 @@ def get_network_obs(
         A GeoDataFrame with the following structure:
 
         - Index: Time_UTC (datetime)
-        - Columns: SID, instrument, [pollutant columns], Latitude_deg,
+        - Columns: [pollutant columns], instrument, SID, Latitude_deg,
           Longitude_deg, zagl_m, geometry; mobile sites also have their speed,
           course and ``GPS_Group`` (see :doc:`/guides/mobile_sites`)
         - CRS: EPSG:4326
