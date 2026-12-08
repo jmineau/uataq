@@ -18,6 +18,7 @@ import pytest
 
 from uataq import errors, instruments, sites
 from uataq._laboratory import Laboratory
+from uataq.filesystem.groupspaces import lin
 from uataq.timerange import TimeRange
 
 
@@ -642,6 +643,51 @@ class TestLocateWithPiClockOff:
         self.locate(calls)
         margin = sites._PI_CLOCK_MARGIN
         assert calls == [(self.SPAN[0] - margin, self.SPAN[1] + margin)]
+
+
+class TestLinMobileJoinFromFiles:
+    """TRAX methane located with lin's GPS, read from files of both (#289)."""
+
+    def test_get_obs_joins_lin_methane_to_the_pi_clock_fixes(self, lin_data_dir):
+        trx01 = lin_data_dir / "trx01"
+        for folder in ("gps", "lgr_ugga"):
+            (trx01 / folder / "final").mkdir(parents=True)
+        # GPS time runs 5 s ahead of the Pi's clock, so only Pi_Time joins
+        (trx01 / "gps" / "final" / "2024_06_final.dat").write_text(
+            "Time_UTC,Pi_Time,Latitude_deg,Longitude_deg,Altitude_msl,Speed_m_s,Course_deg\n"
+            "2024-06-01 00:00:05,2024-06-01 00:00:00,40.7,-111.9,1300,5,90\n"
+            "2024-06-01 00:00:06,2024-06-01 00:00:01,40.8,-111.9,1300,5,90\n"
+        )
+        (trx01 / "lgr_ugga" / "final" / "2024_06_final.dat").write_text(
+            "Time_UTC,CO2d_ppm_cal,CO2d_ppm_raw,CH4d_ppm_cal,CH4d_ppm_raw,H2O_ppm\n"
+            "2024-06-01 00:00:00,420,421,2.0,2.1,100\n"
+            "2024-06-01 00:00:01,420,421,2.2,2.3,100\n"
+        )
+        config = {
+            "gps": {
+                "final": {
+                    "col_names": ["Time_UTC", "Pi_Time", "Latitude_deg",
+                                  "Longitude_deg", "Altitude_msl", "Speed_m_s",
+                                  "Course_deg"],
+                    "col_types": "TTddddd",
+                }
+            },
+            "lgr_ugga": {
+                "final": {
+                    "col_names": ["Time_UTC", "CO2d_ppm_cal", "CO2d_ppm_raw",
+                                  "CH4d_ppm_cal", "CH4d_ppm_raw", "H2O_ppm"],
+                    "col_types": "Tddddd",
+                }
+            },
+        }  # fmt: skip
+        from uataq import get_site
+
+        with patch.dict(lin.DATA_CONFIG, config):
+            obs = get_site("TRX01").get_obs("CH4", time_range="2024-06-01")
+
+        assert obs["Latitude_deg"].tolist() == [40.7, 40.8]
+        assert obs["CH4d_ppm_cal"].tolist() == [2.0, 2.2]
+        assert obs["GPS_Group"].tolist() == ["lin", "lin"]
 
 
 class TestPollutantCase:
