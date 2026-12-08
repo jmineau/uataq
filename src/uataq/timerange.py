@@ -2,8 +2,8 @@
 Time range handling.
 
 :class:`TimeRange` normalizes the several ways a caller can ask for a period
-(a string, a ``(start, stop)`` pair, a list, a slice, or None for everything)
-into a start and a stop. A range includes both: ``[start, stop]``.
+(a string, a ``(start, end)`` pair, a list, a slice, or None for everything)
+into a start and an end. A range includes both: ``[start, end]``.
 """
 
 import datetime as dt
@@ -20,10 +20,10 @@ import pandas as pd
 #: a ``numpy.datetime64``, or None for no bound.
 TimeObject: TypeAlias = str | dt.datetime | dt.date | np.datetime64 | None
 
-#: A ``(start, stop)`` tuple of two time objects.
+#: A ``(start, end)`` tuple of two time objects.
 TimeRangeTuple: TypeAlias = tuple[TimeObject, TimeObject]
 
-#: A ``[start, stop]`` list of two time objects.
+#: A ``[start, end]`` list of two time objects.
 TimeRangeList: TypeAlias = list[TimeObject]
 
 #: Every form of the ``time_range`` argument. It is a string, a tuple or list
@@ -69,30 +69,40 @@ def _scalar_naive_utc(time: dt.datetime) -> dt.datetime:
 _NS = pd.Timedelta(1, "ns")
 
 
-def _invalid_time(end: str, value: object) -> str:
-    """Return the error message for a start or stop of an unsupported type."""
+def _invalid_time(which: str, value: object) -> str:
+    """Return the error message for a start or end of an unsupported type."""
     return (
-        f"Invalid {end} time {value!r}: use a string such as '2024-06', a "
+        f"Invalid {which} time {value!r}: use a string such as '2024-06', a "
         "datetime, a date, a numpy datetime64, or None"
     )
 
 
 class TimeRange:
     """
-    TimeRange class to represent a time range with start and stop times.
+    TimeRange class to represent a time range with start and end times.
 
-    The range includes both ends, ``start <= t <= stop``, so a sample exactly
-    at the stop is in it. A string stop is the last instant of the period it
-    names: ``TimeRange("2024-06")`` stops at ``2024-06-30 23:59:59.999999999``,
+    The range includes both ends, ``start <= t <= end``, so a sample exactly
+    at the end is in it. A string end is the last instant of the period it
+    names: ``TimeRange("2024-06")`` ends at ``2024-06-30 23:59:59.999999999``,
     so it holds all of June and nothing of July. Two ranges that meet at an
     instant, ``[a, b]`` and ``[b, c]``, both hold a sample at ``b``.
+
+    Parameters
+    ----------
+    time_range : TimeRange | str | tuple | list | slice | None
+        The whole range in one argument (see :ref:`input-time-range`). Cannot
+        be combined with ``start`` or ``end``.
+    start : TimeObject
+        The start, when the two ends are given apart from ``time_range``.
+    end : TimeObject
+        The end, when the two ends are given apart from ``time_range``.
 
     Attributes
     ----------
     start : dt.datetime | None
         The start time of the time range.
-    stop : dt.datetime | None
-        The stop time of the time range.
+    end : dt.datetime | None
+        The end time of the time range.
     total_seconds : float
         The total number of seconds in the time range.
     """
@@ -101,7 +111,7 @@ class TimeRange:
         self,
         time_range: "TimeRange | TimeRangeTypes" = None,
         start: TimeObject = None,
-        stop: TimeObject = None,
+        end: TimeObject = None,
     ):
         """
         Initialize a TimeRange object with the specified time range.
@@ -109,75 +119,75 @@ class TimeRange:
         Raises
         ------
         ValueError
-            If ``time_range`` is given together with ``start`` or ``stop``, or
+            If ``time_range`` is given together with ``start`` or ``end``, or
             it is not a string, a pair, a slice or a ``TimeRange`` (an empty
             string or list is not "everything": pass None for that), or the
-            start is after the stop.
+            start is after the end.
         """
-        if time_range is not None and (start is not None or stop is not None):
-            raise ValueError("Cannot specify both time_range and start/stop")
+        if time_range is not None and (start is not None or end is not None):
+            raise ValueError("Cannot specify both time_range and start/end")
 
         self._start = None
-        self._stop = None
+        self._end = None
 
         if isinstance(time_range, TimeRange):
-            start, stop = time_range.start, time_range.stop
+            start, end = time_range.start, time_range.end
         elif time_range is None:
-            pass  # everything, or the start and stop given
+            pass  # everything, or the start and end given
         elif isinstance(time_range, str):
             # Handle the case when time_range is a string
             start = TimeRange.parse_iso(time_range)
-            stop = TimeRange.parse_iso(time_range, inclusive=True)
+            end = TimeRange.parse_iso(time_range, inclusive=True)
         elif isinstance(time_range, (list, tuple)) and len(time_range) == 2:
             # Handle the case when time_range is a list/tuple
-            #   representing start and stop
-            start, stop = time_range
+            #   representing start and end
+            start, end = time_range
         elif isinstance(time_range, slice):
             # Handle the case when time_range is a slice
-            start, stop = time_range.start, time_range.stop
+            start, end = time_range.start, time_range.stop
         else:
             raise ValueError(
                 f"Invalid time_range {time_range!r}. Use a string such as "
-                "'2024-06', a [start, stop] pair, a slice, or None for "
+                "'2024-06', a [start, end] pair, a slice, or None for "
                 "everything."
             )
 
         self.start = start
-        self.stop = stop
-        if self.start is not None and self.stop is not None and self.start > self.stop:
+        self.end = end
+        if self.start is not None and self.end is not None and self.start > self.end:
             raise ValueError(
                 f"Invalid time_range: the start ({self.start}) is after the "
-                f"stop ({self.stop}); a date given as the stop ends at the end of "
+                f"end ({self.end}); a date given as the end ends at the end of "
                 "that day."
             )
 
     def __repr__(self):
-        return f"TimeRange(start={self.start}, stop={self.stop})"
+        return f"TimeRange(start={self.start}, end={self.end})"
 
     def __str__(self):
-        if not any([self.start, self.stop]):
+        if not any([self.start, self.end]):
             return "Entire Observation Period"
         elif not self.start:
-            return f"Before {self.stop}"
-        elif not self.stop:
+            return f"Before {self.end}"
+        elif not self.end:
             return f"After {self.start}"
         else:
-            return f"{self.start} to {self.stop}"
+            return f"{self.start} to {self.end}"
 
     def __iter__(self):
-        return iter([self.start, self.stop])
+        return iter([self.start, self.end])
 
     def __contains__(self, item):
-        # Both ends included; a string range stops at the last instant of its
+        # Both ends included; a string range ends at the last instant of its
         # period, so TimeRange("2024") does not contain 2025-01-01 00:00
-        if not any([self.start, self.stop]):
+        if not any([self.start, self.end]):
             # Entire Period - True
             return True
         if not self.start:
-            return item <= self.stop
-        if not self.stop:
+            return item <= self.end
+        if not self.end:
             return self.start <= item
-        return self.start <= item <= self.stop
+        return self.start <= item <= self.end
 
     @property
     def start(self) -> dt.datetime | None:
@@ -206,33 +216,33 @@ class TimeRange:
             raise ValueError(_invalid_time("start", start))
 
     @property
-    def stop(self) -> dt.datetime | None:
+    def end(self) -> dt.datetime | None:
         """
         End of the range, included in it, or None when unbounded.
 
         Assigning a string parses it **inclusively**: a date-only string, or a
-        ``date``, is taken as the last instant of that day, so ``"2024-01-01"`` stops at
+        ``date``, is taken as the last instant of that day, so ``"2024-01-01"`` ends at
         ``2024-01-01 23:59:59.999999999``. A ``datetime`` is that instant, so a
-        sample at exactly ``2024-01-02 00:00`` is in a range that stops there.
+        sample at exactly ``2024-01-02 00:00`` is in a range that ends there.
         A time zone-aware ``datetime`` is converted to UTC and its time zone
         dropped.
         """
-        return self._stop
+        return self._end
 
-    @stop.setter
-    def stop(self, stop):
-        if stop is None:
-            self._stop = None
-        elif isinstance(stop, dt.datetime):
-            self._stop = _scalar_naive_utc(stop)
-        elif isinstance(stop, dt.date):
-            self._stop = TimeRange.parse_iso(stop.isoformat(), inclusive=True)
-        elif isinstance(stop, str):
-            self._stop = TimeRange.parse_iso(stop, inclusive=True)
-        elif isinstance(stop, np.datetime64):
-            self._stop = pd.to_datetime(stop).to_pydatetime()
+    @end.setter
+    def end(self, end):
+        if end is None:
+            self._end = None
+        elif isinstance(end, dt.datetime):
+            self._end = _scalar_naive_utc(end)
+        elif isinstance(end, dt.date):
+            self._end = TimeRange.parse_iso(end.isoformat(), inclusive=True)
+        elif isinstance(end, str):
+            self._end = TimeRange.parse_iso(end, inclusive=True)
+        elif isinstance(end, np.datetime64):
+            self._end = pd.to_datetime(end).to_pydatetime()
         else:
-            raise ValueError(_invalid_time("stop", stop))
+            raise ValueError(_invalid_time("end", end))
 
     @property
     def total_seconds(self) -> float:
@@ -244,9 +254,9 @@ class TimeRange:
         ValueError
             If either end is unbounded.
         """
-        if self.start is None or self.stop is None:
-            raise ValueError("Both start and stop times must be specified")
-        return (self.stop - self.start).total_seconds()
+        if self.start is None or self.end is None:
+            raise ValueError("Both start and end times must be specified")
+        return (self.end - self.start).total_seconds()
 
     def mask(self, times: pd.Index | pd.Series) -> np.ndarray:
         """
@@ -260,7 +270,7 @@ class TimeRange:
         Returns
         -------
         numpy.ndarray
-            ``start <= time <= stop`` for each time, an unbounded end always met.
+            ``start <= time <= end`` for each time, an unbounded end always met.
 
         Examples
         --------
@@ -272,16 +282,16 @@ class TimeRange:
         keep = np.ones(len(times), dtype=bool)
         if self.start is not None:
             keep &= np.asarray(times >= pd.Timestamp(self.start))
-        if self.stop is not None:
-            keep &= np.asarray(times <= pd.Timestamp(self.stop))
+        if self.end is not None:
+            keep &= np.asarray(times <= pd.Timestamp(self.end))
         return keep
 
-    def overlaps(self, start: dt.datetime, stop: dt.datetime) -> bool:
+    def overlaps(self, start: dt.datetime, end: dt.datetime) -> bool:
         """
-        Return whether the span ``[start, stop)`` has a moment in the range.
+        Return whether the span ``[start, end)`` has a moment in the range.
 
         The span is half-open, as a day or a month of files is, while the range
-        includes its stop: a span beginning exactly at the stop overlaps it, one
+        includes its end: a span beginning exactly at the end overlaps it, one
         ending exactly at the range's start does not.
 
         Examples
@@ -292,8 +302,8 @@ class TimeRange:
         False
         """
         return not (
-            (self.start is not None and stop <= self.start)
-            or (self.stop is not None and start > self.stop)
+            (self.start is not None and end <= self.start)
+            or (self.end is not None and start > self.end)
         )
 
     @staticmethod

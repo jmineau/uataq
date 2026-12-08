@@ -51,10 +51,10 @@ Each entry under a site's ``instruments`` accepts:
     of day can follow it (``"2025-01-06 19:30:00"``), as at the MetOne swaps,
     where the ES642's ``removal_date`` is the ES405's ``installation_date``.
 ``group_dates`` (optional)
-    Map of research group to a ``[start, stop]`` pair: the half-open window
-    ``[start, stop)`` that group's archive holds this instrument's data for.
+    Map of research group to a ``[start, end]`` pair: the half-open window
+    ``[start, end)`` that group's archive holds this instrument's data for.
     Either end may be ``null`` for unbounded. Dates are exact instants, like
-    ``installation_date``: a stop of ``"2017-10-28"`` means
+    ``installation_date``: an end of ``"2017-10-28"`` means
     ``2017-10-28 00:00``. A group not listed covers the whole installation.
 
     Only needed when two groups log the same instrument but one archive
@@ -63,18 +63,18 @@ Each entry under a site's ``instruments`` accepts:
     window covers it: the default group first, then the order of
     ``loggers``. For example, TRX01's ``2b_205`` lists
     ``"lin": ["2015-05-13", "2017-10-28"]``, so an automatic read takes lin
-    data through 2017-10-27 and horel data after it. The stop dates here are
+    data through 2017-10-27 and horel data after it. The end dates here are
     the midnight after lin's last sample.
 
     .. note::
 
         Some of horel's data are only at the ``raw`` level, so a
         ``final``-level read, as :meth:`~uataq.sites.Site.get_obs` makes, has a
-        gap between lin's stop and horel's first ``final`` data, as in the example
+        gap between lin's end and horel's first ``final`` data, as in the example
         above: see :ref:`mobile-raw-only`.
 ``es642_column_dates`` (optional)
-    Only for a ``metone_es405``: map of research group to a ``[start, stop]``
-    pair, the half-open window ``[start, stop)`` in which that group's qaqc and
+    Only for a ``metone_es405``: map of research group to a ``[start, end]``
+    pair, the half-open window ``[start, end)`` in which that group's qaqc and
     final files give the instrument's values under the ``metone_es642``'s column
     names (``ES642_PM2.5_Concentration`` and so on). Inside the window the
     ES405 reads those columns as its own; outside it ignores them. Horel's

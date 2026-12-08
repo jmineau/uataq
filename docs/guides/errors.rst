@@ -85,7 +85,7 @@ Instrument inactive
 The instrument was not installed at the site in that range
 (:doc:`/reference/sites_and_instruments` lists every instrument's dates). A range
 that starts at or after the instrument's removal date counts as outside the
-window. A range includes its stop, so one that ends on the installation day
+window. A range includes its end, so one that ends on the installation day
 is inside it. A range that overlaps the window only in part is cut down to it,
 with no error.
 

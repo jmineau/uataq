@@ -523,7 +523,7 @@ class TestPrior405UpgradeFiles:
         names = {}
         for model in ("metone_es642", "metone_es405"):
             datafiles = horel.HorelGroup().get_datafiles(
-                SID, model, "raw", "campbellsci", TimeRange(start=start, stop=stop)
+                SID, model, "raw", "campbellsci", TimeRange(start=start, end=stop)
             )
             names[model] = sorted(os.path.basename(d.path) for d in datafiles)
         plain = f"{SID}_{start:%Y_%m}_esampler.h5"
@@ -572,7 +572,7 @@ class TestPilotFileEnd:
     """
 
     # The pilot's last second (the phase stops at its last instant)
-    STOP = pd.Timestamp(horel.PILOT_PHASE["TRX01"].stop).floor("s")
+    STOP = pd.Timestamp(horel.PILOT_PHASE["TRX01"].end).floor("s")
 
     @pytest.fixture
     def archive(self, horel_dir):
@@ -866,7 +866,7 @@ class TestES405UnderES642Names:
         assert list(data.columns) == ["PM2.5_ugm3"]
 
     def test_window_edges_are_half_open(self, tmp_path):
-        """A file that straddles the window's stop takes the rows before it."""
+        """A file that straddles the window's end takes the rows before it."""
         path = write_csv_gz(
             tmp_path / "csv_finalized_ebus" / "BUS01_2026_03.csv.gz",
             ES642_NAMED,
@@ -875,7 +875,7 @@ class TestES405UnderES642Names:
         )
         datafile = horel.HorelCSVFile(path, "metone_es405")
         datafile.es642_column_dates = TimeRange(
-            start=pd.Timestamp("2026-02-01"), stop=pd.Timestamp("2026-04-01")
+            start=pd.Timestamp("2026-02-01"), end=pd.Timestamp("2026-04-01")
         )
         data = datafile.parse()
         assert data["ES405_PM2.5_Concentration"].isna().tolist() == [False, True]
@@ -897,7 +897,7 @@ class TestES405UnderES642Names:
         )
         es405 = horel.HorelCSVFile(path, "metone_es405")
         es405.es642_column_dates = TimeRange(
-            start=pd.Timestamp("2026-02-01"), stop=pd.Timestamp("2026-04-01")
+            start=pd.Timestamp("2026-02-01"), end=pd.Timestamp("2026-04-01")
         )
         data = es405.parse()
 
@@ -940,7 +940,7 @@ class TestES405UnderES642Names:
         )
         es405 = horel.HorelCSVFile(path, "metone_es405")
         es405.es642_column_dates = TimeRange(
-            start=pd.Timestamp("2026-02-01"), stop=pd.Timestamp("2026-04-01")
+            start=pd.Timestamp("2026-02-01"), end=pd.Timestamp("2026-04-01")
         )
         assert "ES405_PM2.5_Concentration" in es405.parse().columns
         es642 = horel.HorelCSVFile(path, "metone_es642").parse()

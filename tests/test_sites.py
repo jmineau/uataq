@@ -343,8 +343,8 @@ class TestSplitByPlan:
     def test_cut_at_each_portion_start(self):
         cut = datetime(2017, 10, 28)
         plan = [
-            ("lin", TimeRange(start=datetime(2015, 5, 13), stop=cut)),
-            ("horel", TimeRange(start=cut, stop=None)),
+            ("lin", TimeRange(start=datetime(2015, 5, 13), end=cut)),
+            ("horel", TimeRange(start=cut, end=None)),
         ]
         lin, horel = instruments._split_by_plan(self.frame, plan)
         assert list(lin["O3_ppb"]) == [1.0]
@@ -352,8 +352,8 @@ class TestSplitByPlan:
 
     def test_no_row_lost_to_a_gap_between_portions(self):
         plan = [
-            ("lin", TimeRange(start=None, stop=datetime(2017, 10, 27, 23, 59, 30))),
-            ("horel", TimeRange(start=datetime(2017, 10, 28, 0, 0, 30), stop=None)),
+            ("lin", TimeRange(start=None, end=datetime(2017, 10, 27, 23, 59, 30))),
+            ("horel", TimeRange(start=datetime(2017, 10, 28, 0, 0, 30), end=None)),
         ]
         pieces = instruments._split_by_plan(self.frame, plan)
         assert [len(p) for p in pieces] == [2, 1]
@@ -549,7 +549,7 @@ class TestMobileSiteLocate:
         # portion stops the instant before horel's begins
         margin = sites._PI_CLOCK_MARGIN
         lin_stop = pd.Timestamp(self.LIN_STOP) - pd.Timedelta(1, "ns")
-        spans = {group: (tr.start, tr.stop) for group, tr in calls}
+        spans = {group: (tr.start, tr.end) for group, tr in calls}
         assert spans == {
             "lin": (self.SPAN[0] - margin, lin_stop + margin),
             "horel": (self.LIN_STOP, self.SPAN[1]),

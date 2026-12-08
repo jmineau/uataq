@@ -547,7 +547,7 @@ class TestLGRUGGAFile:
             ("2024-06-03", "2024-06-04", True),
             ("2024-06-04", None, False),  # the day ends where the range starts
             ("2024-06-03 23:59:59.999999999", None, True),
-            (None, "2024-06-03", True),  # the day starts at the stop, in the range
+            (None, "2024-06-03", True),  # the day starts at the end, in the range
             (None, "2024-06-02 23:59:59.999999999", False),
             (None, "2024-06-03 00:00:00.000000001", True),
             ("2024-06-01", "2024-06-02", False),
@@ -828,7 +828,7 @@ class TestLinGroup:
             datafiles = gps.get_datafiles(
                 "lin",
                 "raw",
-                TimeRange(start="2024-06-01", stop="2024-06-03"),
+                TimeRange(start="2024-06-01", end="2024-06-03"),
                 file_pattern,
                 **kwargs,
             )
@@ -998,14 +998,14 @@ class TestLinGroup:
         """The files the base class keeps: every header read, then filtered."""
         one_day = pd.Timedelta(days=1)
         start = time_range.start - one_day if time_range.start else None
-        stop = time_range.stop + one_day if time_range.stop else None
+        stop = time_range.end + one_day if time_range.end else None
         files = filesystem.GroupSpace.get_datafiles(
             lin.LinGroup(),
             "WBB",
             "lgr_ugga",
             "raw",
             "lgr_ugga",
-            TimeRange(start=start, stop=stop),
+            TimeRange(start=start, end=stop),
         )
         return [f.path for f in files]
 
@@ -1127,8 +1127,8 @@ class TestLinGroup:
         [
             ("2024-06-02", ["2024-06-02"]),
             (["2024-06-01 12:00", "2024-06-02 06:00"], ["2024-06-01", "2024-06-02"]),
-            # a string stop is the end of its period, so use instants to show
-            # that a day that starts at the stop is listed: the stop is in it
+            # a string end is the end of its period, so use instants to show
+            # that a day that starts at the end is listed: the end is in it
             (
                 [pd.Timestamp("2024-05-31"), pd.Timestamp("2024-06-01")],
                 ["31May2024", "2024-06-01"],

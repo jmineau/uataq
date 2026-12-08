@@ -133,21 +133,21 @@ def installed(installation_date="2016-02-04", removal_date=None, name="metone_es
     )
 
 
-#: One nanosecond: a clipped range stops this much before the removal date
+#: One nanosecond: a clipped range ends this much before the removal date
 NS = pd.Timedelta(1, "ns")
 T = pd.Timestamp
 INSTALL = T("2016-02-04")
 REMOVAL = T("2025-01-03")
 SECOND = pd.Timedelta("1s")
 
-#: A request includes its stop, ``[start, stop]``, and the installed window
+#: A request includes its end, ``[start, end]``, and the installed window
 #: excludes its removal date, ``[installation, removal)`` (#37). So a request
 #: that starts at the removal date shares no instant with the installation and
-#: raises (None) rather than clip to an empty range, while one that stops at the
+#: raises (None) rather than clip to an empty range, while one that ends at the
 #: installation date holds that one instant. Each row is the instrument's
-#: (installation, removal), the request, and the clipped (start, stop).
+#: (installation, removal), the request, and the clipped (start, end).
 CLIPPING = [
-    # An unbounded request stops at the removal date, so a swap does not overlap.
+    # An unbounded request ends at the removal date, so a swap does not overlap.
     # The last instant installed: the removal instant is the replacement's.
     ("2016-02-04", "2025-01-03", None, (INSTALL, REMOVAL - NS)),
     (
@@ -162,7 +162,7 @@ CLIPPING = [
         ("2016-01-01", "2026-01-01"),
         (T("2025-01-06"), T("2026-01-02") - NS),
     ),
-    # A narrower request is left alone; a date-only stop runs through that day
+    # A narrower request is left alone; a date-only end runs through that day
     (
         "2016-02-04",
         "2025-01-03",

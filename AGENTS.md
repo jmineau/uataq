@@ -67,14 +67,14 @@ SODAR, the Street View tables) are in [docs/contributing.rst](docs/contributing.
   `MobileSite._gps_group` raises `ValueError` rather than borrow another
   group's GPS. Every located row carries `GPS_Group`, which says which clock
   its `Time_UTC` is on.
-- **Time ranges include both ends, `[start, stop]`**, everywhere: `TimeRange`
+- **Time ranges include both ends, `[start, end]`**, everywhere: `TimeRange`
   (including `__contains__`), `filesystem.parse_datafiles`, `uataq.sodar` and
-  `uataq.gsv` return a sample exactly at `stop`, and a file starting at `stop`
-  is read. A string stop is the last instant of its period (`"2024-06"` stops
+  `uataq.gsv` return a sample exactly at `end`, and a file starting at `end`
+  is read. A string end is the last instant of its period (`"2024-06"` ends
   at 2024-06-30 23:59:59.999999999). Two ranges meeting at an instant both hold
   its sample. The config's windows stay half-open: `clip_to_active` and
   `plan_reads` end a range one nanosecond (`timerange._NS`) before a window's
-  stop. If time semantics change, change `timerange.py` and every public
+  end. If time semantics change, change `timerange.py` and every public
   docstring that describes them (`docs/reference/input_parameters.rst` too).
 - **Never write to the data archives.** uataq only reads.
 - **`laboratory` is shared**: don't mutate `laboratory.sites`.

@@ -284,7 +284,7 @@ the files.
 The pilot archive (``uutrax_pilot``) and the main one (``uutrax``) both have a raw
 file for November 2018, the month TRX01's and TRX02's pilot phase ended. The pilot
 file goes on to the end of the month with a copy of the main file's row once a
-minute, so ``HorelH5File.parse`` keeps a pilot file's rows only before the stop in
+minute, so ``HorelH5File.parse`` keeps a pilot file's rows only before the end in
 :data:`uataq.filesystem.groupspaces.horel.PILOT_PHASE`.
 
 Data availability internals

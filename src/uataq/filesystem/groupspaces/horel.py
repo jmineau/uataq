@@ -99,12 +99,12 @@ def __dir__() -> list[str]:
 
 
 #: Pilot phase time ranges for UUTRAX data. A raw file of the pilot archive is
-#: read only through the stop: in 2018-11, the month the pilot ended, the pilot
+#: read only through the end: in 2018-11, the month the pilot ended, the pilot
 #: file runs on to the end of the month with a once-a-minute copy of the main
 #: archive's rows.
 PILOT_PHASE: dict[str, TimeRange] = {
-    "TRX01": TimeRange(start="2014-11-11", stop="2018-11-19T20:03:58"),
-    "TRX02": TimeRange(start="2016-02-04", stop="2018-11-19T18:53:52"),
+    "TRX01": TimeRange(start="2014-11-11", end="2018-11-19T20:03:58"),
+    "TRX02": TimeRange(start="2016-02-04", end="2018-11-19T18:53:52"),
 }
 
 
@@ -114,7 +114,7 @@ def _pilot_stop(path: str) -> pd.Timestamp | None:
     if os.path.dirname(os.path.dirname(os.path.abspath(path))) != pilot_dir:
         return None
     phase = PILOT_PHASE.get(os.path.basename(path).split("_")[0])
-    return None if phase is None or phase.stop is None else pd.Timestamp(phase.stop)
+    return None if phase is None or phase.end is None else pd.Timestamp(phase.end)
 
 
 #: Suffix of the raw files horel set aside when a vehicle's MetOne ES642 was
@@ -819,7 +819,7 @@ class HorelGroup(filesystem.GroupSpace):
             A list of data files.
         """
         # Pilot Phase Warning
-        pilot_stop = PILOT_PHASE[SID].stop if SID in PILOT_PHASE else None
+        pilot_stop = PILOT_PHASE[SID].end if SID in PILOT_PHASE else None
         if (
             level != "raw"
             and pilot_stop is not None

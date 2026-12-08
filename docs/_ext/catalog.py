@@ -55,7 +55,7 @@ def _dates(instrument: instruments.Instrument) -> str:
 
 def _status(site) -> str:
     """Return "yes" when an instrument is still installed, else when the last left."""
-    stops = [instrument.active_range.stop for instrument in site.instruments]
+    stops = [instrument.active_range.end for instrument in site.instruments]
     if None in stops:
         return "yes"
     return f"no, since {max(stops):%Y-%m-%d}"

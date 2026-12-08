@@ -169,7 +169,7 @@ def get_obs(
         If a pollutant is not measured at the site (the message says which
         pollutants the site does measure), if ``group`` is a mapping with a
         key that is not an instrument at the site, or if ``time_range`` is
-        empty (``""`` or ``[]``) or starts after it stops.
+        empty (``""`` or ``[]``) or starts after it ends.
     TypeError
         If you pass ``lvl`` or ``level`` (``get_obs`` always reads the
         ``final`` level; use :func:`uataq.read_data` to read another), any

@@ -787,8 +787,8 @@ def test_coverage_drops_rows_stamped_in_the_future(caplog):
 @pytest.mark.parametrize(
     ("time_range", "days"),
     [
-        # a row at a datetime stop is in the range, so its day is a bin (#241)
-        (TimeRange(start="2024-06-01", stop=pd.Timestamp("2024-06-02")), 2),
+        # a row at a datetime end is in the range, so its day is a bin (#241)
+        (TimeRange(start="2024-06-01", end=pd.Timestamp("2024-06-02")), 2),
         # a day string stops before the next midnight: one bin
         (TimeRange("2024-06-01"), 1),
     ],

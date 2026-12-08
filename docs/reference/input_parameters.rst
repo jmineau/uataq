@@ -95,7 +95,7 @@ Time range
 ----------
 
 ``time_range`` is the time to read, in UTC, like the times in the data. A range
-includes both its start and its stop: a sample at exactly the stop is returned.
+includes both its start and its end: a sample at exactly the end is returned.
 To read in local time, see :ref:`first-data-local-month`. It takes three forms.
 
 ``None`` (the default)
@@ -130,13 +130,13 @@ A string
     ``+00:00`` is accepted (any other offset: `Time zones`_).
 
 Two times
-    A list, tuple or slice of a start and a stop: ``datetime`` objects, pandas
+    A list, tuple or slice of a start and an end: ``datetime`` objects, pandas
     ``Timestamp`` objects, ``date`` objects, NumPy ``datetime64`` or strings as
-    above. A stop given as a string or a ``date`` is the end of the day or
+    above. An end given as a string or a ``date`` is the end of the day or
     period it names, so ``["2020-01-01", "2020-01-31"]`` and
     ``[datetime.date(2020, 1, 1), datetime.date(2020, 1, 31)]`` include all of
     31 January. ``None`` for either end leaves that side open. A start
-    after the stop raises a ``ValueError``.
+    after the end raises a ``ValueError``.
 
 An empty string, an empty list or any other form raises a ``ValueError``: only
 ``None`` means everything.
@@ -185,7 +185,7 @@ give it as a ``Timestamp``.
 Because both ends are included, two ranges that meet at an instant, ``[a, b]``
 and ``[b, c]``, both return a sample at ``b``, and joining the two reads repeats
 that row. To cut a long read into pieces that share no row, give each piece as
-a string (``"2025-06"`` and ``"2025-07"`` share nothing), or stop each piece one
+a string (``"2025-06"`` and ``"2025-07"`` share nothing), or end each piece one
 nanosecond before the next starts: ``[a, b - pd.Timedelta(1, "ns")]``.
 
 .. _input-num-processes:
