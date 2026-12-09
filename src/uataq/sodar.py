@@ -165,7 +165,7 @@ class Sodar:
             year, month = int(match["year"]), int(match["month"])
             month_start = dt.datetime(year, month, 1)
             month_stop = dt.datetime(year + month // 12, month % 12 + 1, 1)
-            if time_range.overlaps(month_start, month_stop):
+            if time_range._overlaps(month_start, month_stop):
                 files.append(os.path.join(self.archive_dir, name))
         return files
 
@@ -282,7 +282,7 @@ class Sodar:
             join="outer",  # pads with NaN if the number of range gates changes
         ).sortby("Time_UTC")
 
-        return data.isel(Time_UTC=time_range.mask(data.indexes["Time_UTC"]))
+        return data.isel(Time_UTC=time_range._mask(data.indexes["Time_UTC"]))
 
     @staticmethod
     def get_winds_at_height(data: xr.Dataset, height: float) -> pd.DataFrame:

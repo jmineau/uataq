@@ -103,8 +103,6 @@ class TimeRange:
         The start time of the time range.
     end : dt.datetime | None
         The end time of the time range.
-    total_seconds : float
-        The total number of seconds in the time range.
     """
 
     def __init__(
@@ -136,8 +134,8 @@ class TimeRange:
             pass  # everything, or the start and end given
         elif isinstance(time_range, str):
             # Handle the case when time_range is a string
-            start = TimeRange.parse_iso(time_range)
-            end = TimeRange.parse_iso(time_range, inclusive=True)
+            start = TimeRange._parse_iso(time_range)
+            end = TimeRange._parse_iso(time_range, inclusive=True)
         elif isinstance(time_range, (list, tuple)) and len(time_range) == 2:
             # Handle the case when time_range is a list/tuple
             #   representing start and end
@@ -207,9 +205,9 @@ class TimeRange:
         elif isinstance(start, dt.datetime):
             self._start = _scalar_naive_utc(start)
         elif isinstance(start, dt.date):
-            self._start = TimeRange.parse_iso(start.isoformat())
+            self._start = TimeRange._parse_iso(start.isoformat())
         elif isinstance(start, str):
-            self._start = TimeRange.parse_iso(start)
+            self._start = TimeRange._parse_iso(start)
         elif isinstance(start, np.datetime64):
             self._start = pd.to_datetime(start).to_pydatetime()
         else:
@@ -236,29 +234,15 @@ class TimeRange:
         elif isinstance(end, dt.datetime):
             self._end = _scalar_naive_utc(end)
         elif isinstance(end, dt.date):
-            self._end = TimeRange.parse_iso(end.isoformat(), inclusive=True)
+            self._end = TimeRange._parse_iso(end.isoformat(), inclusive=True)
         elif isinstance(end, str):
-            self._end = TimeRange.parse_iso(end, inclusive=True)
+            self._end = TimeRange._parse_iso(end, inclusive=True)
         elif isinstance(end, np.datetime64):
             self._end = pd.to_datetime(end).to_pydatetime()
         else:
             raise ValueError(_invalid_time("end", end))
 
-    @property
-    def total_seconds(self) -> float:
-        """
-        Length of the range in seconds.
-
-        Raises
-        ------
-        ValueError
-            If either end is unbounded.
-        """
-        if self.start is None or self.end is None:
-            raise ValueError("Both start and end times must be specified")
-        return (self.end - self.start).total_seconds()
-
-    def mask(self, times: pd.Index | pd.Series) -> np.ndarray:
+    def _mask(self, times: pd.Index | pd.Series) -> np.ndarray:
         """
         Return a boolean array that is True where a time is in the range.
 
@@ -275,7 +259,7 @@ class TimeRange:
         Examples
         --------
         >>> times = pd.DatetimeIndex(["2024-06-30 12:00", "2024-07-01 00:00"])
-        >>> TimeRange("2024-06").mask(times).tolist()
+        >>> TimeRange("2024-06")._mask(times).tolist()
         [True, False]
         """
         times = pd.DatetimeIndex(times)
@@ -286,7 +270,7 @@ class TimeRange:
             keep &= np.asarray(times <= pd.Timestamp(self.end))
         return keep
 
-    def overlaps(self, start: dt.datetime, end: dt.datetime) -> bool:
+    def _overlaps(self, start: dt.datetime, end: dt.datetime) -> bool:
         """
         Return whether the span ``[start, end)`` has a moment in the range.
 
@@ -298,7 +282,7 @@ class TimeRange:
         --------
         >>> import datetime as dt
         >>> june = TimeRange("2024-06")
-        >>> june.overlaps(dt.datetime(2024, 7, 1), dt.datetime(2024, 7, 2))
+        >>> june._overlaps(dt.datetime(2024, 7, 1), dt.datetime(2024, 7, 2))
         False
         """
         return not (
@@ -307,7 +291,7 @@ class TimeRange:
         )
 
     @staticmethod
-    def parse_iso(string: str, inclusive: bool = False) -> dt.datetime:
+    def _parse_iso(string: str, inclusive: bool = False) -> dt.datetime:
         """
         Parse an ISO 8601 time string into a datetime.
 
