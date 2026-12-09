@@ -19,18 +19,8 @@ uataq.timerange.TimeRange
 
    ~TimeRange.end
    ~TimeRange.start
-   ~TimeRange.total_seconds
 
 
-
-.. rubric:: Methods
-
-.. autosummary::
-   :toctree:
-
-   ~TimeRange.mask
-   ~TimeRange.overlaps
-   ~TimeRange.parse_iso
 
 
 

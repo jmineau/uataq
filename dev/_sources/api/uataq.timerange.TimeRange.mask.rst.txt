@@ -1,5 +1,0 @@
-uataq.timerange.TimeRange.mask
-==============================
-
-.. currentmodule:: uataq.timerange
-.. automethod:: TimeRange.mask

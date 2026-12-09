@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=41526da3"></script>
+    <script src="../../_static/documentation_options.js?v=8de06259"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev68+ge3fe936cf" />
+  <meta name="docsearch:version" content="2026.11.2.dev69+g0096a3c50" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -727,7 +727,7 @@
     <span class="p">)</span>
     <span class="n">obs</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_times</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])</span>
     <span class="n">obs</span> <span class="o">=</span> <span class="n">obs</span><span class="p">[</span><span class="n">obs</span><span class="p">[</span><span class="s2">"system_id"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">cars</span><span class="p">)]</span>
-    <span class="k">return</span> <span class="n">obs</span><span class="p">[</span><span class="n">time_range</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">obs</span><span class="p">[</span><span class="n">time_range</span><span class="o">.</span><span class="n">_mask</span><span class="p">(</span><span class="n">obs</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])]</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="get_obs">
@@ -877,7 +877,7 @@
                 <span class="n">has_value</span> <span class="o">|=</span> <span class="n">chunk</span><span class="p">[</span><span class="n">_PICARRO_CH4</span><span class="p">[</span><span class="mi">2</span><span class="p">]]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span>
             <span class="n">rows</span> <span class="o">=</span> <span class="n">chunk</span><span class="p">[</span><span class="n">chunk</span><span class="p">[</span><span class="s2">"system_id"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">chosen_cars</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">has_value</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
             <span class="n">rows</span><span class="p">[</span><span class="s2">"time"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_times</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])</span>
-            <span class="n">rows</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="n">time_range</span><span class="o">.</span><span class="n">mask</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])]</span>
+            <span class="n">rows</span> <span class="o">=</span> <span class="n">rows</span><span class="p">[</span><span class="n">time_range</span><span class="o">.</span><span class="n">_mask</span><span class="p">(</span><span class="n">rows</span><span class="p">[</span><span class="s2">"time"</span><span class="p">])]</span>
             <span class="k">if</span> <span class="n">picarro</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">rows</span> <span class="o">=</span> <span class="n">rows</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">picarro</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s2">"time"</span><span class="p">,</span> <span class="s2">"system_id"</span><span class="p">],</span> <span class="n">how</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">good_only</span><span class="p">:</span>
