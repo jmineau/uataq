@@ -61,17 +61,17 @@ Each entry under a site's ``instruments`` accepts:
     stops early. When no group is named, a read crossing a window edge is
     split there, and each portion is read from the most preferred group whose
     window covers it: the default group first, then the order of
-    ``loggers``. For example, TRX01's ``2b_205`` lists
-    ``"lin": ["2015-05-13", "2017-10-28"]``, so an automatic read takes lin
-    data through 2017-10-27 and horel data after it. The end dates here are
-    the midnight after lin's last sample.
+    ``loggers``. With ``"lin": ["2015-05-13", "2017-10-28"]``, an automatic read
+    takes lin data through 2017-10-27 and the other group's data after it
+    (TRX01's ozone: :ref:`mobile-raw-only`). The end dates here are the
+    midnight after lin's last sample.
 
     .. note::
 
         Some of horel's data are only at the ``raw`` level, so a
         ``final``-level read, as :meth:`~uataq.sites.Site.get_obs` makes, has a
-        gap between lin's end and horel's first ``final`` data, as in the example
-        above: see :ref:`mobile-raw-only`.
+        gap between lin's end and horel's first ``final`` data: see
+        :ref:`mobile-raw-only`.
 ``es642_column_dates`` (optional)
     Only for a ``metone_es405``: map of research group to a ``[start, end]``
     pair, the half-open window ``[start, end)`` in which that group's qaqc and
