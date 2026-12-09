@@ -62,6 +62,10 @@ the orientation file it should read.
    git commit -m "fix(gps): keep rows without a fix"  # Conventional Commits
    ```
 
+   Put a `!` after the type (`refactor!:`) in any commit that removes a public
+   name or changes what an existing call accepts, returns or raises, even when
+   it reads as a `fix:`. The release notes mark only `!` commits as breaking.
+
 7. Push to your fork:
    ```bash
    git push origin feature/your-feature-name
@@ -98,7 +102,11 @@ The version comes from git tags (setuptools-scm), so there is no version string
 to bump. Releases are calendar-based: `YYYY.M.PATCH`.
 
 1. Pull requests leave `CHANGELOG.md` alone, so write it now: run `just changelog` to draft entries from the commit messages, edit them
-   into `CHANGELOG.md` under `## [Unreleased]`, then rename that heading to
+   into `CHANGELOG.md` under `## [Unreleased]`. A squash-merged title cannot
+   be changed, so also run `griffe check uataq -s src --against <last tag>`
+   (`uvx griffe`; it also lists internal modules, which may change freely) and
+   add by hand every break of a name in `uataq.__all__`, and every change in the
+   values a call returns, that carries no `!`. Then rename that heading to
    `## [YYYY.M.PATCH] - YYYY-MM-DD` and start a new empty `## [Unreleased]`
    above it. In the same commit, change the tag in the install command to the new
    release (`vYYYY.M.PATCH`) in two places: `release_tag` in `docs/conf.py`
