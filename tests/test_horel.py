@@ -219,10 +219,10 @@ class TestHorelCSVFinalizedFile:
         data = horel.HorelCSVFinalizedFile(write_trx(tmp_path), "2b_205").parse()
         assert list(data.columns) == ["Time_UTC", "2B_Ozone_Concentration"]
 
-    def test_es642_keeps_concentration_not_internal_columns(self, tmp_path):
-        """The ES642's own temperature is Internal, as the ES405's, so final drops it."""
+    def test_es642_keeps_concentration_and_ambient_columns(self, tmp_path):
+        """The ES642's own temperature is Ambient, as the lin group's, so final keeps it."""
         data = parse_final(write_trx(tmp_path), "metone_es642")
-        assert list(data.columns) == ["Time_UTC", "PM2.5_ugm3"]
+        assert list(data.columns) == ["Time_UTC", "PM2.5_ugm3", "Ambient_T_C"]
         assert data["PM2.5_ugm3"].tolist() == [2.0, 1.0]
 
 
@@ -249,7 +249,7 @@ class TestStandardizeData:
 
     @pytest.mark.parametrize(
         "instrument, column",
-        [("metone_es405", "Internal_T_C"), ("metone_es642", "Internal_T_C")],
+        [("metone_es405", "Internal_T_C"), ("metone_es642", "Ambient_T_C")],
     )
     def test_metone_fahrenheit_becomes_celsius(self, instrument, column):
         data = pd.DataFrame({"ITMP": [32.0, 212.0], "PM25": [1.0, 2.0]})
@@ -263,13 +263,13 @@ class TestStandardizeData:
         """The ES405 logs mmHg under an hPa label, raw (PRES) and qaqc alike."""
         data = pd.DataFrame({column: [650.0]})
         out = horel.HorelGroup.standardize_data("metone_es405", data)
-        assert out["Internal_P_hPa"].tolist() == pytest.approx([866.6], abs=0.1)
+        assert out["Ambient_P_hPa"].tolist() == pytest.approx([866.6], abs=0.1)
 
     @pytest.mark.parametrize("column", ["PRES", "ES642_Internal_Air_Pressure"])
     def test_es642_pressure_stays_hpa(self, column):
         data = pd.DataFrame({column: [869.6]})
         out = horel.HorelGroup.standardize_data("metone_es642", data)
-        assert out["Internal_P_hPa"].tolist() == [869.6]
+        assert out["Ambient_P_hPa"].tolist() == [869.6]
 
     def test_leaves_the_callers_frame_alone(self):
         """The temperature conversion and rename go to a new frame."""
@@ -789,7 +789,7 @@ class TestES405UnderES642Names:
         assert data["Internal_T_C"].tolist() == [20.5] * 3
         assert data["Internal_RH_pct"].tolist() == [31.0] * 3
         # the ES405 logs mmHg under the ES642's hPa name too
-        assert data["Internal_P_hPa"].tolist() == pytest.approx(
+        assert data["Ambient_P_hPa"].tolist() == pytest.approx(
             [850 * 1.33322387415] * 3
         )
         assert data["QAQC_Flag"].tolist() == [0] * 3
@@ -821,16 +821,16 @@ class TestES405UnderES642Names:
         assert data["Flow_Lpm"].tolist() == [1.9, 1.9]
         assert data["Internal_T_C"].tolist() == [20.5, 20.5]
         assert data["Internal_RH_pct"].tolist() == [31.0, 31.0]
-        assert data["Internal_P_hPa"].tolist() == pytest.approx(
+        assert data["Ambient_P_hPa"].tolist() == pytest.approx(
             [850 * 1.33322387415] * 2
         )
         assert data["Status"].tolist() == [0, 0]
         assert data["PM2.5_ugm3"].isna().all()
 
     def test_bus02_final_has_no_rows_for_the_empty_pm25(self, archive):
-        """The final level keeps the PM columns only, and they are empty."""
+        """The final level keeps the PM and Ambient columns only, and they are empty."""
         data = self.read("BUS02", "final", "2025-04")
-        assert list(data.columns) == ["PM2.5_ugm3"]
+        assert list(data.columns) == ["PM2.5_ugm3", "Ambient_P_hPa"]
         assert data.empty
 
     @pytest.mark.parametrize(
@@ -863,7 +863,7 @@ class TestES405UnderES642Names:
     def test_final_keeps_only_the_final_columns(self, archive):
         """A file with ES642 names gives the same final columns as the ES405's own."""
         data = self.read("BUS01", "final", "2026-03")
-        assert list(data.columns) == ["PM2.5_ugm3"]
+        assert list(data.columns) == ["PM2.5_ugm3", "Ambient_P_hPa"]
 
     def test_window_edges_are_half_open(self, tmp_path):
         """A file that straddles the window's end takes the rows before it."""

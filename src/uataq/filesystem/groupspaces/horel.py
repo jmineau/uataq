@@ -210,8 +210,8 @@ column_mapping: dict[str, dict[str, str]] = {
         "ES405_Internal_Air_Temperature": "Internal_T_C",
         "INRH": "Internal_RH_pct",
         "ES405_Internal_Relative_Humidity": "Internal_RH_pct",
-        "PRES": "Internal_P_hPa",
-        "ES405_Internal_Air_Pressure": "Internal_P_hPa",
+        "PRES": "Ambient_P_hPa",
+        "ES405_Internal_Air_Pressure": "Ambient_P_hPa",
         "ERRR": "Status",
         "ES405_Error_Code": "Status",
         "PM2.5_Data_Flagged": "QAQC_Flag",
@@ -221,12 +221,12 @@ column_mapping: dict[str, dict[str, str]] = {
         "ES642_PM2.5_Concentration": "PM2.5_ugm3",
         "FLOW": "Flow_Lpm",
         "ES642_Air_Flow_Rate": "Flow_Lpm",
-        "ITMP": "Internal_T_C",
-        "ES642_Internal_Air_Temperature": "Internal_T_C",
+        "ITMP": "Ambient_T_C",
+        "ES642_Internal_Air_Temperature": "Ambient_T_C",
         "INRH": "Internal_RH_pct",
         "ES642_Internal_Relative_Humidity": "Internal_RH_pct",
-        "PRES": "Internal_P_hPa",
-        "ES642_Internal_Air_Pressure": "Internal_P_hPa",
+        "PRES": "Ambient_P_hPa",
+        "ES642_Internal_Air_Pressure": "Ambient_P_hPa",
         "ERRR": "Status",
         "ES642_Error_Code": "Status",
         "PM2.5_Data_Flagged": "QAQC_Flag",
@@ -861,10 +861,11 @@ class HorelGroup(filesystem.GroupSpace):
         data = data.rename(columns=mapping)
         if fahrenheit:
             # The MetOnes' raw ITMP is in Fahrenheit
-            data["Internal_T_C"] = (data["Internal_T_C"] - 32) * 5.0 / 9.0
-        if instrument == "metone_es405" and "Internal_P_hPa" in data.columns:
+            temperature = mapping["ITMP"]
+            data[temperature] = (data[temperature] - 32) * 5.0 / 9.0
+        if instrument == "metone_es405" and "Ambient_P_hPa" in data.columns:
             # The ES405 reports pressure (FP) in mmHg, though horel's files say hPa
-            data["Internal_P_hPa"] = data["Internal_P_hPa"] * 1.33322387415
+            data["Ambient_P_hPa"] = data["Ambient_P_hPa"] * 1.33322387415
         return data
 
 
