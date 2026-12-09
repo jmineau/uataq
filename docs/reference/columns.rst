@@ -75,6 +75,82 @@ Labels, units and expected ranges for plotting are the same for every instrument
 so uataq leaves them to `lair <https://github.com/jmineau/lair>`_, the group's
 atmospheric-science toolkit: ``lair.pollutants.get_pollutant("CH4").label()``.
 
+.. _air-names:
+
+Temperature, pressure and humidity columns
+------------------------------------------
+
+A column name says **what air it measures**, not what the maker calls it. The
+prefix is the place:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - Prefix
+     - The air or part it measures
+   * - ``Ambient_``
+     - The outside air: ``Ambient_T_C``, ``Ambient_RH_pct``, ``Ambient_P_hPa``.
+       The roof sensors of the horel group's trains and buses and the
+       ``met``'s ``Ambient_*`` are outside air, and so are the MetOne
+       samplers' own temperature and pressure (see below).
+   * - ``Room_``
+     - The air in the shelter: ``Room_T_C`` of the ``licor_6262``.
+   * - ``Instrument_``
+     - Inside the analyzer's case, not its sample: the ``lgr_ugga``'s
+       ``Instrument_T_C``, the Teledynes' ``Instrument_T_C`` (their box
+       temperature), the ``licor_6262``'s ``Instrument_T_C`` (its IRGA).
+   * - ``Internal_``
+     - Inside the sensor unit: the sample in the cell or cavity (``Internal_P_torr``,
+       ``Internal_T_C`` of the analyzers), and the MetOne particle monitors'
+       ``Internal_RH_pct``, taken inside the instrument. The cell's name in the pipeline's
+       files (``Cavity_*``) is ``Internal_*`` here.
+   * - ``Case_``, ``Box_``, ``Logger_``
+     - The ``met``'s case and enclosure, and the data logger's own panel
+       (``Logger_T_C``).
+
+A user who reads ``Ambient_T_C`` should be able to take it for the outside
+temperature. Where the maker's word differs from this rule, uataq follows the
+rule:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 22 56
+
+   * - Column
+     - The maker's word
+     - Why uataq's name
+   * - ``Instrument_T_C`` of the ``lgr_ugga`` (raw ``AmbT``)
+     - "ambient temperature"
+     - The reading is the analyzer's own: in January 2020 at WBB it averages 35 C, 1.5 C above
+       the cavity's.
+   * - ``Ambient_P_hPa`` of the ``metone_es405`` (raw ``PRES``)
+     - "internal barometric pressure"
+     - The sensor reads the pressure of the outside air: about 870 hPa in the
+       Salt Lake Valley, where the pumped cell of the ``2b_205`` reads 40 to 50 hPa lower.
+   * - ``Ambient_T_C`` and ``Ambient_P_hPa`` of the ``metone_es642``
+     - "ambient temperature", "ambient barometric pressure"
+     - The same, in both groups. Its humidity, taken inside the instrument
+       after the inlet heater, is ``Internal_RH_pct``.
+   * - ``Room_T_C`` of the ``licor_6262`` (raw ``Room_T_Avg``)
+     - Room temperature
+     - The logger's thermistor in the shelter: warm air, not outside air. In
+       January 2016 at SUG its minimum is 3.8 C.
+
+The ``metone_es405``'s temperature stays ``Internal_T_C``: it is the
+unit's internal temperature, between the roof's and the enclosure's.
+
+Not verified: the ``lgr_ugga``'s sensor position is inferred from the LGR
+process analyzer's manual, which calls the same reading "analyzer
+temperature"; no UGGA manual was found. The ``metone_es405``'s pressure
+agrees with outside pressure to within about 5 hPa, and its manual does not say where
+in the unit the sensor sits.
+
+:func:`read_data` returns one table for each instrument, so two instruments
+at a site that both have an ``Ambient_T_C`` (a train's roof sensor and its
+``metone_es642``) never share a column. Their ``Ambient_T_C`` are two sensors of the same
+air.
+
 The CO2 and CH4 analyzers
 -------------------------
 
@@ -188,7 +264,7 @@ QAQC
 
     >>> qaqc = uataq.read_data("WBB", "lgr_ugga", level="qaqc", time_range="2025-06-02")["lgr_ugga"]
     >>> qaqc.columns.tolist()
-    ['CH4_ppm', 'CH4_ppm_sd', 'H2O_ppm', 'H2O_ppm_sd', 'CO2_ppm', 'CO2_ppm_sd', 'CH4d_ppm', 'CH4d_ppm_sd', 'CO2d_ppm', 'CO2d_ppm_sd', 'Internal_P_torr', 'Internal_P_torr_sd', 'Internal_T_C', 'Internal_T_C_sd', 'Ambient_T_C', 'Ambient_T_C_sd', 'RingDown0_us', 'RingDown0_us_sd', 'RingDown1_us', 'RingDown1_us_sd', 'Fit_Flag', 'ID', 'ID_CO2', 'ID_CH4', 'QAQC_Flag']
+    ['CH4_ppm', 'CH4_ppm_sd', 'H2O_ppm', 'H2O_ppm_sd', 'CO2_ppm', 'CO2_ppm_sd', 'CH4d_ppm', 'CH4d_ppm_sd', 'CO2d_ppm', 'CO2d_ppm_sd', 'Internal_P_torr', 'Internal_P_torr_sd', 'Internal_T_C', 'Internal_T_C_sd', 'Instrument_T_C', 'Instrument_T_C_sd', 'RingDown0_us', 'RingDown0_us_sd', 'RingDown1_us', 'RingDown1_us_sd', 'Fit_Flag', 'ID', 'ID_CO2', 'ID_CH4', 'QAQC_Flag']
 
 .. list-table::
    :header-rows: 1
@@ -213,7 +289,7 @@ QAQC
      - What the analyzer was sampling; see :ref:`analyzer-id`.
    * - ``QAQC_Flag``
      - The pipeline's flag; see :ref:`flags`.
-   * - ``Internal_*``, ``Ambient_T_C``, ``RingDown*``
+   * - ``Internal_*``, ``Instrument_T_C``, ``RingDown*``
      - The analyzer's own measurements of its state (cavity pressure and
        temperature, and so on), with their ``_sd``.
 

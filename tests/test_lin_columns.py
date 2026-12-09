@@ -73,3 +73,21 @@ def test_trx02_met_reads_from_the_archive(level):
     assert set(MET_NAMES) <= set(met.columns)
     # the final files round times to hundredths of a second
     assert met.index.max().floor("s") == pd.Timestamp("2017-06-20 05:28:51")
+
+
+@pytest.mark.parametrize(
+    "instrument, raw_name, name",
+    [
+        ("lgr_ugga", "AmbT_C", "Instrument_T_C"),
+        ("lgr_ugga", "AmbT_C_sd", "Instrument_T_C_sd"),
+        ("lgr_ugga", "Ambient_T_C", "Instrument_T_C"),
+        ("licor_6262", "Room_T_Avg", "Room_T_C"),
+        ("licor_6262", "Ambient_T_C", "Room_T_C"),
+        ("metone_es642", "Temp_Avg", "Ambient_T_C"),
+        ("metone_es642", "BP_Avg", "Ambient_P_hPa"),
+    ],
+)
+def test_temperature_and_pressure_name_the_air_they_measure(instrument, raw_name, name):
+    """Ambient is outside air: the UGGA's AmbT is its own case, the LI-6262's is the room (#283)."""
+    out = lin.LinGroup.standardize_data(instrument, pd.DataFrame({raw_name: [1.0]}))
+    assert list(out.columns) == [name]
