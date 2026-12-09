@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=7555b577"></script>
+    <script src="../../../../_static/documentation_options.js?v=94ddd12b"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev71+g1f0144df0" />
+  <meta name="docsearch:version" content="2026.11.2.dev72+gc1918356c" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -659,8 +659,8 @@
         <span class="s2">"ES405_Internal_Air_Temperature"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
         <span class="s2">"INRH"</span><span class="p">:</span> <span class="s2">"Internal_RH_pct"</span><span class="p">,</span>
         <span class="s2">"ES405_Internal_Relative_Humidity"</span><span class="p">:</span> <span class="s2">"Internal_RH_pct"</span><span class="p">,</span>
-        <span class="s2">"PRES"</span><span class="p">:</span> <span class="s2">"Internal_P_hPa"</span><span class="p">,</span>
-        <span class="s2">"ES405_Internal_Air_Pressure"</span><span class="p">:</span> <span class="s2">"Internal_P_hPa"</span><span class="p">,</span>
+        <span class="s2">"PRES"</span><span class="p">:</span> <span class="s2">"Ambient_P_hPa"</span><span class="p">,</span>
+        <span class="s2">"ES405_Internal_Air_Pressure"</span><span class="p">:</span> <span class="s2">"Ambient_P_hPa"</span><span class="p">,</span>
         <span class="s2">"ERRR"</span><span class="p">:</span> <span class="s2">"Status"</span><span class="p">,</span>
         <span class="s2">"ES405_Error_Code"</span><span class="p">:</span> <span class="s2">"Status"</span><span class="p">,</span>
         <span class="s2">"PM2.5_Data_Flagged"</span><span class="p">:</span> <span class="s2">"QAQC_Flag"</span><span class="p">,</span>
@@ -670,12 +670,12 @@
         <span class="s2">"ES642_PM2.5_Concentration"</span><span class="p">:</span> <span class="s2">"PM2.5_ugm3"</span><span class="p">,</span>
         <span class="s2">"FLOW"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
         <span class="s2">"ES642_Air_Flow_Rate"</span><span class="p">:</span> <span class="s2">"Flow_Lpm"</span><span class="p">,</span>
-        <span class="s2">"ITMP"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
-        <span class="s2">"ES642_Internal_Air_Temperature"</span><span class="p">:</span> <span class="s2">"Internal_T_C"</span><span class="p">,</span>
+        <span class="s2">"ITMP"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>
+        <span class="s2">"ES642_Internal_Air_Temperature"</span><span class="p">:</span> <span class="s2">"Ambient_T_C"</span><span class="p">,</span>
         <span class="s2">"INRH"</span><span class="p">:</span> <span class="s2">"Internal_RH_pct"</span><span class="p">,</span>
         <span class="s2">"ES642_Internal_Relative_Humidity"</span><span class="p">:</span> <span class="s2">"Internal_RH_pct"</span><span class="p">,</span>
-        <span class="s2">"PRES"</span><span class="p">:</span> <span class="s2">"Internal_P_hPa"</span><span class="p">,</span>
-        <span class="s2">"ES642_Internal_Air_Pressure"</span><span class="p">:</span> <span class="s2">"Internal_P_hPa"</span><span class="p">,</span>
+        <span class="s2">"PRES"</span><span class="p">:</span> <span class="s2">"Ambient_P_hPa"</span><span class="p">,</span>
+        <span class="s2">"ES642_Internal_Air_Pressure"</span><span class="p">:</span> <span class="s2">"Ambient_P_hPa"</span><span class="p">,</span>
         <span class="s2">"ERRR"</span><span class="p">:</span> <span class="s2">"Status"</span><span class="p">,</span>
         <span class="s2">"ES642_Error_Code"</span><span class="p">:</span> <span class="s2">"Status"</span><span class="p">,</span>
         <span class="s2">"PM2.5_Data_Flagged"</span><span class="p">:</span> <span class="s2">"QAQC_Flag"</span><span class="p">,</span>
@@ -1365,10 +1365,11 @@
         <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">mapping</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">fahrenheit</span><span class="p">:</span>
             <span class="c1"># The MetOnes' raw ITMP is in Fahrenheit</span>
-            <span class="n">data</span><span class="p">[</span><span class="s2">"Internal_T_C"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"Internal_T_C"</span><span class="p">]</span> <span class="o">-</span> <span class="mi">32</span><span class="p">)</span> <span class="o">*</span> <span class="mf">5.0</span> <span class="o">/</span> <span class="mf">9.0</span>
-        <span class="k">if</span> <span class="n">instrument</span> <span class="o">==</span> <span class="s2">"metone_es405"</span> <span class="ow">and</span> <span class="s2">"Internal_P_hPa"</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="n">temperature</span> <span class="o">=</span> <span class="n">mapping</span><span class="p">[</span><span class="s2">"ITMP"</span><span class="p">]</span>
+            <span class="n">data</span><span class="p">[</span><span class="n">temperature</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">temperature</span><span class="p">]</span> <span class="o">-</span> <span class="mi">32</span><span class="p">)</span> <span class="o">*</span> <span class="mf">5.0</span> <span class="o">/</span> <span class="mf">9.0</span>
+        <span class="k">if</span> <span class="n">instrument</span> <span class="o">==</span> <span class="s2">"metone_es405"</span> <span class="ow">and</span> <span class="s2">"Ambient_P_hPa"</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
             <span class="c1"># The ES405 reports pressure (FP) in mmHg, though horel's files say hPa</span>
-            <span class="n">data</span><span class="p">[</span><span class="s2">"Internal_P_hPa"</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"Internal_P_hPa"</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1.33322387415</span>
+            <span class="n">data</span><span class="p">[</span><span class="s2">"Ambient_P_hPa"</span><span class="p">]</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"Ambient_P_hPa"</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1.33322387415</span>
         <span class="k">return</span> <span class="n">data</span></div>
 </div>
 

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=7555b577"></script>
+    <script src="../_static/documentation_options.js?v=94ddd12b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev71+g1f0144df0" />
+  <meta name="docsearch:version" content="2026.11.2.dev72+gc1918356c" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -662,9 +662,11 @@ the <code class="docutils literal notranslate"><span class="pre">2b_205</span></
 <code class="docutils literal notranslate"><span class="pre">metone_es405</span></code>) monitors mark a flagged row with 1, and uataq turns that into
 <code class="docutils literal notranslate"><span class="pre">QAQC_Flag</span> <span class="pre">=</span> <span class="pre">-1</span></code>, so their flag is 0 (passes) or -1 (flagged). Their <code class="docutils literal notranslate"><span class="pre">final</span></code>
 level is the <code class="docutils literal notranslate"><span class="pre">qaqc</span></code> rows that pass and have a value: an ozone or PM2.5
-concentration. The two particle monitors name the sampler’s own temperature
-and pressure alike, <code class="docutils literal notranslate"><span class="pre">Internal_T_C</span></code> and <code class="docutils literal notranslate"><span class="pre">Internal_P_hPa</span></code>: they are in
-<code class="docutils literal notranslate"><span class="pre">qaqc</span></code> and not in <code class="docutils literal notranslate"><span class="pre">final</span></code>, which keeps only the PM2.5.
+concentration. The two particle monitors’ own pressure and temperature
+(the <code class="docutils literal notranslate"><span class="pre">metone_es642</span></code>’s <code class="docutils literal notranslate"><span class="pre">Ambient_T_C</span></code> and <code class="docutils literal notranslate"><span class="pre">Ambient_P_hPa</span></code>, the
+<code class="docutils literal notranslate"><span class="pre">metone_es405</span></code>’s <code class="docutils literal notranslate"><span class="pre">Ambient_P_hPa</span></code> and <code class="docutils literal notranslate"><span class="pre">Internal_T_C</span></code>; see <a class="reference internal" href="../reference/columns.html#air-names"><span class="std std-ref">Temperature, pressure and humidity columns</span></a>)
+are in <code class="docutils literal notranslate"><span class="pre">qaqc</span></code>; <code class="docutils literal notranslate"><span class="pre">final</span></code> keeps the PM2.5 and the <code class="docutils literal notranslate"><span class="pre">Ambient_*</span></code> columns
+(as for the lin group’s <code class="docutils literal notranslate"><span class="pre">metone_es642</span></code>), not <code class="docutils literal notranslate"><span class="pre">Internal_T_C</span></code>.
 For the <code class="docutils literal notranslate"><span class="pre">2b_205</span></code> on TRX01 on 1 June 2024 (its columns are on
 <a class="reference internal" href="../reference/columns.html"><span class="doc">Columns</span></a>):</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">o3</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"TRX01"</span><span class="p">,</span> <span class="s2">"2b_205"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"qaqc"</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="s2">"horel"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">)[</span><span class="s2">"2b_205"</span><span class="p">]</span>

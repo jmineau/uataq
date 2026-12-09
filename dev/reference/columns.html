@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=7555b577"></script>
+    <script src="../_static/documentation_options.js?v=94ddd12b"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev71+g1f0144df0" />
+  <meta name="docsearch:version" content="2026.11.2.dev72+gc1918356c" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -755,6 +755,99 @@ the names in its files.</p></li>
 so uataq leaves them to <a class="reference external" href="https://github.com/jmineau/lair">lair</a>, the group’s
 atmospheric-science toolkit: <code class="docutils literal notranslate"><span class="pre">lair.pollutants.get_pollutant(&quot;CH4&quot;).label()</span></code>.</p>
 </section>
+<section id="temperature-pressure-and-humidity-columns">
+<span id="air-names"></span><h2>Temperature, pressure and humidity columns<a class="headerlink" href="#temperature-pressure-and-humidity-columns" title="Link to this heading">#</a></h2>
+<p>A column name says <strong>what air it measures</strong>, not what the maker calls it. The
+prefix is the place:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Prefix</p></th>
+<th class="head"><p>The air or part it measures</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ambient_</span></code></p></td>
+<td><p>The outside air: <code class="docutils literal notranslate"><span class="pre">Ambient_T_C</span></code>, <code class="docutils literal notranslate"><span class="pre">Ambient_RH_pct</span></code>, <code class="docutils literal notranslate"><span class="pre">Ambient_P_hPa</span></code>.
+The roof sensors of the horel group’s trains and buses and the
+<code class="docutils literal notranslate"><span class="pre">met</span></code>’s <code class="docutils literal notranslate"><span class="pre">Ambient_*</span></code> are outside air, and so are the MetOne
+samplers’ own temperature and pressure (see below).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Room_</span></code></p></td>
+<td><p>The air in the shelter: <code class="docutils literal notranslate"><span class="pre">Room_T_C</span></code> of the <code class="docutils literal notranslate"><span class="pre">licor_6262</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Instrument_</span></code></p></td>
+<td><p>Inside the analyzer’s case, not its sample: the <code class="docutils literal notranslate"><span class="pre">lgr_ugga</span></code>’s
+<code class="docutils literal notranslate"><span class="pre">Instrument_T_C</span></code>, the Teledynes’ <code class="docutils literal notranslate"><span class="pre">Instrument_T_C</span></code> (their box
+temperature), the <code class="docutils literal notranslate"><span class="pre">licor_6262</span></code>’s <code class="docutils literal notranslate"><span class="pre">Instrument_T_C</span></code> (its IRGA).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Internal_</span></code></p></td>
+<td><p>Inside the sensor unit: the sample in the cell or cavity (<code class="docutils literal notranslate"><span class="pre">Internal_P_torr</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Internal_T_C</span></code> of the analyzers), and the MetOne particle monitors’
+<code class="docutils literal notranslate"><span class="pre">Internal_RH_pct</span></code>, taken inside the instrument. The cell’s name in the pipeline’s
+files (<code class="docutils literal notranslate"><span class="pre">Cavity_*</span></code>) is <code class="docutils literal notranslate"><span class="pre">Internal_*</span></code> here.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Case_</span></code>, <code class="docutils literal notranslate"><span class="pre">Box_</span></code>, <code class="docutils literal notranslate"><span class="pre">Logger_</span></code></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">met</span></code>’s case and enclosure, and the data logger’s own panel
+(<code class="docutils literal notranslate"><span class="pre">Logger_T_C</span></code>).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A user who reads <code class="docutils literal notranslate"><span class="pre">Ambient_T_C</span></code> should be able to take it for the outside
+temperature. Where the maker’s word differs from this rule, uataq follows the
+rule:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 22.0%" />
+<col style="width: 56.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Column</p></th>
+<th class="head"><p>The maker’s word</p></th>
+<th class="head"><p>Why uataq’s name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Instrument_T_C</span></code> of the <code class="docutils literal notranslate"><span class="pre">lgr_ugga</span></code> (raw <code class="docutils literal notranslate"><span class="pre">AmbT</span></code>)</p></td>
+<td><p>“ambient temperature”</p></td>
+<td><p>The reading is the analyzer’s own: in January 2020 at WBB it averages 35 C, 1.5 C above
+the cavity’s.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ambient_P_hPa</span></code> of the <code class="docutils literal notranslate"><span class="pre">metone_es405</span></code> (raw <code class="docutils literal notranslate"><span class="pre">PRES</span></code>)</p></td>
+<td><p>“internal barometric pressure”</p></td>
+<td><p>The sensor reads the pressure of the outside air: about 870 hPa in the
+Salt Lake Valley, where the pumped cell of the <code class="docutils literal notranslate"><span class="pre">2b_205</span></code> reads 40 to 50 hPa lower.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Ambient_T_C</span></code> and <code class="docutils literal notranslate"><span class="pre">Ambient_P_hPa</span></code> of the <code class="docutils literal notranslate"><span class="pre">metone_es642</span></code></p></td>
+<td><p>“ambient temperature”, “ambient barometric pressure”</p></td>
+<td><p>The same, in both groups. Its humidity, taken inside the instrument
+after the inlet heater, is <code class="docutils literal notranslate"><span class="pre">Internal_RH_pct</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Room_T_C</span></code> of the <code class="docutils literal notranslate"><span class="pre">licor_6262</span></code> (raw <code class="docutils literal notranslate"><span class="pre">Room_T_Avg</span></code>)</p></td>
+<td><p>Room temperature</p></td>
+<td><p>The logger’s thermistor in the shelter: warm air, not outside air. In
+January 2016 at SUG its minimum is 3.8 C.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">metone_es405</span></code>’s temperature stays <code class="docutils literal notranslate"><span class="pre">Internal_T_C</span></code>: it is the
+unit’s internal temperature, between the roof’s and the enclosure’s.</p>
+<p>Not verified: the <code class="docutils literal notranslate"><span class="pre">lgr_ugga</span></code>’s sensor position is inferred from the LGR
+process analyzer’s manual, which calls the same reading “analyzer
+temperature”; no UGGA manual was found. The <code class="docutils literal notranslate"><span class="pre">metone_es405</span></code>’s pressure
+agrees with outside pressure to within about 5 hPa, and its manual does not say where
+in the unit the sensor sits.</p>
+<p><a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a> returns one table for each instrument, so two instruments
+at a site that both have an <code class="docutils literal notranslate"><span class="pre">Ambient_T_C</span></code> (a train’s roof sensor and its
+<code class="docutils literal notranslate"><span class="pre">metone_es642</span></code>) never share a column. Their <code class="docutils literal notranslate"><span class="pre">Ambient_T_C</span></code> are two sensors of the same
+air.</p>
+</section>
 <section id="the-co2-and-ch4-analyzers">
 <h2>The CO2 and CH4 analyzers<a class="headerlink" href="#the-co2-and-ch4-analyzers" title="Link to this heading">#</a></h2>
 <p>This section is about the lin group’s greenhouse gas analyzers: the
@@ -878,7 +971,7 @@ fewer than three tanks.</p></td>
 <h3>QAQC<a class="headerlink" href="#qaqc" title="Link to this heading">#</a></h3>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">qaqc</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"lgr_ugga"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"qaqc"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06-02"</span><span class="p">)[</span><span class="s2">"lgr_ugga"</span><span class="p">]</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">qaqc</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
-<span class="go">['CH4_ppm', 'CH4_ppm_sd', 'H2O_ppm', 'H2O_ppm_sd', 'CO2_ppm', 'CO2_ppm_sd', 'CH4d_ppm', 'CH4d_ppm_sd', 'CO2d_ppm', 'CO2d_ppm_sd', 'Internal_P_torr', 'Internal_P_torr_sd', 'Internal_T_C', 'Internal_T_C_sd', 'Ambient_T_C', 'Ambient_T_C_sd', 'RingDown0_us', 'RingDown0_us_sd', 'RingDown1_us', 'RingDown1_us_sd', 'Fit_Flag', 'ID', 'ID_CO2', 'ID_CH4', 'QAQC_Flag']</span>
+<span class="go">['CH4_ppm', 'CH4_ppm_sd', 'H2O_ppm', 'H2O_ppm_sd', 'CO2_ppm', 'CO2_ppm_sd', 'CH4d_ppm', 'CH4d_ppm_sd', 'CO2d_ppm', 'CO2d_ppm_sd', 'Internal_P_torr', 'Internal_P_torr_sd', 'Internal_T_C', 'Internal_T_C_sd', 'Instrument_T_C', 'Instrument_T_C_sd', 'RingDown0_us', 'RingDown0_us_sd', 'RingDown1_us', 'RingDown1_us_sd', 'Fit_Flag', 'ID', 'ID_CO2', 'ID_CH4', 'QAQC_Flag']</span>
 </pre></div>
 </div>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -915,7 +1008,7 @@ QAQC does not use it. Every row of this day has 3.</p></td>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">QAQC_Flag</span></code></p></td>
 <td><p>The pipeline’s flag; see <a class="reference internal" href="../guides/data_levels_and_flags.html#flags"><span class="std std-ref">Flags</span></a>.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Internal_*</span></code>, <code class="docutils literal notranslate"><span class="pre">Ambient_T_C</span></code>, <code class="docutils literal notranslate"><span class="pre">RingDown*</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Internal_*</span></code>, <code class="docutils literal notranslate"><span class="pre">Instrument_T_C</span></code>, <code class="docutils literal notranslate"><span class="pre">RingDown*</span></code></p></td>
 <td><p>The analyzer’s own measurements of its state (cavity pressure and
 temperature, and so on), with their <code class="docutils literal notranslate"><span class="pre">_sd</span></code>.</p></td>
 </tr>
@@ -1039,6 +1132,7 @@ out of a table.</p></li>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#in-every-table">In every table</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#column-names">Column names</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#temperature-pressure-and-humidity-columns">Temperature, pressure and humidity columns</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-co2-and-ch4-analyzers">The CO2 and CH4 analyzers</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#final">Final</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#calibrated">Calibrated</a></li>
