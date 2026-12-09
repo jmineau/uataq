@@ -281,7 +281,7 @@ def _read_picarro(
     )
     obs["time"] = _times(obs["time"])
     obs = obs[obs["system_id"].isin(cars)]
-    return obs[time_range.mask(obs["time"])].reset_index(drop=True)
+    return obs[time_range._mask(obs["time"])].reset_index(drop=True)
 
 
 def get_obs(
@@ -429,7 +429,7 @@ def get_obs(
                 has_value |= chunk[_PICARRO_CH4[2]].notna()
             rows = chunk[chunk["system_id"].isin(chosen_cars) & has_value].copy()
             rows["time"] = _times(rows["time"])
-            rows = rows[time_range.mask(rows["time"])]
+            rows = rows[time_range._mask(rows["time"])]
             if picarro is not None:
                 rows = rows.merge(picarro, on=["time", "system_id"], how="left")
             if good_only:

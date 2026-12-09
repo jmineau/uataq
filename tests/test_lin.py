@@ -562,7 +562,7 @@ class TestLGRUGGAFile:
             ]
         )
         day = pd.Timestamp("2024-06-03").to_pydatetime()
-        assert time_range.overlaps(day, day + pd.Timedelta(days=1)) is overlaps
+        assert time_range._overlaps(day, day + pd.Timedelta(days=1)) is overlaps
 
     def test_get_files_refuses_a_level_other_than_raw(self):
         with pytest.raises(ValueError, match="Only raw data"):
@@ -1162,7 +1162,7 @@ class TestLinGroup:
             return sorted(
                 p
                 for p, day in days.items()
-                if time_range.overlaps(
+                if time_range._overlaps(
                     day.start_time, day.start_time + pd.Timedelta(days=1)
                 )
             )

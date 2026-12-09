@@ -143,23 +143,6 @@ class TestTimeRangeProperties:
         with pytest.raises(ValueError, match="a date, a numpy datetime64"):
             TimeRange(start=20240601)
 
-    def test_total_seconds_property(self):
-        """Test total_seconds property calculation."""
-        start = dt.datetime(2024, 1, 1, 0, 0, 0)
-        end = dt.datetime(2024, 1, 2, 0, 0, 0)  # 24 hours later
-        tr = TimeRange(start=start, end=end)
-        assert tr.total_seconds == 86400.0  # 24 * 60 * 60
-
-    def test_total_seconds_raises_error_without_both_times(self):
-        """Test that total_seconds raises error if start or end is missing."""
-        tr = TimeRange(start=dt.datetime(2024, 1, 1))
-        with pytest.raises(ValueError):
-            _ = tr.total_seconds
-
-        tr = TimeRange(end=dt.datetime(2024, 1, 31))
-        with pytest.raises(ValueError):
-            _ = tr.total_seconds
-
 
 class TestTimeRangeStringRepresentation:
     """Test TimeRange string representations."""
@@ -266,8 +249,8 @@ class TestTimeRangeMask:
     )
     def test_mask(self, time_range, expected):
         time_range = TimeRange(time_range)
-        assert time_range.mask(self.TIMES).tolist() == expected
-        assert time_range.mask(pd.Series(self.TIMES)).tolist() == expected
+        assert time_range._mask(self.TIMES).tolist() == expected
+        assert time_range._mask(pd.Series(self.TIMES)).tolist() == expected
         assert expected == [t in time_range for t in self.TIMES]
 
 
@@ -276,7 +259,7 @@ class TestTimeRangeParsing:
 
     def test_parse_iso_date_only(self):
         """Test parsing ISO date (YYYY-MM-DD)."""
-        result = TimeRange.parse_iso("2024-01-15")
+        result = TimeRange._parse_iso("2024-01-15")
         assert result.date() == dt.date(2024, 1, 15)
         assert result.hour == 0
         assert result.minute == 0
@@ -284,7 +267,7 @@ class TestTimeRangeParsing:
 
     def test_parse_iso_datetime(self):
         """Test parsing ISO datetime."""
-        result = TimeRange.parse_iso("2024-01-15T12:30:45")
+        result = TimeRange._parse_iso("2024-01-15T12:30:45")
         assert result.year == 2024
         assert result.month == 1
         assert result.day == 15
@@ -292,13 +275,13 @@ class TestTimeRangeParsing:
 
     def test_parse_iso_with_timezone(self):
         """Test parsing ISO datetime with timezone."""
-        result = TimeRange.parse_iso("2024-01-15T12:30:45Z")
+        result = TimeRange._parse_iso("2024-01-15T12:30:45Z")
         assert result == dt.datetime(2024, 1, 15, 12, 30, 45)
 
     def test_parse_iso_inclusive_flag(self):
         """Test parse_iso with inclusive flag adds time."""
-        result_exclusive = TimeRange.parse_iso("2024-01-15", inclusive=False)
-        result_inclusive = TimeRange.parse_iso("2024-01-15", inclusive=True)
+        result_exclusive = TimeRange._parse_iso("2024-01-15", inclusive=False)
+        result_inclusive = TimeRange._parse_iso("2024-01-15", inclusive=True)
 
         # Exclusive should be start of day
         assert result_exclusive.hour == 0
@@ -345,8 +328,8 @@ class TestTimeRangeParsing:
     )
     def test_parse_iso_resolution(self, string, start, end):
         """The inclusive end is the instant before the next period (#15, #241)."""
-        assert TimeRange.parse_iso(string) == start
-        assert TimeRange.parse_iso(string, inclusive=True) == pd.Timestamp(end) - NS
+        assert TimeRange._parse_iso(string) == start
+        assert TimeRange._parse_iso(string, inclusive=True) == pd.Timestamp(end) - NS
 
     def test_minutes_are_kept_in_a_range(self):
         """Minutes used to be dropped, widening this to 12:00-13:00 (#15)."""
@@ -370,7 +353,7 @@ class TestTimeRangeParsing:
     def test_parse_iso_rejects_malformed(self, string):
         """Malformed strings raise; "2024-1-5" used to parse as 01:00 (#15)."""
         with pytest.raises(ValueError):
-            TimeRange.parse_iso(string)
+            TimeRange._parse_iso(string)
 
 
 class TestTimeRangeEdgeCases:
@@ -380,7 +363,7 @@ class TestTimeRangeEdgeCases:
         """Test time range with same start and end."""
         dt_obj = dt.datetime(2024, 1, 15, 12, 0, 0)
         tr = TimeRange(start=dt_obj, end=dt_obj)
-        assert tr.total_seconds == 0.0
+        assert tr.start == tr.end == dt_obj
 
     def test_microsecond_precision(self):
         """Test that microsecond precision is preserved."""
@@ -446,7 +429,6 @@ class TestTimeRangeAware:
         )
         assert tr.start == pd.Timestamp("2024-03-09 19:00")
         assert tr.end == pd.Timestamp("2024-03-10 18:00")
-        assert tr.total_seconds == 23 * 3600
 
     def test_naive_and_strings_unchanged(self):
         naive = dt.datetime(2024, 6, 1, 6)

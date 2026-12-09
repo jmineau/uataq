@@ -532,7 +532,7 @@ class LGR_UGGA_File(filesystem.DataFile):
         with os.scandir(data_path) as entries:
             for entry in entries:
                 day = LGR_UGGA_File._folder_day(entry.name)
-                if day is not None and not time_range.overlaps(day, day + _DAY):
+                if day is not None and not time_range._overlaps(day, day + _DAY):
                     continue
                 if entry.is_dir(follow_symlinks=False):
                     files += filesystem.list_files(
@@ -999,7 +999,7 @@ class LinGroup(filesystem.GroupSpace):
                 day = LGR_UGGA_File._name_period(path)
             except ValueError:
                 day = None
-            if day is None or time_range.overlaps(
+            if day is None or time_range._overlaps(
                 day.start_time, day.start_time + _DAY
             ):
                 paths.append(path)
