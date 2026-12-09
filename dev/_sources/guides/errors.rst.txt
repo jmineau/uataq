@@ -325,8 +325,7 @@ Network surprises
 None of the sites had data in the range. The error gives each site's reason, up
 to three sites and then "and N more"; the log has them all.
 
-A site among those you named that has no data is left out of the table with a
-``DroppedPollutantWarning``, and a misspelled site raises an error: these and the
-other rules of a network are on :ref:`network-rules`.
+What a network does with a site that has no data, or does not exist, is on
+:ref:`network-rules`.
 
 If the error is about ``time_range`` itself, see :ref:`input-time-range`.

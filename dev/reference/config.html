@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=8de06259"></script>
+    <script src="../_static/documentation_options.js?v=7555b577"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev69+g0096a3c50" />
+  <meta name="docsearch:version" content="2026.11.2.dev71+g1f0144df0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -752,16 +752,16 @@ Either end may be <code class="docutils literal notranslate"><span class="pre">n
 stops early. When no group is named, a read crossing a window edge is
 split there, and each portion is read from the most preferred group whose
 window covers it: the default group first, then the order of
-<code class="docutils literal notranslate"><span class="pre">loggers</span></code>. For example, TRX01’s <code class="docutils literal notranslate"><span class="pre">2b_205</span></code> lists
-<code class="docutils literal notranslate"><span class="pre">&quot;lin&quot;:</span> <span class="pre">[&quot;2015-05-13&quot;,</span> <span class="pre">&quot;2017-10-28&quot;]</span></code>, so an automatic read takes lin
-data through 2017-10-27 and horel data after it. The end dates here are
-the midnight after lin’s last sample.</p>
+<code class="docutils literal notranslate"><span class="pre">loggers</span></code>. With <code class="docutils literal notranslate"><span class="pre">&quot;lin&quot;:</span> <span class="pre">[&quot;2015-05-13&quot;,</span> <span class="pre">&quot;2017-10-28&quot;]</span></code>, an automatic read
+takes lin data through 2017-10-27 and the other group’s data after it
+(TRX01’s ozone: <a class="reference internal" href="../guides/mobile_sites.html#mobile-raw-only"><span class="std std-ref">Months that are only raw</span></a>). The end dates here are the
+midnight after lin’s last sample.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Some of horel’s data are only at the <code class="docutils literal notranslate"><span class="pre">raw</span></code> level, so a
 <code class="docutils literal notranslate"><span class="pre">final</span></code>-level read, as <a class="reference internal" href="../api/uataq.sites.Site.get_obs.html#uataq.sites.Site.get_obs" title="uataq.sites.Site.get_obs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_obs()</span></code></a> makes, has a
-gap between lin’s end and horel’s first <code class="docutils literal notranslate"><span class="pre">final</span></code> data, as in the example
-above: see <a class="reference internal" href="../guides/mobile_sites.html#mobile-raw-only"><span class="std std-ref">Months that are only raw</span></a>.</p>
+gap between lin’s end and horel’s first <code class="docutils literal notranslate"><span class="pre">final</span></code> data: see
+<a class="reference internal" href="../guides/mobile_sites.html#mobile-raw-only"><span class="std std-ref">Months that are only raw</span></a>.</p>
 </div>
 </dd>
 <dt><code class="docutils literal notranslate"><span class="pre">es642_column_dates</span></code> (optional)</dt><dd><p>Only for a <code class="docutils literal notranslate"><span class="pre">metone_es405</span></code>: map of research group to a <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">end]</span></code>
