@@ -1263,6 +1263,3 @@ column_mapping: dict[str, dict[str, str]] = {
     },
 }
 column_mapping["licor_7000"] = column_mapping["licor_6262"]
-
-
-filesystem.groups["lin"] = LinGroup()

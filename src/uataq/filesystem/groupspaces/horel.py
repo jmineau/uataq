@@ -872,6 +872,3 @@ class HorelGroup(filesystem.GroupSpace):
             # The ES405 reports pressure (FP) in mmHg, though horel's files say hPa
             data["Ambient_P_hPa"] = data["Ambient_P_hPa"] * 1.33322387415
         return data
-
-
-filesystem.groups["horel"] = HorelGroup()

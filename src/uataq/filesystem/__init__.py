@@ -34,7 +34,6 @@ from .core import (
     GroupSpace,
     cpu_count,
     filter_datafiles,
-    groups,
     levels,
     list_files,
     parse_datafiles,
@@ -45,8 +44,11 @@ from .core import (
 #: has several (see :meth:`uataq.instruments.Instrument.resolve_group`).
 DEFAULT_GROUP: str = "lin"
 
-#: Groups dictionary to store GroupSpace objects.
-groups: dict
+#: The research groups' :class:`~uataq.filesystem.core.GroupSpace` objects, by name.
+groups: dict[str, GroupSpace] = {
+    "lin": groupspaces.lin.LinGroup(),
+    "horel": groupspaces.horel.HorelGroup(),
+}
 
 #: Levels of data processing.
 levels: dict

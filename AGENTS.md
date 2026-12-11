@@ -178,10 +178,6 @@ its row in the table in `docs/contributing.rst` ("Writing the docs").
   archive on CHPC, otherwise fetched from the `uataq/data-pipeline` repository
   on GitHub. Off-cluster, importing uataq (and so the test suite) needs
   network access.
-- **Only group-space modules go in `filesystem/groupspaces/`**: anything else
-  there would be imported as one. That is why SODAR is `uataq/sodar.py`.
-- **`filesystem.groups` is filled by importing the group-space modules**, so
-  don't reorder the imports in `filesystem/__init__.py` without checking.
 - `read_data` returns a dict of frames, one per instrument; `get_obs` one frame
   with a text `instrument` column (take means with `numeric_only=True`).
 - `get_network_obs` and `Network` take one pollutant on purpose: several
