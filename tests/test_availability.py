@@ -117,6 +117,47 @@ class BrokenDataFile:
         raise OSError("corrupt")
 
 
+def serve(monkeypatch, files):
+    """Serve ``files`` (a list of DataFiles for each level) in place of the archive."""
+
+    def get_datafiles(self, group, level, time_range, file_pattern=None):
+        if level not in files:
+            raise errors.ReaderError(level)
+        return files[level]
+
+    monkeypatch.setattr(instruments.Instrument, "_get_datafiles", get_datafiles)
+    monkeypatch.setattr(
+        instruments.Instrument, "standardize_data", lambda self, group, data: data
+    )
+
+
+class InlinePool:
+    """Stands in for ``multiprocessing.Pool``: runs the tasks here, warnings off as in a worker."""
+
+    started: list[int] = []  # the process counts asked for
+
+    def __init__(self, processes):
+        self.started.append(processes)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def map(self, func, iterable, chunksize=None):
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return [func(item) for item in iterable]
+
+
+@pytest.fixture
+def inline_pool(monkeypatch):
+    monkeypatch.setattr(InlinePool, "started", [])
+    monkeypatch.setattr("uataq.network.multiprocessing.Pool", InlinePool)
+    return InlinePool
+
+
 @pytest.fixture
 def fake_archive(monkeypatch):
     """Serve WBB ozone from memory: raw for two days, final for the second."""
@@ -140,45 +181,20 @@ def fake_archive(monkeypatch):
         ],
     }
 
-    def get_datafiles(self, group, level, time_range, file_pattern=None):
-        if level not in files:
-            raise errors.ReaderError(level)
-        return files[level]
-
-    monkeypatch.setattr(instruments.Instrument, "_get_datafiles", get_datafiles)
-    monkeypatch.setattr(
-        instruments.Instrument, "standardize_data", lambda self, group, data: data
-    )
+    serve(monkeypatch, files)
 
 
 @pytest.mark.filterwarnings("ignore::uataq.errors.DataFileWarning")
 class TestGetAvailability:
     """End-to-end over an in-memory archive."""
 
-    def test_processes_capped_by_cpus(self, fake_archive):
+    def test_processes_capped_by_cpus(self, fake_archive, inline_pool):
         """More processes than CPUs is capped at the CPUs, not at the file count."""
-        started = []
-
-        class RecordingPool:
-            def __init__(self, processes):
-                started.append(processes)
-
-            def __enter__(self):
-                return self
-
-            def __exit__(self, *exc):
-                return False
-
-            def map(self, func, iterable, chunksize=None):
-                return [func(item) for item in iterable]
-
-        net = Network(["WBB"], "O3")
-        with (
-            patch("uataq.filesystem.core.cpu_count", return_value=2),
-            patch("uataq.network.multiprocessing.Pool", RecordingPool),
-        ):
-            net.get_availability(["2024-01-01", "2024-01-05"], workers=64)
-        assert started == [2]
+        with patch("uataq.filesystem.core.cpu_count", return_value=2):
+            Network(["WBB"], "O3").get_availability(
+                ["2024-01-01", "2024-01-05"], workers=64
+            )
+        assert inline_pool.started == [2]
 
     def test_segments(self, fake_archive):
         net = Network(["WBB"], "O3")
@@ -204,26 +220,10 @@ class TestGetAvailability:
         with pytest.warns(errors.DataFileWarning, match="Skipped .*corrupt"):
             Network(["WBB"], "O3").get_availability(levels=["raw"])
 
-    def test_a_parse_warning_reaches_the_caller(self, fake_archive, monkeypatch):
+    def test_a_parse_warning_reaches_the_caller(
+        self, fake_archive, inline_pool, monkeypatch
+    ):
         """A warning raised in a pool worker is issued again here (#297)."""
-
-        class WorkerPool:
-            """Runs the tasks with the warnings off, as a worker process's are."""
-
-            def __init__(self, processes):
-                pass
-
-            def __enter__(self):
-                return self
-
-            def __exit__(self, *exc):
-                return False
-
-            def map(self, func, iterable, chunksize=None):
-                with warnings.catch_warnings():
-                    warnings.simplefilter("ignore")
-                    return [func(item) for item in iterable]
-
         times = pd.to_datetime(["2024-01-01 12:00"])
         datafiles = [
             WarningDataFile(pd.DataFrame({"Time_UTC": times, "O3_ppb": [30.0]}))
@@ -234,7 +234,6 @@ class TestGetAvailability:
         )
         with (
             patch("uataq.filesystem.core.cpu_count", return_value=2),
-            patch("uataq.network.multiprocessing.Pool", WorkerPool),
             pytest.warns(errors.DataFileWarning, match="repeated header"),
         ):
             Network(["WBB"], "O3").get_availability(levels=["raw"], workers=2)
@@ -297,15 +296,7 @@ class TestRawOnlyConcentration:
             ],
         }
 
-        def get_datafiles(self, group, level, time_range, file_pattern=None):
-            if level not in files:
-                raise errors.ReaderError(level)
-            return files[level]
-
-        monkeypatch.setattr(instruments.Instrument, "_get_datafiles", get_datafiles)
-        monkeypatch.setattr(
-            instruments.Instrument, "standardize_data", lambda self, group, data: data
-        )
+        serve(monkeypatch, files)
 
     def test_final_rows_with_only_raw_are_final(self, manual_cal_archive):
         net = Network(["WBB"], "CO2")
@@ -331,13 +322,7 @@ class TestRawOnlyConcentration:
                 )
             ]
         }
-
-        def get_datafiles(self, group, level, time_range, file_pattern=None):
-            if level not in files:
-                raise errors.ReaderError(level)
-            return files[level]
-
-        monkeypatch.setattr(instruments.Instrument, "_get_datafiles", get_datafiles)
+        serve(monkeypatch, files)
         net = Network(["WBB"], "CO2")
 
         assert net.get_availability(["2024-01-01", "2024-01-05"]).empty

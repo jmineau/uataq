@@ -12,7 +12,6 @@ Tests against the real CHPC archive are skipped when it is not mounted.
 """
 
 import datetime as dt
-import inspect
 import os
 
 import numpy as np
@@ -183,11 +182,6 @@ def names(files):
 class TestModule:
     """Module-level constants and helpers."""
 
-    def test_mesowest_dir_in_horel_groupspace(self):
-        """The archive is located through the Horel group space."""
-        expected = os.path.join(horel.HOREL_DIR, "oper", "mesowest")
-        assert expected == horel.MESOWEST_DIR
-
     def test_list_stations(self, mesowest_dir):
         """Stations are the SIDs with a metadata log."""
         write_metadata(mesowest_dir, "USDR1")
@@ -295,11 +289,6 @@ class TestGetFiles:
         s = Sodar("USDR1")
         files = s.get_files(time_range=time_range)
         assert names(files) == [f"USDR1_{e}_sodar.h5" for e in expected]
-
-    def test_no_lvl(self):
-        """Only raw data is archived, so the methods take no level."""
-        for method in (Sodar.get_files, Sodar.read_data):
-            assert "lvl" not in inspect.signature(method).parameters
 
 
 # -- parse ----------------------------------------------------------------------

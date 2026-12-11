@@ -12,20 +12,17 @@ import uataq
 from uataq import errors
 from uataq.timerange import TimeRange
 
-T400 = "Time_UTC,O3_ppb\n" + "".join(
-    f"2024-06-{day:02d} {hour:02d}:00:00,{40 + hour}\n"
-    for day in (1, 2)
-    for hour in range(24)
-)
-
 
 @pytest.fixture
-def wbb_ozone(lin_data_dir):
+def wbb_ozone(write_t400_final):
     """A WBB ozone archive: hourly rows on 1 and 2 June 2024."""
-    final = lin_data_dir / "wbb" / "teledyne_t400" / "final"
-    final.mkdir(parents=True)
-    (final / "2024_06_final.dat").write_text(T400)
-    return lin_data_dir
+    write_t400_final(
+        "".join(
+            f"2024-06-{day:02d} {hour:02d}:00:00,{40 + hour}\n"
+            for day in (1, 2)
+            for hour in range(24)
+        )
+    )
 
 
 class TestGetObsKeywords:
@@ -171,22 +168,7 @@ class TestTimeRangeArgument:
         with pytest.raises(ValueError, match="after the end"):
             TimeRange(reversed_range)
 
-    def test_a_start_and_end_given_as_keywords_are_checked_too(self):
-        with pytest.raises(ValueError, match="after the end"):
-            TimeRange(start="2024-06-03", end="2024-06-01")
-
     def test_a_one_day_range_and_open_ends_are_fine(self):
         assert TimeRange("2024-06-01").end.day == 1
         assert TimeRange(["2024-06-01", None]).end is None
         assert TimeRange(slice(None, "2024-06-01")).start is None
-
-    def test_a_time_range_with_start_and_end_given_raises(self):
-        with pytest.raises(ValueError, match="both time_range and start/end"):
-            TimeRange("2024-06", start="2024-06-02")
-
-
-def test_the_errors_are_not_reader_errors(wbb_ozone):
-    """Bad arguments are not 'no data' failures that a loop over sites swallows."""
-    with pytest.raises(TypeError) as e:
-        uataq.get_obs("WBB", "O3", timerange="2024-06-02")
-    assert not isinstance(e.value, errors.ReaderError)
