@@ -461,8 +461,6 @@ class MobileSite(Site):
         obs: pd.DataFrame,
         gps: pd.DataFrame,
         on: str | None = None,
-        obs_on: str | None = None,
-        gps_on: str | None = None,
     ) -> gpd.GeoDataFrame:
         """
         Merge observation data with location data from GPS.
@@ -474,11 +472,8 @@ class MobileSite(Site):
         gps : pandas.DataFrame
             The GPS location data.
         on : str, optional
-            The column name to merge on. Default is ``'Time_UTC'``.
-        obs_on : str, optional
-            The column in ``obs`` to merge on. Default is the value of ``on``.
-        gps_on : str, optional
-            The column in ``gps`` to merge on. Default is the value of ``on``.
+            The column to merge on in both ``obs`` and ``gps``. Default is
+            ``'Time_UTC'``.
 
         Returns
         -------
@@ -508,31 +503,27 @@ class MobileSite(Site):
         # Merge on Time_UTC by default unless specified
         if on is None:
             on = "Time_UTC"
-        obs_on = obs_on or on
-        gps_on = gps_on or on
 
         # Convert to datetime
-        obs[obs_on] = pd.to_datetime(obs[obs_on], errors="coerce")
-        gps[gps_on] = pd.to_datetime(gps[gps_on], errors="coerce")
+        obs[on] = pd.to_datetime(obs[on], errors="coerce")
+        gps[on] = pd.to_datetime(gps[on], errors="coerce")
 
         # Drop rows with missing obs, time, or location
         obs = obs.dropna(how="all")
-        gps = gps.dropna(subset=[gps_on, "Latitude_deg", "Longitude_deg"])
+        gps = gps.dropna(subset=[on, "Latitude_deg", "Longitude_deg"])
 
         # Number the observations and keep both exact times, to choose
         # between two fixes that fall in one second
         obs["_obs_row"] = np.arange(len(obs))
-        obs["_obs_time"] = obs[obs_on]
-        gps["_gps_time"] = gps[gps_on]
+        obs["_obs_time"] = obs[on]
+        gps["_gps_time"] = gps[on]
 
         # Truncate time to seconds
-        obs[obs_on] = truncate(obs[obs_on])
-        gps[gps_on] = truncate(gps[gps_on])
+        obs[on] = truncate(obs[on])
+        gps[on] = truncate(gps[on])
 
         # Perform merge
-        obs = obs.merge(
-            gps, how="inner", left_on=obs_on, right_on=gps_on, suffixes=("", "_gps")
-        )
+        obs = obs.merge(gps, how="inner", on=on, suffixes=("", "_gps"))
 
         # Two fixes can share a second (the Pi stamps fixes with jitter), and
         # each would copy the observation: keep the fix nearest to it in time
