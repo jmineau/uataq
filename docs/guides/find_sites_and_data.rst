@@ -7,9 +7,11 @@ Find sites and data
 
     The examples under "Which sites measure what" use only the package's
     configuration and run when the documentation is built. The output of the
-    others is from runs on CHPC on 11 October 2026 (:ref:`why it is recorded <recorded-examples>`). The archive keeps
-    growing, so the dates at the end of the data, and how long a call takes,
-    will have moved on by the time you read this.
+    others is from runs on CHPC on 11 October 2026, except the availability
+    table (12 October) and the ``get_recent_obs`` examples (29 October); see
+    :ref:`why it is recorded <recorded-examples>`. The archive keeps growing, so
+    the dates at the end of the data, and how long a call takes, will have moved
+    on by the time you read this.
 
 Before you read data, find out what there is: which sites measure the pollutant
 you want, and when they have data. The tables on
@@ -60,15 +62,15 @@ which instruments it has had:
     site.instruments["teledyne_t400"].active_range
     type(site.instruments["teledyne_t400"]).__name__
 
-``get_obs``, ``read_data`` and ``get_recent_obs`` take the site ID first and pass
-the call on to a site object, which you can also get yourself:
+``get_obs``, ``read_data`` and ``get_recent_obs`` take the site ID first and
+pass the call on to a site object, which you can also get yourself:
 ``uataq.get_obs("WBB", ...)`` is ``uataq.get_site("WBB").get_obs(...)``, and the
 same for the other two. ``uataq.laboratory.sites`` lists every site ID, and
-``site.config`` holds the site's own entry (see :doc:`/reference/config`), without
-its instruments. An instrument's ``notes``, when it has any, say why its dates are
-what they are and where its data end: ``site.instruments["magee_ae33"].config["notes"]``.
-``repr(site)``, which is what a notebook shows for ``site``,
-is only the site ID and its instruments.
+``site.config`` holds the site's own entry (see :doc:`/reference/config`),
+without its instruments. An instrument's ``notes``, when it has any, say why its
+dates are what they are and where its data end:
+``site.instruments["magee_ae33"].config["notes"]``. ``repr(site)``, which is what
+a notebook shows for ``site``, is only the site ID and its instruments.
 
 Pollutant names are upper case (``NOx`` is ``'NOX'`` here), but you can type
 them in any case when you read data. To go the other way and find the sites that
@@ -241,8 +243,8 @@ A picture
 
 :meth:`Network.plot_availability` draws the table: a row for each site, time
 along the bottom, and a bar wherever there is data, shaded by level. It needs
-matplotlib (:ref:`install-extras`). Pass it the table you already have, so a change of style does not
-read the archive again.
+matplotlib (:ref:`install-extras`). Pass it the table you already have, so a
+change of style does not read the archive again.
 
 .. figure:: /_static/co2_availability.png
    :alt: Bars for each of 19 sites showing when it has CO2 data, mostly at the

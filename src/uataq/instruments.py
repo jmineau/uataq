@@ -907,6 +907,12 @@ class GPS(Instrument):
     only ``GPGGA`` sentences record neither speed nor course; both are then
     estimated from the positions (:func:`uataq.gps.estimate_speed_course`) and
     flagged in ``Speed_Estimated`` / ``Course_Estimated``.
+
+    The lin group's raw files hold one file a day for each NMEA sentence. Only
+    the ``gpgga`` files (altitude, fix quality, number of satellites) are read
+    through :func:`uataq.read_data`; ``read_data(..., sentence="gprmc")`` on the
+    instrument object (``uataq.get_site("TRX01").instruments["gps"]``) reads the
+    ``gprmc`` files (date, status, speed, course) instead.
     """
 
     model = "gps"

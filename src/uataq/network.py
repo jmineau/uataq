@@ -152,6 +152,28 @@ class Network:
     group : str | Mapping[str, str] | None
         The research group to read data from, or None to select each
         instrument's group automatically.
+
+    Notes
+    -----
+    A network keeps the sites that exist and measure the pollutant, and
+    :meth:`get_obs` leaves out those with no data in the range.
+
+    - A site ID may be in any case, and a site named twice (``"WBB"`` and
+      ``"wbb"``) is read once.
+    - A site that does not exist raises a ``ValueError`` that names it (every
+      misspelled ID): a network that dropped it would return fewer sites than
+      you asked for and look complete.
+    - A site that does not measure the pollutant is dropped without an error.
+      ``sites`` lists the ones kept, and a loop over it reaches only those. If
+      none is left, the ``ValueError`` names the sites you gave (only their
+      number when there are more than ten) and lists the sites in the
+      configuration that measure the pollutant, or says that none does.
+    - A site with no ``final`` data in the range (such as a horel vehicle in a
+      month that is only ``raw``, see :ref:`mobile-raw-only`) is left out
+      without an error, and a ``DroppedPollutantWarning`` says which one and
+      why. ``sites="all"`` does not warn: most sites are expected to drop out.
+      If no site has data, :meth:`get_obs` raises a ``ReaderError`` (see
+      :doc:`/guides/errors`).
     """
 
     def __init__(
@@ -343,9 +365,9 @@ class Network:
         -----
         Which of ``_cal`` / ``_raw`` holds the usable value is not uniform.
         TRX01's ``lgr_ugga`` is tank-calibrated (``_cal``; ``_raw`` is
-        uncalibrated), but ``lgr_ugga_manual_cal`` (from 2023-11-18, and
-        again from 2024-08-27) has ``_cal`` empty and the LGR-software
-        calibrated value in ``_raw``. Choose per ``instrument``.
+        uncalibrated), but ``lgr_ugga_manual_cal`` has ``_cal`` empty and the
+        LGR-software calibrated value in ``_raw``. Choose per ``instrument``
+        (the months of each: :ref:`mobile-trx01-lgr`).
 
         Raises
         ------

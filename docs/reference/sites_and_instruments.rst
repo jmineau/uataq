@@ -74,10 +74,10 @@ Glossary
     mobile site
         A site on a vehicle: a TRAX train (``TRX``) or a bus (``BUS``). Its
         configuration says ``"is_mobile": true`` and has no latitude or
-        longitude. :func:`get_site` gives a :class:`~sites.MobileSite` for it,
-        whose :meth:`~sites.MobileSite.get_obs` adds the position of each
+        longitude. :func:`get_site` gives a :class:`~uataq.MobileSite` for it,
+        whose :meth:`~uataq.MobileSite.get_obs` adds the position of each
         measurement from the site's ``gps``. Every other site is a fixed site
-        (:class:`~sites.Site`), with its latitude and longitude in the
+        (:class:`~uataq.Site`), with its latitude and longitude in the
         configuration.
 
     zagl
@@ -124,13 +124,11 @@ Glossary
         which pollutants the instrument measures.
 
     lgr_ugga_manual_cal
-        A second :term:`instrument name` for TRX01's ``lgr_ugga``, from
-        2023-11-18. The note in the configuration says: "Removed calibration
-        tank and manually calibrated with lgr software periodically." It has
+        A second :term:`instrument name` for TRX01's ``lgr_ugga``. The note in
+        the configuration says: "Removed calibration tank and manually
+        calibrated with lgr software periodically." It has
         ``"model": "lgr_ugga"``, so it is read like any ``lgr_ugga``, from a
-        folder of its own in the lin archive. For what its ``_cal`` and
-        ``_raw`` columns hold, see :ref:`when-cal-is-empty`. TRX01's
-        ``lgr_ugga`` is installed until 2024-08-28, so both are installed
-        from 2023-11-18 to then. :doc:`/guides/mobile_sites` says in which
-        months each has data, and :doc:`/guides/find_sites_and_data` shows
-        which has data in any period.
+        folder of its own in the lin archive. What its ``_cal`` and ``_raw``
+        columns hold, and the months each name has data, are on
+        :ref:`mobile-trx01-lgr`.
+        :doc:`/guides/find_sites_and_data` shows which has data in any period.

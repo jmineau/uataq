@@ -30,24 +30,13 @@ Sites and pollutant columns
 The site objects :func:`get_site` returns, and the function that picks a
 pollutant's columns out of a table.
 
-.. currentmodule:: uataq.sites
-
 .. autosummary::
    :toctree: ../api
    :nosignatures:
 
    Site
    MobileSite
-
-.. currentmodule:: uataq.pollutants
-
-.. autosummary::
-   :toctree: ../api
-   :nosignatures:
-
    concentration_columns
-
-.. currentmodule:: uataq
 
 Time ranges, errors and warnings
 --------------------------------
