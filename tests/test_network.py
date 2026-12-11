@@ -191,6 +191,18 @@ class TestNetworkGroupSelection:
         assert ("BUS01", ("2b_405",), None) in calls
         assert "NOx_ppb" in obs.columns
 
+    def test_a_mapping_key_at_one_site_does_not_stop_the_others(self):
+        """lgr_ugga is at WBB only: SUG is read without it, not stopped by it (#331)."""
+        times = pd.date_range("2024-06-01", periods=1, name="Time_UTC")
+        frame = pd.DataFrame({"CO2d_ppm_cal": [420.0]}, index=times)
+        net = Network(["WBB", "SUG"], "CO2", group={"lgr_ugga": "lin"})
+
+        # Past Site.read_data's check of the keys, down to the read of each file
+        with patch.object(sites, "_read_plan", return_value=frame):
+            obs = net.get_obs("2024-06-01")
+
+        assert set(obs["SID"]) == {"WBB", "SUG"}
+
 
 class TestNetworkColumns:
     """Network obs keep concentrations only, one column per name (#13)."""

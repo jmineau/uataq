@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from uataq import get_site, instruments
+from uataq import Network, get_site, instruments
 from uataq.errors import InactiveInstrumentError, ReaderError
 from uataq.filesystem.groupspaces import horel
 from uataq.timerange import TimeRange
@@ -669,6 +669,21 @@ class TestPilotFileEnd:
         assert data["Time_UTC"].tolist() == [after, after + pd.Timedelta("2s")]
 
 
+@pytest.fixture
+def trx_months(horel_dir):
+    """TRX01's 2024-05 and 2024-06 finalized files."""
+    uutrax = horel_dir / "uutrax"
+    write_trx(uutrax)
+    may = [[row[0].replace("-06-", "-05-"), *row[1:]] for row in TRX_ROWS]
+    write_csv_gz(
+        uutrax / "csv_finalized" / "TRX01_2024_05.csv.gz",
+        TRX_HEADER,
+        TRX_UNITS,
+        may,
+    )
+    return horel_dir
+
+
 class TestParseOnce:
     """
     One ``Site.read_data`` call parses each finalized CSV once.
@@ -679,20 +694,6 @@ class TestParseOnce:
 
     #: TRX01's horel instruments in June 2024 (its ES405 came in 2025-01)
     INSTRUMENTS = ["2b_205", "cr1000", "gps", "metone_es642"]
-
-    @pytest.fixture
-    def archive(self, horel_dir):
-        """TRX01's 2024-05 and 2024-06 finalized files."""
-        uutrax = horel_dir / "uutrax"
-        write_trx(uutrax)
-        may = [[row[0].replace("-06-", "-05-"), *row[1:]] for row in TRX_ROWS]
-        write_csv_gz(
-            uutrax / "csv_finalized" / "TRX01_2024_05.csv.gz",
-            TRX_HEADER,
-            TRX_UNITS,
-            may,
-        )
-        yield horel_dir
 
     @staticmethod
     def read(level: str, time_range="2024-06", instruments=None, workers=1):
@@ -705,7 +706,7 @@ class TestParseOnce:
         )
 
     @pytest.mark.parametrize("level", ["qaqc", "final"])
-    def test_each_call_parses_the_file_once(self, archive, level):
+    def test_each_call_parses_the_file_once(self, trx_months, level):
         with patch.object(horel.pd, "read_csv", wraps=pd.read_csv) as read_csv:
             data = self.read(level)
             assert sorted(data) == sorted(self.INSTRUMENTS)
@@ -716,25 +717,61 @@ class TestParseOnce:
             assert read_csv.call_count == 2
 
     @pytest.mark.parametrize("level", ["qaqc", "final"])
-    def test_columns_are_those_of_a_read_on_its_own(self, archive, level):
+    def test_columns_are_those_of_a_read_on_its_own(self, trx_months, level):
         """No instrument's columns depend on what the others did to the parse."""
         together = self.read(level)
         for name in self.INSTRUMENTS:
             alone = self.read(level, instruments=[name])[name]
             pd.testing.assert_frame_equal(together[name], alone)
 
-    def test_files_are_parsed_once_each(self, archive):
+    def test_files_are_parsed_once_each(self, trx_months):
         with patch.object(horel.pd, "read_csv", wraps=pd.read_csv) as read_csv:
             self.read("final", time_range=["2024-05", "2024-07"])
         assert read_csv.call_count == 2
 
-    def test_parallel_read_gives_the_same_frames(self, archive):
+    def test_parallel_read_gives_the_same_frames(self, trx_months):
         """Pool workers parse on their own; what they return is unchanged."""
         time_range = ["2024-05", "2024-07"]
         serial = self.read("final", time_range=time_range)
         parallel = self.read("final", time_range=time_range, workers=2)
         for name in self.INSTRUMENTS:
             pd.testing.assert_frame_equal(parallel[name], serial[name])
+
+
+class TestReadsFromFiles:
+    """The public reads over TRX01's finalized files, with nothing patched."""
+
+    def test_a_pool_reads_each_month_as_final(self, trx_months):
+        """The workers rename the columns and return picklable tasks (#331)."""
+        availability = Network(["TRX01"], "O3", group="horel").get_availability(
+            ["2024-05-01", "2024-06-30"], levels="final", workers=2
+        )
+        assert availability["SID"].tolist() == ["TRX01"] * 2
+        assert availability["level"].tolist() == ["final"] * 2
+        # One segment a month: each file holds the first day only
+        assert availability["start"].tolist() == [
+            pd.Timestamp("2024-05-01"),
+            pd.Timestamp("2024-06-01"),
+        ]
+
+    def test_the_mobile_site_joins_the_gps_from_the_same_files(self, trx_months):
+        """O3 gets the GPS row beside it, and ``GPS_Group`` names horel (#331)."""
+        obs = get_site("TRX01").get_obs("O3", time_range="2024-06-01")
+
+        # The first ozone row is flagged, and final drops it
+        assert obs["O3_ppb"].tolist() == [50.3]
+        assert obs["Latitude_deg"].tolist() == [40.76]
+        assert obs["GPS_Group"].tolist() == ["horel"]
+
+    @pytest.mark.parametrize("level, rows", [("qaqc", 3), ("final", 2)])
+    def test_es642_temperature_is_not_converted_from_the_csv(
+        self, trx_months, level, rows
+    ):
+        """The CSV is already in degC: only the raw ITMP column is Fahrenheit (#331)."""
+        data = get_site("TRX01").read_data(
+            ["metone_es642"], group="horel", level=level, time_range="2024-06-01"
+        )
+        assert data["metone_es642"]["Ambient_T_C"].tolist() == [29.3] * rows
 
 
 #: A BUS-like finalized file whose ES405 values carry the ES642's column names
