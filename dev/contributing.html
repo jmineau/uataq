@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=f0d44bf1"></script>
+    <script src="_static/documentation_options.js?v=2ec0b966"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev73+g2a73be85b" />
+  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -784,7 +784,10 @@ scale factor each.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">{SID}_{YYYY}_{MM}_sodar.h5</span></code>: the table <code class="docutils literal notranslate"><span class="pre">/obsdata/observations</span></code>, with
 <code class="docutils literal notranslate"><span class="pre">STATION_ID</span></code>, <code class="docutils literal notranslate"><span class="pre">DATTIM</span></code> (epoch seconds) and one <code class="docutils literal notranslate"><span class="pre">(n_gates,)</span></code> integer column
 per profile field (<code class="docutils literal notranslate"><span class="pre">HEIGHT</span></code>, <code class="docutils literal notranslate"><span class="pre">WS</span></code>, <code class="docutils literal notranslate"><span class="pre">WD</span></code>, <code class="docutils literal notranslate"><span class="pre">MXWS</span></code>). <code class="docutils literal notranslate"><span class="pre">-9999</span></code> becomes NaN,
-and each variable in the metadata log is divided by its <code class="docutils literal notranslate"><span class="pre">MULT</span></code>.</p></li>
+and each variable in the metadata log is divided by its <code class="docutils literal notranslate"><span class="pre">MULT</span></code>. The dataset
+names <code class="docutils literal notranslate"><span class="pre">HEIGHT</span></code>, <code class="docutils literal notranslate"><span class="pre">WD</span></code> and <code class="docutils literal notranslate"><span class="pre">WS</span></code> after uataq’s other tables, <code class="docutils literal notranslate"><span class="pre">Height_m</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Wind_Dir_deg</span></code> and <code class="docutils literal notranslate"><span class="pre">Wind_Speed_m_s</span></code>, and gives each variable its unit from the
+log (the log has none for <code class="docutils literal notranslate"><span class="pre">HEIGHT</span></code>: meters above ground level).</p></li>
 </ul>
 <p>Stations seen: USDR1 to USDR5, WSLSA, WSMLI. Stray files
 (<code class="docutils literal notranslate"><span class="pre">USDR2_2018_12_sodar_p1.h5</span></code>, <code class="docutils literal notranslate"><span class="pre">all_sodar_metadata.h5</span></code>, <code class="docutils literal notranslate"><span class="pre">_Processed/</span></code>) do not

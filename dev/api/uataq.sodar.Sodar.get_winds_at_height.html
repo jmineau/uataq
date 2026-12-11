@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=f0d44bf1"></script>
+    <script src="../_static/documentation_options.js?v=2ec0b966"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev73+g2a73be85b" />
+  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -709,18 +709,18 @@
 <dt class="sig sig-object py" id="uataq.sodar.Sodar.get_winds_at_height">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">Sodar.</span></span><span class="sig-name descname"><span class="pre">get_winds_at_height</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/sodar.html#Sodar.get_winds_at_height"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.sodar.Sodar.get_winds_at_height" title="Link to this definition">#</a></dt>
 <dd><p>Extract wind direction and speed at a given height.</p>
-<p>The gate is matched against <code class="docutils literal notranslate"><span class="pre">HEIGHT</span></code> at every timestamp, so the
+<p>The gate is matched against <code class="docutils literal notranslate"><span class="pre">Height_m</span></code> at every timestamp, so the
 result is correct even if the range gates change within <code class="docutils literal notranslate"><span class="pre">data</span></code>.
 Timestamps without a gate at <code class="docutils literal notranslate"><span class="pre">height</span></code> are dropped.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>data</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.xarray.dev/en/stable/generated/xarray.Dataset.html#xarray.Dataset" title="(in xarray v2026.12.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Dataset</span></code></a></span>) – SODAR profiles from <a class="reference internal" href="uataq.sodar.Sodar.read_data.html#uataq.sodar.Sodar.read_data" title="uataq.sodar.Sodar.read_data"><code class="xref py py-meth docutils literal notranslate"><span class="pre">read_data()</span></code></a> or <a class="reference internal" href="uataq.sodar.Sodar.parse.html#uataq.sodar.Sodar.parse" title="uataq.sodar.Sodar.parse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">parse()</span></code></a>.</p></li>
-<li><p><strong>height</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Height of the range gate, in the units of <code class="docutils literal notranslate"><span class="pre">HEIGHT</span></code> (m AGL).</p></li>
+<li><p><strong>height</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a></span>) – Height of the range gate, in meters above ground level.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">direction</span></code> and <code class="docutils literal notranslate"><span class="pre">speed</span></code> columns indexed by <code class="docutils literal notranslate"><span class="pre">Time_UTC</span></code>.</p>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">Wind_Dir_deg</span></code> and <code class="docutils literal notranslate"><span class="pre">Wind_Speed_m_s</span></code> columns indexed by <code class="docutils literal notranslate"><span class="pre">Time_UTC</span></code>.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></span></p>

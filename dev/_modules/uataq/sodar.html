@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=f0d44bf1"></script>
+    <script src="../../_static/documentation_options.js?v=2ec0b966"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev73+g2a73be85b" />
+  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -462,7 +462,9 @@
 <span class="sd">the :doc:`configuration &lt;/reference/config&gt;` and are read directly with :class:`Sodar`</span>
 <span class="sd">rather than through :func:`uataq.read_data`. Profiles are returned as an</span>
 <span class="sd">:class:`xarray.Dataset` with dimensions ``(Time_UTC, gate)``, where ``gate`` is the</span>
-<span class="sd">index of the range gate (the height is the ``HEIGHT`` variable).</span>
+<span class="sd">index of the range gate (the height is the ``Height_m`` variable). The wind</span>
+<span class="sd">direction and speed are ``Wind_Dir_deg`` and ``Wind_Speed_m_s``; the other</span>
+<span class="sd">variables keep their MesoWest names, with their unit in ``attrs["units"]``.</span>
 
 <span class="sd">Examples</span>
 <span class="sd">--------</span>
@@ -496,6 +498,14 @@
 
 <span class="c1">#: Metadata log file name suffix (``{SID}_full_metadata_log.h5``).</span>
 <span class="n">_METAFILE_SUFFIX</span> <span class="o">=</span> <span class="s2">"_full_metadata_log.h5"</span>
+
+<span class="c1">#: The archive's short names of the variables uataq names with their unit, and</span>
+<span class="c1">#: their names in the dataset. ``HEIGHT`` is in meters above ground level.</span>
+<span class="n">_RENAMES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"WD"</span><span class="p">:</span> <span class="s2">"Wind_Dir_deg"</span><span class="p">,</span>
+    <span class="s2">"WS"</span><span class="p">:</span> <span class="s2">"Wind_Speed_m_s"</span><span class="p">,</span>
+    <span class="s2">"HEIGHT"</span><span class="p">:</span> <span class="s2">"Height_m"</span><span class="p">,</span>
+<span class="p">}</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_archive_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -648,7 +658,10 @@
 <span class="sd">        -------</span>
 <span class="sd">        xarray.Dataset</span>
 <span class="sd">            ``STATION_ID`` on ``Time_UTC`` and one ``(Time_UTC, gate)``</span>
-<span class="sd">            variable per profile field (e.g. ``HEIGHT``, ``WD``, ``WS``).</span>
+<span class="sd">            variable per profile field: ``Height_m``, ``Wind_Dir_deg`` and</span>
+<span class="sd">            ``Wind_Speed_m_s`` (the archive's ``HEIGHT``, ``WD`` and ``WS``),</span>
+<span class="sd">            and the rest under their archive names, each with its unit in</span>
+<span class="sd">            ``attrs["units"]``.</span>
 <span class="sd">        """</span>
         <span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Parsing </span><span class="si">{</span><span class="n">file</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">h5</span> <span class="o">=</span> <span class="n">tables</span><span class="o">.</span><span class="n">open_file</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"r"</span><span class="p">)</span>
@@ -684,8 +697,11 @@
             <span class="c1"># Variables added to the log later are absent from older files</span>
             <span class="k">if</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">ds</span><span class="p">:</span>
                 <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span> <span class="o">=</span> <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span> <span class="o">/</span> <span class="n">mult</span>
+        <span class="k">for</span> <span class="n">var</span><span class="p">,</span> <span class="n">units</span> <span class="ow">in</span> <span class="n">variables</span><span class="p">[</span><span class="s2">"UNITS"</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">ds</span> <span class="ow">and</span> <span class="n">units</span><span class="p">:</span>
+                <span class="n">ds</span><span class="p">[</span><span class="n">var</span><span class="p">]</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"units"</span><span class="p">]</span> <span class="o">=</span> <span class="n">units</span>
 
-        <span class="k">return</span> <span class="n">ds</span></div>
+        <span class="k">return</span> <span class="n">ds</span><span class="o">.</span><span class="n">rename</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">_RENAMES</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ds</span><span class="p">})</span></div>
 
 
 <div class="viewcode-block" id="Sodar.read_data">
@@ -754,7 +770,7 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Extract wind direction and speed at a given height.</span>
 
-<span class="sd">        The gate is matched against ``HEIGHT`` at every timestamp, so the</span>
+<span class="sd">        The gate is matched against ``Height_m`` at every timestamp, so the</span>
 <span class="sd">        result is correct even if the range gates change within ``data``.</span>
 <span class="sd">        Timestamps without a gate at ``height`` are dropped.</span>
 
@@ -763,22 +779,22 @@
 <span class="sd">        data : xarray.Dataset</span>
 <span class="sd">            SODAR profiles from :meth:`read_data` or :meth:`parse`.</span>
 <span class="sd">        height : float</span>
-<span class="sd">            Height of the range gate, in the units of ``HEIGHT`` (m AGL).</span>
+<span class="sd">            Height of the range gate, in meters above ground level.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        pandas.DataFrame</span>
-<span class="sd">            ``direction`` and ``speed`` columns indexed by ``Time_UTC``.</span>
+<span class="sd">            ``Wind_Dir_deg`` and ``Wind_Speed_m_s`` columns indexed by ``Time_UTC``.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If no gate is at ``height`` anywhere in ``data``.</span>
 <span class="sd">        """</span>
-        <span class="n">is_height</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"HEIGHT"</span><span class="p">]</span> <span class="o">==</span> <span class="n">height</span>
+        <span class="n">is_height</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"Height_m"</span><span class="p">]</span> <span class="o">==</span> <span class="n">height</span>
         <span class="n">has_height</span> <span class="o">=</span> <span class="n">is_height</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="s2">"gate"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">bool</span><span class="p">(</span><span class="n">has_height</span><span class="o">.</span><span class="n">any</span><span class="p">()):</span>
-            <span class="n">heights</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"HEIGHT"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+            <span class="n">heights</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="s2">"Height_m"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
             <span class="n">available</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">unique</span><span class="p">(</span><span class="n">heights</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">heights</span><span class="p">)])</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"No SODAR gate at height </span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s2">. Available heights: </span><span class="si">{</span><span class="n">available</span><span class="si">}</span><span class="s2">"</span>
@@ -786,14 +802,13 @@
 
         <span class="n">gate</span> <span class="o">=</span> <span class="n">is_height</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="s2">"gate"</span><span class="p">)</span>  <span class="c1"># matching gate at each time</span>
         <span class="n">winds</span> <span class="o">=</span> <span class="p">(</span>
-            <span class="n">data</span><span class="p">[[</span><span class="s2">"WD"</span><span class="p">,</span> <span class="s2">"WS"</span><span class="p">]]</span>
+            <span class="n">data</span><span class="p">[[</span><span class="s2">"Wind_Dir_deg"</span><span class="p">,</span> <span class="s2">"Wind_Speed_m_s"</span><span class="p">]]</span>
             <span class="o">.</span><span class="n">isel</span><span class="p">(</span><span class="n">gate</span><span class="o">=</span><span class="n">gate</span><span class="p">)</span>
             <span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">has_height</span><span class="p">)</span>
             <span class="o">.</span><span class="n">drop_vars</span><span class="p">(</span><span class="s2">"gate"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">)</span>
             <span class="o">.</span><span class="n">to_dataframe</span><span class="p">()</span>
         <span class="p">)</span>
 
-        <span class="n">winds</span> <span class="o">=</span> <span class="n">winds</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"WD"</span><span class="p">:</span> <span class="s2">"direction"</span><span class="p">,</span> <span class="s2">"WS"</span><span class="p">:</span> <span class="s2">"speed"</span><span class="p">})</span>
         <span class="k">return</span> <span class="n">winds</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">how</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span></div>
 </div>
 
