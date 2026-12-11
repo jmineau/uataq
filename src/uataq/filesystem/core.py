@@ -747,6 +747,3 @@ class GroupSpace(metaclass=ABCMeta):
             The standardized data.
         """
         raise NotImplementedError
-
-
-groups: dict = {}
