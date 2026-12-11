@@ -526,7 +526,7 @@ class Instrument(metaclass=ABCMeta):
         if (end is not None and active_start is not None and end < active_start) or (
             start is not None and active_end is not None and start >= active_end
         ):
-            raise errors.InactiveInstrumentError(self)
+            raise errors.InactiveInstrumentError(self, self.active_range)
 
         last = None if active_end is None else pd.Timestamp(active_end) - _NS
         clipped = TimeRange(

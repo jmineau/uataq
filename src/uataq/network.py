@@ -256,7 +256,7 @@ class Network:
 
     def _validate_sites(self, given: list[str]) -> list[sites.Site]:
         """
-        Validate that all sites exist and measure the requested pollutant.
+        Get the sites that measure the requested pollutant.
 
         Parameters
         ----------
@@ -272,17 +272,10 @@ class Network:
         Raises
         ------
         ValueError
-            If a site ID is not found in the configuration. A misspelled ID
-            raises, since a read that drops it would look complete.
+            If a site ID is not found in the configuration (raised by
+            :meth:`~uataq.Laboratory.get_site`). A misspelled ID raises, since
+            a read that drops it would look complete.
         """
-        unknown = [sid for sid in given if sid not in _laboratory.laboratory.sites]
-        if unknown:
-            raise ValueError(
-                f"Site{'s' if len(unknown) > 1 else ''} "
-                f"{', '.join(repr(sid) for sid in unknown)} not found in the "
-                "configuration file. The site IDs are in uataq.laboratory.sites."
-            )
-
         valid_sites = []
 
         for sid in given:

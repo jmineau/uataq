@@ -142,6 +142,11 @@ def test_a_missing_instrument_is_a_key_error(wbb_ozone):
         uataq.read_data("WBB", "picarro")
 
 
+def test_an_unknown_site_points_to_the_site_ids():
+    with pytest.raises(ValueError, match="'XYZ' not found.*uataq.laboratory.sites"):
+        uataq.get_site("XYZ")
+
+
 class TestTimeRangeArgument:
     """An empty or reversed time_range raises; only None means everything."""
 

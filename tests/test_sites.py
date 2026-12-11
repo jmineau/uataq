@@ -1148,7 +1148,8 @@ class TestNoDataMessage:
 
         assert str(e.value) == (
             "No final data found for NO2 at BUS01: "
-            "2b_405 not read: 2b_405@BUS01 is inactive in given time_range."
+            "2b_405 not read: 2b_405@BUS01 was installed from 2021-09-28 until 2022-05-10; "
+            "the range asked for is outside it."
         )
 
     def test_read_data_names_the_instruments_and_the_level_asked_for(self, site):
@@ -1156,14 +1157,14 @@ class TestNoDataMessage:
             site.read_data("2b_205", level="Final", time_range="2023-01")
 
         assert str(e.value).startswith(
-            "No final data found for ['2b_205'] at BUS01: 2b_205 in horel groupspace: "
+            "No final data found for 2b_205 at BUS01: 2b_205 in horel groupspace: "
         )
 
     def test_read_data_without_a_level_does_not_name_one(self, site):
         with self.no_files(site, "2b_205")[0], pytest.raises(errors.ReaderError) as e:
             site.read_data("2b_205", time_range="2023-01")
 
-        assert str(e.value).startswith("No data found for ['2b_205'] at BUS01: ")
+        assert str(e.value).startswith("No data found for 2b_205 at BUS01: ")
 
     def test_reasons_are_kept_for_the_caller(self, site):
         with self.no_files(site, "2b_205")[0], pytest.raises(errors.ReaderError) as e:
@@ -1637,7 +1638,7 @@ class TestLevelTheInstrumentLacks:
             wbb.read_data("teledyne_t200", level="calibrated", time_range="2024-06")
 
         assert str(e.value) == (
-            "No calibrated data found for ['teledyne_t200'] at WBB: "
+            "No calibrated data found for teledyne_t200 at WBB: "
             "teledyne_t200 in lin groupspace: "
             "teledyne_t200@WBB has no calibrated level (it has raw, qaqc and final)."
         )
@@ -1698,7 +1699,7 @@ class TestLevelTheInstrumentLacks:
             )
 
         message = str(e.value)
-        assert message.startswith("No calibrated data found for ['2b_205'] at TRX01: ")
+        assert message.startswith("No calibrated data found for 2b_205 at TRX01: ")
         assert "lin (" in message and "horel (" in message
         assert message.count("2b_205@TRX01 has no calibrated level") == 2
 
