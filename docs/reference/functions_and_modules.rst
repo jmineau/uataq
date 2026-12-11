@@ -13,7 +13,7 @@ What each argument means is written once, on :doc:`/reference/input_parameters`.
 .. currentmodule:: uataq
 
 .. autosummary::
-   :toctree: ../api
+   :toctree: api
    :nosignatures:
 
    get_obs
@@ -31,7 +31,7 @@ The site objects :func:`get_site` returns, and the function that picks a
 pollutant's columns out of a table.
 
 .. autosummary::
-   :toctree: ../api
+   :toctree: api
    :nosignatures:
 
    Site
@@ -45,7 +45,7 @@ The time range every reading function takes, and the errors and warnings a read
 raises (the warning classes are what you filter).
 
 .. autosummary::
-   :toctree: ../api
+   :toctree: api
    :recursive:
 
    errors
@@ -58,7 +58,7 @@ Wind profiles from the horel group's SODAR stations, which are not UATAQ sites
 and are read on their own.
 
 .. autosummary::
-   :toctree: ../api
+   :toctree: api
    :recursive:
 
    sodar
@@ -70,7 +70,7 @@ The Google Street View cars' observations in Salt Lake City (2019 to 2020), a
 campaign and not UATAQ sites, read on their own.
 
 .. autosummary::
-   :toctree: ../api
+   :toctree: api
    :recursive:
 
    gsv
@@ -87,13 +87,13 @@ itself is public; the module also holds the colors ``plot_availability`` uses).
 You need these only to change uataq.
 
 .. autosummary::
-   :toctree: ../api
+   :toctree: api
    :nosignatures:
 
    Laboratory
 
 .. autosummary::
-   :toctree: ../api
+   :toctree: api
    :recursive:
 
    instruments

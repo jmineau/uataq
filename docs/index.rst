@@ -30,7 +30,7 @@ then :doc:`/getting_started/first_data`, which shows what the call returns.
   understand the data levels, the mobile sites and the errors
 - :doc:`reference/index`: the sites, columns, arguments and configuration, and
   every function and class
-- :doc:`contributing`: how uataq is laid out, and how to change it
+- :doc:`development/index`: how uataq is laid out, and how to change it
 
 .. _citing:
 
@@ -63,4 +63,4 @@ To cite uataq itself, use its DOI, in the badge at the top of this page.
    getting_started/index
    guides/index
    reference/index
-   contributing
+   development/index

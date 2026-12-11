@@ -199,8 +199,8 @@ data, data levels and flags, mobile sites, errors, columns and input parameters.
 
 **The API reference is generated.** ``docs/reference/functions_and_modules.rst``
 lists the functions and modules, and each module, class, function and class member gets
-a page in ``docs/api/`` (gitignored; a ``:toctree:`` pointing outside ``docs/`` litters the
-repo root). A module's docstring is its page's text. ``docs/_templates/autosummary/``
+a page in ``docs/reference/api/`` (gitignored).
+A module's docstring is its page's text. ``docs/_templates/autosummary/``
 and ``docs/_ext/api_pages.py`` (from python-template, which keeps class members from
 being described twice) build the pages.
 

@@ -19,7 +19,7 @@ import name `uataq`; installed from GitHub, not on PyPI. Contribution mechanics
 are in [CONTRIBUTING.md](CONTRIBUTING.md); the module layout and how a read flows,
 adding an instrument or a group space, how the docs are organized and generated,
 and longer developer notes (mobile clocks, the MetOne swap files, column-name evidence, availability,
-SODAR, the Street View tables) are in [docs/contributing.rst](docs/contributing.rst).
+SODAR, the Street View tables) are in [docs/development/contributing.rst](docs/development/contributing.rst).
 
 ## Invariants
 
@@ -38,7 +38,7 @@ SODAR, the Street View tables) are in [docs/contributing.rst](docs/contributing.
   swaps both are one instant with a time of day, the ES405's first raw row.
 - **Reads are clipped to the installed window.** `Instrument.clip_to_active`
   intersects the request with `active_range`, and the clipped range drives
-  both file selection and the row slice (why both: `docs/contributing.rst`,
+  both file selection and the row slice (why both: `docs/development/contributing.rst`,
   "The MetOne swap files"). A request that misses the window or starts at its
   removal raises `InactiveInstrumentError`.
 - **`uataq.__all__` is the public surface**: the six reading functions,
@@ -142,7 +142,7 @@ sections, the navbar: Getting started, Guides, Reference (folders of `docs/`,
 each with an `index.rst` listing its pages in the order a student asks them),
 and Contributing. A new fact goes on the page that holds its kind; a new page
 needs a question no page answers, and goes in one section's folder and index. A change that moves a fact or renames or retitles a page updates
-its row in the table in `docs/contributing.rst` ("Writing the docs").
+its row in the table in `docs/development/contributing.rst` ("Writing the docs").
 
 - **The build fails on any warning** (`-W`) and needs network access
   (intersphinx). In a docstring, write types that exist (`dict[str, str]`, not
@@ -150,13 +150,13 @@ its row in the table in `docs/contributing.rst` ("Writing the docs").
 - **Examples run when the docs build**, and a broken one fails it: a
   `.. plot::` directive in a docstring's Examples section (`>>>` lines work),
   or a `.. ipython:: python` block in an `.rst` page (options in
-  `docs/contributing.rst`). All `.rst` pages share one IPython session, so each
+  `docs/development/contributing.rst`). All `.rst` pages share one IPython session, so each
   page imports what it uses; no multi-line statement may be a block's 10th (or
   100th): the directive runs only its first line. Notebooks are off.
 - **A running example must not read the archive**, which CI does not have. It
   may use the packaged config (`uataq.get_site`, as on the Sites and
   instruments page), synthetic data, or a public download, and seeds any random
-  numbers. Examples that need the archive (listed in `docs/contributing.rst`)
+  numbers. Examples that need the archive (listed in `docs/development/contributing.rst`)
   are plain `code-block` or `pycon` blocks holding the output of a run on CHPC.
   `just test` also runs every `>>>` example under `src/` (`--doctest-modules`):
   one that needs the archive gets `# doctest: +SKIP` on its `>>>` line.
@@ -164,7 +164,7 @@ its row in the table in `docs/contributing.rst` ("Writing the docs").
   figure in `docs/_static/` if it has one.
 - **The site and instrument tables are generated** on every build
   (`docs/_ext/catalog.py`): a config or class change needs no docs edit.
-- **The API reference is generated** (`docs/contributing.rst`). A class member
+- **The API reference is generated** (`docs/development/contributing.rst`). A class member
   gets its own page when it has a docstring (a `#:` comment on a class-level
   attribute, whose first line holds no colon: napoleon reads it as
   `type: description`); one set in `__init__` is described in the class
