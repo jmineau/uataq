@@ -74,9 +74,11 @@ With ``group=None`` (the default), each instrument picks its own: the lin group
 when it operates the instrument, otherwise the group that does. When two groups'
 archives cover different periods (the instrument's ``group_dates`` in the
 :doc:`configuration </reference/config>`), a range that crosses the boundary is
-read from each group in turn, and the pieces are joined in time (TRX01's ozone
-is read from two groups: see :ref:`mobile-raw-only`). Naming a group reads the
-whole range from that group.
+split there. Each piece is read from the most preferred group whose window
+covers it, the default group first and then the order of the instrument's
+``loggers``, and the pieces are joined in time (TRX01's ozone is read from two
+groups: see :ref:`mobile-ozone-groups`). Naming a group reads the whole range
+from that group.
 
 .. _input-level:
 

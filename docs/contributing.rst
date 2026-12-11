@@ -164,7 +164,7 @@ change that moves a fact, or renames or retitles a page, updates its row here.
      - the :mod:`uataq.sodar` and :mod:`uataq.gsv` module pages
    * - The data levels, which level a read gives, ``ID``, what ``final`` keeps, flags, empty ``_cal``
      - :doc:`/guides/data_levels_and_flags`
-   * - Mobile sites: positions, the two clocks, TRX01's two LGR names, raw-only months, TRX01's ozone from two groups
+   * - Mobile sites: positions, the two clocks, TRX01's two LGR names, TRX01's ozone from two groups, raw-only months
      - :doc:`/guides/mobile_sites`
    * - Errors, warnings, the log and empty results (what a bad file does: the ``DataFileWarning`` and ``ParserError`` docstrings; how long ``get_availability`` takes: its docstring)
      - :doc:`/guides/errors`
