@@ -228,67 +228,13 @@ class Site:
         """
         Read data for the specified instruments and level.
 
-        Parameters
-        ----------
-        instruments : str or list of str or 'all'
-            The instrument(s) to read data from. If 'all', read data from all instruments.
-            Default is 'all'.
-        group : str | Mapping[str, str] | None
-            The research group to read data from. A name applies to every
-            instrument; a mapping of instrument name to group name sets it per
-            instrument. Default None selects each instrument's group
-            automatically, by time when the groups' archives cover different
-            periods: a range crossing a ``group_dates`` boundary is read from
-            each group in turn and concatenated (see
-            :meth:`~uataq.instruments.Instrument.plan_reads`).
-        level : str, optional
-            The data level to read: ``'raw'``, ``'qaqc'``, ``'calibrated'`` or
-            ``'final'``. ``'final'`` is the ready-to-share level, with the
-            pipeline's default flags applied; the lower levels are for finer
-            control. Which to use depends on how clean the data need to be for
-            what you are doing, and on how much control you want over the
-            QAQC. Default is None which reads the highest level available (per
-            group, when the read is split across groups).
-        time_range : TimeRange | TimeRangeTypes
-            The time range to read data, in UTC (see :ref:`input-time-range`).
-            Default is None which reads all available data.
-        workers : int
-            The number of worker processes for reading data. Default is 1; -1 uses every
-            available core.
-        file_pattern : str, optional
-            Keep only the files whose path contains this text (a plain
-            substring, not a glob or a regular expression). Default is None,
-            which keeps every file. See :ref:`input-file-pattern`.
+        Parameters, errors and warnings are those of :func:`uataq.read_data`,
+        which calls this method.
 
         Returns
         -------
         dict[str, pandas.DataFrame]
             A dictionary containing the data for each instrument.
-
-        Raises
-        ------
-        uataq.errors.ReaderError
-            If no data is found for the specified instruments. The message
-            says, for each, why it gave none: the files it looked for, and the
-            first and last period it has files for, or the levels it has when
-            it has none at ``level``.
-        uataq.errors.InvalidGroupError
-            If ``group`` names a group that uataq does not know. A group that
-            does not log an instrument only skips that instrument, like the
-            other :class:`~uataq.errors.ReaderError` cases.
-        uataq.errors.InstrumentNotFoundError
-            If the site has no instrument you named.
-        TypeError
-            If ``group`` is not a str, a mapping or None.
-        ValueError
-            If ``group`` is a mapping with a key that is not an instrument at
-            the site, or ``level`` is not one of the data levels.
-
-        Warns
-        -----
-        DataFileWarning
-            If a data file is not what the reader expects and the read went on
-            without all of it (see :doc:`/guides/errors`).
         """
         self._check_group(group)
 
@@ -354,77 +300,15 @@ class Site:
         """
         Get observations for each pollutant, combining instruments by pollutants.
 
-        Parameters
-        ----------
-        pollutants : str or list of str, optional
-            pollutants to read. If 'all', read all pollutants. Default is 'all'.
-        format : str, optional
-            Format of the data to return. Default is 'wide'.
-        group : str | Mapping[str, str] | None
-            The research group to read data from. A name applies to every
-            instrument; a mapping of instrument name to group name sets it per
-            instrument. Default None selects each instrument's group
-            automatically (see :ref:`input-group`).
-        time_range : TimeRange | TimeRangeTypes
-            The time range to read data, in UTC (see :ref:`input-time-range`).
-            Default is None which reads all available data.
-        workers : int, optional
-            The number of worker processes for reading data. Default is 1; -1 uses every
-            available core.
-        **kwargs
-            Only ``include_gps`` is accepted, and a fixed site ignores it (it
-            has no GPS); :meth:`MobileSite.get_obs` uses it. Any other keyword
-            raises a ``TypeError``.
+        Parameters, return value, errors and warnings are those of
+        :func:`uataq.get_obs`, which calls this method. A fixed site ignores
+        ``include_gps`` (it has no GPS); :meth:`MobileSite.get_obs` uses it.
 
         Returns
         -------
         pandas.DataFrame
-            One dataframe indexed by ``Time_UTC``, with the final-level rows of every
-            instrument that measures the requested pollutants, sorted by time.
-            The ``wide`` format has a column for each concentration column of
-            the pollutants asked for (``CO2d_ppm_cal`` and ``CO2d_ppm_raw``,
-            ``O3_ppb`` and so on: those
-            :func:`~uataq.pollutants.concentration_columns` picks with
-            ``raw=True``, so ``'NO'`` gives ``NO_ppb`` and not ``NO2_ppb``); the
-            ``long`` format has a ``pollutant`` column (those names) and a
-            ``value`` column. An ``instrument`` column after them names the
-            instrument each row came from (the name ``get_network_obs`` uses), so
-            ``obs.resample("h").mean(numeric_only=True)`` leaves it out.
-            The wide columns come instrument by instrument, in the order the
-            ``pollutants`` were asked for (a set is sorted; ``'all'`` follows
-            the site's config), and the same on every call. Rows on one
-            timestamp come in that order too.
-
-        Raises
-        ------
-        ValueError
-            If a pollutant is not measured at the site. The message says
-            which pollutants the site does measure, and tells a pollutant
-            uataq reads at other sites (``Not measured at ...``) from a name
-            it does not know (``Invalid pollutant(s)``). Also if ``group`` is a
-            mapping with a key that is not an instrument at the site.
-        TypeError
-            If you pass ``lvl`` or ``level`` (``get_obs`` always reads the
-            ``final`` level; use :func:`uataq.read_data` to read another), or
-            any other keyword it does not take (a misspelled ``time_range``,
-            say), or a ``group`` that is not a str, a mapping or None.
-
-        Warns
-        -----
-        DataFileWarning
-            If a data file is not what the reader expects and the read went on without
-            all of it (see :doc:`/guides/errors`).
-        EmptyResultWarning
-            If the instruments have files for the range but no data in it, so
-            the table has no rows. A range with no files raises
-            :class:`~uataq.errors.ReaderError` instead.
-        DroppedPollutantWarning
-            If you name several pollutants and none of the instruments that
-            measure one of them gave data (no files for the range, or not
-            installed then), so the table leaves it out. It names the
-            pollutants and the instruments. ``pollutants='all'`` does not warn,
-            and when none of the pollutants has data the read raises
-            :class:`~uataq.errors.ReaderError` instead.
+            The final-level rows of every instrument that measures the
+            pollutants asked for, as :func:`uataq.get_obs` describes.
         """
         _reject_kwargs(kwargs)
         frames = self._read_obs(pollutants, format, group, time_range, workers)
@@ -563,48 +447,14 @@ class Site:
         """
         Get recent observations from site instruments.
 
-        Parameters
-        ----------
-        recent : str or datetime.timedelta, optional
-            Time range to get recent observations. Default is 10 days.
-        pollutants : str or list of str, optional
-            Pollutants to read. If 'all', read all pollutants. Default is 'all'.
-        format : str, optional
-            Format of the data to return. Default is 'wide'.
-        group : str | Mapping[str, str] | None
-            The research group to read data from. A name applies to every
-            instrument; a mapping of instrument name to group name sets it per
-            instrument. Default None selects each instrument's group
-            automatically (see :ref:`input-group`).
-        workers : int, optional
-            The number of worker processes for reading data. Default is 1; -1 uses every
-            available core.
-        **kwargs
-            Passed to :meth:`get_obs`: only ``include_gps`` is accepted, and a
-            fixed site ignores it.
+        Parameters, return value, errors and warnings are those of
+        :func:`uataq.get_recent_obs`, which calls this method.
 
         Returns
         -------
         pandas.DataFrame
-            A dataframe containing recent observations from site instruments.
-
-        Raises
-        ------
-        uataq.errors.ReaderError
-            If no instrument has data in the range, as at a site that has
-            stopped (see :doc:`/guides/errors`).
-
-        Warns
-        -----
-        DataFileWarning
-            If a data file is not what the reader expects and the read went on without
-            all of it (see :doc:`/guides/errors`).
-        EmptyResultWarning
-            If nothing in the files falls in the range, so the table has no
-            rows (see :meth:`get_obs`).
-        DroppedPollutantWarning
-            If you name several pollutants and one of them has no data in the
-            range (see :meth:`get_obs`).
+            The observations of the last ``recent`` time, in the form
+            :meth:`get_obs` returns.
         """
         if isinstance(recent, str):
             recent = pd.to_timedelta(recent)
@@ -746,24 +596,11 @@ class MobileSite(Site):
         Get mobile site observations for each pollutant.
 
         Combines instruments by pollutant and, optionally, merges location data
-        from GPS.
+        from GPS. Parameters, errors and warnings are those of
+        :func:`uataq.get_obs`, which calls this method.
 
         Parameters
         ----------
-        pollutants : str or list of str, optional
-            pollutants to read. If 'all', read all pollutants. Default is 'all'.
-        format : str, optional
-            Format of the data to return. Default is 'wide'.
-        group : str | Mapping[str, str] | None
-            The research group to read data from. A name applies to every
-            instrument; a mapping of instrument name to group name sets it per
-            instrument. Default None selects each instrument's group
-            automatically (see :ref:`input-group`).
-        time_range : TimeRange | TimeRangeTypes, optional
-            Time range to read data, in UTC (see :ref:`input-time-range`). Default is None.
-        workers : int, optional
-            The number of worker processes for reading data. Default is 1; -1 uses every
-            available core.
         include_gps : bool, optional
             Whether to include GPS data in the returned dataframe. Default is True.
 
@@ -776,30 +613,6 @@ class MobileSite(Site):
             ``instrument`` column (``lgr_ugga`` or ``lgr_ugga_manual_cal`` for
             TRX01's CO2 and CH4, whose ``_cal`` and ``_raw`` columns mean
             different things in each), then the GPS columns.
-
-        Raises
-        ------
-        ValueError
-            If a pollutant is not measured at the site, or ``group`` names an
-            instrument the site does not have (see :meth:`Site.get_obs`).
-        TypeError
-            If you pass ``lvl`` or ``level``, another keyword ``get_obs`` does
-            not take, or a ``group`` that is not a str, a mapping or None (see
-            :meth:`Site.get_obs`).
-
-        Warns
-        -----
-        DataFileWarning
-            If a data file is not what the reader expects and the read went on without
-            all of it (see :doc:`/guides/errors`).
-        EmptyResultWarning
-            If the instruments' files hold no data in the range (see
-            :meth:`Site.get_obs`), or, with ``include_gps``, if they do but no
-            row found a GPS fix (TRX01 has no lin GPS file for 2018-09 and
-            2018-10, so its methane those months has no position).
-        DroppedPollutantWarning
-            If you name several pollutants and one of them has no data in the
-            range (see :meth:`Site.get_obs`).
 
         Notes
         -----

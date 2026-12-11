@@ -69,12 +69,9 @@ def read_data(
         instrument. Default None selects each instrument's group
         automatically (see :ref:`input-group`).
     level : str | None
-        The data level: ``'raw'``, ``'qaqc'``, ``'calibrated'`` or ``'final'``.
-        ``'final'`` is the ready-to-share level, with the pipeline's default
-        flags applied; the lower levels are for finer control. Which to use
-        depends on how clean the data need to be for what you are doing, and
-        on how much control you want over the QAQC. Default None reads the
-        highest level the instrument has. See :ref:`data-levels`.
+        The data level: ``'raw'``, ``'qaqc'``, ``'calibrated'`` or ``'final'``
+        (see :ref:`data-levels`). Default None reads the highest level the
+        instrument has (see :ref:`which-level`).
     time_range : str | list[Union[str, dt.datetime, None]] | tuple[Union[str, dt.datetime, None], Union[str, dt.datetime, None]] | slice | None
         The time range to read data, in UTC (see :ref:`input-time-range`).
         Default is None which reads all available data.
@@ -93,15 +90,21 @@ def read_data(
     Raises
     ------
     ~uataq.errors.ReaderError
-        If no instrument has data in the range (see :doc:`/guides/errors`).
+        If no instrument has data in the range. The message says, for each
+        instrument, why it gave none: the files it looked for, and the first
+        and last period it has files for, or the levels it has when it has none
+        at ``level`` (see :doc:`/guides/errors`).
     ~uataq.errors.InvalidGroupError
         If ``group`` names a group that uataq does not know. A group that does
         not log an instrument only skips that instrument, so you get a
         ``ReaderError`` when none is left.
     ~uataq.errors.InstrumentNotFoundError
         If the site has no such instrument.
+    TypeError
+        If ``group`` is not a str, a mapping or None.
     ValueError
-        If ``level`` is not one of the data levels.
+        If ``group`` is a mapping with a key that is not an instrument at the
+        site, or ``level`` is not one of the data levels.
 
     Warns
     -----
@@ -154,10 +157,21 @@ def get_obs(
     -------
     pd.DataFrame
         The observations, from the ``final`` level (see :func:`uataq.read_data`
-        to read another level), with an ``instrument`` column naming the
-        instrument each row came from. At a mobile site it is a
-        ``geopandas.GeoDataFrame`` that also has the position of each row (see
-        :doc:`/guides/mobile_sites`).
+        to read another level), indexed by ``Time_UTC`` and sorted by time. They
+        combine every instrument that measures the pollutants asked for. The
+        ``wide`` format has a column for each concentration column of the
+        pollutants (``CO2d_ppm_cal`` and ``CO2d_ppm_raw``, ``O3_ppb`` and so
+        on: those :func:`~uataq.concentration_columns` picks with ``raw=True``,
+        so ``'NO'`` gives ``NO_ppb`` and not ``NO2_ppb``); the ``long`` format
+        has a ``pollutant`` column (those names) and a ``value`` column. An
+        ``instrument`` column after them names the instrument each row came from
+        (the name :func:`get_network_obs` uses), so
+        ``obs.resample("h").mean(numeric_only=True)`` leaves it out. The wide
+        columns come instrument by instrument, in the order the ``pollutants``
+        were asked for (a set is sorted; ``'all'`` follows the site's config),
+        and the same on every call. Rows on one timestamp come in that order
+        too. At a mobile site it is a ``geopandas.GeoDataFrame`` that also has
+        the position of each row (see :doc:`/guides/mobile_sites`).
 
     Raises
     ------
@@ -166,14 +180,15 @@ def get_obs(
         The message says why for each one (see :doc:`/guides/errors`).
     ValueError
         If a pollutant is not measured at the site (the message says which
-        pollutants the site does measure), if ``group`` is a mapping with a
-        key that is not an instrument at the site, or if ``time_range`` is
-        empty (``""`` or ``[]``) or starts after it ends.
+        pollutants the site does measure, and tells a pollutant uataq reads at
+        other sites from a name it does not know), if ``group`` is a mapping
+        with a key that is not an instrument at the site, or if ``time_range``
+        is empty (``""`` or ``[]``) or starts after it ends.
     TypeError
-        If you pass ``lvl`` or ``level`` (``get_obs`` always reads the
-        ``final`` level; use :func:`uataq.read_data` to read another), any
-        other keyword it does not take (a misspelled ``time_range``, say), or
-        a ``group`` that is not a str, a mapping or None.
+        If you pass ``level`` (``get_obs`` always reads the ``final`` level;
+        use :func:`uataq.read_data` to read another), any other keyword it does
+        not take (a misspelled ``time_range``, say), or a ``group`` that is not
+        a str, a mapping or None.
 
     Warns
     -----
@@ -182,11 +197,14 @@ def get_obs(
         all of it (see :doc:`/guides/errors`).
     EmptyResultWarning
         If the site has files for the range but no data in them, so the table
-        has no rows; at a mobile site also when there are rows but none found
-        a GPS fix.
+        has no rows (a range with no files raises ``ReaderError`` instead); at
+        a mobile site also when there are rows but none found a GPS fix.
     DroppedPollutantWarning
-        If you name several pollutants and one of them has no data in the
-        range, so the table leaves it out.
+        If you name several pollutants and none of the instruments that measure
+        one of them gave data (no files for the range, or not installed then),
+        so the table leaves it out. The warning names the pollutants and the
+        instruments. ``pollutants='all'`` does not warn, and when none of the
+        pollutants has data the read raises ``ReaderError`` instead.
     """
     site = get_site(SID)
     obs = site.get_obs(pollutants, format, group, time_range, workers, **kwargs)
@@ -239,6 +257,12 @@ def get_recent_obs(
     ~uataq.errors.ReaderError
         If no instrument at the site has data in the range, as at a site that
         has stopped (see :doc:`/guides/errors`).
+    ValueError
+        If a pollutant is not measured at the site, or ``group`` is a mapping
+        with a key that is not an instrument at the site (see :func:`get_obs`).
+    TypeError
+        If you pass a keyword it does not take, or a ``group`` that is not a
+        str, a mapping or None (see :func:`get_obs`).
 
     Warns
     -----
@@ -247,10 +271,10 @@ def get_recent_obs(
         all of it (see :doc:`/guides/errors`).
     EmptyResultWarning
         If nothing in the site's files falls in the range, so the table has no
-        rows.
+        rows (see :func:`get_obs`).
     DroppedPollutantWarning
         If you name several pollutants and one of them has no data in the
-        range, so the table leaves it out.
+        range (see :func:`get_obs`).
     """
     site = get_site(SID)
     obs = site.get_recent_obs(recent, pollutants, format, group, workers, **kwargs)
@@ -313,7 +337,9 @@ def get_network_obs(
         message gives the reason for the first three sites (see
         :doc:`/guides/errors`).
     ValueError
-        If ``group`` is a mapping with a key that is not an instrument at any
+        If ``sites`` is empty, a site ID is not in the configuration, none of
+        the sites measures the pollutant (the message lists the sites that do),
+        or ``group`` is a mapping with a key that is not an instrument at any
         of the sites.
     TypeError
         If ``group`` is not a str, a mapping or None.
