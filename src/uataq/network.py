@@ -16,7 +16,7 @@ from uataq.filesystem.core import _parse_datafile, _report_parse
 from uataq.instruments import GroupSelection, Instrument, check_group
 from uataq.pollutants import concentration_columns
 from uataq.sites import _is_all
-from uataq.timerange import TimeRange, TimeRangeTypes
+from uataq.timerange import _NS, TimeRange, TimeRangeTypes
 
 _logger = logging.getLogger(__name__)
 
@@ -74,16 +74,16 @@ def _datafile_coverage(
     values = data[columns].apply(pd.to_numeric, errors="coerce")
     times = data.loc[values.notna().any(axis=1), "Time_UTC"]
 
-    start, stop = time_range
+    start, end = time_range
     if start is not None:
         times = times[times >= start]
-    # An instrument still installed has no stop; cap at now so a corrupt
+    # An instrument still installed has no end; cap at now so a corrupt
     # timestamp (seen: year ~178 billion) can't become a bin in the far future.
     now = pd.Timestamp.now("UTC").tz_localize(None)
     if future := int((times > now).sum()):
         _logger.warning(f"{datafile}: dropping {future} rows stamped after now")
-    stop = now if stop is None else min(stop, now)
-    times = times[times <= stop]
+    end = now if end is None else min(end, now)
+    times = times[times <= end]
 
     return SID, level, pd.DatetimeIndex(times).to_period(freq).unique(), reason, notes
 
@@ -102,9 +102,10 @@ def _coverage_to_segments(SID: str, coverage: dict[str, set[pd.Period]]) -> list
     Returns
     -------
     list[dict]
-        Segments with keys ``SID``, ``level``, ``start``, ``stop``. Each bin
+        Segments with keys ``SID``, ``level``, ``start``, ``end``. Each bin
         takes the highest level that covers it; consecutive bins sharing a
-        level merge into one half-open ``[start, stop)`` segment.
+        level merge into one segment ``[start, end]``, where ``end`` is the
+        last instant of the last bin.
     """
     best: dict[pd.Period, str] = {}
     for level, bins in coverage.items():
@@ -125,7 +126,7 @@ def _coverage_to_segments(SID: str, coverage: dict[str, set[pd.Period]]) -> list
             "SID": SID,
             "level": level,
             "start": first.start_time,
-            "stop": (last + 1).start_time,
+            "end": (last + 1).start_time - _NS,
         }
         for level, first, last in runs
     ]
@@ -468,8 +469,9 @@ class Network:
         -------
         pandas.DataFrame
             One row per segment, with columns ``SID``, ``level``, ``start`` and
-            ``stop``. Segments are half-open ``[start, stop)``. Sites with no
-            data have no rows.
+            ``end``. A segment includes both ends, like a time range: ``end`` is
+            the last instant of its last bin, so ``[start, end]`` can be passed to
+            ``time_range`` as it is. Sites with no data have no rows.
 
         Notes
         -----
@@ -569,7 +571,7 @@ class Network:
             for segment in _coverage_to_segments(site.SID, coverage[site.SID])
         ]
         return pd.DataFrame(
-            segments, columns=pd.Index(["SID", "level", "start", "stop"])
+            segments, columns=pd.Index(["SID", "level", "start", "end"])
         )
 
     def plot_availability(
@@ -624,9 +626,9 @@ class Network:
             site_segments = availability[availability["SID"] == SID]
             for level, segments in site_segments.groupby("level"):
                 start = mdates.date2num(segments["start"])
-                stop = mdates.date2num(segments["stop"])
+                end = mdates.date2num(segments["end"])
                 ax.broken_barh(
-                    list(zip(start, stop - start, strict=True)),
+                    list(zip(start, end - start, strict=True)),
                     (row - height / 2, height),
                     facecolors=LEVEL_COLORS[str(level)],
                     linewidth=0,
