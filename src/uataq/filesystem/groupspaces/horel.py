@@ -729,6 +729,11 @@ class HorelGroup(filesystem.GroupSpace):
         )
         return "final" if len(site_files) > 0 else "raw"
 
+    def raw_only_until(self, SID: str) -> pd.Timestamp | None:
+        """Return the end of the site's pilot phase, which has only raw data, if it had one."""
+        phase = PILOT_PHASE.get(SID)
+        return None if phase is None or phase.end is None else pd.Timestamp(phase.end)
+
     def get_files(
         self, SID: str, instrument: str, level: str, logger: str = "campbellsci"
     ) -> list[str]:

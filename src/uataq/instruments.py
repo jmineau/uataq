@@ -647,6 +647,36 @@ def _covers(window: TimeRange, start, end) -> bool:
     return starts_in and ends_in
 
 
+def _by_level(
+    instrument: Instrument, group: str, portion: TimeRange, level: str | None
+) -> list[tuple[str | None, TimeRange]]:
+    """
+    Split a portion where a read with no level must change level.
+
+    A group may keep only raw data early in an installation (horel's pilot
+    phase). With no level, the part of the portion in that period is read at
+    ``raw`` and the rest at the highest level, which a site-wide choice would
+    drop. With a level, the portion is returned as it is.
+    """
+    if level:
+        return [(level, portion)]
+    raw_end = instrument._get_groupspace(group).raw_only_until(instrument.SID)
+    if raw_end is None:
+        return [(None, portion)]
+    start, end = portion
+    if start is not None and start > raw_end:
+        return [(None, portion)]
+    steps: list[tuple[str | None, TimeRange]] = [
+        (
+            "raw",
+            TimeRange(start=start, end=raw_end if end is None else min(end, raw_end)),
+        )
+    ]
+    if end is None or end > raw_end:
+        steps.append((None, TimeRange(start=raw_end + _NS, end=end)))
+    return steps
+
+
 def _read_plan(
     instrument: Instrument,
     plan: ReadPlan,
@@ -665,20 +695,25 @@ def _read_plan(
     ReaderError
         If every portion fails. A single-portion plan re-raises its own error.
     """
-    if len(plan) == 1:
-        group, portion = plan[0]
-        return instrument.read_data(group, level, portion, workers, file_pattern)
+    steps = [
+        (group, step_level, step)
+        for group, portion in plan
+        for step_level, step in _by_level(instrument, group, portion, level)
+    ]
+    if len(steps) == 1:
+        group, step_level, step = steps[0]
+        return instrument.read_data(group, step_level, step, workers, file_pattern)
 
     frames = []
     failures = []
-    for group, portion in plan:
+    for group, step_level, step in steps:
         try:
             frames.append(
-                instrument.read_data(group, level, portion, workers, file_pattern)
+                instrument.read_data(group, step_level, step, workers, file_pattern)
             )
         except errors.ReaderError as e:
-            _logger.warning(f"No {instrument} data from {group} for {portion}: {e}")
-            failures.append(f"{group} ({portion}): {e}")
+            _logger.warning(f"No {instrument} data from {group} for {step}: {e}")
+            failures.append(f"{group} ({step}): {e}")
     if not frames:
         raise errors.ReaderError(
             f"No {instrument} data from any group: " + "; ".join(failures)

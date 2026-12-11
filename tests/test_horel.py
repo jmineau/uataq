@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from uataq import get_site
+from uataq import get_site, instruments
 from uataq.errors import InactiveInstrumentError, ReaderError
 from uataq.filesystem.groupspaces import horel
 from uataq.timerange import TimeRange
@@ -591,6 +591,9 @@ class TestPilotFileEnd:
             main / "cr1000" / "TRX01_2018_11_cr1000.h5",
             {"EPOCHTIME": epoch(after, after + pd.Timedelta("2s")), **position},
         )
+        # A finalized file, so a read with no level takes the site's highest level
+        (main / "csv_finalized").mkdir(parents=True)
+        (main / "csv_finalized" / "TRX01_2024_06.csv.gz").touch()
         yield before, after
 
     def test_each_row_is_read_once(self, archive):
@@ -600,6 +603,35 @@ class TestPilotFileEnd:
             "horel", "raw", ("2018-11-19", "2018-11-21"), estimate_motion=False
         )
         assert data.index.tolist() == [before, after, after + pd.Timedelta("2s")]
+
+    def test_no_level_reads_the_pilot_part_at_raw(self, archive):
+        """The pilot phase has only raw: a read with no level keeps its rows (#327)."""
+        before, _ = archive
+        site = get_site("TRX01")
+        time_range = ("2018-11-19", "2018-11-21")
+        data = site.read_data("gps", group="horel", time_range=time_range)["gps"]
+        assert before in data.index
+        with pytest.raises(ReaderError):  # nothing finalized in 2018
+            site.read_data("gps", group="horel", level="final", time_range=time_range)
+
+    def test_portions_split_at_the_pilot_end(self):
+        gps = get_site("TRX01").instruments["gps"]
+        end = pd.Timestamp(horel.PILOT_PHASE["TRX01"].end)
+        whole = TimeRange(start="2018-11-15", end="2018-11-25")
+        (raw, a), (rest, b) = instruments._by_level(gps, "horel", whole, None)
+        assert (raw, a.end, rest, b.start, b.end) == (
+            "raw",
+            end,
+            None,
+            end + pd.Timedelta(1, "ns"),
+            whole.end,
+        )
+        before = TimeRange(start="2016-06-01", end="2016-06-02")
+        ((level, portion),) = instruments._by_level(gps, "horel", before, None)
+        assert (level, tuple(portion)) == ("raw", tuple(before))
+        after = TimeRange(start="2019-01-01", end="2019-01-02")
+        assert instruments._by_level(gps, "horel", after, None) == [(None, after)]
+        assert instruments._by_level(gps, "horel", whole, "final") == [("final", whole)]
 
     def test_main_archive_file_is_kept_whole(self, archive, tmp_path):
         _, after = archive

@@ -528,6 +528,8 @@ class GroupSpace(metaclass=ABCMeta):
         Get the data levels a given site and instrument has.
     get_highest_level(SID, instrument)
         Get the highest data level for a given site and instrument.
+    raw_only_until(SID)
+        Get the last instant the group keeps only raw data at a site, if any.
     get_files(SID, instrument, level, logger)
         Get list of file paths for a given site, instrument, and level.
     get_datafile_key(instrument, level, logger)
@@ -585,6 +587,23 @@ class GroupSpace(metaclass=ABCMeta):
             The highest data level.
         """
         return cls.get_levels(SID, instrument)[-1]
+
+    def raw_only_until(self, SID: str) -> pd.Timestamp | None:
+        """
+        Get the last instant before which the group keeps only raw data at a site.
+
+        Parameters
+        ----------
+        SID : str
+            The site ID.
+
+        Returns
+        -------
+        pandas.Timestamp | None
+            The last instant of the raw-only period, or None if the group has
+            every level for the whole installation (the default).
+        """
+        return None
 
     @abstractmethod
     def get_files(

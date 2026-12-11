@@ -53,7 +53,9 @@ Which level a read gives
 - :func:`get_network_obs` reads each site with :func:`get_obs`, so it reads
   ``final`` too (what it leaves out: :ref:`network-rules`).
 - :func:`read_data` reads the level you give as ``level``. With none, it reads the
-  highest level the instrument has, ``final`` when it has one.
+  highest level the instrument has, ``final`` when it has one. At TRX01 and
+  TRX02, the part of the range before 19 November 2018 (the pilot phase, which
+  has only ``raw``) is read at ``raw``.
 
 Not every instrument has every level. Only the lin group's CO2 and CH4
 analyzers have ``calibrated``, and TRX01's :term:`lgr_ugga_manual_cal` does not.
