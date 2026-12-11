@@ -54,6 +54,11 @@ def day(s: str) -> pd.Period:
     return pd.Period(s, freq="D")
 
 
+def before(date: str) -> pd.Timestamp:
+    """The last instant before ``date``: a segment's ``end``."""
+    return pd.Timestamp(date) - pd.Timedelta(1, "ns")
+
+
 class TestCoverageToSegments:
     """Bins take their best level, then consecutive bins merge."""
 
@@ -63,25 +68,25 @@ class TestCoverageToSegments:
             "final": {day("2024-01-02"), day("2024-01-03")},
         }
         segments = _coverage_to_segments("WBB", coverage)
-        assert [(s["level"], s["start"], s["stop"]) for s in segments] == [
-            ("raw", pd.Timestamp("2024-01-01"), pd.Timestamp("2024-01-02")),
-            ("final", pd.Timestamp("2024-01-02"), pd.Timestamp("2024-01-04")),
+        assert [(s["level"], s["start"], s["end"]) for s in segments] == [
+            ("raw", pd.Timestamp("2024-01-01"), before("2024-01-02")),
+            ("final", pd.Timestamp("2024-01-02"), before("2024-01-04")),
         ]
         assert all(s["SID"] == "WBB" for s in segments)
 
     def test_gap_splits_a_run(self):
         coverage = {"qaqc": {day("2024-01-01"), day("2024-01-03")}}
         segments = _coverage_to_segments("WBB", coverage)
-        assert [(s["start"], s["stop"]) for s in segments] == [
-            (pd.Timestamp("2024-01-01"), pd.Timestamp("2024-01-02")),
-            (pd.Timestamp("2024-01-03"), pd.Timestamp("2024-01-04")),
+        assert [(s["start"], s["end"]) for s in segments] == [
+            (pd.Timestamp("2024-01-01"), before("2024-01-02")),
+            (pd.Timestamp("2024-01-03"), before("2024-01-04")),
         ]
 
     def test_monthly_bins(self):
         coverage = {"final": {pd.Period("2024-01", "M"), pd.Period("2024-02", "M")}}
         (segment,) = _coverage_to_segments("WBB", coverage)
         assert segment["start"] == pd.Timestamp("2024-01-01")
-        assert segment["stop"] == pd.Timestamp("2024-03-01")
+        assert segment["end"] == before("2024-03-01")
 
     def test_empty(self):
         assert _coverage_to_segments("WBB", {}) == []
@@ -178,10 +183,10 @@ class TestGetAvailability:
     def test_segments(self, fake_archive):
         net = Network(["WBB"], "O3")
         availability = net.get_availability(["2024-01-01", "2024-01-05"])
-        assert list(availability.columns) == ["SID", "level", "start", "stop"]
-        assert [(r.level, r.start, r.stop) for r in availability.itertuples()] == [
-            ("raw", pd.Timestamp("2024-01-01"), pd.Timestamp("2024-01-02")),
-            ("final", pd.Timestamp("2024-01-02"), pd.Timestamp("2024-01-03")),
+        assert list(availability.columns) == ["SID", "level", "start", "end"]
+        assert [(r.level, r.start, r.end) for r in availability.itertuples()] == [
+            ("raw", pd.Timestamp("2024-01-01"), before("2024-01-02")),
+            ("final", pd.Timestamp("2024-01-02"), before("2024-01-03")),
         ]
 
     def test_time_range_clips_rows(self, fake_archive):
@@ -306,8 +311,8 @@ class TestRawOnlyConcentration:
         net = Network(["WBB"], "CO2")
         availability = net.get_availability(["2024-01-01", "2024-01-05"])
 
-        assert [(r.level, r.start, r.stop) for r in availability.itertuples()] == [
-            ("final", pd.Timestamp("2024-01-01"), pd.Timestamp("2024-01-03")),
+        assert [(r.level, r.start, r.end) for r in availability.itertuples()] == [
+            ("final", pd.Timestamp("2024-01-01"), before("2024-01-03")),
         ]
 
     def test_a_spread_is_not_a_concentration(self, manual_cal_archive, monkeypatch):
