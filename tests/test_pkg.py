@@ -13,6 +13,8 @@ Additional organized tests are in:
 
 import importlib.metadata
 import inspect
+import subprocess
+import sys
 from unittest.mock import create_autospec, patch
 
 import pytest
@@ -32,6 +34,22 @@ class TestPackageMetadata:
         assert len(uataq.__version__) > 0
         # the installed distribution's version (setuptools-scm, from git tags)
         assert uataq.__version__ == importlib.metadata.version("uataq")
+
+
+class TestLazyModules:
+    """``uataq.gsv`` and ``uataq.sodar`` work after ``import uataq`` without loading xarray."""
+
+    def test_modules_import_on_first_use(self):
+        code = (
+            "import sys, uataq\n"
+            "assert 'xarray' not in sys.modules\n"
+            "assert uataq.gsv.get_obs and uataq.sodar.Sodar\n"
+        )
+        subprocess.run([sys.executable, "-c", code], check=True)
+
+    def test_unknown_name_raises_attribute_error(self):
+        with pytest.raises(AttributeError, match="no attribute 'nope'"):
+            _ = uataq.nope
 
 
 class TestPublicAPI:
