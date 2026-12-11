@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -732,8 +732,9 @@ network is thousands of files; use a compute node.</p></li>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>One row per segment, with columns <code class="docutils literal notranslate"><span class="pre">SID</span></code>, <code class="docutils literal notranslate"><span class="pre">level</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code> and
-<code class="docutils literal notranslate"><span class="pre">stop</span></code>. Segments are half-open <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">stop)</span></code>. Sites with no
-data have no rows.</p>
+<code class="docutils literal notranslate"><span class="pre">end</span></code>. A segment includes both ends, like a time range: <code class="docutils literal notranslate"><span class="pre">end</span></code> is
+the last instant of its last bin, so <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">end]</span></code> can be passed to
+<code class="docutils literal notranslate"><span class="pre">time_range</span></code> as it is. Sites with no data have no rows.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></span></p>

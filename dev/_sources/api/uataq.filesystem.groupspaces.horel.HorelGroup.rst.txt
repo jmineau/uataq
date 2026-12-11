@@ -33,6 +33,7 @@ uataq.filesystem.groupspaces.horel.HorelGroup
    ~HorelGroup.get_files
    ~HorelGroup.get_highest_level
    ~HorelGroup.get_levels
+   ~HorelGroup.raw_only_until
    ~HorelGroup.standardize_data
 
 

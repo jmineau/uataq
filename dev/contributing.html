@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="_static/documentation_options.js?v=a17aede5"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -63,7 +63,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -573,9 +573,9 @@ keys.</p>
 <p><strong>A new group space.</strong> Add <code class="docutils literal notranslate"><span class="pre">filesystem/groupspaces/&lt;name&gt;.py</span></code> with a
 <code class="docutils literal notranslate"><span class="pre">GroupSpace</span></code> subclass, its <code class="docutils literal notranslate"><span class="pre">DataFile</span></code> classes and a <code class="docutils literal notranslate"><span class="pre">column_mapping</span></code> dict (the
 group’s column names to uataq’s, applied by its <code class="docutils literal notranslate"><span class="pre">standardize_data</span></code>), modeled on
-<code class="docutils literal notranslate"><span class="pre">lin.py</span></code> and <code class="docutils literal notranslate"><span class="pre">horel.py</span></code>, and register it at the bottom of that module:
-<code class="docutils literal notranslate"><span class="pre">filesystem.groups[&quot;&lt;name&gt;&quot;]</span> <span class="pre">=</span> <span class="pre">&lt;Name&gt;Group()</span></code>. Nothing else needs to import it:
-<code class="docutils literal notranslate"><span class="pre">groupspaces/__init__.py</span></code> star-imports every non-underscore module in the folder.
+<code class="docutils literal notranslate"><span class="pre">lin.py</span></code> and <code class="docutils literal notranslate"><span class="pre">horel.py</span></code>, and add it in two lines: <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">.</span> <span class="pre">import</span> <span class="pre">&lt;name&gt;</span></code> in
+<code class="docutils literal notranslate"><span class="pre">groupspaces/__init__.py</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;&lt;name&gt;&quot;:</span> <span class="pre">groupspaces.&lt;name&gt;.&lt;Name&gt;Group()</span></code> in the
+<code class="docutils literal notranslate"><span class="pre">groups</span></code> dictionary in <code class="docutils literal notranslate"><span class="pre">filesystem/__init__.py</span></code>.
 Its API page appears by itself (“Functions and modules” lists <code class="docutils literal notranslate"><span class="pre">filesystem</span></code>
 recursively).</p>
 </section>

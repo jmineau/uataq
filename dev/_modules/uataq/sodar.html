@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -732,6 +732,8 @@
 <span class="sd">        ------</span>
 <span class="sd">        uataq.errors.ReaderError</span>
 <span class="sd">            If no files overlap ``time_range``.</span>
+<span class="sd">        uataq.errors.ParserError</span>
+<span class="sd">            If a file's ``/obsdata/observations`` is not a table.</span>
 <span class="sd">        """</span>
         <span class="n">time_range</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
         <span class="n">files</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_files</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>

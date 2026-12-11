@@ -1,0 +1,5 @@
+uataq.filesystem.core.GroupSpace.raw\_only\_until
+=================================================
+
+.. currentmodule:: uataq.filesystem.core
+.. automethod:: GroupSpace.raw_only_until

@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -514,7 +514,9 @@ one given raises an error (see <a class="reference internal" href="errors.html">
 <li><p><a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a> reads each site with <a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>, so it reads
 <code class="docutils literal notranslate"><span class="pre">final</span></code> too (what it leaves out: <a class="reference internal" href="read_data.html#network-rules"><span class="std std-ref">Which sites a network keeps</span></a>).</p></li>
 <li><p><a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a> reads the level you give as <code class="docutils literal notranslate"><span class="pre">level</span></code>. With none, it reads the
-highest level the instrument has, <code class="docutils literal notranslate"><span class="pre">final</span></code> when it has one.</p></li>
+highest level the instrument has, <code class="docutils literal notranslate"><span class="pre">final</span></code> when it has one. At TRX01 and
+TRX02, the part of the range before 19 November 2018 (the pilot phase, which
+has only <code class="docutils literal notranslate"><span class="pre">raw</span></code>) is read at <code class="docutils literal notranslate"><span class="pre">raw</span></code>.</p></li>
 </ul>
 <p>Not every instrument has every level. Only the lin group’s CO2 and CH4
 analyzers have <code class="docutils literal notranslate"><span class="pre">calibrated</span></code>, and TRX01’s <a class="reference internal" href="../reference/sites_and_instruments.html#term-lgr_ugga_manual_cal"><span class="xref std std-term">lgr_ugga_manual_cal</span></a> does not.

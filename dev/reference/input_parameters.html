@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -909,8 +909,8 @@ from a run on CHPC on 30 October 2026):</p>
 </section>
 <section id="include-gps">
 <span id="input-include-gps"></span><h2>Include GPS<a class="headerlink" href="#include-gps" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">include_gps</span></code> (a mobile site’s <a class="reference internal" href="../api/uataq.sites.MobileSite.get_obs.html#uataq.sites.MobileSite.get_obs" title="uataq.sites.MobileSite.get_obs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_obs()</span></code></a>, which
-<a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> and <a class="reference internal" href="../api/uataq.get_recent_obs.html#uataq.get_recent_obs" title="uataq.get_recent_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_recent_obs()</span></code></a> pass it to) is <code class="docutils literal notranslate"><span class="pre">True</span></code> by default: each row gets the position
+<p><code class="docutils literal notranslate"><span class="pre">include_gps</span></code> (a parameter of <a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> and <a class="reference internal" href="../api/uataq.get_recent_obs.html#uataq.get_recent_obs" title="uataq.get_recent_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_recent_obs()</span></code></a>, used at a
+mobile site) is <code class="docutils literal notranslate"><span class="pre">True</span></code> by default: each row gets the position
 of the vehicle, and a row the GPS cannot place is left out (see
 <a class="reference internal" href="../guides/mobile_sites.html#mobile-no-gps"><span class="std std-ref">Months with no GPS fix</span></a>). <code class="docutils literal notranslate"><span class="pre">include_gps=False</span></code> returns the measurements alone, as
 a plain <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>, with every row. A fixed site has no GPS and ignores it.

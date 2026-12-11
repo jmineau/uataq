@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -608,31 +608,31 @@ time that has data:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">Network</span><span class="p">([</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CSP"</span><span class="p">,</span> <span class="s2">"HDP"</span><span class="p">],</span> <span class="s2">"CH4"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">avail</span> <span class="o">=</span> <span class="n">net</span><span class="o">.</span><span class="n">get_availability</span><span class="p">([</span><span class="s2">"2024-01-01"</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"W"</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="s2">"final"</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">avail</span>
-<span class="go">   SID  level      start       stop</span>
-<span class="go">0  WBB  final 2024-01-01 2024-11-25</span>
-<span class="go">1  WBB  final 2024-12-02 2026-10-19</span>
-<span class="go">2  CSP  final 2024-01-01 2024-12-16</span>
-<span class="go">3  CSP  final 2024-12-30 2026-10-12</span>
-<span class="go">4  HDP  final 2024-01-01 2025-02-10</span>
+<span class="go">   SID  level      start                           end</span>
+<span class="go">0  WBB  final 2024-01-01 2024-11-24 23:59:59.999999999</span>
+<span class="go">1  WBB  final 2024-12-02 2026-12-13 23:59:59.999999999</span>
+<span class="go">2  CSP  final 2024-01-01 2024-12-15 23:59:59.999999999</span>
+<span class="go">3  CSP  final 2024-12-30 2026-12-13 23:59:59.999999999</span>
+<span class="go">4  HDP  final 2024-01-01 2025-02-09 23:59:59.999999999</span>
 </pre></div>
 </div>
 <p>Each row is one site (<code class="docutils literal notranslate"><span class="pre">SID</span></code>), one data level (<code class="docutils literal notranslate"><span class="pre">level</span></code>) and one stretch from
-<code class="docutils literal notranslate"><span class="pre">start</span></code> up to, but not including, <code class="docutils literal notranslate"><span class="pre">stop</span></code> (a <code class="docutils literal notranslate"><span class="pre">time_range</span></code> includes its end,
-so read a stretch with <code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">stop</span> <span class="pre">-</span> <span class="pre">pd.Timedelta(1,</span> <span class="pre">&quot;ns&quot;)]</span></code>). The times are
-UTC, like the data.
+<code class="docutils literal notranslate"><span class="pre">start</span></code> to <code class="docutils literal notranslate"><span class="pre">end</span></code>. Both are included, as in a <code class="docutils literal notranslate"><span class="pre">time_range</span></code>, and <code class="docutils literal notranslate"><span class="pre">end</span></code> is
+the last instant of the last bin, so a row’s ends read it back as they are:
+<code class="docutils literal notranslate"><span class="pre">[start,</span> <span class="pre">end]</span></code>. The times are UTC, like the data.
 Between two rows of the same site there is a gap with no data: WBB has none for
 the week starting 2024-11-25, and CSP has none for the two weeks starting
-2024-12-16. HDP’s last row stops on 2025-02-10, and nothing follows it: HDP has
-no data after that. A site with no data in the range has no rows at all. A
-stop can fall after the day of the run (this one was on 12 October 2026): the
-last weekly bin, from 12 to 19 October, holds the data up to the run.</p>
+2024-12-16. HDP’s last row ends on 2025-02-09, and nothing follows it: HDP has
+no data after that. A site with no data in the range has no rows at all. An
+end can fall after the day of the run (this one was on 10 December 2026): the
+last weekly bin, from 7 to 13 December, holds the data up to the run.</p>
 <p>To get the first and last date for each site:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">avail</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"SID"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="p">(</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">),</span> <span class="n">last</span><span class="o">=</span><span class="p">(</span><span class="s2">"stop"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">))</span>
-<span class="go">         first       last</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">avail</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"SID"</span><span class="p">)</span><span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">first</span><span class="o">=</span><span class="p">(</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">),</span> <span class="n">last</span><span class="o">=</span><span class="p">(</span><span class="s2">"end"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">))</span>
+<span class="go">         first                          last</span>
 <span class="go">SID</span>
-<span class="go">CSP 2024-01-01 2026-10-12</span>
-<span class="go">HDP 2024-01-01 2025-02-10</span>
-<span class="go">WBB 2024-01-01 2026-10-19</span>
+<span class="go">CSP 2024-01-01 2026-12-13 23:59:59.999999999</span>
+<span class="go">HDP 2024-01-01 2025-02-09 23:59:59.999999999</span>
+<span class="go">WBB 2024-01-01 2026-12-13 23:59:59.999999999</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">last</span></code> is the end of the final bin (see below), not the time of the last
@@ -648,13 +648,13 @@ hides a short gap. WBB logged no CO2 at all on 4 March 2024. Daily bins
 (the default) show it, and weekly bins do not:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">co2</span> <span class="o">=</span> <span class="n">Network</span><span class="p">([</span><span class="s2">"WBB"</span><span class="p">],</span> <span class="s2">"CO2"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">co2</span><span class="o">.</span><span class="n">get_availability</span><span class="p">(</span><span class="s2">"2024-03"</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="s2">"final"</span><span class="p">])</span>
-<span class="go">   SID  level      start       stop</span>
-<span class="go">0  WBB  final 2024-03-01 2024-03-04</span>
-<span class="go">1  WBB  final 2024-03-05 2024-03-24</span>
-<span class="go">2  WBB  final 2024-03-25 2024-04-01</span>
+<span class="go">   SID  level      start                           end</span>
+<span class="go">0  WBB  final 2024-03-01 2024-03-03 23:59:59.999999999</span>
+<span class="go">1  WBB  final 2024-03-05 2024-03-23 23:59:59.999999999</span>
+<span class="go">2  WBB  final 2024-03-25 2024-03-31 23:59:59.999999999</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">co2</span><span class="o">.</span><span class="n">get_availability</span><span class="p">(</span><span class="s2">"2024-03"</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"W"</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="s2">"final"</span><span class="p">])</span>
-<span class="go">   SID  level      start       stop</span>
-<span class="go">0  WBB  final 2024-02-26 2024-04-01</span>
+<span class="go">   SID  level      start                           end</span>
+<span class="go">0  WBB  final 2024-02-26 2024-03-31 23:59:59.999999999</span>
 </pre></div>
 </div>
 <p>The weekly row starts on 2024-02-26 because weeks start on Monday. A bin at
@@ -669,10 +669,10 @@ either end of the range can reach past it. <code class="docutils literal notrans
 <code class="docutils literal notranslate"><span class="pre">qaqc</span></code> was therefore measured, but the final level has nothing for it. WBB
 has no final CO2 for August 2021:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">co2</span><span class="o">.</span><span class="n">get_availability</span><span class="p">(</span><span class="s2">"2021"</span><span class="p">,</span> <span class="n">freq</span><span class="o">=</span><span class="s2">"M"</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="p">[</span><span class="s2">"qaqc"</span><span class="p">,</span> <span class="s2">"final"</span><span class="p">])</span>
-<span class="go">   SID  level      start       stop</span>
-<span class="go">0  WBB  final 2021-01-01 2021-08-01</span>
-<span class="go">1  WBB   qaqc 2021-08-01 2021-09-01</span>
-<span class="go">2  WBB  final 2021-09-01 2022-01-01</span>
+<span class="go">   SID  level      start                           end</span>
+<span class="go">0  WBB  final 2021-01-01 2021-07-31 23:59:59.999999999</span>
+<span class="go">1  WBB   qaqc 2021-08-01 2021-08-31 23:59:59.999999999</span>
+<span class="go">2  WBB  final 2021-09-01 2021-12-31 23:59:59.999999999</span>
 </pre></div>
 </div>
 <p><a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> always reads the final level, so it has nothing to return for

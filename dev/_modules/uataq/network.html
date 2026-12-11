@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -462,7 +462,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">uataq.instruments</span><span class="w"> </span><span class="kn">import</span> <span class="n">GroupSelection</span><span class="p">,</span> <span class="n">Instrument</span><span class="p">,</span> <span class="n">check_group</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">uataq.pollutants</span><span class="w"> </span><span class="kn">import</span> <span class="n">concentration_columns</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">uataq.sites</span><span class="w"> </span><span class="kn">import</span> <span class="n">_is_all</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">uataq.timerange</span><span class="w"> </span><span class="kn">import</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">TimeRangeTypes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">uataq.timerange</span><span class="w"> </span><span class="kn">import</span> <span class="n">_NS</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">TimeRangeTypes</span>
 
 <span class="n">_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
@@ -520,16 +520,16 @@
     <span class="n">values</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span><span class="p">)</span>
     <span class="n">times</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">values</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"Time_UTC"</span><span class="p">]</span>
 
-    <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="n">time_range</span>
+    <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">time_range</span>
     <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">times</span> <span class="o">=</span> <span class="n">times</span><span class="p">[</span><span class="n">times</span> <span class="o">&gt;=</span> <span class="n">start</span><span class="p">]</span>
-    <span class="c1"># An instrument still installed has no stop; cap at now so a corrupt</span>
+    <span class="c1"># An instrument still installed has no end; cap at now so a corrupt</span>
     <span class="c1"># timestamp (seen: year ~178 billion) can't become a bin in the far future.</span>
     <span class="n">now</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="s2">"UTC"</span><span class="p">)</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">future</span> <span class="o">:=</span> <span class="nb">int</span><span class="p">((</span><span class="n">times</span> <span class="o">&gt;</span> <span class="n">now</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()):</span>
         <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">datafile</span><span class="si">}</span><span class="s2">: dropping </span><span class="si">{</span><span class="n">future</span><span class="si">}</span><span class="s2"> rows stamped after now"</span><span class="p">)</span>
-    <span class="n">stop</span> <span class="o">=</span> <span class="n">now</span> <span class="k">if</span> <span class="n">stop</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">min</span><span class="p">(</span><span class="n">stop</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
-    <span class="n">times</span> <span class="o">=</span> <span class="n">times</span><span class="p">[</span><span class="n">times</span> <span class="o">&lt;=</span> <span class="n">stop</span><span class="p">]</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="n">now</span> <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">min</span><span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="n">now</span><span class="p">)</span>
+    <span class="n">times</span> <span class="o">=</span> <span class="n">times</span><span class="p">[</span><span class="n">times</span> <span class="o">&lt;=</span> <span class="n">end</span><span class="p">]</span>
 
     <span class="k">return</span> <span class="n">SID</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">times</span><span class="p">)</span><span class="o">.</span><span class="n">to_period</span><span class="p">(</span><span class="n">freq</span><span class="p">)</span><span class="o">.</span><span class="n">unique</span><span class="p">(),</span> <span class="n">reason</span><span class="p">,</span> <span class="n">notes</span>
 
@@ -548,9 +548,10 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    list[dict]</span>
-<span class="sd">        Segments with keys ``SID``, ``level``, ``start``, ``stop``. Each bin</span>
+<span class="sd">        Segments with keys ``SID``, ``level``, ``start``, ``end``. Each bin</span>
 <span class="sd">        takes the highest level that covers it; consecutive bins sharing a</span>
-<span class="sd">        level merge into one half-open ``[start, stop)`` segment.</span>
+<span class="sd">        level merge into one segment ``[start, end]``, where ``end`` is the</span>
+<span class="sd">        last instant of the last bin.</span>
 <span class="sd">    """</span>
     <span class="n">best</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Period</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="k">for</span> <span class="n">level</span><span class="p">,</span> <span class="n">bins</span> <span class="ow">in</span> <span class="n">coverage</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -571,7 +572,7 @@
             <span class="s2">"SID"</span><span class="p">:</span> <span class="n">SID</span><span class="p">,</span>
             <span class="s2">"level"</span><span class="p">:</span> <span class="n">level</span><span class="p">,</span>
             <span class="s2">"start"</span><span class="p">:</span> <span class="n">first</span><span class="o">.</span><span class="n">start_time</span><span class="p">,</span>
-            <span class="s2">"stop"</span><span class="p">:</span> <span class="p">(</span><span class="n">last</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">start_time</span><span class="p">,</span>
+            <span class="s2">"end"</span><span class="p">:</span> <span class="p">(</span><span class="n">last</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">start_time</span> <span class="o">-</span> <span class="n">_NS</span><span class="p">,</span>
         <span class="p">}</span>
         <span class="k">for</span> <span class="n">level</span><span class="p">,</span> <span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="ow">in</span> <span class="n">runs</span>
     <span class="p">]</span>
@@ -706,7 +707,7 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_validate_sites</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">given</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">sites</span><span class="o">.</span><span class="n">Site</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Validate that all sites exist and measure the requested pollutant.</span>
+<span class="sd">        Get the sites that measure the requested pollutant.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -722,17 +723,10 @@
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If a site ID is not found in the configuration. A misspelled ID</span>
-<span class="sd">            raises, since a read that drops it would look complete.</span>
+<span class="sd">            If a site ID is not found in the configuration (raised by</span>
+<span class="sd">            :meth:`~uataq.Laboratory.get_site`). A misspelled ID raises, since</span>
+<span class="sd">            a read that drops it would look complete.</span>
 <span class="sd">        """</span>
-        <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span><span class="n">sid</span> <span class="k">for</span> <span class="n">sid</span> <span class="ow">in</span> <span class="n">given</span> <span class="k">if</span> <span class="n">sid</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_laboratory</span><span class="o">.</span><span class="n">laboratory</span><span class="o">.</span><span class="n">sites</span><span class="p">]</span>
-        <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"Site</span><span class="si">{</span><span class="s1">'s'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="nb">len</span><span class="p">(</span><span class="n">unknown</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2"> "</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="n">sid</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">sid</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">unknown</span><span class="p">)</span><span class="si">}</span><span class="s2"> not found in the "</span>
-                <span class="s2">"configuration file. The site IDs are in uataq.laboratory.sites."</span>
-            <span class="p">)</span>
-
         <span class="n">valid_sites</span> <span class="o">=</span> <span class="p">[]</span>
 
         <span class="k">for</span> <span class="n">sid</span> <span class="ow">in</span> <span class="n">given</span><span class="p">:</span>
@@ -924,8 +918,9 @@
 <span class="sd">        -------</span>
 <span class="sd">        pandas.DataFrame</span>
 <span class="sd">            One row per segment, with columns ``SID``, ``level``, ``start`` and</span>
-<span class="sd">            ``stop``. Segments are half-open ``[start, stop)``. Sites with no</span>
-<span class="sd">            data have no rows.</span>
+<span class="sd">            ``end``. A segment includes both ends, like a time range: ``end`` is</span>
+<span class="sd">            the last instant of its last bin, so ``[start, end]`` can be passed to</span>
+<span class="sd">            ``time_range`` as it is. Sites with no data have no rows.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
@@ -1025,7 +1020,7 @@
             <span class="k">for</span> <span class="n">segment</span> <span class="ow">in</span> <span class="n">_coverage_to_segments</span><span class="p">(</span><span class="n">site</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="n">coverage</span><span class="p">[</span><span class="n">site</span><span class="o">.</span><span class="n">SID</span><span class="p">])</span>
         <span class="p">]</span>
         <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
-            <span class="n">segments</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">([</span><span class="s2">"SID"</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="s2">"stop"</span><span class="p">])</span>
+            <span class="n">segments</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">([</span><span class="s2">"SID"</span><span class="p">,</span> <span class="s2">"level"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">])</span>
         <span class="p">)</span></div>
 
 
@@ -1083,9 +1078,9 @@
             <span class="n">site_segments</span> <span class="o">=</span> <span class="n">availability</span><span class="p">[</span><span class="n">availability</span><span class="p">[</span><span class="s2">"SID"</span><span class="p">]</span> <span class="o">==</span> <span class="n">SID</span><span class="p">]</span>
             <span class="k">for</span> <span class="n">level</span><span class="p">,</span> <span class="n">segments</span> <span class="ow">in</span> <span class="n">site_segments</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"level"</span><span class="p">):</span>
                 <span class="n">start</span> <span class="o">=</span> <span class="n">mdates</span><span class="o">.</span><span class="n">date2num</span><span class="p">(</span><span class="n">segments</span><span class="p">[</span><span class="s2">"start"</span><span class="p">])</span>
-                <span class="n">stop</span> <span class="o">=</span> <span class="n">mdates</span><span class="o">.</span><span class="n">date2num</span><span class="p">(</span><span class="n">segments</span><span class="p">[</span><span class="s2">"stop"</span><span class="p">])</span>
+                <span class="n">end</span> <span class="o">=</span> <span class="n">mdates</span><span class="o">.</span><span class="n">date2num</span><span class="p">(</span><span class="n">segments</span><span class="p">[</span><span class="s2">"end"</span><span class="p">])</span>
                 <span class="n">ax</span><span class="o">.</span><span class="n">broken_barh</span><span class="p">(</span>
-                    <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">-</span> <span class="n">start</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)),</span>
+                    <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">-</span> <span class="n">start</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)),</span>
                     <span class="p">(</span><span class="n">row</span> <span class="o">-</span> <span class="n">height</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span>
                     <span class="n">facecolors</span><span class="o">=</span><span class="n">LEVEL_COLORS</span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">level</span><span class="p">)],</span>
                     <span class="n">linewidth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>

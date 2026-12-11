@@ -24,6 +24,7 @@ uataq.filesystem.core.GroupSpace
    ~GroupSpace.get_files
    ~GroupSpace.get_highest_level
    ~GroupSpace.get_levels
+   ~GroupSpace.raw_only_until
    ~GroupSpace.standardize_data
 
 

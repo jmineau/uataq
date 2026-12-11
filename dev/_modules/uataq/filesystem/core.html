@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../../../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -459,6 +459,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextvars</span><span class="w"> </span><span class="kn">import</span> <span class="n">ContextVar</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Integral</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
@@ -525,10 +526,12 @@
 <span class="sd">    ValueError</span>
 <span class="sd">        If ``workers`` is not -1 or a positive integer.</span>
 <span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">workers</span><span class="p">,</span> <span class="n">Integral</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="n">workers</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="n">workers</span> <span class="o">!=</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"workers must be a positive integer or -1 (every core), got </span><span class="si">{</span><span class="n">workers</span><span class="si">!r}</span><span class="s2">"</span>
+        <span class="p">)</span>
     <span class="n">cpus</span> <span class="o">=</span> <span class="n">cpu_count</span><span class="p">()</span>
     <span class="n">requested</span> <span class="o">=</span> <span class="n">cpus</span> <span class="k">if</span> <span class="n">workers</span> <span class="o">==</span> <span class="o">-</span><span class="mi">1</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">workers</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">requested</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"workers must be &gt;= 1 or -1, got </span><span class="si">{</span><span class="n">workers</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">requested</span><span class="p">,</span> <span class="n">cpus</span><span class="p">,</span> <span class="n">n_items</span><span class="p">))</span></div>
 
 
@@ -1009,6 +1012,8 @@
 <span class="sd">        Get the data levels a given site and instrument has.</span>
 <span class="sd">    get_highest_level(SID, instrument)</span>
 <span class="sd">        Get the highest data level for a given site and instrument.</span>
+<span class="sd">    raw_only_until(SID)</span>
+<span class="sd">        Get the last instant the group keeps only raw data at a site, if any.</span>
 <span class="sd">    get_files(SID, instrument, level, logger)</span>
 <span class="sd">        Get list of file paths for a given site, instrument, and level.</span>
 <span class="sd">    get_datafile_key(instrument, level, logger)</span>
@@ -1071,6 +1076,26 @@
 <span class="sd">            The highest data level.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">get_levels</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="GroupSpace.raw_only_until">
+<a class="viewcode-back" href="../../../api/uataq.filesystem.core.GroupSpace.raw_only_until.html#uataq.filesystem.core.GroupSpace.raw_only_until">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">raw_only_until</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get the last instant before which the group keeps only raw data at a site.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        SID : str</span>
+<span class="sd">            The site ID.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pandas.Timestamp | None</span>
+<span class="sd">            The last instant of the raw-only period, or None if the group has</span>
+<span class="sd">            every level for the whole installation (the default).</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="kc">None</span></div>
 
 
 <div class="viewcode-block" id="GroupSpace.get_files">
@@ -1228,9 +1253,6 @@
         <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
 </div>
 
-
-
-<span class="n">groups</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
 </pre></div>
 
                 </article>

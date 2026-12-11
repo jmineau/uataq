@@ -116,34 +116,34 @@ time that has data:
     >>> net = Network(["WBB", "CSP", "HDP"], "CH4")
     >>> avail = net.get_availability(["2024-01-01", None], freq="W", levels=["final"])
     >>> avail
-       SID  level      start       stop
-    0  WBB  final 2024-01-01 2024-11-25
-    1  WBB  final 2024-12-02 2026-10-19
-    2  CSP  final 2024-01-01 2024-12-16
-    3  CSP  final 2024-12-30 2026-10-12
-    4  HDP  final 2024-01-01 2025-02-10
+       SID  level      start                           end
+    0  WBB  final 2024-01-01 2024-11-24 23:59:59.999999999
+    1  WBB  final 2024-12-02 2026-12-13 23:59:59.999999999
+    2  CSP  final 2024-01-01 2024-12-15 23:59:59.999999999
+    3  CSP  final 2024-12-30 2026-12-13 23:59:59.999999999
+    4  HDP  final 2024-01-01 2025-02-09 23:59:59.999999999
 
 Each row is one site (``SID``), one data level (``level``) and one stretch from
-``start`` up to, but not including, ``stop`` (a ``time_range`` includes its end,
-so read a stretch with ``[start, stop - pd.Timedelta(1, "ns")]``). The times are
-UTC, like the data.
+``start`` to ``end``. Both are included, as in a ``time_range``, and ``end`` is
+the last instant of the last bin, so a row's ends read it back as they are:
+``[start, end]``. The times are UTC, like the data.
 Between two rows of the same site there is a gap with no data: WBB has none for
 the week starting 2024-11-25, and CSP has none for the two weeks starting
-2024-12-16. HDP's last row stops on 2025-02-10, and nothing follows it: HDP has
-no data after that. A site with no data in the range has no rows at all. A
-stop can fall after the day of the run (this one was on 12 October 2026): the
-last weekly bin, from 12 to 19 October, holds the data up to the run.
+2024-12-16. HDP's last row ends on 2025-02-09, and nothing follows it: HDP has
+no data after that. A site with no data in the range has no rows at all. An
+end can fall after the day of the run (this one was on 10 December 2026): the
+last weekly bin, from 7 to 13 December, holds the data up to the run.
 
 To get the first and last date for each site:
 
 .. code-block:: pycon
 
-    >>> avail.groupby("SID").agg(first=("start", "min"), last=("stop", "max"))
-             first       last
+    >>> avail.groupby("SID").agg(first=("start", "min"), last=("end", "max"))
+             first                          last
     SID
-    CSP 2024-01-01 2026-10-12
-    HDP 2024-01-01 2025-02-10
-    WBB 2024-01-01 2026-10-19
+    CSP 2024-01-01 2026-12-13 23:59:59.999999999
+    HDP 2024-01-01 2025-02-09 23:59:59.999999999
+    WBB 2024-01-01 2026-12-13 23:59:59.999999999
 
 ``last`` is the end of the final bin (see below), not the time of the last
 measurement. With weekly bins it can be up to a week later.
@@ -164,13 +164,13 @@ hides a short gap. WBB logged no CO2 at all on 4 March 2024. Daily bins
 
     >>> co2 = Network(["WBB"], "CO2")
     >>> co2.get_availability("2024-03", levels=["final"])
-       SID  level      start       stop
-    0  WBB  final 2024-03-01 2024-03-04
-    1  WBB  final 2024-03-05 2024-03-24
-    2  WBB  final 2024-03-25 2024-04-01
+       SID  level      start                           end
+    0  WBB  final 2024-03-01 2024-03-03 23:59:59.999999999
+    1  WBB  final 2024-03-05 2024-03-23 23:59:59.999999999
+    2  WBB  final 2024-03-25 2024-03-31 23:59:59.999999999
     >>> co2.get_availability("2024-03", freq="W", levels=["final"])
-       SID  level      start       stop
-    0  WBB  final 2024-02-26 2024-04-01
+       SID  level      start                           end
+    0  WBB  final 2024-02-26 2024-03-31 23:59:59.999999999
 
 The weekly row starts on 2024-02-26 because weeks start on Monday. A bin at
 either end of the range can reach past it. ``freq`` is a pandas period alias:
@@ -188,10 +188,10 @@ has no final CO2 for August 2021:
 .. code-block:: pycon
 
     >>> co2.get_availability("2021", freq="M", levels=["qaqc", "final"])
-       SID  level      start       stop
-    0  WBB  final 2021-01-01 2021-08-01
-    1  WBB   qaqc 2021-08-01 2021-09-01
-    2  WBB  final 2021-09-01 2022-01-01
+       SID  level      start                           end
+    0  WBB  final 2021-01-01 2021-07-31 23:59:59.999999999
+    1  WBB   qaqc 2021-08-01 2021-08-31 23:59:59.999999999
+    2  WBB  final 2021-09-01 2021-12-31 23:59:59.999999999
 
 :func:`get_obs` always reads the final level, so it has nothing to return for
 that month (see :doc:`/guides/errors`).

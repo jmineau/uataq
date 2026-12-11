@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -704,13 +704,22 @@
 <h1>uataq.errors.InactiveInstrumentError<a class="headerlink" href="#uataq-errors-inactiveinstrumenterror" title="Link to this heading">#</a></h1>
 <dl class="py exception">
 <dt class="sig sig-object py" id="uataq.errors.InactiveInstrumentError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uataq.errors.</span></span><span class="sig-name descname"><span class="pre">InactiveInstrumentError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">instrument</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/errors.html#InactiveInstrumentError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.errors.InactiveInstrumentError" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">uataq.errors.</span></span><span class="sig-name descname"><span class="pre">InactiveInstrumentError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">instrument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">installed</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/errors.html#InactiveInstrumentError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.errors.InactiveInstrumentError" title="Link to this definition">#</a></dt>
 <dd><p>Raised when the requested time range misses the instrument’s installation.</p>
 <p>The range lies entirely outside the window in which the instrument was
-installed at the site.</p>
+installed at the site, and the message says that window.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>instrument</strong> – The instrument, named as <code class="docutils literal notranslate"><span class="pre">name&#64;SID</span></code> in the message.</p></li>
+<li><p><strong>installed</strong> (<a class="reference internal" href="uataq.timerange.TimeRange.html#uataq.timerange.TimeRange" title="uataq.timerange.TimeRange"><em>TimeRange</em></a>) – The <code class="docutils literal notranslate"><span class="pre">(start,</span> <span class="pre">end)</span></code> of its installation (<code class="docutils literal notranslate"><span class="pre">Instrument.active_range</span></code>).
+An end of None means it is still installed.</p></li>
+</ul>
+</dd>
+</dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="uataq.errors.InactiveInstrumentError.__init__">
-<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">instrument</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/errors.html#InactiveInstrumentError.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.errors.InactiveInstrumentError.__init__" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">instrument</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">installed</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq/errors.html#InactiveInstrumentError.__init__"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.errors.InactiveInstrumentError.__init__" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 </dd></dl>

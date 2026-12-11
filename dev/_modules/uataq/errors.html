@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -449,6 +449,13 @@
 <span class="sd">"""</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_when</span><span class="p">(</span><span class="n">time</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Write a time as a date, with the time of day only when it has one."""</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">hour</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">minute</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">second</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">microsecond</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">time</span><span class="si">:</span><span class="s2">%Y-%m-%d</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">time</span><span class="si">:</span><span class="s2">%Y-%m-%d %H:%M:%S</span><span class="si">}</span><span class="s2">"</span>
+
+
 <div class="viewcode-block" id="DataFileInitializationError">
 <a class="viewcode-back" href="../../api/uataq.errors.DataFileInitializationError.html#uataq.errors.DataFileInitializationError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DataFileInitializationError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
@@ -507,13 +514,26 @@
 <span class="sd">    Raised when the requested time range misses the instrument's installation.</span>
 
 <span class="sd">    The range lies entirely outside the window in which the instrument was</span>
-<span class="sd">    installed at the site.</span>
+<span class="sd">    installed at the site, and the message says that window.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    instrument</span>
+<span class="sd">        The instrument, named as ``name@SID`` in the message.</span>
+<span class="sd">    installed : TimeRange</span>
+<span class="sd">        The ``(start, end)`` of its installation (``Instrument.active_range``).</span>
+<span class="sd">        An end of None means it is still installed.</span>
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="InactiveInstrumentError.__init__">
 <a class="viewcode-back" href="../../api/uataq.errors.InactiveInstrumentError.html#uataq.errors.InactiveInstrumentError.__init__">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">):</span>
-        <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> is inactive in given time_range"</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">installed</span><span class="p">):</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">installed</span>
+        <span class="n">until</span> <span class="o">=</span> <span class="s2">"and is still installed"</span> <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"until </span><span class="si">{</span><span class="n">_when</span><span class="p">(</span><span class="n">end</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">msg</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> was installed from </span><span class="si">{</span><span class="n">_when</span><span class="p">(</span><span class="n">start</span><span class="p">)</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">until</span><span class="si">}</span><span class="s2">; "</span>
+            <span class="s2">"the range asked for is outside it"</span>
+        <span class="p">)</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
 </div>
 

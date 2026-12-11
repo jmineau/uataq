@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -703,9 +703,8 @@
   <section id="module-uataq.filesystem.groupspaces">
 <span id="uataq-filesystem-groupspaces"></span><h1>uataq.filesystem.groupspaces<a class="headerlink" href="#module-uataq.filesystem.groupspaces" title="Link to this heading">#</a></h1>
 <p>Group space adapters, each describing one research group’s on-disk layout.</p>
-<p>Every non-underscore module in this package is imported on package import so
-that it registers itself in <code class="docutils literal notranslate"><span class="pre">uataq.filesystem.groups</span></code>. Only put group space
-modules here – anything else would be imported as one.</p>
+<p>One module per group; <code class="docutils literal notranslate"><span class="pre">uataq.filesystem.groups</span></code> builds each group’s
+<a class="reference internal" href="uataq.filesystem.core.GroupSpace.html#uataq.filesystem.core.GroupSpace" title="uataq.filesystem.core.GroupSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">GroupSpace</span></code></a>.</p>
 <p class="rubric">Modules</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>

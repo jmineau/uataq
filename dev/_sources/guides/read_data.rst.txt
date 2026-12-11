@@ -208,7 +208,7 @@ sites:
 .. code-block:: pycon
 
     >>> net = uataq.get_network_obs(["WBB", "HDP", "CSP"], "CO2", time_range="2025-06")
-    <stdin>:1: DroppedPollutantWarning: No CO2 data found at HDP (2025-06-01 00:00:00 to 2025-06-30 23:59:59.999999999), so the table leaves out HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP is inactive in given time_range.
+    <stdin>:1: DroppedPollutantWarning: No CO2 data found at HDP (2025-06-01 00:00:00 to 2025-06-30 23:59:59.999999999), so the table leaves out HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP was installed from 2016-07-20 until 2025-02-08; the range asked for is outside it.
     >>> sorted(net["SID"].unique())
     ['CSP', 'WBB']
 

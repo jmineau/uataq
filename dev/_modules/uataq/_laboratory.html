@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -534,7 +534,10 @@
         <span class="n">SID</span> <span class="o">=</span> <span class="n">SID</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
         <span class="n">config</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">SID</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">config</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Site '</span><span class="si">{</span><span class="n">SID</span><span class="si">}</span><span class="s2">' not found in the configuration file."</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Site '</span><span class="si">{</span><span class="n">SID</span><span class="si">}</span><span class="s2">' not found in the configuration file. "</span>
+                <span class="s2">"The site IDs are in uataq.laboratory.sites."</span>
+            <span class="p">)</span>
 
         <span class="c1"># Get site class based on config</span>
         <span class="n">is_mobile</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"is_mobile"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>

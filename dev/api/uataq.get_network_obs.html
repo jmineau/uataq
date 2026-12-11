@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -745,7 +745,9 @@ course and <code class="docutils literal notranslate"><span class="pre">GPS_Grou
 <li><p><a class="reference internal" href="uataq.errors.ReaderError.html#uataq.errors.ReaderError" title="uataq.errors.ReaderError"><strong>ReaderError</strong></a> – If none of the sites has data for the pollutant in the range. The
     message gives the reason for the first three sites (see
     <a class="reference internal" href="../guides/errors.html"><span class="doc">When there is nothing to read</span></a>).</p></li>
-<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">group</span></code> is a mapping with a key that is not an instrument at any
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">sites</span></code> is empty, a site ID is not in the configuration, none of
+    the sites measures the pollutant (the message lists the sites that do),
+    or <code class="docutils literal notranslate"><span class="pre">group</span></code> is a mapping with a key that is not an instrument at any
     of the sites.</p></li>
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If <code class="docutils literal notranslate"><span class="pre">group</span></code> is not a str, a mapping or None.</p></li>
 </ul>

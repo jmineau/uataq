@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -701,7 +701,7 @@
 <h1>uataq.get_recent_obs<a class="headerlink" href="#uataq-get-recent-obs" title="Link to this heading">#</a></h1>
 <dl class="py function">
 <dt class="sig sig-object py" id="uataq.get_recent_obs">
-<span class="sig-prename descclassname"><span class="pre">uataq.</span></span><span class="sig-name descname"><span class="pre">get_recent_obs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">SID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">datetime.timedelta(days=10)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pollutants</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wide'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq.html#get_recent_obs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.get_recent_obs" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">uataq.</span></span><span class="sig-name descname"><span class="pre">get_recent_obs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">SID</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">datetime.timedelta(days=10)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pollutants</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wide'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_gps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uataq.html#get_recent_obs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uataq.get_recent_obs" title="Link to this definition">#</a></dt>
 <dd><p>Get recent observations from a site.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -715,9 +715,8 @@ instrument; a mapping of instrument name to group name sets it per
 instrument. Default None selects each instrument’s group
 automatically (see <a class="reference internal" href="../reference/input_parameters.html#input-group"><span class="std std-ref">Research group</span></a>).</p></li>
 <li><p><strong>workers</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – The number of worker processes. Default is 1; -1 uses every available core.</p></li>
-<li><p><strong>kwargs</strong> – Additional keyword arguments to pass to the site’s <cite>get_obs</cite> method.
-The only one a site takes is <code class="docutils literal notranslate"><span class="pre">include_gps</span></code> (<code class="docutils literal notranslate"><span class="pre">False</span></code> returns a
-mobile site’s rows without a position; see <a class="reference internal" href="../reference/input_parameters.html#input-include-gps"><span class="std std-ref">Include GPS</span></a>).</p></li>
+<li><p><strong>include_gps</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a></span>) – <code class="docutils literal notranslate"><span class="pre">False</span></code> returns a mobile site’s rows without a position; a fixed site
+ignores it. Default is True (see <a class="reference internal" href="../reference/input_parameters.html#input-include-gps"><span class="std std-ref">Include GPS</span></a>).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -728,17 +727,23 @@ mobile site’s rows without a position; see <a class="reference internal" href=
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html#pandas.DataFrame" title="(in pandas v3.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFrame</span></code></a></span></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="uataq.errors.ReaderError.html#uataq.errors.ReaderError" title="uataq.errors.ReaderError"><strong>ReaderError</strong></a> – If no instrument at the site has data in the range, as at a site that
-    has stopped (see <a class="reference internal" href="../guides/errors.html"><span class="doc">When there is nothing to read</span></a>).</p>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference internal" href="uataq.errors.ReaderError.html#uataq.errors.ReaderError" title="uataq.errors.ReaderError"><strong>ReaderError</strong></a> – If no instrument at the site has data in the range, as at a site that
+    has stopped (see <a class="reference internal" href="../guides/errors.html"><span class="doc">When there is nothing to read</span></a>).</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a pollutant is not measured at the site, or <code class="docutils literal notranslate"><span class="pre">group</span></code> is a mapping
+    with a key that is not an instrument at the site (see <a class="reference internal" href="uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>).</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> – If you pass a keyword it does not take, or a <code class="docutils literal notranslate"><span class="pre">group</span></code> that is not a
+    str, a mapping or None (see <a class="reference internal" href="uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>).</p></li>
+</ul>
 </dd>
 <dt class="field-odd">Warns<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>DataFileWarning</strong> – If a data file is not what the reader expects and the read went on without
 all of it (see <a class="reference internal" href="../guides/errors.html"><span class="doc">When there is nothing to read</span></a>).</p></li>
 <li><p><strong>EmptyResultWarning</strong> – If nothing in the site’s files falls in the range, so the table has no
-rows.</p></li>
+rows (see <a class="reference internal" href="uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>).</p></li>
 <li><p><strong>DroppedPollutantWarning</strong> – If you name several pollutants and one of them has no data in the
-range, so the table leaves it out.</p></li>
+range (see <a class="reference internal" href="uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>).</p></li>
 </ul>
 </dd>
 </dl>

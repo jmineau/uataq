@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../../../../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -1222,6 +1222,14 @@
         <span class="k">return</span> <span class="s2">"final"</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">site_files</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">"raw"</span></div>
 
 
+<div class="viewcode-block" id="HorelGroup.raw_only_until">
+<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelGroup.raw_only_until.html#uataq.filesystem.groupspaces.horel.HorelGroup.raw_only_until">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">raw_only_until</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Return the end of the site's pilot phase, which has only raw data, if it had one."""</span>
+        <span class="n">phase</span> <span class="o">=</span> <span class="n">PILOT_PHASE</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">SID</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">phase</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">phase</span><span class="o">.</span><span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">phase</span><span class="o">.</span><span class="n">end</span><span class="p">)</span></div>
+
+
 <div class="viewcode-block" id="HorelGroup.get_files">
 <a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelGroup.get_files.html#uataq.filesystem.groupspaces.horel.HorelGroup.get_files">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_files</span><span class="p">(</span>
@@ -1373,9 +1381,6 @@
         <span class="k">return</span> <span class="n">data</span></div>
 </div>
 
-
-
-<span class="n">filesystem</span><span class="o">.</span><span class="n">groups</span><span class="p">[</span><span class="s2">"horel"</span><span class="p">]</span> <span class="o">=</span> <span class="n">HorelGroup</span><span class="p">()</span>
 </pre></div>
 
                 </article>

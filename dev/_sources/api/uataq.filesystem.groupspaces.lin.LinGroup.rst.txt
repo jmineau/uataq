@@ -42,6 +42,6 @@ uataq.filesystem.groupspaces.lin.LinGroup
 .. rubric:: Inherited
 
 
-From :class:`~.GroupSpace`: :py:obj:`~.GroupSpace.get_datafile_class`, :py:obj:`~.GroupSpace.get_highest_level`
+From :class:`~.GroupSpace`: :py:obj:`~.GroupSpace.get_datafile_class`, :py:obj:`~.GroupSpace.get_highest_level`, :py:obj:`~.GroupSpace.raw_only_until`
 
 

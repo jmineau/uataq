@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=2ec0b966"></script>
+    <script src="../_static/documentation_options.js?v=a17aede5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev74+gadb2c5501" />
+  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -516,12 +516,9 @@
 <span class="sd">        instrument. Default None selects each instrument's group</span>
 <span class="sd">        automatically (see :ref:`input-group`).</span>
 <span class="sd">    level : str | None</span>
-<span class="sd">        The data level: ``'raw'``, ``'qaqc'``, ``'calibrated'`` or ``'final'``.</span>
-<span class="sd">        ``'final'`` is the ready-to-share level, with the pipeline's default</span>
-<span class="sd">        flags applied; the lower levels are for finer control. Which to use</span>
-<span class="sd">        depends on how clean the data need to be for what you are doing, and</span>
-<span class="sd">        on how much control you want over the QAQC. Default None reads the</span>
-<span class="sd">        highest level the instrument has. See :ref:`data-levels`.</span>
+<span class="sd">        The data level: ``'raw'``, ``'qaqc'``, ``'calibrated'`` or ``'final'``</span>
+<span class="sd">        (see :ref:`data-levels`). Default None reads the highest level the</span>
+<span class="sd">        instrument has (see :ref:`which-level`).</span>
 <span class="sd">    time_range : str | list[Union[str, dt.datetime, None]] | tuple[Union[str, dt.datetime, None], Union[str, dt.datetime, None]] | slice | None</span>
 <span class="sd">        The time range to read data, in UTC (see :ref:`input-time-range`).</span>
 <span class="sd">        Default is None which reads all available data.</span>
@@ -540,15 +537,21 @@
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ~uataq.errors.ReaderError</span>
-<span class="sd">        If no instrument has data in the range (see :doc:`/guides/errors`).</span>
+<span class="sd">        If no instrument has data in the range. The message says, for each</span>
+<span class="sd">        instrument, why it gave none: the files it looked for, and the first</span>
+<span class="sd">        and last period it has files for, or the levels it has when it has none</span>
+<span class="sd">        at ``level`` (see :doc:`/guides/errors`).</span>
 <span class="sd">    ~uataq.errors.InvalidGroupError</span>
 <span class="sd">        If ``group`` names a group that uataq does not know. A group that does</span>
 <span class="sd">        not log an instrument only skips that instrument, so you get a</span>
 <span class="sd">        ``ReaderError`` when none is left.</span>
 <span class="sd">    ~uataq.errors.InstrumentNotFoundError</span>
 <span class="sd">        If the site has no such instrument.</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If ``group`` is not a str, a mapping or None.</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If ``level`` is not one of the data levels.</span>
+<span class="sd">        If ``group`` is a mapping with a key that is not an instrument at the</span>
+<span class="sd">        site, or ``level`` is not one of the data levels.</span>
 
 <span class="sd">    Warns</span>
 <span class="sd">    -----</span>
@@ -572,7 +575,7 @@
     <span class="n">group</span><span class="p">:</span> <span class="n">instruments</span><span class="o">.</span><span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+    <span class="n">include_gps</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get observations from a site.</span>
@@ -595,19 +598,29 @@
 <span class="sd">        Default is None which gets all available data.</span>
 <span class="sd">    workers : int</span>
 <span class="sd">        The number of worker processes. Default is 1; -1 uses every available core.</span>
-<span class="sd">    kwargs</span>
-<span class="sd">        Additional keyword arguments to pass to the site's `get_obs` method.</span>
-<span class="sd">        The only one a site takes is ``include_gps`` (``False`` returns a</span>
-<span class="sd">        mobile site's rows without a position; see :ref:`input-include-gps`).</span>
+<span class="sd">    include_gps : bool</span>
+<span class="sd">        ``False`` returns a mobile site's rows without a position; a fixed site</span>
+<span class="sd">        ignores it. Default is True (see :ref:`input-include-gps`).</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    pd.DataFrame</span>
 <span class="sd">        The observations, from the ``final`` level (see :func:`uataq.read_data`</span>
-<span class="sd">        to read another level), with an ``instrument`` column naming the</span>
-<span class="sd">        instrument each row came from. At a mobile site it is a</span>
-<span class="sd">        ``geopandas.GeoDataFrame`` that also has the position of each row (see</span>
-<span class="sd">        :doc:`/guides/mobile_sites`).</span>
+<span class="sd">        to read another level), indexed by ``Time_UTC`` and sorted by time. They</span>
+<span class="sd">        combine every instrument that measures the pollutants asked for. The</span>
+<span class="sd">        ``wide`` format has a column for each concentration column of the</span>
+<span class="sd">        pollutants (``CO2d_ppm_cal`` and ``CO2d_ppm_raw``, ``O3_ppb`` and so</span>
+<span class="sd">        on: those :func:`~uataq.concentration_columns` picks with ``raw=True``,</span>
+<span class="sd">        so ``'NO'`` gives ``NO_ppb`` and not ``NO2_ppb``); the ``long`` format</span>
+<span class="sd">        has a ``pollutant`` column (those names) and a ``value`` column. An</span>
+<span class="sd">        ``instrument`` column after them names the instrument each row came from</span>
+<span class="sd">        (the name :func:`get_network_obs` uses), so</span>
+<span class="sd">        ``obs.resample("h").mean(numeric_only=True)`` leaves it out. The wide</span>
+<span class="sd">        columns come instrument by instrument, in the order the ``pollutants``</span>
+<span class="sd">        were asked for (a set is sorted; ``'all'`` follows the site's config),</span>
+<span class="sd">        and the same on every call. Rows on one timestamp come in that order</span>
+<span class="sd">        too. At a mobile site it is a ``geopandas.GeoDataFrame`` that also has</span>
+<span class="sd">        the position of each row (see :doc:`/guides/mobile_sites`).</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
@@ -616,14 +629,15 @@
 <span class="sd">        The message says why for each one (see :doc:`/guides/errors`).</span>
 <span class="sd">    ValueError</span>
 <span class="sd">        If a pollutant is not measured at the site (the message says which</span>
-<span class="sd">        pollutants the site does measure), if ``group`` is a mapping with a</span>
-<span class="sd">        key that is not an instrument at the site, or if ``time_range`` is</span>
-<span class="sd">        empty (``""`` or ``[]``) or starts after it ends.</span>
+<span class="sd">        pollutants the site does measure, and tells a pollutant uataq reads at</span>
+<span class="sd">        other sites from a name it does not know), if ``group`` is a mapping</span>
+<span class="sd">        with a key that is not an instrument at the site, or if ``time_range``</span>
+<span class="sd">        is empty (``""`` or ``[]``) or starts after it ends.</span>
 <span class="sd">    TypeError</span>
-<span class="sd">        If you pass ``lvl`` or ``level`` (``get_obs`` always reads the</span>
-<span class="sd">        ``final`` level; use :func:`uataq.read_data` to read another), any</span>
-<span class="sd">        other keyword it does not take (a misspelled ``time_range``, say), or</span>
-<span class="sd">        a ``group`` that is not a str, a mapping or None.</span>
+<span class="sd">        If you pass a keyword it does not take (``level``, say: ``get_obs``</span>
+<span class="sd">        always reads the ``final`` level, so use :func:`uataq.read_data` to</span>
+<span class="sd">        read another; or a misspelled ``time_range``), or a ``group`` that is</span>
+<span class="sd">        not a str, a mapping or None.</span>
 
 <span class="sd">    Warns</span>
 <span class="sd">    -----</span>
@@ -632,14 +646,19 @@
 <span class="sd">        all of it (see :doc:`/guides/errors`).</span>
 <span class="sd">    EmptyResultWarning</span>
 <span class="sd">        If the site has files for the range but no data in them, so the table</span>
-<span class="sd">        has no rows; at a mobile site also when there are rows but none found</span>
-<span class="sd">        a GPS fix.</span>
+<span class="sd">        has no rows (a range with no files raises ``ReaderError`` instead); at</span>
+<span class="sd">        a mobile site also when there are rows but none found a GPS fix.</span>
 <span class="sd">    DroppedPollutantWarning</span>
-<span class="sd">        If you name several pollutants and one of them has no data in the</span>
-<span class="sd">        range, so the table leaves it out.</span>
+<span class="sd">        If you name several pollutants and none of the instruments that measure</span>
+<span class="sd">        one of them gave data (no files for the range, or not installed then),</span>
+<span class="sd">        so the table leaves it out. The warning names the pollutants and the</span>
+<span class="sd">        instruments. ``pollutants='all'`` does not warn, and when none of the</span>
+<span class="sd">        pollutants has data the read raises ``ReaderError`` instead.</span>
 <span class="sd">    """</span>
     <span class="n">site</span> <span class="o">=</span> <span class="n">get_site</span><span class="p">(</span><span class="n">SID</span><span class="p">)</span>
-    <span class="n">obs</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">obs</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span>
+        <span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="n">include_gps</span><span class="o">=</span><span class="n">include_gps</span>
+    <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">obs</span></div>
 
@@ -654,7 +673,7 @@
     <span class="nb">format</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"wide"</span><span class="p">,</span> <span class="s2">"long"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"wide"</span><span class="p">,</span>
     <span class="n">group</span><span class="p">:</span> <span class="n">instruments</span><span class="o">.</span><span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
-    <span class="o">**</span><span class="n">kwargs</span><span class="p">,</span>
+    <span class="n">include_gps</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Get recent observations from a site.</span>
@@ -676,10 +695,9 @@
 <span class="sd">        automatically (see :ref:`input-group`).</span>
 <span class="sd">    workers : int</span>
 <span class="sd">        The number of worker processes. Default is 1; -1 uses every available core.</span>
-<span class="sd">    kwargs</span>
-<span class="sd">        Additional keyword arguments to pass to the site's `get_obs` method.</span>
-<span class="sd">        The only one a site takes is ``include_gps`` (``False`` returns a</span>
-<span class="sd">        mobile site's rows without a position; see :ref:`input-include-gps`).</span>
+<span class="sd">    include_gps : bool</span>
+<span class="sd">        ``False`` returns a mobile site's rows without a position; a fixed site</span>
+<span class="sd">        ignores it. Default is True (see :ref:`input-include-gps`).</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -692,6 +710,12 @@
 <span class="sd">    ~uataq.errors.ReaderError</span>
 <span class="sd">        If no instrument at the site has data in the range, as at a site that</span>
 <span class="sd">        has stopped (see :doc:`/guides/errors`).</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If a pollutant is not measured at the site, or ``group`` is a mapping</span>
+<span class="sd">        with a key that is not an instrument at the site (see :func:`get_obs`).</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If you pass a keyword it does not take, or a ``group`` that is not a</span>
+<span class="sd">        str, a mapping or None (see :func:`get_obs`).</span>
 
 <span class="sd">    Warns</span>
 <span class="sd">    -----</span>
@@ -700,13 +724,15 @@
 <span class="sd">        all of it (see :doc:`/guides/errors`).</span>
 <span class="sd">    EmptyResultWarning</span>
 <span class="sd">        If nothing in the site's files falls in the range, so the table has no</span>
-<span class="sd">        rows.</span>
+<span class="sd">        rows (see :func:`get_obs`).</span>
 <span class="sd">    DroppedPollutantWarning</span>
 <span class="sd">        If you name several pollutants and one of them has no data in the</span>
-<span class="sd">        range, so the table leaves it out.</span>
+<span class="sd">        range (see :func:`get_obs`).</span>
 <span class="sd">    """</span>
     <span class="n">site</span> <span class="o">=</span> <span class="n">get_site</span><span class="p">(</span><span class="n">SID</span><span class="p">)</span>
-    <span class="n">obs</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">get_recent_obs</span><span class="p">(</span><span class="n">recent</span><span class="p">,</span> <span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="n">obs</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">get_recent_obs</span><span class="p">(</span>
+        <span class="n">recent</span><span class="p">,</span> <span class="n">pollutants</span><span class="p">,</span> <span class="nb">format</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="n">include_gps</span><span class="o">=</span><span class="n">include_gps</span>
+    <span class="p">)</span>
 
     <span class="k">return</span> <span class="n">obs</span></div>
 
@@ -769,7 +795,9 @@
 <span class="sd">        message gives the reason for the first three sites (see</span>
 <span class="sd">        :doc:`/guides/errors`).</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If ``group`` is a mapping with a key that is not an instrument at any</span>
+<span class="sd">        If ``sites`` is empty, a site ID is not in the configuration, none of</span>
+<span class="sd">        the sites measures the pollutant (the message lists the sites that do),</span>
+<span class="sd">        or ``group`` is a mapping with a key that is not an instrument at any</span>
 <span class="sd">        of the sites.</span>
 <span class="sd">    TypeError</span>
 <span class="sd">        If ``group`` is not a str, a mapping or None.</span>

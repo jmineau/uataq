@@ -129,9 +129,9 @@ keys.
 **A new group space.** Add ``filesystem/groupspaces/<name>.py`` with a
 ``GroupSpace`` subclass, its ``DataFile`` classes and a ``column_mapping`` dict (the
 group's column names to uataq's, applied by its ``standardize_data``), modeled on
-``lin.py`` and ``horel.py``, and register it at the bottom of that module:
-``filesystem.groups["<name>"] = <Name>Group()``. Nothing else needs to import it:
-``groupspaces/__init__.py`` star-imports every non-underscore module in the folder.
+``lin.py`` and ``horel.py``, and add it in two lines: ``from . import <name>`` in
+``groupspaces/__init__.py`` and ``"<name>": groupspaces.<name>.<Name>Group()`` in the
+``groups`` dictionary in ``filesystem/__init__.py``.
 Its API page appears by itself ("Functions and modules" lists ``filesystem``
 recursively).
 
