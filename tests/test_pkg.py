@@ -94,6 +94,21 @@ class TestTopLevelHelpers:
         )
         assert out is site.read_data.return_value
 
+    @pytest.mark.parametrize(
+        "function",
+        [
+            uataq.get_obs,
+            uataq.get_recent_obs,
+            uataq.sites.Site.get_obs,
+            uataq.sites.Site.get_recent_obs,
+        ],
+        ids=["get_obs", "get_recent_obs", "Site.get_obs", "Site.get_recent_obs"],
+    )
+    def test_include_gps_is_in_the_signature(self, function):
+        parameters = inspect.signature(function).parameters
+        assert parameters["include_gps"].default is True
+        assert all(p.kind is not p.VAR_KEYWORD for p in parameters.values())
+
     def test_get_obs(self, site):
         out = uataq.get_obs(
             "WBB",

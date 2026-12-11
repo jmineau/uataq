@@ -230,17 +230,16 @@ A level asked of get_obs
     >>> uataq.get_obs("WBB", "CO2", level="qaqc", time_range="2025-06")
     Traceback (most recent call last):
       ...
-    TypeError: get_obs() got an unexpected keyword argument 'level'. get_obs always reads the final level; to read another, call read_data(..., level='qaqc').
+    TypeError: get_obs() got an unexpected keyword argument 'level'
 
-``get_obs`` takes no level: it always reads ``final``. ``lvl=`` raises the same
-error. To read another level, call ``read_data``, which gives a dictionary with
-one table for each instrument:
+``get_obs`` takes no level: it always reads ``final``. To read another level,
+call ``read_data``, which gives a dictionary with one table for each instrument:
 ``uataq.read_data("WBB", "lgr_ugga", level="qaqc", time_range="2025-06")``.
 :ref:`data-levels` says what each level is for.
 
-Any other keyword ``get_obs`` does not take raises a ``TypeError`` that lists the
-ones it does. That catches a misspelled ``time_rnge=``, which would otherwise
-have read the whole archive instead of the range you meant.
+Python raises the same ``TypeError`` for any other keyword ``get_obs`` does not
+take. That catches a misspelled ``time_rnge=``, which would otherwise have read
+the whole archive instead of the range you meant.
 
 A group that does not log the instrument
 ----------------------------------------

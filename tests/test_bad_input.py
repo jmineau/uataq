@@ -36,10 +36,6 @@ class TestGetObsKeywords:
         with pytest.raises(TypeError, match=f"'{keyword}'"):
             uataq.get_obs("WBB", "O3", **{keyword: "2024-06-02"})
 
-    def test_the_message_lists_the_keywords_it_takes(self, wbb_ozone):
-        with pytest.raises(TypeError, match="time_range"):
-            uataq.get_obs("WBB", "O3", timerange="2024-06-02")
-
     def test_a_mobile_site_raises_too(self):
         with pytest.raises(TypeError, match="'timerange'"):
             uataq.get_site("TRX01").get_obs("CO2", timerange="2024-06-02")
@@ -47,10 +43,6 @@ class TestGetObsKeywords:
     def test_include_gps_is_still_taken_at_a_fixed_site(self, wbb_ozone):
         obs = uataq.get_obs("WBB", "O3", time_range="2024-06-02", include_gps=False)
         assert len(obs) == 24
-
-    def test_a_level_keeps_its_own_message(self, wbb_ozone):
-        with pytest.raises(TypeError, match="always reads the final level"):
-            uataq.get_obs("WBB", "O3", lvl="qaqc")
 
 
 class TestGroupArgument:

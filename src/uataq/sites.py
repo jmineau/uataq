@@ -60,31 +60,6 @@ def _no_data(
     return error
 
 
-def _reject_kwargs(kwargs: Mapping[str, object]) -> None:
-    """
-    Raise TypeError for a keyword ``get_obs`` does not take.
-
-    ``include_gps`` is the one a site takes through ``**kwargs`` (a fixed site
-    has no GPS and ignores it). A level gets its own message: ``get_obs``
-    never takes one.
-    """
-    for name in ("lvl", "level"):
-        if name in kwargs:
-            raise TypeError(
-                f"get_obs() got an unexpected keyword argument '{name}'. get_obs "
-                "always reads the final level; to read another, call "
-                f"read_data(..., level={kwargs[name]!r})."
-            )
-    unknown = [name for name in kwargs if name != "include_gps"]
-    if unknown:
-        raise TypeError(
-            "get_obs() got unexpected keyword argument(s) "
-            f"{', '.join(repr(name) for name in unknown)}. Its keywords are "
-            "pollutants, format, group, time_range, workers and "
-            "include_gps."
-        )
-
-
 def _reshape_obs(
     df: pd.DataFrame, pollutants: list[str], format: Literal["wide", "long"]
 ) -> pd.DataFrame:
@@ -295,7 +270,7 @@ class Site:
         group: instruments.GroupSelection = None,
         time_range: TimeRange | TimeRangeTypes = None,
         workers: int = 1,
-        **kwargs,
+        include_gps: bool = True,
     ) -> pd.DataFrame:
         """
         Get observations for each pollutant, combining instruments by pollutants.
@@ -310,7 +285,6 @@ class Site:
             The final-level rows of every instrument that measures the
             pollutants asked for, as :func:`uataq.get_obs` describes.
         """
-        _reject_kwargs(kwargs)
         frames = self._read_obs(pollutants, format, group, time_range, workers)
         return _stack_obs(frames)
 
@@ -442,7 +416,7 @@ class Site:
         format: Literal["wide", "long"] = "wide",
         group: instruments.GroupSelection = None,
         workers: int = 1,
-        **kwargs,
+        include_gps: bool = True,
     ) -> pd.DataFrame:
         """
         Get recent observations from site instruments.
@@ -460,7 +434,12 @@ class Site:
             recent = pd.to_timedelta(recent)
         start_time = dt.datetime.now(dt.UTC).replace(tzinfo=None) - recent
         return self.get_obs(
-            pollutants, format, group, [start_time, None], workers, **kwargs
+            pollutants,
+            format,
+            group,
+            [start_time, None],
+            workers,
+            include_gps=include_gps,
         )
 
 
@@ -590,7 +569,6 @@ class MobileSite(Site):
         time_range: TimeRange | TimeRangeTypes = None,
         workers: int = 1,
         include_gps: bool = True,
-        **kwargs,
     ) -> pd.DataFrame:
         """
         Get mobile site observations for each pollutant.
@@ -622,7 +600,6 @@ class MobileSite(Site):
         from lin and ozone from horel, so the result can mix both groups'
         GPS columns.
         """
-        _reject_kwargs(kwargs)
         frames = self._read_obs(pollutants, format, group, time_range, workers)
         if not include_gps:
             return _stack_obs(frames)
