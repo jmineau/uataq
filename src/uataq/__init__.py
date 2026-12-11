@@ -15,7 +15,9 @@ __author__ = "James Mineau"
 __email__ = "jameskmineau@gmail.com"
 
 import datetime as dt
+import importlib
 import logging
+from types import ModuleType
 from typing import Literal
 
 import geopandas as gpd
@@ -345,6 +347,13 @@ def get_network_obs(
     """
     net = Network(sites=sites, pollutant=pollutant, group=group)
     return net.get_obs(time_range=time_range, workers=workers)
+
+
+def __getattr__(name: str) -> ModuleType:
+    """Import ``uataq.gsv`` and ``uataq.sodar`` on first use, to keep ``import uataq`` light."""
+    if name in ("gsv", "sodar"):
+        return importlib.import_module(f"{__name__}.{name}")
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 # The public API. Other submodules (filesystem, instruments, sites, pollutants,
