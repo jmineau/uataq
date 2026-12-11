@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=523cf6f9"></script>
+    <script src="../../_static/documentation_options.js?v=7604e597"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
+  <meta name="docsearch:version" content="2026.11.2.dev89+gfb216f3fb" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -176,8 +176,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -316,8 +316,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -558,7 +558,7 @@
 
 
 <div class="viewcode-block" id="Site">
-<a class="viewcode-back" href="../../api/uataq.sites.Site.html#uataq.sites.Site">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.Site.html#uataq.Site">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Site</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A class representing a site where atmospheric measurements are taken.</span>
@@ -584,7 +584,7 @@
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="Site.__init__">
-<a class="viewcode-back" href="../../api/uataq.sites.Site.html#uataq.sites.Site.__init__">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.Site.html#uataq.Site.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">instruments</span><span class="p">:</span> <span class="n">instruments</span><span class="o">.</span><span class="n">InstrumentEnsemble</span>
     <span class="p">):</span>
@@ -641,7 +641,7 @@
                 <span class="p">)</span>
 
 <div class="viewcode-block" id="Site.read_data">
-<a class="viewcode-back" href="../../api/uataq.sites.Site.read_data.html#uataq.sites.Site.read_data">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.Site.read_data.html#uataq.Site.read_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read_data</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">instruments</span><span class="p">:</span> <span class="n">_all_or_mult_strs</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
@@ -716,7 +716,7 @@
 
 
 <div class="viewcode-block" id="Site.get_obs">
-<a class="viewcode-back" href="../../api/uataq.sites.Site.get_obs.html#uataq.sites.Site.get_obs">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.Site.get_obs.html#uataq.Site.get_obs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_obs</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">pollutants</span><span class="p">:</span> <span class="n">_all_or_mult_strs</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
@@ -864,7 +864,7 @@
         <span class="k">return</span> <span class="n">frames</span>
 
 <div class="viewcode-block" id="Site.get_recent_obs">
-<a class="viewcode-back" href="../../api/uataq.sites.Site.get_recent_obs.html#uataq.sites.Site.get_recent_obs">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.Site.get_recent_obs.html#uataq.Site.get_recent_obs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_recent_obs</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">recent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">dt</span><span class="o">.</span><span class="n">timedelta</span> <span class="o">=</span> <span class="n">dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="mi">10</span><span class="p">),</span>
@@ -902,7 +902,7 @@
 
 
 <div class="viewcode-block" id="MobileSite">
-<a class="viewcode-back" href="../../api/uataq.sites.MobileSite.html#uataq.sites.MobileSite">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.MobileSite.html#uataq.MobileSite">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MobileSite</span><span class="p">(</span><span class="n">Site</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A class representing a mobile site where atmospheric measurements are taken.</span>
@@ -920,7 +920,7 @@
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="MobileSite.merge_gps">
-<a class="viewcode-back" href="../../api/uataq.sites.MobileSite.merge_gps.html#uataq.sites.MobileSite.merge_gps">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.MobileSite.merge_gps.html#uataq.MobileSite.merge_gps">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">merge_gps</span><span class="p">(</span>
         <span class="n">obs</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span>
@@ -1016,7 +1016,7 @@
 
 
 <div class="viewcode-block" id="MobileSite.get_obs">
-<a class="viewcode-back" href="../../api/uataq.sites.MobileSite.get_obs.html#uataq.sites.MobileSite.get_obs">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.MobileSite.get_obs.html#uataq.MobileSite.get_obs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_obs</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">pollutants</span><span class="p">:</span> <span class="n">_all_or_mult_strs</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
@@ -1079,7 +1079,7 @@
 
 
 <div class="viewcode-block" id="MobileSite.locate">
-<a class="viewcode-back" href="../../api/uataq.sites.MobileSite.locate.html#uataq.sites.MobileSite.locate">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.MobileSite.locate.html#uataq.MobileSite.locate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">locate</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">frames</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">],</span>

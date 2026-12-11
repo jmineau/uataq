@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=523cf6f9"></script>
+    <script src="../../../../_static/documentation_options.js?v=7604e597"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
+  <meta name="docsearch:version" content="2026.11.2.dev89+gfb216f3fb" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -176,8 +176,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -316,8 +316,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -596,7 +596,7 @@
 
 
 <div class="viewcode-block" id="LinDatFile">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinDatFile.html#uataq.filesystem.groupspaces.lin.LinDatFile">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LinDatFile.html#uataq.filesystem.groupspaces.lin.LinDatFile">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LinDatFile</span><span class="p">(</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A class for parsing Lin data files.</span>
@@ -627,7 +627,7 @@
     <span class="n">ext</span> <span class="o">=</span> <span class="s2">"dat"</span>
 
 <div class="viewcode-block" id="LinDatFile.__init__">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinDatFile.html#uataq.filesystem.groupspaces.lin.LinDatFile.__init__">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LinDatFile.html#uataq.filesystem.groupspaces.lin.LinDatFile.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">is_own_file</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">DataFileInitializationError</span><span class="p">(</span>
@@ -642,7 +642,7 @@
 
 
 <div class="viewcode-block" id="LinDatFile.is_own_file">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinDatFile.is_own_file.html#uataq.filesystem.groupspaces.lin.LinDatFile.is_own_file">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LinDatFile.is_own_file.html#uataq.filesystem.groupspaces.lin.LinDatFile.is_own_file">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_own_file</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -659,7 +659,7 @@
 
 
 <div class="viewcode-block" id="LinDatFile.get_instrument_name">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinDatFile.get_instrument_name.html#uataq.filesystem.groupspaces.lin.LinDatFile.get_instrument_name">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LinDatFile.get_instrument_name.html#uataq.filesystem.groupspaces.lin.LinDatFile.get_instrument_name">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_instrument_name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the instrument name from the file path.</span>
@@ -674,7 +674,7 @@
 
 
 <div class="viewcode-block" id="LinDatFile.get_level">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinDatFile.get_level.html#uataq.filesystem.groupspaces.lin.LinDatFile.get_level">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LinDatFile.get_level.html#uataq.filesystem.groupspaces.lin.LinDatFile.get_level">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_level</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the data level from the file path.</span>
@@ -689,7 +689,7 @@
 
 
 <div class="viewcode-block" id="LinDatFile.parse">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinDatFile.parse.html#uataq.filesystem.groupspaces.lin.LinDatFile.parse">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LinDatFile.parse.html#uataq.filesystem.groupspaces.lin.LinDatFile.parse">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Parse a Lin data file.</span>
@@ -806,7 +806,7 @@
 
 
 <div class="viewcode-block" id="LGR_UGGA_File">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LGR_UGGA_File.html#uataq.filesystem.groupspaces.lin.LGR_UGGA_File">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LGR_UGGA_File.html#uataq.filesystem.groupspaces.lin.LGR_UGGA_File">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LGR_UGGA_File</span><span class="p">(</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A class for parsing LGR UGGA data files.</span>
@@ -854,7 +854,7 @@
     <span class="n">max_utc_shift</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timedelta</span><span class="p">(</span><span class="n">hours</span><span class="o">=</span><span class="mi">7</span><span class="p">)</span>
 
 <div class="viewcode-block" id="LGR_UGGA_File.__init__">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LGR_UGGA_File.html#uataq.filesystem.groupspaces.lin.LGR_UGGA_File.__init__">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LGR_UGGA_File.html#uataq.filesystem.groupspaces.lin.LGR_UGGA_File.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="n">path</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">meta</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_meta</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
@@ -907,7 +907,7 @@
         <span class="k">return</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="LGR_UGGA_File.get_meta">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LGR_UGGA_File.get_meta.html#uataq.filesystem.groupspaces.lin.LGR_UGGA_File.get_meta">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LGR_UGGA_File.get_meta.html#uataq.filesystem.groupspaces.lin.LGR_UGGA_File.get_meta">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_meta</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -942,7 +942,7 @@
 
 
 <div class="viewcode-block" id="LGR_UGGA_File.get_files">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LGR_UGGA_File.get_files.html#uataq.filesystem.groupspaces.lin.LGR_UGGA_File.get_files">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LGR_UGGA_File.get_files.html#uataq.filesystem.groupspaces.lin.LGR_UGGA_File.get_files">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_files</span><span class="p">(</span>
         <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -1005,7 +1005,7 @@
 
 
 <div class="viewcode-block" id="LGR_UGGA_File.parse">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LGR_UGGA_File.parse.html#uataq.filesystem.groupspaces.lin.LGR_UGGA_File.parse">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LGR_UGGA_File.parse.html#uataq.filesystem.groupspaces.lin.LGR_UGGA_File.parse">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Parse files transferred directly from LGR software.</span>
@@ -1138,7 +1138,7 @@
 
 
 <div class="viewcode-block" id="AirTrendFile">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.AirTrendFile.html#uataq.filesystem.groupspaces.lin.AirTrendFile">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.AirTrendFile.html#uataq.filesystem.groupspaces.lin.AirTrendFile">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">AirTrendFile</span><span class="p">(</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A class for parsing AirTrend data files.</span>
@@ -1167,7 +1167,7 @@
     <span class="n">ext</span> <span class="o">=</span> <span class="s2">"csv"</span>
 
 <div class="viewcode-block" id="AirTrendFile.__init__">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.AirTrendFile.html#uataq.filesystem.groupspaces.lin.AirTrendFile.__init__">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.AirTrendFile.html#uataq.filesystem.groupspaces.lin.AirTrendFile.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
         <span class="c1"># Store data config labels</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="p">{}</span>
@@ -1205,7 +1205,7 @@
 
 
 <div class="viewcode-block" id="AirTrendFile.parse">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.AirTrendFile.parse.html#uataq.filesystem.groupspaces.lin.AirTrendFile.parse">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.AirTrendFile.parse.html#uataq.filesystem.groupspaces.lin.AirTrendFile.parse">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Parse an AirTrend file.</span>
@@ -1276,7 +1276,7 @@
 
 
 <div class="viewcode-block" id="LinGroup">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinGroup.html#uataq.filesystem.groupspaces.lin.LinGroup">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LinGroup.html#uataq.filesystem.groupspaces.lin.LinGroup">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LinGroup</span><span class="p">(</span><span class="n">filesystem</span><span class="o">.</span><span class="n">GroupSpace</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A class representing the Lin group space in the CHPC UATAQ filesystem.</span>
@@ -1304,7 +1304,7 @@
         <span class="k">return</span> <span class="n">_data_dir</span><span class="p">()</span>
 
 <div class="viewcode-block" id="LinGroup.get_levels">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinGroup.get_levels.html#uataq.filesystem.groupspaces.lin.LinGroup.get_levels">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LinGroup.get_levels.html#uataq.filesystem.groupspaces.lin.LinGroup.get_levels">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_levels</span><span class="p">(</span><span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -1327,7 +1327,7 @@
 
 
 <div class="viewcode-block" id="LinGroup.data_path">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinGroup.data_path.html#uataq.filesystem.groupspaces.lin.LinGroup.data_path">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LinGroup.data_path.html#uataq.filesystem.groupspaces.lin.LinGroup.data_path">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">data_path</span><span class="p">(</span><span class="n">SID</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -1351,7 +1351,7 @@
 
 
 <div class="viewcode-block" id="LinGroup.get_files">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinGroup.get_files.html#uataq.filesystem.groupspaces.lin.LinGroup.get_files">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LinGroup.get_files.html#uataq.filesystem.groupspaces.lin.LinGroup.get_files">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_files</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"campbellsci"</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -1370,7 +1370,7 @@
 
 
 <div class="viewcode-block" id="LinGroup.get_datafile_key">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinGroup.get_datafile_key.html#uataq.filesystem.groupspaces.lin.LinGroup.get_datafile_key">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LinGroup.get_datafile_key.html#uataq.filesystem.groupspaces.lin.LinGroup.get_datafile_key">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_datafile_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the data file key.</span>
@@ -1382,7 +1382,7 @@
 
 
 <div class="viewcode-block" id="LinGroup.get_datafiles">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinGroup.get_datafiles.html#uataq.filesystem.groupspaces.lin.LinGroup.get_datafiles">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LinGroup.get_datafiles.html#uataq.filesystem.groupspaces.lin.LinGroup.get_datafiles">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_datafiles</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -1482,7 +1482,7 @@
         <span class="k">return</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">filter_datafiles</span><span class="p">(</span><span class="n">datafiles</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
 
 <div class="viewcode-block" id="LinGroup.standardize_data">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.lin.LinGroup.standardize_data.html#uataq.filesystem.groupspaces.lin.LinGroup.standardize_data">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.lin.LinGroup.standardize_data.html#uataq.filesystem.groupspaces.lin.LinGroup.standardize_data">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">standardize_data</span><span class="p">(</span><span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>

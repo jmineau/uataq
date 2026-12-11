@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=523cf6f9"></script>
+    <script src="../../../../_static/documentation_options.js?v=7604e597"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
+  <meta name="docsearch:version" content="2026.11.2.dev89+gfb216f3fb" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -176,8 +176,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -316,8 +316,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -695,7 +695,7 @@
 
 
 <div class="viewcode-block" id="HorelFile">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelFile.html#uataq.filesystem.groupspaces.horel.HorelFile">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelFile.html#uataq.filesystem.groupspaces.horel.HorelFile">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HorelFile</span><span class="p">(</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">,</span> <span class="n">metaclass</span><span class="o">=</span><span class="n">ABCMeta</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Abstract base class for Horel data files.</span>
@@ -730,7 +730,7 @@
     <span class="n">es642_column_dates</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
 <div class="viewcode-block" id="HorelFile.__init__">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelFile.html#uataq.filesystem.groupspaces.horel.HorelFile.__init__">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelFile.html#uataq.filesystem.groupspaces.horel.HorelFile.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize a HorelFile subclass object.</span>
@@ -749,7 +749,7 @@
 
 
 <div class="viewcode-block" id="HorelFile.usecols">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelFile.usecols.html#uataq.filesystem.groupspaces.horel.HorelFile.usecols">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelFile.usecols.html#uataq.filesystem.groupspaces.horel.HorelFile.usecols">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">usecols</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">col</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Check if a column should be used based on the instrument.</span>
@@ -772,7 +772,7 @@
 
 
 <div class="viewcode-block" id="HorelFile.format_time">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelFile.format_time.html#uataq.filesystem.groupspaces.horel.HorelFile.format_time">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelFile.format_time.html#uataq.filesystem.groupspaces.horel.HorelFile.format_time">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">format_time</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Format the time column in the data DataFrame.</span>
@@ -794,7 +794,7 @@
 
 
 <div class="viewcode-block" id="HorelFile.convert_nodata">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelFile.convert_nodata.html#uataq.filesystem.groupspaces.horel.HorelFile.convert_nodata">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelFile.convert_nodata.html#uataq.filesystem.groupspaces.horel.HorelFile.convert_nodata">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">convert_nodata</span><span class="p">(</span>
         <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">nodata</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">NODATA</span>
@@ -818,7 +818,7 @@
 
 
 <div class="viewcode-block" id="HorelFile.coerce_numeric">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelFile.coerce_numeric.html#uataq.filesystem.groupspaces.horel.HorelFile.coerce_numeric">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelFile.coerce_numeric.html#uataq.filesystem.groupspaces.horel.HorelFile.coerce_numeric">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">coerce_numeric</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">exclude</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"Time_UTC"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -846,7 +846,7 @@
 
 
 <div class="viewcode-block" id="HorelH5File">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelH5File.html#uataq.filesystem.groupspaces.horel.HorelH5File">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelH5File.html#uataq.filesystem.groupspaces.horel.HorelH5File">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HorelH5File</span><span class="p">(</span><span class="n">HorelFile</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Class for parsing H5 files from the Horel group.</span>
@@ -876,7 +876,7 @@
     <span class="n">time_col</span> <span class="o">=</span> <span class="s2">"EPOCHTIME"</span>
 
 <div class="viewcode-block" id="HorelH5File.parse">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelH5File.parse.html#uataq.filesystem.groupspaces.horel.HorelH5File.parse">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelH5File.parse.html#uataq.filesystem.groupspaces.horel.HorelH5File.parse">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Parse the H5 file and return a DataFrame.</span>
@@ -918,7 +918,7 @@
 
 
 <div class="viewcode-block" id="HorelCSVFile">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelCSVFile.html#uataq.filesystem.groupspaces.horel.HorelCSVFile">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelCSVFile.html#uataq.filesystem.groupspaces.horel.HorelCSVFile">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HorelCSVFile</span><span class="p">(</span><span class="n">HorelFile</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Class for parsing CSV files from the Horel group.</span>
@@ -948,7 +948,7 @@
     <span class="n">time_col</span> <span class="o">=</span> <span class="s2">"Timestamp"</span>
 
 <div class="viewcode-block" id="HorelCSVFile.parse">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelCSVFile.parse.html#uataq.filesystem.groupspaces.horel.HorelCSVFile.parse">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelCSVFile.parse.html#uataq.filesystem.groupspaces.horel.HorelCSVFile.parse">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Parse the CSV file and return a DataFrame.</span>
@@ -1057,7 +1057,7 @@
 
 
 <div class="viewcode-block" id="HorelCSVFinalizedFile">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelCSVFinalizedFile.html#uataq.filesystem.groupspaces.horel.HorelCSVFinalizedFile">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelCSVFinalizedFile.html#uataq.filesystem.groupspaces.horel.HorelCSVFinalizedFile">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HorelCSVFinalizedFile</span><span class="p">(</span><span class="n">HorelCSVFile</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Class for parsing finalized CSV</span>
@@ -1087,7 +1087,7 @@
     <span class="n">final_patterns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"UTC"</span><span class="p">,</span> <span class="s2">"Ambient"</span><span class="p">,</span> <span class="s2">"ppb"</span><span class="p">,</span> <span class="s2">"ugm3"</span><span class="p">,</span> <span class="s2">"deg"</span><span class="p">,</span> <span class="s2">"m_s"</span><span class="p">,</span> <span class="s2">"msl"</span><span class="p">]</span>
 
 <div class="viewcode-block" id="HorelCSVFinalizedFile.parse">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelCSVFinalizedFile.parse.html#uataq.filesystem.groupspaces.horel.HorelCSVFinalizedFile.parse">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelCSVFinalizedFile.parse.html#uataq.filesystem.groupspaces.horel.HorelCSVFinalizedFile.parse">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Parse the CSV file, finalize the data, and return a DataFrame.</span>
@@ -1128,7 +1128,7 @@
 
 
 <div class="viewcode-block" id="HorelGroup">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelGroup.html#uataq.filesystem.groupspaces.horel.HorelGroup">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelGroup.html#uataq.filesystem.groupspaces.horel.HorelGroup">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">HorelGroup</span><span class="p">(</span><span class="n">filesystem</span><span class="o">.</span><span class="n">GroupSpace</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    A class representing the Horel group data space in the CHPC UATAQ filesystem.</span>
@@ -1150,7 +1150,7 @@
     <span class="p">}</span>
 
 <div class="viewcode-block" id="HorelGroup.get_levels">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelGroup.get_levels.html#uataq.filesystem.groupspaces.horel.HorelGroup.get_levels">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelGroup.get_levels.html#uataq.filesystem.groupspaces.horel.HorelGroup.get_levels">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_levels</span><span class="p">(</span><span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""Return the levels horel keeps: raw, qaqc and final."""</span>
@@ -1158,7 +1158,7 @@
 
 
 <div class="viewcode-block" id="HorelGroup.get_highest_level">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelGroup.get_highest_level.html#uataq.filesystem.groupspaces.horel.HorelGroup.get_highest_level">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelGroup.get_highest_level.html#uataq.filesystem.groupspaces.horel.HorelGroup.get_highest_level">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_highest_level</span><span class="p">(</span><span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return "final" when the site has finalized files, else "raw"."""</span>
@@ -1170,7 +1170,7 @@
 
 
 <div class="viewcode-block" id="HorelGroup.raw_only_until">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelGroup.raw_only_until.html#uataq.filesystem.groupspaces.horel.HorelGroup.raw_only_until">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelGroup.raw_only_until.html#uataq.filesystem.groupspaces.horel.HorelGroup.raw_only_until">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">raw_only_until</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the end of the site's pilot phase, which has only raw data, if it had one."""</span>
         <span class="n">phase</span> <span class="o">=</span> <span class="n">PILOT_PHASE</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">SID</span><span class="p">)</span>
@@ -1178,7 +1178,7 @@
 
 
 <div class="viewcode-block" id="HorelGroup.get_files">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelGroup.get_files.html#uataq.filesystem.groupspaces.horel.HorelGroup.get_files">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelGroup.get_files.html#uataq.filesystem.groupspaces.horel.HorelGroup.get_files">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_files</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"campbellsci"</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -1223,7 +1223,7 @@
 
 
 <div class="viewcode-block" id="HorelGroup.get_datafile_key">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelGroup.get_datafile_key.html#uataq.filesystem.groupspaces.horel.HorelGroup.get_datafile_key">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelGroup.get_datafile_key.html#uataq.filesystem.groupspaces.horel.HorelGroup.get_datafile_key">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_datafile_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">logger</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Return the data file key.</span>
@@ -1237,7 +1237,7 @@
 
 
 <div class="viewcode-block" id="HorelGroup.get_datafiles">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelGroup.get_datafiles.html#uataq.filesystem.groupspaces.horel.HorelGroup.get_datafiles">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelGroup.get_datafiles.html#uataq.filesystem.groupspaces.horel.HorelGroup.get_datafiles">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_datafiles</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -1305,7 +1305,7 @@
 
 
 <div class="viewcode-block" id="HorelGroup.standardize_data">
-<a class="viewcode-back" href="../../../../api/uataq.filesystem.groupspaces.horel.HorelGroup.standardize_data.html#uataq.filesystem.groupspaces.horel.HorelGroup.standardize_data">[docs]</a>
+<a class="viewcode-back" href="../../../../reference/api/uataq.filesystem.groupspaces.horel.HorelGroup.standardize_data.html#uataq.filesystem.groupspaces.horel.HorelGroup.standardize_data">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">standardize_data</span><span class="p">(</span><span class="n">instrument</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>

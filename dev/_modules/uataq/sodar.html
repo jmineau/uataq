@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=523cf6f9"></script>
+    <script src="../../_static/documentation_options.js?v=7604e597"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
+  <meta name="docsearch:version" content="2026.11.2.dev89+gfb216f3fb" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -176,8 +176,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -316,8 +316,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -514,7 +514,7 @@
 
 
 <div class="viewcode-block" id="list_stations">
-<a class="viewcode-back" href="../../api/uataq.sodar.list_stations.html#uataq.sodar.list_stations">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.sodar.list_stations.html#uataq.sodar.list_stations">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">list_stations</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    List the SODAR station IDs available in the archive.</span>
@@ -537,7 +537,7 @@
 
 
 <div class="viewcode-block" id="Sodar">
-<a class="viewcode-back" href="../../api/uataq.sodar.Sodar.html#uataq.sodar.Sodar">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.sodar.Sodar.html#uataq.sodar.Sodar">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Sodar</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Horel group SODAR wind profiler.</span>
@@ -570,7 +570,7 @@
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="Sodar.__init__">
-<a class="viewcode-back" href="../../api/uataq.sodar.Sodar.html#uataq.sodar.Sodar.__init__">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.sodar.Sodar.html#uataq.sodar.Sodar.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""Initialize the Sodar and read the station's metadata log."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">SID</span> <span class="o">=</span> <span class="n">SID</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
@@ -604,7 +604,7 @@
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"Sodar('</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2">')"</span>
 
 <div class="viewcode-block" id="Sodar.get_files">
-<a class="viewcode-back" href="../../api/uataq.sodar.Sodar.get_files.html#uataq.sodar.Sodar.get_files">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.sodar.Sodar.get_files.html#uataq.sodar.Sodar.get_files">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        List archived SODAR HDF5 files for this station within a time range.</span>
@@ -637,7 +637,7 @@
 
 
 <div class="viewcode-block" id="Sodar.parse">
-<a class="viewcode-back" href="../../api/uataq.sodar.Sodar.parse.html#uataq.sodar.Sodar.parse">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.sodar.Sodar.parse.html#uataq.sodar.Sodar.parse">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="n">file</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">variables</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -705,7 +705,7 @@
 
 
 <div class="viewcode-block" id="Sodar.read_data">
-<a class="viewcode-back" href="../../api/uataq.sodar.Sodar.read_data.html#uataq.sodar.Sodar.read_data">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.sodar.Sodar.read_data.html#uataq.sodar.Sodar.read_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read_data</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -766,7 +766,7 @@
 
 
 <div class="viewcode-block" id="Sodar.get_winds_at_height">
-<a class="viewcode-back" href="../../api/uataq.sodar.Sodar.get_winds_at_height.html#uataq.sodar.Sodar.get_winds_at_height">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.sodar.Sodar.get_winds_at_height.html#uataq.sodar.Sodar.get_winds_at_height">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_winds_at_height</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">xr</span><span class="o">.</span><span class="n">Dataset</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>

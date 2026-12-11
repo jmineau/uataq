@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=523cf6f9"></script>
+    <script src="../_static/documentation_options.js?v=7604e597"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
+  <meta name="docsearch:version" content="2026.11.2.dev89+gfb216f3fb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -179,8 +179,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -321,8 +321,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -486,7 +486,7 @@ WBB (William Browning Building, on the University of Utah campus) in June 2025.<
 what the errors mean when there are none.</p>
 <section id="read-a-month">
 <h2>Read a month<a class="headerlink" href="#read-a-month" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> takes a site, the pollutants and a time range:</p>
+<p><a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> takes a site, the pollutants and a time range:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">uataq</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">obs</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"CO2"</span><span class="p">,</span> <span class="s2">"CH4"</span><span class="p">],</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">obs</span>
@@ -510,9 +510,10 @@ what the errors mean when there are none.</p>
 <p>It takes about a second. You get one table (a pandas <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>) with a row
 about every 10 seconds. <code class="docutils literal notranslate"><span class="pre">CO2d_ppm_cal</span></code> is the calibrated CO2 dry mole fraction
 in ppm, <code class="docutils literal notranslate"><span class="pre">CO2d_ppm_raw</span></code> is the same measurement before calibration, and the
-<code class="docutils literal notranslate"><span class="pre">CH4d</span></code> columns are the same for methane, and <code class="docutils literal notranslate"><span class="pre">instrument</span></code> names the instrument
-that logged the row. The column names are explained under <a class="reference internal" href="../reference/columns.html#column-names"><span class="std std-ref">Column names</span></a>. A table wider than the terminal is shortened with <code class="docutils literal notranslate"><span class="pre">...</span></code> or
-wrapped over several lines (a job’s output is 80 characters wide); the pandas
+<code class="docutils literal notranslate"><span class="pre">CH4d</span></code> columns are the same for methane, and <code class="docutils literal notranslate"><span class="pre">instrument</span></code> names the
+instrument that logged the row. The column names are explained under
+<a class="reference internal" href="../reference/columns.html#column-names"><span class="std std-ref">Column names</span></a>. A table wider than the terminal is shortened with <code class="docutils literal notranslate"><span class="pre">...</span></code>
+or wrapped over several lines (a job’s output is 80 characters wide); the pandas
 settings that print every column are at the top of <a class="reference internal" href="../reference/columns.html#wide-tables"><span class="std std-ref">the Columns page</span></a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -651,9 +652,8 @@ shaded, for both gases. Save it as <code class="docutils literal notranslate"><s
 </pre></div>
 </div>
 <p>It needs matplotlib (see <a class="reference internal" href="installation.html#install-extras"><span class="std std-ref">Plotting</span></a>). Run it with <code class="docutils literal notranslate"><span class="pre">python</span>
-<span class="pre">daily_cycle.py</span></code>. It took 11 seconds and 0.2 GB of memory, which is fine on a
-login node; for more data (a year, several sites), run it in a job (see
-<a class="reference internal" href="installation.html#install-slurm"><span class="std std-ref">Use uataq in a Slurm job</span></a>). It drew:</p>
+<span class="pre">daily_cycle.py</span></code>. It took 11 seconds and 0.2 GB of memory. What belongs on a
+login node and what in a job is on <a class="reference internal" href="installation.html#install-slurm"><span class="std std-ref">Use uataq in a Slurm job</span></a>. It drew:</p>
 <figure class="align-default" id="id1">
 <img alt="Median hourly CO2 and CH4 at WBB by hour of the local day in June 2025. CO2 rises from about 434 ppm at midnight to a peak of 444.5 ppm at 8 in the morning and falls to about 428 ppm in the early evening. CH4 peaks at about 2.03 ppm at 8 in the morning and stays near 1.99 ppm the rest of the day." src="../_images/wbb_daily_cycle.png" />
 <figcaption>
@@ -670,7 +670,7 @@ six hours off.</p>
 <p>The table says which instrument each row came from, but not the rest. When you
 use the numbers, write down:</p>
 <ul>
-<li><p><strong>The instrument.</strong> <a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> reads every instrument at the site that
+<li><p><strong>The instrument.</strong> <a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> reads every instrument at the site that
 measures the pollutant, and the <code class="docutils literal notranslate"><span class="pre">instrument</span></code> column names the one that
 logged each row. At WBB that is one for CO2 and CH4, the <code class="docutils literal notranslate"><span class="pre">lgr_ugga</span></code> (a Los
 Gatos Research analyzer, which measures both):</p>

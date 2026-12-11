@@ -129,6 +129,22 @@ from those of ``lgr_ugga_manual_cal``. :func:`get_network_obs` has the same
     2024-09-01 00:00:17  TRX01  lgr_ugga_manual_cal           NaN      432.9974       lin
     2024-09-01 00:00:27  TRX01  lgr_ugga_manual_cal           NaN      432.6543       lin
 
+.. _mobile-ozone-groups:
+
+TRX01's ozone from two groups
+-----------------------------
+
+TRX01's ozone monitor, ``2b_205``, was logged by both research groups. The lin
+group's archive holds it until 27 October 2017, its last sample; the horel
+group's holds it for the whole installation, but before 19 November 2018 only as
+``raw``. The configuration records the lin group's window as 13 May 2015 to
+28 October 2017, the midnight after that sample (``group_dates``, see
+:doc:`/reference/config`).
+
+With no ``group``, a read that crosses 28 October 2017 is split there, as
+:ref:`input-group` describes: lin's data before it, horel's from it on. The
+horel part is ``raw``, which :func:`get_obs` does not read (:ref:`mobile-raw-only`).
+
 .. _mobile-raw-only:
 
 Months that are only raw
@@ -141,8 +157,8 @@ for them (see
 
 - **The trains' ozone and particles before 19 November 2018**, from horel's
   first (pilot) archive. TRX01's ozone comes from the lin group until 27
-  October 2017 (see :ref:`input-group`), so at the ``final`` level it has a gap
-  from then to 19 November 2018.
+  October 2017 (:ref:`above <mobile-ozone-groups>`), so at the ``final`` level
+  it has a gap from then to 19 November 2018.
 - **The month of each particle monitor swap**, when the MetOne ES-642 was
   replaced by an ES-405: from the start of that month to the swap, on BUS03 in
   December 2024, BUS02 in March 2025, and TRX01, TRX02 and TRX03 in January 2025

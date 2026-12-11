@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=523cf6f9"></script>
+    <script src="../_static/documentation_options.js?v=7604e597"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
+  <meta name="docsearch:version" content="2026.11.2.dev89+gfb216f3fb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -179,8 +179,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -321,8 +321,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -530,7 +530,7 @@ When the message lists several instruments, <code class="docutils literal notran
 was looked for and not found, and <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">not</span> <span class="pre">read:</span> <span class="pre">...</span></code> means it was skipped,
 with the reason.</p>
 <p>A file can hold no rows, so the periods are not the days with data. To see those,
-use <a class="reference internal" href="../api/uataq.Network.get_availability.html#uataq.Network.get_availability" title="uataq.Network.get_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_availability()</span></code></a>, and add <code class="docutils literal notranslate"><span class="pre">&quot;qaqc&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">levels</span></code> to see
+use <a class="reference internal" href="../reference/api/uataq.Network.get_availability.html#uataq.Network.get_availability" title="uataq.Network.get_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_availability()</span></code></a>, and add <code class="docutils literal notranslate"><span class="pre">&quot;qaqc&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">levels</span></code> to see
 whether the instrument measured at all.</p>
 </section>
 <section id="instrument-inactive">
@@ -734,8 +734,8 @@ has it:</p>
 <code class="docutils literal notranslate"><span class="pre">uataq.errors.DataFileWarning</span></code> that names it and says why, and the other months
 are still read. What
 counts as such a file, and what the read does for each case, is in
-<a class="reference internal" href="../api/uataq.errors.DataFileWarning.html#uataq.errors.DataFileWarning" title="uataq.errors.DataFileWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFileWarning</span></code></a>. <a class="reference internal" href="../api/uataq.gsv.get_obs.html#uataq.gsv.get_obs" title="uataq.gsv.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">uataq.gsv.get_obs()</span></code></a> and
-<a class="reference internal" href="../api/uataq.sodar.Sodar.html#uataq.sodar.Sodar" title="uataq.sodar.Sodar"><code class="xref py py-class docutils literal notranslate"><span class="pre">uataq.sodar.Sodar</span></code></a> raise <a class="reference internal" href="../api/uataq.errors.ParserError.html#uataq.errors.ParserError" title="uataq.errors.ParserError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParserError</span></code></a> instead (see
+<a class="reference internal" href="../reference/api/uataq.errors.DataFileWarning.html#uataq.errors.DataFileWarning" title="uataq.errors.DataFileWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFileWarning</span></code></a>. <a class="reference internal" href="../reference/api/uataq.gsv.get_obs.html#uataq.gsv.get_obs" title="uataq.gsv.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">uataq.gsv.get_obs()</span></code></a> and
+<a class="reference internal" href="../reference/api/uataq.sodar.Sodar.html#uataq.sodar.Sodar" title="uataq.sodar.Sodar"><code class="xref py py-class docutils literal notranslate"><span class="pre">uataq.sodar.Sodar</span></code></a> raise <a class="reference internal" href="../reference/api/uataq.errors.ParserError.html#uataq.errors.ParserError" title="uataq.errors.ParserError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParserError</span></code></a> instead (see
 its page).</p>
 </section>
 <section id="network-surprises">

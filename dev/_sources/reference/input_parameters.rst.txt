@@ -39,12 +39,12 @@ Pollutants
 ----------
 
 ``pollutants`` (:func:`get_obs`) is one pollutant, such as ``"CO2"``, a list of
-them, or ``"all"`` (the default) for every pollutant the site has measured.
-Case does not matter, for ``"all"`` too: ``"nox"``, ``"NOx"`` and ``"NOX"`` all read NOx. A site's
-``pollutants`` spell it ``'NOX'``, and the columns ``NOx_ppb`` (see
-:ref:`column-names`). Each pollutant brings only its own columns: ``"NO"`` gives
-``NO_ppb`` and not ``NO2_ppb`` or ``NOx_ppb``, and ``"PM1"`` gives ``PM1_ugm3``
-and not ``PM10_ugm3``.
+them, or ``"all"`` (the default) for every pollutant the site has measured. Case
+does not matter, for ``"all"`` too: ``"nox"``, ``"NOx"`` and ``"NOX"`` all read
+NOx. A site's ``pollutants`` spell it ``'NOX'``, and the columns ``NOx_ppb``
+(see :ref:`column-names`). Each pollutant brings only its own columns: ``"NO"``
+gives ``NO_ppb`` and not ``NO2_ppb`` or ``NOx_ppb``, and ``"PM1"`` gives
+``PM1_ugm3`` and not ``PM10_ugm3``.
 
 .. _input-format:
 
@@ -62,8 +62,8 @@ both.
 Research group
 --------------
 
-``group`` is the research group whose archive is read: ``"lin"`` or ``"horel"``
-(the keys of ``uataq.filesystem.groups``), or a dictionary from instrument name
+``group`` is the research group whose archive is read: ``"lin"`` or ``"horel"``,
+or a dictionary from instrument name
 to group, to choose for each instrument; its keys take any case, as instrument
 names do. Anything else (a list, say) raises a ``TypeError``, a dictionary key
 that is not an instrument at the site (a misspelled ``"lgr-ugga"``) raises a
@@ -74,9 +74,11 @@ With ``group=None`` (the default), each instrument picks its own: the lin group
 when it operates the instrument, otherwise the group that does. When two groups'
 archives cover different periods (the instrument's ``group_dates`` in the
 :doc:`configuration </reference/config>`), a range that crosses the boundary is
-read from each group in turn, and the pieces are joined in time (TRX01's ozone
-is read from two groups: see :ref:`mobile-raw-only`). Naming a group reads the
-whole range from that group.
+split there. Each piece is read from the most preferred group whose window
+covers it, the default group first and then the order of the instrument's
+``loggers``, and the pieces are joined in time (TRX01's ozone is read from two
+groups: see :ref:`mobile-ozone-groups`). Naming a group reads the whole range
+from that group.
 
 .. _input-level:
 
@@ -220,37 +222,21 @@ expression, so ``"*gprmc*"`` matches nothing and the read finds no files. The
 default, ``None``, keeps every file.
 
 The lin group's raw GPS files have one file a day for each NMEA sentence
-(``2024-06-01_gpgga.csv`` and ``2024-06-01_gprmc.csv``). Only the ``gpgga``
-files (altitude, fix quality, number of satellites) are read, whatever the
-pattern: ``"2024-06-01"`` keeps the ``gpgga`` file of that day. To read the
-``gprmc`` files (date, status, speed, course) instead, pass ``sentence="gprmc"``
-to ``GPS.read_data``, which only the instrument object takes (the output is
-from a run on CHPC on 30 October 2026):
-
-.. code-block:: pycon
-
-    >>> import uataq
-    >>> gps = uataq.get_site("TRX01").instruments["gps"]
-    >>> gga = gps.read_data("lin", level="raw", time_range="2024-06-01")
-    >>> gga.shape
-    (86400, 10)
-    >>> rmc = gps.read_data("lin", level="raw", time_range="2024-06-01", sentence="gprmc")
-    >>> rmc.shape
-    (86400, 9)
-    >>> sorted(set(gga.columns) - set(rmc.columns))
-    ['Altitude_msl', 'Fix_Quality', 'N_Satellites']
+(``2024-06-01_gpgga.csv`` and ``2024-06-01_gprmc.csv``). A read gets the
+``gpgga`` files whatever the pattern, so ``"2024-06-01"`` keeps the ``gpgga``
+file of that day.
 
 .. _input-include-gps:
 
 Include GPS
 -----------
 
-``include_gps`` (a parameter of :func:`get_obs` and :func:`get_recent_obs`, used at a
-mobile site) is ``True`` by default: each row gets the position
-of the vehicle, and a row the GPS cannot place is left out (see
-:ref:`mobile-no-gps`). ``include_gps=False`` returns the measurements alone, as
-a plain ``DataFrame``, with every row. A fixed site has no GPS and ignores it.
-For TRX01's CO2 on 1 June 2024 (a run on CHPC on 30 October 2026):
+``include_gps`` (a parameter of :func:`get_obs` and :func:`get_recent_obs`, used
+at a mobile site) is ``True`` by default: each row gets the position of the
+vehicle, and a row the GPS cannot place is left out (see :ref:`mobile-no-gps`).
+``include_gps=False`` returns the measurements alone, as a plain ``DataFrame``,
+with every row. A fixed site has no GPS and ignores it. For TRX01's CO2 on 1 June
+2024 (a run on CHPC on 30 October 2026):
 
 .. code-block:: pycon
 

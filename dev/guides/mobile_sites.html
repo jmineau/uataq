@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=523cf6f9"></script>
+    <script src="../_static/documentation_options.js?v=7604e597"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
+  <meta name="docsearch:version" content="2026.11.2.dev89+gfb216f3fb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -179,8 +179,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -321,8 +321,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -484,7 +484,7 @@ different. <a class="reference internal" href="../reference/sites_and_instrument
 instruments.</p>
 <section id="where-each-measurement-was">
 <h2>Where each measurement was<a class="headerlink" href="#where-each-measurement-was" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> at a mobile site gives a <code class="docutils literal notranslate"><span class="pre">geopandas.GeoDataFrame</span></code>: the
+<p><a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> at a mobile site gives a <code class="docutils literal notranslate"><span class="pre">geopandas.GeoDataFrame</span></code>: the
 concentrations, for each row the <code class="docutils literal notranslate"><span class="pre">instrument</span></code> that logged it, its position
 (<code class="docutils literal notranslate"><span class="pre">Latitude_deg</span></code>, <code class="docutils literal notranslate"><span class="pre">Longitude_deg</span></code> and <code class="docutils literal notranslate"><span class="pre">geometry</span></code>), the vehicle’s speed and
 course, and <code class="docutils literal notranslate"><span class="pre">GPS_Group</span></code>:</p>
@@ -567,7 +567,7 @@ software, and <code class="docutils literal notranslate"><span class="pre">_cal<
 </table>
 </div>
 <p>(The months are those of the files in the archive in October 2026.)
-<a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> reads both, and its <code class="docutils literal notranslate"><span class="pre">instrument</span></code> column says which one a row
+<a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> reads both, and its <code class="docutils literal notranslate"><span class="pre">instrument</span></code> column says which one a row
 came from. On 1 September 2024, <code class="docutils literal notranslate"><span class="pre">_cal</span></code> is empty:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">obs</span> <span class="o">=</span> <span class="n">trx01</span><span class="o">.</span><span class="n">get_obs</span><span class="p">([</span><span class="s2">"CO2"</span><span class="p">,</span> <span class="s2">"CH4"</span><span class="p">,</span> <span class="s2">"O3"</span><span class="p">],</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-09-01"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">obs</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"instrument"</span><span class="p">)[[</span><span class="s2">"CO2d_ppm_cal"</span><span class="p">,</span> <span class="s2">"CO2d_ppm_raw"</span><span class="p">,</span> <span class="s2">"O3_ppb"</span><span class="p">]]</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
@@ -577,9 +577,9 @@ came from. On 1 September 2024, <code class="docutils literal notranslate"><span
 <span class="go">lgr_ugga_manual_cal             0          7188       0</span>
 </pre></div>
 </div>
-<p>(The analyzer logged 7,200 rows that day; <a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> keeps the 7,188 the
+<p>(The analyzer logged 7,200 rows that day; <a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> keeps the 7,188 the
 GPS could place.) So take <code class="docutils literal notranslate"><span class="pre">_cal</span></code> from the rows of <code class="docutils literal notranslate"><span class="pre">lgr_ugga</span></code> and <code class="docutils literal notranslate"><span class="pre">_raw</span></code>
-from those of <code class="docutils literal notranslate"><span class="pre">lgr_ugga_manual_cal</span></code>. <a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a> has the same
+from those of <code class="docutils literal notranslate"><span class="pre">lgr_ugga_manual_cal</span></code>. <a class="reference internal" href="../reference/api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a> has the same
 <code class="docutils literal notranslate"><span class="pre">instrument</span></code> column:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_network_obs</span><span class="p">([</span><span class="s2">"TRX01"</span><span class="p">],</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-09-01"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">net</span><span class="p">[[</span><span class="s2">"SID"</span><span class="p">,</span> <span class="s2">"instrument"</span><span class="p">,</span> <span class="s2">"CO2d_ppm_cal"</span><span class="p">,</span> <span class="s2">"CO2d_ppm_raw"</span><span class="p">,</span> <span class="s2">"GPS_Group"</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
@@ -591,17 +591,29 @@ from those of <code class="docutils literal notranslate"><span class="pre">lgr_u
 </pre></div>
 </div>
 </section>
+<section id="trx01-s-ozone-from-two-groups">
+<span id="mobile-ozone-groups"></span><h2>TRX01’s ozone from two groups<a class="headerlink" href="#trx01-s-ozone-from-two-groups" title="Link to this heading">#</a></h2>
+<p>TRX01’s ozone monitor, <code class="docutils literal notranslate"><span class="pre">2b_205</span></code>, was logged by both research groups. The lin
+group’s archive holds it until 27 October 2017, its last sample; the horel
+group’s holds it for the whole installation, but before 19 November 2018 only as
+<code class="docutils literal notranslate"><span class="pre">raw</span></code>. The configuration records the lin group’s window as 13 May 2015 to
+28 October 2017, the midnight after that sample (<code class="docutils literal notranslate"><span class="pre">group_dates</span></code>, see
+<a class="reference internal" href="../reference/config.html"><span class="doc">Configuration</span></a>).</p>
+<p>With no <code class="docutils literal notranslate"><span class="pre">group</span></code>, a read that crosses 28 October 2017 is split there, as
+<a class="reference internal" href="../reference/input_parameters.html#input-group"><span class="std std-ref">Research group</span></a> describes: lin’s data before it, horel’s from it on. The
+horel part is <code class="docutils literal notranslate"><span class="pre">raw</span></code>, which <a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> does not read (<a class="reference internal" href="#mobile-raw-only"><span class="std std-ref">Months that are only raw</span></a>).</p>
+</section>
 <section id="months-that-are-only-raw">
 <span id="mobile-raw-only"></span><h2>Months that are only raw<a class="headerlink" href="#months-that-are-only-raw" title="Link to this heading">#</a></h2>
 <p>Some of the horel group’s data are only at the <code class="docutils literal notranslate"><span class="pre">raw</span></code> level, so
-<a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> and <a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a>, which read <code class="docutils literal notranslate"><span class="pre">final</span></code>, have nothing
+<a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> and <a class="reference internal" href="../reference/api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a>, which read <code class="docutils literal notranslate"><span class="pre">final</span></code>, have nothing
 for them (see
 <a class="reference internal" href="data_levels_and_flags.html"><span class="doc">Data levels and flags</span></a>):</p>
 <ul class="simple">
 <li><p><strong>The trains’ ozone and particles before 19 November 2018</strong>, from horel’s
 first (pilot) archive. TRX01’s ozone comes from the lin group until 27
-October 2017 (see <a class="reference internal" href="../reference/input_parameters.html#input-group"><span class="std std-ref">Research group</span></a>), so at the <code class="docutils literal notranslate"><span class="pre">final</span></code> level it has a gap
-from then to 19 November 2018.</p></li>
+October 2017 (<a class="reference internal" href="#mobile-ozone-groups"><span class="std std-ref">above</span></a>), so at the <code class="docutils literal notranslate"><span class="pre">final</span></code> level
+it has a gap from then to 19 November 2018.</p></li>
 <li><p><strong>The month of each particle monitor swap</strong>, when the MetOne ES-642 was
 replaced by an ES-405: from the start of that month to the swap, on BUS03 in
 December 2024, BUS02 in March 2025, and TRX01, TRX02 and TRX03 in January 2025
@@ -612,7 +624,7 @@ December 2024, BUS02 in March 2025, and TRX01, TRX02 and TRX03 in January 2025
 <section id="months-with-no-gps-fix">
 <span id="mobile-no-gps"></span><h2>Months with no GPS fix<a class="headerlink" href="#months-with-no-gps-fix" title="Link to this heading">#</a></h2>
 <p>A row that finds no fix of its group’s GPS in its second has no position, and
-<a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> leaves it out. TRX01’s lin GPS has no <code class="docutils literal notranslate"><span class="pre">final</span></code> file for
+<a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> leaves it out. TRX01’s lin GPS has no <code class="docutils literal notranslate"><span class="pre">final</span></code> file for
 September and October 2018, nor for August 2017 (that month is only at
 <code class="docutils literal notranslate"><span class="pre">qaqc</span></code>), so the methane of 2018-09 and 2018-10 and the lin ozone of 2017-08
 have no position at all. <code class="docutils literal notranslate"><span class="pre">get_obs</span></code> then returns an empty table with an
@@ -678,6 +690,7 @@ have no position at all. <code class="docutils literal notranslate"><span class=
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#where-each-measurement-was">Where each measurement was</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-groups-two-clocks">Two groups, two clocks</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trx01-s-co2-and-ch4">TRX01’s CO2 and CH4</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#trx01-s-ozone-from-two-groups">TRX01’s ozone from two groups</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#months-that-are-only-raw">Months that are only raw</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#months-with-no-gps-fix">Months with no GPS fix</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#next">Next</a></li>

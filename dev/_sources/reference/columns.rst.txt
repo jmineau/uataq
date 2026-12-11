@@ -6,12 +6,15 @@ Columns
 .. note::
 
     The output under each example on this page is from runs on CHPC on 12
-    October 2026 (:ref:`why it is recorded <recorded-examples>`).
+    October 2026, except the column lists of the ``lgr_ugga`` and
+    ``teledyne_t400`` ``qaqc`` levels (10 December 2026, after the temperature
+    columns were renamed). See :ref:`why it is recorded <recorded-examples>`.
 
 The columns you get depend on the **instrument** and on the **data level** you
-read (``raw``, ``qaqc``, ``calibrated`` or ``final``; see :ref:`data-levels`). This page says what the columns are, level by level,
-for the instruments you are most likely to use. Each section says which
-instrument and level its examples come from.
+read (``raw``, ``qaqc``, ``calibrated`` or ``final``; see :ref:`data-levels`).
+This page says what the columns are, level by level, for the instruments you are
+most likely to use. Each section says which instrument and level its examples
+come from.
 
 .. _wide-tables:
 
@@ -31,7 +34,8 @@ In every table
 --------------
 
 - The index is ``Time_UTC``, the time of the measurement in UTC, without a time
-  zone attached. :doc:`/getting_started/first_data` shows how to convert it to local time.
+  zone attached. :doc:`/getting_started/first_data` shows how to convert it to
+  local time.
 - The concentration columns follow one naming pattern for every instrument,
   level and research group: ``CO2d_ppm_cal``, ``O3_ppb``, ``PM2.5_ugm3`` and so
   on. `Column names`_ explains the pattern.
@@ -65,7 +69,7 @@ Concentration columns follow ``{pollutant}[d|channel]_{units}[_cal|_raw]``:
    obs = uataq.get_obs("WBB", "CO2", time_range="2024-01")
    obs[uataq.concentration_columns("CO2", obs.columns)]  # CO2d_ppm_cal, not diagnostics
 
-:func:`~uataq.pollutants.concentration_columns` is documented on its own page.
+:func:`~uataq.concentration_columns` is documented on its own page.
 
 ``_cal`` vs ``_raw``: in lin final data ``_cal`` is the calibrated value and
 ``_raw`` the uncalibrated one. For where that is not so, and for rows where
@@ -109,9 +113,8 @@ prefix is the place:
      - The ``met``'s case and enclosure, and the data logger's own panel
        (``Logger_T_C``).
 
-A user who reads ``Ambient_T_C`` should be able to take it for the outside
-temperature. Where the maker's word differs from this rule, uataq follows the
-rule:
+Where the maker's word differs from this rule, uataq follows the rule (the
+evidence is in :ref:`column-names-evidence`):
 
 .. list-table::
    :header-rows: 1
@@ -119,46 +122,38 @@ rule:
 
    * - Column
      - The maker's word
-     - Why uataq's name
+     - What it measures
    * - ``Instrument_T_C`` of the ``lgr_ugga`` (raw ``AmbT``)
      - "ambient temperature"
-     - The reading is the analyzer's own: in January 2020 at WBB it averages 35 C, 1.5 C above
-       the cavity's.
+     - The analyzer's own temperature.
    * - ``Ambient_P_hPa`` of the ``metone_es405`` (raw ``PRES``)
      - "internal barometric pressure"
-     - The sensor reads the pressure of the outside air: about 870 hPa in the
-       Salt Lake Valley, where the pumped cell of the ``2b_205`` reads 40 to 50 hPa lower.
+     - The pressure of the outside air.
    * - ``Ambient_T_C`` and ``Ambient_P_hPa`` of the ``metone_es642``
      - "ambient temperature", "ambient barometric pressure"
      - The same, in both groups. Its humidity, taken inside the instrument
        after the inlet heater, is ``Internal_RH_pct``.
    * - ``Room_T_C`` of the ``licor_6262`` (raw ``Room_T_Avg``)
      - Room temperature
-     - The logger's thermistor in the shelter: warm air, not outside air. In
-       January 2016 at SUG its minimum is 3.8 C.
+     - The logger's thermistor in the shelter: warm air, not outside air.
 
-The ``metone_es405``'s temperature stays ``Internal_T_C``: it is the
-unit's internal temperature, between the roof's and the enclosure's.
+The ``metone_es405``'s temperature stays ``Internal_T_C``: it is the unit's
+internal temperature, between the roof's and the enclosure's.
 
-Not verified: the ``lgr_ugga``'s sensor position is inferred from the LGR
-process analyzer's manual, which calls the same reading "analyzer
-temperature"; no UGGA manual was found. The ``metone_es405``'s pressure
-agrees with outside pressure to within about 5 hPa, and its manual does not say where
-in the unit the sensor sits.
-
-:func:`read_data` returns one table for each instrument, so two instruments
-at a site that both have an ``Ambient_T_C`` (a train's roof sensor and its
-``metone_es642``) never share a column. Their ``Ambient_T_C`` are two sensors of the same
-air.
+:func:`read_data` returns one table for each instrument, so two instruments at a
+site that both have an ``Ambient_T_C`` (a train's roof sensor and its
+``metone_es642``) never share a column. Their ``Ambient_T_C`` are two sensors of
+the same air.
 
 The CO2 and CH4 analyzers
 -------------------------
 
-This section is about the lin group's greenhouse gas analyzers: the
-``lgr_ugga`` (a Los Gatos Research analyzer, which measures CO2 and CH4) and the
+This section is about the lin group's greenhouse gas analyzers: the ``lgr_ugga``
+(a Los Gatos Research analyzer, which measures CO2 and CH4) and the
 ``licor_6262`` and ``licor_7000`` (LI-COR analyzers, which measure CO2 only).
-Each row is one record of the analyzer, about every 10 seconds. The examples read the
-``lgr_ugga`` at WBB on 2 June 2025 and the ``licor_7000`` at SUG on the same day.
+Each row is one record of the analyzer, about every 10 seconds. The examples
+read the ``lgr_ugga`` at WBB on 2 June 2025 and the ``licor_7000`` at SUG on the
+same day.
 
 What each level is, and which rows ``final`` keeps, is on
 :doc:`/guides/data_levels_and_flags`.
@@ -364,5 +359,5 @@ Next
 
 - :doc:`/guides/data_levels_and_flags`: what each level is for, what ``final``
   keeps, the flags, and the rows where ``_cal`` is empty.
-- :func:`~uataq.pollutants.concentration_columns`: picks the concentration columns
+- :func:`~uataq.concentration_columns`: picks the concentration columns
   out of a table.

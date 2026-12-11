@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=523cf6f9"></script>
+    <script src="../../_static/documentation_options.js?v=7604e597"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
+  <meta name="docsearch:version" content="2026.11.2.dev89+gfb216f3fb" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -176,8 +176,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -316,8 +316,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -477,7 +477,7 @@
 
 
 <div class="viewcode-block" id="check_group">
-<a class="viewcode-back" href="../../api/uataq.instruments.check_group.html#uataq.instruments.check_group">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.check_group.html#uataq.instruments.check_group">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">check_group</span><span class="p">(</span><span class="n">group</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Check that ``group`` is a valid group selection.</span>
@@ -513,7 +513,7 @@
 
 
 <div class="viewcode-block" id="Instrument">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.html#uataq.instruments.Instrument">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.html#uataq.instruments.Instrument">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Instrument</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Base class for instrument objects.</span>
@@ -549,7 +549,7 @@
     <span class="n">pollutants</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
 
 <div class="viewcode-block" id="Instrument.__init__">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.html#uataq.instruments.Instrument.__init__">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.html#uataq.instruments.Instrument.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">loggers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the Instrument object.</span>
@@ -620,7 +620,7 @@
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(SID=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">!r}</span><span class="s2">, name=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">)"</span>
 
 <div class="viewcode-block" id="Instrument.resolve_group">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.resolve_group.html#uataq.instruments.Instrument.resolve_group">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.resolve_group.html#uataq.instruments.Instrument.resolve_group">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">resolve_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Pick which research group's data to read this instrument from.</span>
@@ -705,7 +705,7 @@
         <span class="k">return</span> <span class="n">candidates</span>
 
 <div class="viewcode-block" id="Instrument.plan_reads">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.plan_reads.html#uataq.instruments.Instrument.plan_reads">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.plan_reads.html#uataq.instruments.Instrument.plan_reads">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">plan_reads</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -829,7 +829,7 @@
         <span class="k">return</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">groups</span><span class="p">[</span><span class="n">group</span><span class="p">]</span>
 
 <div class="viewcode-block" id="Instrument.get_highest_level">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.get_highest_level.html#uataq.instruments.Instrument.get_highest_level">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.get_highest_level.html#uataq.instruments.Instrument.get_highest_level">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_highest_level</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the highest data level for the instrument.</span>
@@ -864,7 +864,7 @@
             <span class="p">)</span>
 
 <div class="viewcode-block" id="Instrument.get_datafiles">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.get_datafiles.html#uataq.instruments.Instrument.get_datafiles">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.get_datafiles.html#uataq.instruments.Instrument.get_datafiles">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_datafiles</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -941,7 +941,7 @@
         <span class="p">)</span>
 
 <div class="viewcode-block" id="Instrument.clip_to_active">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.clip_to_active.html#uataq.instruments.Instrument.clip_to_active">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.clip_to_active.html#uataq.instruments.Instrument.clip_to_active">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">clip_to_active</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TimeRange</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Narrow a requested time range to when this instrument was installed.</span>
@@ -1002,7 +1002,7 @@
 
 
 <div class="viewcode-block" id="Instrument.standardize_data">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.standardize_data.html#uataq.instruments.Instrument.standardize_data">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.standardize_data.html#uataq.instruments.Instrument.standardize_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">standardize_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Standardize the data across research groups.</span>
@@ -1026,7 +1026,7 @@
 
 
 <div class="viewcode-block" id="Instrument.read_data">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.read_data.html#uataq.instruments.Instrument.read_data">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.read_data.html#uataq.instruments.Instrument.read_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read_data</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -1230,7 +1230,7 @@
 
 
 <div class="viewcode-block" id="configure_instrument">
-<a class="viewcode-back" href="../../api/uataq.instruments.configure_instrument.html#uataq.instruments.configure_instrument">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.configure_instrument.html#uataq.instruments.configure_instrument">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">configure_instrument</span><span class="p">(</span>
     <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">loggers</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Instrument</span><span class="p">:</span>
@@ -1275,7 +1275,7 @@
 
 
 <div class="viewcode-block" id="InstrumentEnsemble">
-<a class="viewcode-back" href="../../api/uataq.instruments.InstrumentEnsemble.html#uataq.instruments.InstrumentEnsemble">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.InstrumentEnsemble.html#uataq.instruments.InstrumentEnsemble">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">InstrumentEnsemble</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Container for an ensemble of instruments at a site.</span>
@@ -1295,7 +1295,7 @@
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="InstrumentEnsemble.__init__">
-<a class="viewcode-back" href="../../api/uataq.instruments.InstrumentEnsemble.html#uataq.instruments.InstrumentEnsemble.__init__">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.InstrumentEnsemble.html#uataq.instruments.InstrumentEnsemble.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">configs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">loggers</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the InstrumentEnsemble object.</span>
@@ -1359,7 +1359,7 @@
 
 
 <div class="viewcode-block" id="BB_205">
-<a class="viewcode-back" href="../../api/uataq.instruments.BB_205.html#uataq.instruments.BB_205">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.BB_205.html#uataq.instruments.BB_205">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BB_205</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""2B Technologies Model 205 ozone monitor (UV absorption)."""</span>
 
@@ -1369,7 +1369,7 @@
 
 
 <div class="viewcode-block" id="BB_405">
-<a class="viewcode-back" href="../../api/uataq.instruments.BB_405.html#uataq.instruments.BB_405">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.BB_405.html#uataq.instruments.BB_405">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BB_405</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""2B Technologies Model 405 nm NO/NO2/NOx monitor."""</span>
 
@@ -1379,7 +1379,7 @@
 
 
 <div class="viewcode-block" id="CR1000">
-<a class="viewcode-back" href="../../api/uataq.instruments.CR1000.html#uataq.instruments.CR1000">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.CR1000.html#uataq.instruments.CR1000">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CR1000</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Campbell Scientific CR1000 datalogger.</span>
@@ -1393,7 +1393,7 @@
 
 
 <div class="viewcode-block" id="GPS">
-<a class="viewcode-back" href="../../api/uataq.instruments.GPS.html#uataq.instruments.GPS">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.GPS.html#uataq.instruments.GPS">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GPS</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    GPS receiver providing position, and speed and course where logged.</span>
@@ -1403,6 +1403,12 @@
 <span class="sd">    only ``GPGGA`` sentences record neither speed nor course; both are then</span>
 <span class="sd">    estimated from the positions (:func:`uataq.gps.estimate_speed_course`) and</span>
 <span class="sd">    flagged in ``Speed_Estimated`` / ``Course_Estimated``.</span>
+
+<span class="sd">    The lin group's raw files hold one file a day for each NMEA sentence. Only</span>
+<span class="sd">    the ``gpgga`` files (altitude, fix quality, number of satellites) are read</span>
+<span class="sd">    through :func:`uataq.read_data`; ``read_data(..., sentence="gprmc")`` on the</span>
+<span class="sd">    instrument object (``uataq.get_site("TRX01").instruments["gps"]``) reads the</span>
+<span class="sd">    ``gprmc`` files (date, status, speed, course) instead.</span>
 <span class="sd">    """</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"gps"</span>
@@ -1462,7 +1468,7 @@
         <span class="k">return</span> <span class="n">datafiles</span>
 
 <div class="viewcode-block" id="GPS.read_data">
-<a class="viewcode-back" href="../../api/uataq.instruments.GPS.read_data.html#uataq.instruments.GPS.read_data">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.GPS.read_data.html#uataq.instruments.GPS.read_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read_data</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -1552,7 +1558,7 @@
 
 
 <div class="viewcode-block" id="GPS.estimate_motion">
-<a class="viewcode-back" href="../../api/uataq.instruments.GPS.estimate_motion.html#uataq.instruments.GPS.estimate_motion">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.GPS.estimate_motion.html#uataq.instruments.GPS.estimate_motion">[docs]</a>
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">estimate_motion</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -1590,7 +1596,7 @@
 
 
 <div class="viewcode-block" id="LGR_NO2">
-<a class="viewcode-back" href="../../api/uataq.instruments.LGR_NO2.html#uataq.instruments.LGR_NO2">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.LGR_NO2.html#uataq.instruments.LGR_NO2">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LGR_NO2</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Los Gatos Research NO2 analyzer (cavity-enhanced absorption)."""</span>
 
@@ -1600,7 +1606,7 @@
 
 
 <div class="viewcode-block" id="LGR_UGGA">
-<a class="viewcode-back" href="../../api/uataq.instruments.LGR_UGGA.html#uataq.instruments.LGR_UGGA">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.LGR_UGGA.html#uataq.instruments.LGR_UGGA">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">LGR_UGGA</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Los Gatos Research Ultraportable Greenhouse Gas Analyzer.</span>
@@ -1614,7 +1620,7 @@
 
 
 <div class="viewcode-block" id="Licor_6262">
-<a class="viewcode-back" href="../../api/uataq.instruments.Licor_6262.html#uataq.instruments.Licor_6262">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Licor_6262.html#uataq.instruments.Licor_6262">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Licor_6262</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""LI-COR LI-6262 infrared CO2/H2O gas analyzer."""</span>
 
@@ -1624,7 +1630,7 @@
 
 
 <div class="viewcode-block" id="Licor_7000">
-<a class="viewcode-back" href="../../api/uataq.instruments.Licor_7000.html#uataq.instruments.Licor_7000">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Licor_7000.html#uataq.instruments.Licor_7000">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Licor_7000</span><span class="p">(</span><span class="n">Licor_6262</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    LI-COR LI-7000 infrared CO2/H2O gas analyzer.</span>
@@ -1637,7 +1643,7 @@
 
 
 <div class="viewcode-block" id="Magee_AE33">
-<a class="viewcode-back" href="../../api/uataq.instruments.Magee_AE33.html#uataq.instruments.Magee_AE33">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Magee_AE33.html#uataq.instruments.Magee_AE33">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Magee_AE33</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Magee Scientific AE33 aethalometer, measuring black carbon."""</span>
 
@@ -1647,7 +1653,7 @@
 
 
 <div class="viewcode-block" id="Met">
-<a class="viewcode-back" href="../../api/uataq.instruments.Met.html#uataq.instruments.Met">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Met.html#uataq.instruments.Met">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Met</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Temperature, humidity and pressure sensors logged by air-trend.</span>
@@ -1664,7 +1670,7 @@
 
 
 <div class="viewcode-block" id="MetOne_ES405">
-<a class="viewcode-back" href="../../api/uataq.instruments.MetOne_ES405.html#uataq.instruments.MetOne_ES405">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.MetOne_ES405.html#uataq.instruments.MetOne_ES405">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MetOne_ES405</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Met One E-Sampler ES-405, reporting PM1, PM2.5, PM4 and PM10.</span>
@@ -1690,7 +1696,7 @@
     <span class="n">pollutants</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"PM1"</span><span class="p">,</span> <span class="s2">"PM2.5"</span><span class="p">,</span> <span class="s2">"PM4"</span><span class="p">,</span> <span class="s2">"PM10"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="MetOne_ES405.__init__">
-<a class="viewcode-back" href="../../api/uataq.instruments.MetOne_ES405.html#uataq.instruments.MetOne_ES405.__init__">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.MetOne_ES405.html#uataq.instruments.MetOne_ES405.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">loggers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the ES-405, reading the configuration's ``es642_column_dates``.</span>
@@ -1753,7 +1759,7 @@
 
 
 <div class="viewcode-block" id="MetOne_ES642">
-<a class="viewcode-back" href="../../api/uataq.instruments.MetOne_ES642.html#uataq.instruments.MetOne_ES642">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.MetOne_ES642.html#uataq.instruments.MetOne_ES642">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MetOne_ES642</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Met One E-Sampler ES-642, reporting PM2.5 only.</span>
@@ -1767,7 +1773,7 @@
 
 
 <div class="viewcode-block" id="Teledyne_T200">
-<a class="viewcode-back" href="../../api/uataq.instruments.Teledyne_T200.html#uataq.instruments.Teledyne_T200">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Teledyne_T200.html#uataq.instruments.Teledyne_T200">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T200</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Teledyne API T200 chemiluminescence NO/NO2/NOx analyzer."""</span>
 
@@ -1777,7 +1783,7 @@
 
 
 <div class="viewcode-block" id="Teledyne_T300">
-<a class="viewcode-back" href="../../api/uataq.instruments.Teledyne_T300.html#uataq.instruments.Teledyne_T300">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Teledyne_T300.html#uataq.instruments.Teledyne_T300">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T300</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Teledyne API T300 gas-filter-correlation CO analyzer."""</span>
 
@@ -1787,7 +1793,7 @@
 
 
 <div class="viewcode-block" id="Teledyne_T400">
-<a class="viewcode-back" href="../../api/uataq.instruments.Teledyne_T400.html#uataq.instruments.Teledyne_T400">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Teledyne_T400.html#uataq.instruments.Teledyne_T400">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T400</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Teledyne API T400 UV-absorption ozone analyzer."""</span>
 
@@ -1797,7 +1803,7 @@
 
 
 <div class="viewcode-block" id="Teledyne_T500u">
-<a class="viewcode-back" href="../../api/uataq.instruments.Teledyne_T500u.html#uataq.instruments.Teledyne_T500u">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Teledyne_T500u.html#uataq.instruments.Teledyne_T500u">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T500u</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Teledyne API T500U CAPS NO2 analyzer."""</span>
 
@@ -1807,7 +1813,7 @@
 
 
 <div class="viewcode-block" id="Teom_1400ab">
-<a class="viewcode-back" href="../../api/uataq.instruments.Teom_1400ab.html#uataq.instruments.Teom_1400ab">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Teom_1400ab.html#uataq.instruments.Teom_1400ab">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Teom_1400ab</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Thermo/R&amp;P TEOM 1400ab tapered-element oscillating microbalance.</span>

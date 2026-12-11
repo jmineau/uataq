@@ -1,0 +1,5 @@
+uataq.MobileSite.get\_obs
+=========================
+
+.. currentmodule:: uataq
+.. automethod:: MobileSite.get_obs

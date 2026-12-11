@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=523cf6f9"></script>
+    <script src="../_static/documentation_options.js?v=7604e597"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
+  <meta name="docsearch:version" content="2026.11.2.dev89+gfb216f3fb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -179,8 +179,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -321,8 +321,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -475,9 +475,11 @@
 <p class="admonition-title">Note</p>
 <p>The examples under “Which sites measure what” use only the package’s
 configuration and run when the documentation is built. The output of the
-others is from runs on CHPC on 11 October 2026 (<a class="reference internal" href="../getting_started/first_data.html#recorded-examples"><span class="std std-ref">why it is recorded</span></a>). The archive keeps
-growing, so the dates at the end of the data, and how long a call takes,
-will have moved on by the time you read this.</p>
+others is from runs on CHPC on 11 October 2026, except the availability
+table (12 October) and the <code class="docutils literal notranslate"><span class="pre">get_recent_obs</span></code> examples (29 October); see
+<a class="reference internal" href="../getting_started/first_data.html#recorded-examples"><span class="std std-ref">why it is recorded</span></a>. The archive keeps growing, so
+the dates at the end of the data, and how long a call takes, will have moved
+on by the time you read this.</p>
 </div>
 <p>Before you read data, find out what there is: which sites measure the pollutant
 you want, and when they have data. The tables on
@@ -507,7 +509,7 @@ both questions, and how recent the data are. When the answer is “nothing”,
 <td><p><code class="docutils literal notranslate"><span class="pre">Network(...).get_availability(...)</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>The newest data at a site</p></td>
-<td><p><a class="reference internal" href="../api/uataq.get_recent_obs.html#uataq.get_recent_obs" title="uataq.get_recent_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_recent_obs()</span></code></a></p></td>
+<td><p><a class="reference internal" href="../reference/api/uataq.get_recent_obs.html#uataq.get_recent_obs" title="uataq.get_recent_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_recent_obs()</span></code></a></p></td>
 </tr>
 <tr class="row-even"><td><p>One pollutant from several sites in one table</p></td>
 <td><p><a class="reference internal" href="read_data.html"><span class="doc">Read data</span></a></p></td>
@@ -554,18 +556,18 @@ which instruments it has had:</p>
 <span class="gh">Out[8]: </span><span class="go">'Teledyne_T400'</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">get_obs</span></code>, <code class="docutils literal notranslate"><span class="pre">read_data</span></code> and <code class="docutils literal notranslate"><span class="pre">get_recent_obs</span></code> take the site ID first and pass
-the call on to a site object, which you can also get yourself:
+<p><code class="docutils literal notranslate"><span class="pre">get_obs</span></code>, <code class="docutils literal notranslate"><span class="pre">read_data</span></code> and <code class="docutils literal notranslate"><span class="pre">get_recent_obs</span></code> take the site ID first and
+pass the call on to a site object, which you can also get yourself:
 <code class="docutils literal notranslate"><span class="pre">uataq.get_obs(&quot;WBB&quot;,</span> <span class="pre">...)</span></code> is <code class="docutils literal notranslate"><span class="pre">uataq.get_site(&quot;WBB&quot;).get_obs(...)</span></code>, and the
 same for the other two. <code class="docutils literal notranslate"><span class="pre">uataq.laboratory.sites</span></code> lists every site ID, and
-<code class="docutils literal notranslate"><span class="pre">site.config</span></code> holds the site’s own entry (see <a class="reference internal" href="../reference/config.html"><span class="doc">Configuration</span></a>), without
-its instruments. An instrument’s <code class="docutils literal notranslate"><span class="pre">notes</span></code>, when it has any, say why its dates are
-what they are and where its data end: <code class="docutils literal notranslate"><span class="pre">site.instruments[&quot;magee_ae33&quot;].config[&quot;notes&quot;]</span></code>.
-<code class="docutils literal notranslate"><span class="pre">repr(site)</span></code>, which is what a notebook shows for <code class="docutils literal notranslate"><span class="pre">site</span></code>,
-is only the site ID and its instruments.</p>
+<code class="docutils literal notranslate"><span class="pre">site.config</span></code> holds the site’s own entry (see <a class="reference internal" href="../reference/config.html"><span class="doc">Configuration</span></a>),
+without its instruments. An instrument’s <code class="docutils literal notranslate"><span class="pre">notes</span></code>, when it has any, say why its
+dates are what they are and where its data end:
+<code class="docutils literal notranslate"><span class="pre">site.instruments[&quot;magee_ae33&quot;].config[&quot;notes&quot;]</span></code>. <code class="docutils literal notranslate"><span class="pre">repr(site)</span></code>, which is what
+a notebook shows for <code class="docutils literal notranslate"><span class="pre">site</span></code>, is only the site ID and its instruments.</p>
 <p>Pollutant names are upper case (<code class="docutils literal notranslate"><span class="pre">NOx</span></code> is <code class="docutils literal notranslate"><span class="pre">'NOX'</span></code> here), but you can type
 them in any case when you read data. To go the other way and find the sites that
-measure a pollutant, make a <a class="reference internal" href="../api/uataq.Network.html#uataq.Network" title="uataq.Network"><code class="xref py py-class docutils literal notranslate"><span class="pre">Network</span></code></a>. A <code class="docutils literal notranslate"><span class="pre">Network</span></code> is a list of sites
+measure a pollutant, make a <a class="reference internal" href="../reference/api/uataq.Network.html#uataq.Network" title="uataq.Network"><code class="xref py py-class docutils literal notranslate"><span class="pre">Network</span></code></a>. A <code class="docutils literal notranslate"><span class="pre">Network</span></code> is a list of sites
 and one pollutant, and it is how uataq asks a question across sites;
 <code class="docutils literal notranslate"><span class="pre">Network(&quot;all&quot;,</span> <span class="pre">&quot;CH4&quot;)</span></code> is every site that measures CH4 (the other ways to name
 sites, and what a network leaves out, are on <a class="reference internal" href="read_data.html#network-rules"><span class="std std-ref">Which sites a network keeps</span></a>):</p>
@@ -604,7 +606,7 @@ end date:</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">wbb</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_site</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p><a class="reference internal" href="../api/uataq.Network.get_availability.html#uataq.Network.get_availability" title="uataq.Network.get_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_availability()</span></code></a> tells you when sites have data for a pollutant.
+<p><a class="reference internal" href="../reference/api/uataq.Network.get_availability.html#uataq.Network.get_availability" title="uataq.Network.get_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_availability()</span></code></a> tells you when sites have data for a pollutant.
 Give it a time range and it returns a table with one row for each stretch of
 time that has data:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">Network</span><span class="p">([</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CSP"</span><span class="p">,</span> <span class="s2">"HDP"</span><span class="p">],</span> <span class="s2">"CH4"</span><span class="p">)</span>
@@ -677,10 +679,10 @@ has no final CO2 for August 2021:</p>
 <span class="go">2  WBB  final 2021-09-01 2021-12-31 23:59:59.999999999</span>
 </pre></div>
 </div>
-<p><a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> always reads the final level, so it has nothing to return for
+<p><a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> always reads the final level, so it has nothing to return for
 that month (see <a class="reference internal" href="errors.html"><span class="doc">When there is nothing to read</span></a>).</p>
 <p>A level has data in a bin when a row has a value in a <code class="docutils literal notranslate"><span class="pre">_cal</span></code> or a <code class="docutils literal notranslate"><span class="pre">_raw</span></code>
-column (see <a class="reference internal" href="../reference/columns.html#column-names"><span class="std std-ref">Column names</span></a>), the columns <a class="reference internal" href="../api/uataq.Network.get_obs.html#uataq.Network.get_obs" title="uataq.Network.get_obs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_obs()</span></code></a> returns.
+column (see <a class="reference internal" href="../reference/columns.html#column-names"><span class="std std-ref">Column names</span></a>), the columns <a class="reference internal" href="../reference/api/uataq.Network.get_obs.html#uataq.Network.get_obs" title="uataq.Network.get_obs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_obs()</span></code></a> returns.
 TRX01’s <a class="reference internal" href="mobile_sites.html#mobile-trx01-lgr"><span class="std std-ref">second LGR name</span></a> fills only <code class="docutils literal notranslate"><span class="pre">_raw</span></code>, and its
 months count as <code class="docutils literal notranslate"><span class="pre">final</span></code>.</p>
 </section>
@@ -691,7 +693,7 @@ only way to know a pollutant was measured: a file can exist and hold nothing for
 the pollutant you asked about. It is quick for a few sites and a short range, and
 slow for everything. Ask for the levels you need, give a time range, and use
 <code class="docutils literal notranslate"><span class="pre">workers</span></code> in a Slurm job for many sites; the timings are in
-<a class="reference internal" href="../api/uataq.Network.get_availability.html#uataq.Network.get_availability" title="uataq.Network.get_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_availability()</span></code></a>.</p>
+<a class="reference internal" href="../reference/api/uataq.Network.get_availability.html#uataq.Network.get_availability" title="uataq.Network.get_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_availability()</span></code></a>.</p>
 <p>The script below makes the figure in the next section. It has the <code class="docutils literal notranslate"><span class="pre">__main__</span></code>
 guard (see <a class="reference internal" href="read_data.html#large-reads"><span class="std std-ref">A year or more</span></a>). Save it as <code class="docutils literal notranslate"><span class="pre">availability.py</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">uataq</span>
@@ -715,10 +717,10 @@ minutes, and the figure below is what it drew.</p>
 </section>
 <section id="a-picture">
 <h3>A picture<a class="headerlink" href="#a-picture" title="Link to this heading">#</a></h3>
-<p><a class="reference internal" href="../api/uataq.Network.plot_availability.html#uataq.Network.plot_availability" title="uataq.Network.plot_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.plot_availability()</span></code></a> draws the table: a row for each site, time
+<p><a class="reference internal" href="../reference/api/uataq.Network.plot_availability.html#uataq.Network.plot_availability" title="uataq.Network.plot_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.plot_availability()</span></code></a> draws the table: a row for each site, time
 along the bottom, and a bar wherever there is data, shaded by level. It needs
-matplotlib (<a class="reference internal" href="../getting_started/installation.html#install-extras"><span class="std std-ref">Plotting</span></a>). Pass it the table you already have, so a change of style does not
-read the archive again.</p>
+matplotlib (<a class="reference internal" href="../getting_started/installation.html#install-extras"><span class="std std-ref">Plotting</span></a>). Pass it the table you already have, so a
+change of style does not read the archive again.</p>
 <figure class="align-default" id="id1">
 <img alt="Bars for each of 19 sites showing when it has CO2 data, mostly at the final level, with short qaqc-only stretches and WBB's first year as qaqc only." src="../_images/co2_availability.png" />
 <figcaption>
@@ -730,8 +732,8 @@ data and light bars are qaqc data with nothing in final.</span><a class="headerl
 </section>
 <section id="the-newest-data">
 <h2>The newest data<a class="headerlink" href="#the-newest-data" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/uataq.get_recent_obs.html#uataq.get_recent_obs" title="uataq.get_recent_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_recent_obs()</span></code></a> returns the last few days of a site. It reads the same
-level as <a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>, and returns the same kind of table. The default is
+<p><a class="reference internal" href="../reference/api/uataq.get_recent_obs.html#uataq.get_recent_obs" title="uataq.get_recent_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_recent_obs()</span></code></a> returns the last few days of a site. It reads the same
+level as <a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>, and returns the same kind of table. The default is
 10 days:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">obs</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_recent_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="n">pollutants</span><span class="o">=</span><span class="s2">"CO2"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">obs</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>

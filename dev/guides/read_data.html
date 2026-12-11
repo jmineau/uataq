@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=523cf6f9"></script>
+    <script src="../_static/documentation_options.js?v=7604e597"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
+  <meta name="docsearch:version" content="2026.11.2.dev89+gfb216f3fb" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -179,8 +179,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -321,8 +321,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -493,14 +493,14 @@ do the reading:</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a></p></td>
 <td><p>One site’s concentrations at the <code class="docutils literal notranslate"><span class="pre">final</span></code> level, in one table.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../reference/api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a></p></td>
 <td><p>One pollutant from several sites, in one table, with the site,
 instrument and position of each row.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="../reference/api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a></p></td>
 <td><p>Everything one or more instruments logged, at any level, as one table
 per instrument.</p></td>
 </tr>
@@ -589,7 +589,7 @@ pollutant can be laid out with a column per site:</p>
 </pre></div>
 </div>
 <p>This loop is the way to read a few pollutants from a few sites. Use
-<a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a>, below, for one pollutant when you need the position,
+<a class="reference internal" href="../reference/api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a>, below, for one pollutant when you need the position,
 height or instrument of each row.</p>
 <p>A site with no data in the range raises an error (see <a class="reference internal" href="errors.html"><span class="doc">When there is nothing to read</span></a>,
 which shows a loop that skips such a site). <a class="reference internal" href="find_sites_and_data.html"><span class="doc">Find sites and data</span></a>
@@ -597,7 +597,7 @@ says which sites measure a pollutant.</p>
 </section>
 <section id="one-pollutant-from-several-sites">
 <h2>One pollutant from several sites<a class="headerlink" href="#one-pollutant-from-several-sites" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a> reads one pollutant from several sites and stacks the
+<p><a class="reference internal" href="../reference/api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a> reads one pollutant from several sites and stacks the
 rows in time, with the site and instrument of each row and where it was
 measured:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">net</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_network_obs</span><span class="p">([</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CSP"</span><span class="p">,</span> <span class="s2">"HPL"</span><span class="p">],</span> <span class="s2">"CH4"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06-02"</span><span class="p">)</span>
@@ -620,32 +620,16 @@ measured:</p>
 position (<code class="docutils literal notranslate"><span class="pre">Latitude_deg</span></code>, <code class="docutils literal notranslate"><span class="pre">Longitude_deg</span></code> and <code class="docutils literal notranslate"><span class="pre">geometry</span></code>) and <code class="docutils literal notranslate"><span class="pre">zagl_m</span></code>,
 the height of the measurements above ground level. It takes one pollutant per call:
 several pollutants at sites with different instruments have no common shape.
-<a class="reference internal" href="../api/uataq.Network.get_obs.html#uataq.Network.get_obs" title="uataq.Network.get_obs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_obs()</span></code></a> does the same from a <a class="reference internal" href="../api/uataq.Network.html#uataq.Network" title="uataq.Network"><code class="xref py py-class docutils literal notranslate"><span class="pre">Network</span></code></a> you already made.</p>
+<a class="reference internal" href="../reference/api/uataq.Network.get_obs.html#uataq.Network.get_obs" title="uataq.Network.get_obs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_obs()</span></code></a> does the same from a <a class="reference internal" href="../reference/api/uataq.Network.html#uataq.Network" title="uataq.Network"><code class="xref py py-class docutils literal notranslate"><span class="pre">Network</span></code></a> you already made.</p>
 </section>
 <section id="which-sites-a-network-keeps">
 <span id="network-rules"></span><h2>Which sites a network keeps<a class="headerlink" href="#which-sites-a-network-keeps" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a>, <a class="reference internal" href="../api/uataq.Network.html#uataq.Network" title="uataq.Network"><code class="xref py py-class docutils literal notranslate"><span class="pre">Network</span></code></a> and <a class="reference internal" href="../api/uataq.Network.get_obs.html#uataq.Network.get_obs" title="uataq.Network.get_obs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_obs()</span></code></a> share these
-rules:</p>
-<ul class="simple">
-<li><p><strong>Naming sites.</strong> A list of site IDs, or one ID as a string
-(<code class="docutils literal notranslate"><span class="pre">Network(&quot;WBB&quot;,</span> <span class="pre">&quot;CO2&quot;)</span></code> is <code class="docutils literal notranslate"><span class="pre">Network([&quot;WBB&quot;],</span> <span class="pre">&quot;CO2&quot;)</span></code>), or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> for
-every site that measures the pollutant. Case does not matter, and a site named
-twice (<code class="docutils literal notranslate"><span class="pre">&quot;WBB&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;wbb&quot;</span></code>) is read once.</p></li>
-<li><p><strong>A site that does not exist</strong> raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> that names it (every
-misspelled ID), since a network that dropped it would return fewer sites than
-you asked for and look complete.</p></li>
-<li><p><strong>A site that does not measure the pollutant</strong> is dropped without an error:
-print the <code class="docutils literal notranslate"><span class="pre">Network</span></code>, or read its <code class="docutils literal notranslate"><span class="pre">sites</span></code> attribute, to see the sites it
-kept; a loop over <code class="docutils literal notranslate"><span class="pre">net.sites</span></code> reaches only those. If none is left you get the
-last error, which names the sites you gave (only their number when there are
-more than ten), then lists the sites in the configuration that measure the
-pollutant, or says that none does.</p></li>
-<li><p><strong>A site with nothing in the range</strong>, no <code class="docutils literal notranslate"><span class="pre">final</span></code> data (such as a horel
-vehicle in a month that is only <code class="docutils literal notranslate"><span class="pre">raw</span></code>, see <a class="reference internal" href="mobile_sites.html#mobile-raw-only"><span class="std std-ref">Months that are only raw</span></a>), is left
-out without an error, and a <code class="docutils literal notranslate"><span class="pre">DroppedPollutantWarning</span></code> says which one and
-why. <code class="docutils literal notranslate"><span class="pre">sites=&quot;all&quot;</span></code> does not warn: most sites are expected to drop out. If no
-site has data, the error is a <code class="docutils literal notranslate"><span class="pre">ReaderError</span></code> (see <a class="reference internal" href="errors.html"><span class="doc">When there is nothing to read</span></a>).</p></li>
-</ul>
+<p><a class="reference internal" href="../reference/api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a>, <a class="reference internal" href="../reference/api/uataq.Network.html#uataq.Network" title="uataq.Network"><code class="xref py py-class docutils literal notranslate"><span class="pre">Network</span></code></a> and <a class="reference internal" href="../reference/api/uataq.Network.get_obs.html#uataq.Network.get_obs" title="uataq.Network.get_obs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_obs()</span></code></a> share the
+rules in the Notes of <a class="reference internal" href="../reference/api/uataq.Network.html#uataq.Network" title="uataq.Network"><code class="xref py py-class docutils literal notranslate"><span class="pre">Network</span></code></a>. In short, a site that does not exist
+raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, and a site that does not measure the pollutant, or has
+no <code class="docutils literal notranslate"><span class="pre">final</span></code> data in the range, is dropped without an error. Print the
+<code class="docutils literal notranslate"><span class="pre">Network</span></code>, or read its <code class="docutils literal notranslate"><span class="pre">sites</span></code> attribute, to see the sites it kept; a loop
+over <code class="docutils literal notranslate"><span class="pre">net.sites</span></code> reaches only those.</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Network</span><span class="p">([</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"WBBB"</span><span class="p">],</span> <span class="s2">"CO2"</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="w">  </span><span class="c">...</span>
@@ -670,9 +654,9 @@ sites:</p>
 </section>
 <section id="which-instrument-a-row-came-from">
 <h2>Which instrument a row came from<a class="headerlink" href="#which-instrument-a-row-came-from" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> reads every instrument at the site that measures the pollutant,
+<p><a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> reads every instrument at the site that measures the pollutant,
 and its <code class="docutils literal notranslate"><span class="pre">instrument</span></code> column says which one logged each row (the same name
-<a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a> gives). Most sites have one instrument for each pollutant
+<a class="reference internal" href="../reference/api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a> gives). Most sites have one instrument for each pollutant
 at a time, but some have had two, one after another or at once (WBB measured NO2
 with two in 2022):</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">no2</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"NO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2022-03-01"</span><span class="p">)</span>
@@ -683,7 +667,7 @@ with two in 2022):</p>
 <span class="go">Name: count, dtype: int64</span>
 </pre></div>
 </div>
-<p>To read one instrument alone, use <a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a> with its name.
+<p>To read one instrument alone, use <a class="reference internal" href="../reference/api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a> with its name.
 <a class="reference internal" href="../reference/sites_and_instruments.html"><span class="doc">Sites and instruments</span></a> lists the instruments of every site,
 with their dates. A mobile site has the column too; at TRX01 it
 is how you tell <code class="docutils literal notranslate"><span class="pre">lgr_ugga</span></code> from <code class="docutils literal notranslate"><span class="pre">lgr_ugga_manual_cal</span></code> (see
@@ -691,7 +675,7 @@ is how you tell <code class="docutils literal notranslate"><span class="pre">lgr
 </section>
 <section id="everything-an-instrument-logged">
 <h2>Everything an instrument logged<a class="headerlink" href="#everything-an-instrument-logged" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a> reads instruments by name and gives a dictionary with one
+<p><a class="reference internal" href="../reference/api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a> reads instruments by name and gives a dictionary with one
 table for each, at the level you ask for (see
 <a class="reference internal" href="data_levels_and_flags.html"><span class="doc">Data levels and flags</span></a>):</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"lgr_ugga"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"qaqc"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06-02"</span><span class="p">)</span>
@@ -720,16 +704,17 @@ sites, run your script in a Slurm job (see <a class="reference internal" href=".
 node, and average to hourly means as you read each site, as above, so the
 table you keep stays small.</p>
 <p><code class="docutils literal notranslate"><span class="pre">workers</span></code> reads an instrument’s files in several processes at once (see
-<a class="reference internal" href="../reference/input_parameters.html#input-workers"><span class="std std-ref">Workers</span></a>). It helps most when there are many files, as at
-the <code class="docutils literal notranslate"><span class="pre">raw</span></code> level and in <a class="reference internal" href="../api/uataq.Network.get_availability.html#uataq.Network.get_availability" title="uataq.Network.get_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_availability()</span></code></a> (see
+<a class="reference internal" href="../reference/input_parameters.html#input-workers"><span class="std std-ref">Workers</span></a>). It helps most when there are many files, as at the
+<code class="docutils literal notranslate"><span class="pre">raw</span></code> level and in <a class="reference internal" href="../reference/api/uataq.Network.get_availability.html#uataq.Network.get_availability" title="uataq.Network.get_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_availability()</span></code></a> (see
 <a class="reference internal" href="find_sites_and_data.html"><span class="doc">Find sites and data</span></a>), and it also speeds up the <code class="docutils literal notranslate"><span class="pre">final</span></code> level.
 On a compute node on 29 October 2026, WBB’s CO2 and CH4 for 2024 (2.8 million
-rows) took 3.4 seconds with one process, 2.3 with two, 1.3 with four and 1.0 with
-eight; six years of CO2 (16 million rows) took 21, 7.0 and 4.7 seconds with one,
-four and eight. Ask for no more processes than cores you were given. A script that uses more than one process needs the
-<code class="docutils literal notranslate"><span class="pre">__main__</span></code> guard, or Python 3.14 stops with a <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code> about
-“bootstrapping” (Python 3.14 starts the workers with forkserver, and a script read
-from stdin cannot spawn them, so run a script file):</p>
+rows) took 3.4 seconds with one process, 2.3 with two, 1.3 with four and 1.0
+with eight; six years of CO2 (16 million rows) took 21, 7.0 and 4.7 seconds with
+one, four and eight. Ask for no more processes than cores you were given. A
+script that uses more than one process needs the <code class="docutils literal notranslate"><span class="pre">__main__</span></code> guard, or Python
+3.14 stops with a <code class="docutils literal notranslate"><span class="pre">RuntimeError</span></code> about “bootstrapping” (Python 3.14 starts the
+workers with forkserver, and a script read from stdin cannot spawn them, so run
+a script file):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">uataq</span>
 
 
@@ -746,10 +731,10 @@ from stdin cannot spawn them, so run a script file):</p>
 <section id="other-data">
 <h2>Other data<a class="headerlink" href="#other-data" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="../api/uataq.sodar.html#module-uataq.sodar" title="uataq.sodar"><code class="xref py py-mod docutils literal notranslate"><span class="pre">uataq.sodar</span></code></a>: the horel group’s SODAR wind profiles, read with
-<a class="reference internal" href="../api/uataq.sodar.Sodar.html#uataq.sodar.Sodar" title="uataq.sodar.Sodar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sodar</span></code></a>.</p></li>
-<li><p><a class="reference internal" href="../api/uataq.gsv.html#module-uataq.gsv" title="uataq.gsv"><code class="xref py py-mod docutils literal notranslate"><span class="pre">uataq.gsv</span></code></a>: the two Google Street View cars of 2019 to 2020, read with
-<a class="reference internal" href="../api/uataq.gsv.get_obs.html#uataq.gsv.get_obs" title="uataq.gsv.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">uataq.gsv.get_obs()</span></code></a>.</p></li>
+<li><p><a class="reference internal" href="../reference/api/uataq.sodar.html#module-uataq.sodar" title="uataq.sodar"><code class="xref py py-mod docutils literal notranslate"><span class="pre">uataq.sodar</span></code></a>: the horel group’s SODAR wind profiles, read with
+<a class="reference internal" href="../reference/api/uataq.sodar.Sodar.html#uataq.sodar.Sodar" title="uataq.sodar.Sodar"><code class="xref py py-class docutils literal notranslate"><span class="pre">Sodar</span></code></a>.</p></li>
+<li><p><a class="reference internal" href="../reference/api/uataq.gsv.html#module-uataq.gsv" title="uataq.gsv"><code class="xref py py-mod docutils literal notranslate"><span class="pre">uataq.gsv</span></code></a>: the two Google Street View cars of 2019 to 2020, read with
+<a class="reference internal" href="../reference/api/uataq.gsv.get_obs.html#uataq.gsv.get_obs" title="uataq.gsv.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">uataq.gsv.get_obs()</span></code></a>.</p></li>
 </ul>
 </section>
 <section id="next">

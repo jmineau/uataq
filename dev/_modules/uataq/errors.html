@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=523cf6f9"></script>
+    <script src="../../_static/documentation_options.js?v=7604e597"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
+  <meta name="docsearch:version" content="2026.11.2.dev89+gfb216f3fb" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -176,8 +176,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -316,8 +316,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -457,7 +457,7 @@
 
 
 <div class="viewcode-block" id="DataFileInitializationError">
-<a class="viewcode-back" href="../../api/uataq.errors.DataFileInitializationError.html#uataq.errors.DataFileInitializationError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.errors.DataFileInitializationError.html#uataq.errors.DataFileInitializationError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DataFileInitializationError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Raised when a data file cannot be set up.</span>
@@ -469,7 +469,7 @@
 
 
 <div class="viewcode-block" id="ParserError">
-<a class="viewcode-back" href="../../api/uataq.errors.ParserError.html#uataq.errors.ParserError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.errors.ParserError.html#uataq.errors.ParserError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ParserError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Raised when a data file's contents cannot be parsed.</span>
@@ -486,7 +486,7 @@
 
 
 <div class="viewcode-block" id="ReaderError">
-<a class="viewcode-back" href="../../api/uataq.errors.ReaderError.html#uataq.errors.ReaderError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.errors.ReaderError.html#uataq.errors.ReaderError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">ReaderError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Base class for failures to read data.</span>
@@ -508,7 +508,7 @@
 
 
 <div class="viewcode-block" id="InactiveInstrumentError">
-<a class="viewcode-back" href="../../api/uataq.errors.InactiveInstrumentError.html#uataq.errors.InactiveInstrumentError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.errors.InactiveInstrumentError.html#uataq.errors.InactiveInstrumentError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">InactiveInstrumentError</span><span class="p">(</span><span class="n">ReaderError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Raised when the requested time range misses the instrument's installation.</span>
@@ -526,7 +526,7 @@
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="InactiveInstrumentError.__init__">
-<a class="viewcode-back" href="../../api/uataq.errors.InactiveInstrumentError.html#uataq.errors.InactiveInstrumentError.__init__">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.errors.InactiveInstrumentError.html#uataq.errors.InactiveInstrumentError.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">installed</span><span class="p">):</span>
         <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">installed</span>
         <span class="n">until</span> <span class="o">=</span> <span class="s2">"and is still installed"</span> <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"until </span><span class="si">{</span><span class="n">_when</span><span class="p">(</span><span class="n">end</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
@@ -540,7 +540,7 @@
 
 
 <div class="viewcode-block" id="InvalidGroupError">
-<a class="viewcode-back" href="../../api/uataq.errors.InvalidGroupError.html#uataq.errors.InvalidGroupError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.errors.InvalidGroupError.html#uataq.errors.InvalidGroupError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">InvalidGroupError</span><span class="p">(</span><span class="n">ReaderError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Raised when a research group cannot read the instrument.</span>
@@ -552,7 +552,7 @@
 
 
 <div class="viewcode-block" id="InstrumentNotFoundError">
-<a class="viewcode-back" href="../../api/uataq.errors.InstrumentNotFoundError.html#uataq.errors.InstrumentNotFoundError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.errors.InstrumentNotFoundError.html#uataq.errors.InstrumentNotFoundError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">InstrumentNotFoundError</span><span class="p">(</span><span class="ne">KeyError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Raised when a site does not have the requested instrument.</span>
@@ -561,7 +561,7 @@
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="InstrumentNotFoundError.__init__">
-<a class="viewcode-back" href="../../api/uataq.errors.InstrumentNotFoundError.html#uataq.errors.InstrumentNotFoundError.__init__">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.errors.InstrumentNotFoundError.html#uataq.errors.InstrumentNotFoundError.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instrument</span><span class="p">,</span> <span class="n">ensemble</span><span class="p">):</span>
         <span class="n">msg</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> not found in </span><span class="si">{</span><span class="n">ensemble</span><span class="si">}</span><span class="s2">"</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">msg</span><span class="p">)</span></div>
@@ -574,7 +574,7 @@
 
 
 <div class="viewcode-block" id="EmptyResultWarning">
-<a class="viewcode-back" href="../../api/uataq.errors.EmptyResultWarning.html#uataq.errors.EmptyResultWarning">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.errors.EmptyResultWarning.html#uataq.errors.EmptyResultWarning">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">EmptyResultWarning</span><span class="p">(</span><span class="ne">UserWarning</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Warned when a read finds files for the range but no data in them.</span>
@@ -590,7 +590,7 @@
 
 
 <div class="viewcode-block" id="DroppedPollutantWarning">
-<a class="viewcode-back" href="../../api/uataq.errors.DroppedPollutantWarning.html#uataq.errors.DroppedPollutantWarning">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.errors.DroppedPollutantWarning.html#uataq.errors.DroppedPollutantWarning">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DroppedPollutantWarning</span><span class="p">(</span><span class="ne">UserWarning</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Warned when a read leaves a pollutant or a site out for want of data.</span>
@@ -608,7 +608,7 @@
 
 
 <div class="viewcode-block" id="DataFileWarning">
-<a class="viewcode-back" href="../../api/uataq.errors.DataFileWarning.html#uataq.errors.DataFileWarning">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.errors.DataFileWarning.html#uataq.errors.DataFileWarning">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">DataFileWarning</span><span class="p">(</span><span class="ne">UserWarning</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Warned when a data file is not what the reader expects and a read went on.</span>
