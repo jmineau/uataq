@@ -15,7 +15,7 @@ from uataq import errors, filesystem, get_site, instruments, sites
 from uataq.filesystem.groupspaces import lin
 from uataq.timerange import TimeRange
 
-from .conftest import TRX_HEADER, TRX_UNITS, write_csv_gz
+from .conftest import write_h5
 
 LIN_STOP = datetime(2017, 10, 28)
 # A week either side of lin's end. Datetimes, not strings: an end string
@@ -347,17 +347,19 @@ class TestSplitReadOnRealFiles:
             "2017-10-27 23:59:58,2\n"
             "2017-10-28 00:00:00,9\n"
         )
-        rows = [
-            ["2017-10-27T23:59:59", 40.7, -111.9, 1300, 13, 1, 20, 8, 1.9, 850, 0, 0],
-            ["2017-10-28T00:00:00", 40.7, -111.9, 1300, 13, 1, 20, 3, 1.9, 850, 0, 0],
-            ["2017-10-28T00:00:02", 40.7, -111.9, 1300, 13, 1, 20, 4, 1.9, 850, 0, 0],
-        ]  # fmt: skip
-        write_csv_gz(
-            tmp_path / "horel" / "uutrax" / "csv_finalized" / "TRX01_2017_10.csv.gz",
-            TRX_HEADER,
-            TRX_UNITS,
-            rows,
+        # horel's pilot phase (to 2018-11) has only raw; a finalized file later
+        # makes the site's highest level final
+        times = ["2017-10-27T23:59:59", "2017-10-28T00:00:00", "2017-10-28T00:00:02"]
+        write_h5(
+            tmp_path / "horel" / "uutrax_pilot" / "2b" / "TRX01_2017_10_2b.h5",
+            {
+                "EPOCHTIME": [int(pd.Timestamp(t).timestamp()) for t in times],
+                "OZNE": [8, 3, 4],
+            },
         )
+        finalized = tmp_path / "horel" / "uutrax" / "csv_finalized"
+        finalized.mkdir(parents=True)
+        (finalized / "TRX01_2018_12.csv.gz").touch()
         config = {"final": {"col_names": ["Time_UTC", "o3_ppb"], "col_types": "Td"}}
 
         site = get_site("TRX01")

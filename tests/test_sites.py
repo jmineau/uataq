@@ -758,6 +758,7 @@ class TestSiteReadDataSelection:
             else:
                 inst.plan_reads.return_value = [("lin", None)]
             inst.read_data.return_value = pd.DataFrame({name: [1.0]})
+            inst._get_groupspace.return_value.raw_only_until.return_value = None
             insts[name] = inst
         ensemble = MagicMock()
         ensemble.names = list(insts)
