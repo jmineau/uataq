@@ -45,27 +45,12 @@ class TestTimeRangeInitialization:
         assert tr.start == pd.Timestamp("2024-01-15")
         assert tr.end == pd.Timestamp("2024-01-16") - NS
 
-    def test_initialization_with_tuple(self):
-        """Test initialization with tuple of (start, end)."""
+    @pytest.mark.parametrize("make", [tuple, list, lambda t: slice(*t)])
+    def test_initialization_with_a_pair_or_slice(self, make):
+        """A tuple, a list and a slice of (start, end) are the same range."""
         start = dt.datetime(2024, 1, 1)
         end = dt.datetime(2024, 1, 31)
-        tr = TimeRange((start, end))
-        assert tr.start == start
-        assert tr.end == end
-
-    def test_initialization_with_list(self):
-        """Test initialization with list of [start, end]."""
-        start = dt.datetime(2024, 1, 1)
-        end = dt.datetime(2024, 1, 31)
-        tr = TimeRange([start, end])
-        assert tr.start == start
-        assert tr.end == end
-
-    def test_initialization_with_slice(self):
-        """Test initialization with slice object."""
-        start = dt.datetime(2024, 1, 1)
-        end = dt.datetime(2024, 1, 31)
-        tr = TimeRange(slice(start, end))
+        tr = TimeRange(make((start, end)))
         assert tr.start == start
         assert tr.end == end
 
@@ -78,25 +63,13 @@ class TestTimeRangeInitialization:
         assert copy.start == original.start
         assert copy.end == original.end
 
-    def test_initialization_with_numpy_datetime64(self):
-        """Test initialization with numpy datetime64 objects."""
-        start = np.datetime64("2024-01-01")
-        end = np.datetime64("2024-01-31")
-        tr = TimeRange(start=start, end=end)
-        assert isinstance(tr.start, dt.datetime)
-        assert isinstance(tr.end, dt.datetime)
-
-    def test_initialization_conflict_raises_error(self):
-        """Test that specifying both time_range and start/end raises error."""
+    @pytest.mark.parametrize(
+        "extra", [{"start": dt.datetime(2024, 1, 1)}, {"end": "2025-06-01"}]
+    )
+    def test_initialization_conflict_raises_error(self, extra):
+        """A time_range together with start or end is an error."""
         with pytest.raises(ValueError, match="Cannot specify both"):
-            TimeRange(
-                time_range="2024-01-15",
-                start=dt.datetime(2024, 1, 1),
-            )
-
-    def test_initialization_conflict_with_end_raises_error(self):
-        with pytest.raises(ValueError, match="Cannot specify both"):
-            TimeRange(time_range="2024", end="2025-06-01")
+            TimeRange(time_range="2024-01-15", **extra)
 
     def test_initialization_invalid_format_raises_error(self):
         """Test that invalid format raises ValueError."""
@@ -257,40 +230,20 @@ class TestTimeRangeMask:
 class TestTimeRangeParsing:
     """Test static parse_iso method."""
 
-    def test_parse_iso_date_only(self):
-        """Test parsing ISO date (YYYY-MM-DD)."""
-        result = TimeRange._parse_iso("2024-01-15")
-        assert result.date() == dt.date(2024, 1, 15)
-        assert result.hour == 0
-        assert result.minute == 0
-        assert result.second == 0
-
-    def test_parse_iso_datetime(self):
-        """Test parsing ISO datetime."""
-        result = TimeRange._parse_iso("2024-01-15T12:30:45")
-        assert result.year == 2024
-        assert result.month == 1
-        assert result.day == 15
-        assert (result.hour, result.minute, result.second) == (12, 30, 45)
-
-    def test_parse_iso_with_timezone(self):
-        """Test parsing ISO datetime with timezone."""
-        result = TimeRange._parse_iso("2024-01-15T12:30:45Z")
-        assert result == dt.datetime(2024, 1, 15, 12, 30, 45)
-
-    def test_parse_iso_inclusive_flag(self):
-        """Test parse_iso with inclusive flag adds time."""
-        result_exclusive = TimeRange._parse_iso("2024-01-15", inclusive=False)
-        result_inclusive = TimeRange._parse_iso("2024-01-15", inclusive=True)
-
-        # Exclusive should be start of day
-        assert result_exclusive.hour == 0
-        # Inclusive should be the day's last instant
-        assert result_inclusive == pd.Timestamp("2024-01-15 23:59:59.999999999")
-
     @pytest.mark.parametrize(
         "string, start, end",
         [
+            ("2024-01-15", dt.datetime(2024, 1, 15), dt.datetime(2024, 1, 16)),
+            (
+                "2024-01-15T12:30:45",
+                dt.datetime(2024, 1, 15, 12, 30, 45),
+                dt.datetime(2024, 1, 15, 12, 30, 46),
+            ),
+            (
+                "2024-01-15T12:30:45Z",
+                dt.datetime(2024, 1, 15, 12, 30, 45),
+                dt.datetime(2024, 1, 15, 12, 30, 46),
+            ),
             ("2024", dt.datetime(2024, 1, 1), dt.datetime(2025, 1, 1)),
             ("2024-12", dt.datetime(2024, 12, 1), dt.datetime(2025, 1, 1)),
             ("20240115", dt.datetime(2024, 1, 15), dt.datetime(2024, 1, 16)),

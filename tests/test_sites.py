@@ -1254,12 +1254,13 @@ class TestEmptyResultWarning:
         """Make ``instrument`` read ``read_data`` instead of the archive."""
         return patch.object(instrument, "read_data", read_data)
 
-    def test_get_obs_warns_and_returns_no_rows(self, wbb):
+    @pytest.mark.parametrize("format", ["wide", "long"])
+    def test_get_obs_warns_and_returns_no_rows(self, wbb, format):
         with (
             self.read(wbb.instruments["teledyne_t400"], no_rows),
             pytest.warns(errors.EmptyResultWarning) as caught,
         ):
-            obs = wbb.get_obs("O3", time_range="2024-03-04")
+            obs = wbb.get_obs("O3", format=format, time_range="2024-03-04")
 
         assert len(obs) == 0
         assert [str(w.message) for w in caught] == [
@@ -1269,15 +1270,6 @@ class TestEmptyResultWarning:
         ]
         # the warning points at the line that called get_obs
         assert caught[0].filename == __file__
-
-    def test_the_long_format_warns_too(self, wbb):
-        with (
-            self.read(wbb.instruments["teledyne_t400"], no_rows),
-            pytest.warns(errors.EmptyResultWarning, match="No final data found"),
-        ):
-            obs = wbb.get_obs("O3", format="long", time_range="2024-03-04")
-
-        assert len(obs) == 0
 
     def test_every_pollutant_asked_for_is_named(self, wbb):
         with (
@@ -1429,34 +1421,26 @@ class TestDroppedPollutantWarning:
         """Make ``instrument`` read two rows."""
         return patch.object(instrument, "read_data", two_rows)
 
-    def test_the_pollutant_with_no_data_is_named(self, wbb):
+    @pytest.mark.parametrize("format", ["wide", "long"])
+    def test_the_pollutant_with_no_data_is_named(self, wbb, format):
         with (
             self.no_files(wbb.instruments["lgr_ugga"]),
             self.rows(wbb.instruments["teledyne_t400"]),
             pytest.warns(errors.DroppedPollutantWarning) as caught,
         ):
-            obs = wbb.get_obs(["CO2", "O3"], time_range="2024-03-04")
+            obs = wbb.get_obs(["CO2", "O3"], format=format, time_range="2024-03-04")
 
-        assert obs.columns.tolist() == [
-            "O3_ppb",
-            "instrument",
-        ]  # what is returned is unchanged
+        # what is returned is unchanged
+        if format == "wide":
+            assert obs.columns.tolist() == ["O3_ppb", "instrument"]
+        else:
+            assert set(obs["pollutant"]) == {"O3_ppb"}
         assert [str(w.message) for w in caught] == [
             f"No final data found for CO2 at WBB {self.RANGE}: "
             "lgr_ugga gave none, so the table leaves out CO2."
         ]
         # the warning points at the line that called get_obs
         assert caught[0].filename == __file__
-
-    def test_the_long_format_warns_too(self, wbb):
-        with (
-            self.no_files(wbb.instruments["lgr_ugga"]),
-            self.rows(wbb.instruments["teledyne_t400"]),
-            pytest.warns(errors.DroppedPollutantWarning, match="for CO2 at WBB"),
-        ):
-            obs = wbb.get_obs(["CO2", "O3"], format="long", time_range="2024-03-04")
-
-        assert set(obs["pollutant"]) == {"O3_ppb"}
 
     def test_every_pollutant_left_out_is_named_once(self, wbb):
         """CO2 and CH4 are measured by one instrument, which is named once."""

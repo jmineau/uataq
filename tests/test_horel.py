@@ -209,10 +209,11 @@ class TestHorelCSVFinalizedFile:
     def test_drops_flagged_rows_and_diagnostic_columns(self, tmp_path):
         data = parse_final(write_trx(tmp_path), "2b_205")
 
-        # The flagged first row is gone; flow, pressure and the flag are too
+        # The flagged first row is gone, and so is the third: unflagged, but its
+        # ozone is -9999. Flow, pressure and the flag columns are gone too.
         assert list(data.columns) == ["Time_UTC", "O3_ppb"]
-        assert data["Time_UTC"].iloc[0] == pd.Timestamp("2024-06-01 00:00:02")
-        assert data["O3_ppb"].iloc[0] == 50.3
+        assert data["Time_UTC"].tolist() == [pd.Timestamp("2024-06-01 00:00:02")]
+        assert data["O3_ppb"].tolist() == [50.3]
 
     def test_the_parse_keeps_horel_names(self, tmp_path):
         """read_data renames once; the parse only picks the columns (#213)."""
@@ -229,12 +230,6 @@ class TestHorelCSVFinalizedFile:
 class TestFinalizedRowsWithoutObs:
     """final drops a row whose measurements are all no-data."""
 
-    def test_drops_rows_without_obs(self, tmp_path):
-        data = parse_final(write_trx(tmp_path), "2b_205")
-        # Row 3 is unflagged, but its ozone is -9999
-        assert data["O3_ppb"].notna().all()
-        assert data["Time_UTC"].tolist() == [pd.Timestamp("2024-06-01 00:00:02")]
-
     def test_keeps_rows_with_any_obs(self, tmp_path):
         rows = [r[:7] + [-9999.0] + r[8:] for r in TRX_ROWS]  # no ozone at all
         path = write_csv_gz(
@@ -242,6 +237,40 @@ class TestFinalizedRowsWithoutObs:
         )
         data = parse_final(path, "gps")
         assert len(data) == 3  # the positions are still there
+
+    @staticmethod
+    def es642_final(tmp_path, pm_values):
+        """The ES642's final level from three unflagged rows with these PM2.5 values."""
+        rows = [
+            [*row[:5], pm, *row[6:10], 0, 0]
+            for row, pm in zip(TRX_ROWS, pm_values, strict=True)
+        ]
+        path = write_csv_gz(
+            tmp_path / "TRX01_2024_06.csv.gz", TRX_HEADER, TRX_UNITS, rows
+        )
+        return parse_final(path, "metone_es642")
+
+    def test_drops_rows_with_no_pm25(self, tmp_path):
+        """
+        A row with a temperature and no PM2.5 is not a final row (#186).
+
+        The sampler's own temperature (``Ambient_T_C``), which the ES642 reports
+        when it has no concentration, does not make a row an observation, though
+        final keeps the column.
+        """
+        data = self.es642_final(tmp_path, [2.0, -9999.0, 3.0])
+
+        assert data["Time_UTC"].tolist() == [
+            pd.Timestamp("2024-06-01 00:00:00"),
+            pd.Timestamp("2024-06-01 00:00:04"),
+        ]
+        assert data["PM2.5_ugm3"].tolist() == [2.0, 3.0]
+        # final keeps the sampler's ambient temperature, as lin's does
+        assert list(data.columns) == ["Time_UTC", "PM2.5_ugm3", "Ambient_T_C"]
+
+    def test_without_any_pm25_is_empty(self, tmp_path):
+        """No concentration at all, no rows (the temperature alone keeps none)."""
+        assert self.es642_final(tmp_path, [-9999.0] * 3).empty
 
 
 class TestStandardizeData:
@@ -865,19 +894,15 @@ class TestES405UnderES642Names:
         assert list(data.columns) == ["PM2.5_ugm3", "Ambient_P_hPa"]
         assert data.empty
 
-    @pytest.mark.parametrize(
-        ("SID", "month"), [("BUS02", "2025-02"), ("BUS03", "2025-02")]
-    )
     @pytest.mark.parametrize("level", ["qaqc", "final"])
-    def test_es642_names_outside_the_window_are_not_the_es405s(
-        self, archive, SID, month, level
-    ):
-        """BUS02 before its installation and BUS03, which has no window, read none."""
-        try:
-            data = self.read(SID, level, month)
-        except (ReaderError, InactiveInstrumentError):
-            return  # not installed yet, or no row with an observation at final
-        assert "PM2.5_ugm3" not in data.columns or data["PM2.5_ugm3"].isna().all()
+    def test_bus02_before_its_installation_reads_nothing(self, archive, level):
+        with pytest.raises(InactiveInstrumentError):
+            self.read("BUS02", level, "2025-02")
+
+    @pytest.mark.parametrize("level", ["qaqc", "final"])
+    def test_bus03_has_no_window_so_its_es642_names_are_not_read(self, archive, level):
+        data = self.read("BUS03", level, "2025-02")
+        assert "PM2.5_ugm3" not in data.columns
 
     def test_es642_no_longer_reads_the_es405s_months(self, archive):
         """BUS01's ES642 was removed before the ES405's values began."""

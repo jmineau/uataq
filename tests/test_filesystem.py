@@ -83,6 +83,16 @@ class TestParseDatafiles:
         def parse(self):
             raise errors.ParserError("unparseable")
 
+    class CsvFile(filesystem.DataFile):
+        """A data file that reads its path as a CSV."""
+
+        date_slicer = slice(7)
+        file_freq = "M"
+        ext = "dat"
+
+        def parse(self):
+            return pd.read_csv(self.path)
+
     def test_no_parseable_files_raises_reader_error(self):
         """Used to escape as pd.concat's ValueError (#16)."""
         files = [self.BadFile("2024_01.dat"), self.BadFile("2024_02.dat")]
@@ -113,15 +123,7 @@ class TestParseDatafiles:
         bad = tmp_path / "2024_02.dat"
         bad.write_bytes(b"Time_UTC,x\n2024-02-01 00:00:00,1\n\xff\xfe,1\n")
 
-        class ByteFile(filesystem.DataFile):
-            date_slicer = slice(7)
-            file_freq = "M"
-            ext = "dat"
-
-            def parse(self):
-                return pd.read_csv(self.path)
-
-        files = [MonthFile("2024_01.dat"), ByteFile(str(bad))]
+        files = [MonthFile("2024_01.dat"), self.CsvFile(str(bad))]
         with pytest.warns(errors.DataFileWarning, match="Skipped .*2024_02.dat"):
             data = filesystem.parse_datafiles(files, TimeRange("2024"))
         assert data["x"].tolist() == [1.0, 2.0]  # January's rows
@@ -131,15 +133,7 @@ class TestParseDatafiles:
         folder = tmp_path / "2024_02.dat"
         folder.mkdir()
 
-        class OpenFile(filesystem.DataFile):
-            date_slicer = slice(7)
-            file_freq = "M"
-            ext = "dat"
-
-            def parse(self):
-                return pd.read_csv(self.path)
-
-        files = [MonthFile("2024_01.dat"), OpenFile(str(folder))]
+        files = [MonthFile("2024_01.dat"), self.CsvFile(str(folder))]
         with pytest.warns(errors.DataFileWarning, match="Skipped"):
             data = filesystem.parse_datafiles(files, TimeRange("2024"))
         assert len(data) == 2

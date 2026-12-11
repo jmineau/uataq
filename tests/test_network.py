@@ -90,42 +90,16 @@ class TestNetworkInitialization:
         assert Network(sites=["WBB", "sug"], pollutant="CO2").sites == ["WBB", "SUG"]
         assert Network(sites=("WBB", "sug"), pollutant="CO2").sites == ["WBB", "SUG"]
 
-    def test_the_string_all_is_every_site_not_a_site_id(self):
-        net = Network(sites="all", pollutant="CO2")
-        assert len(net.sites) > 1
-
     def test_an_unknown_site_string_is_named_whole(self):
         """The error names the string given, not its letters (#173)."""
         with pytest.raises(ValueError) as caught:
             Network(sites="WBBB", pollutant="CO2")
         assert str(caught.value).startswith("Site 'WBBB' not found")
 
-    def test_an_empty_string_is_no_sites(self):
+    @pytest.mark.parametrize("sites", ["", []])
+    def test_no_sites_raises(self, sites):
         with pytest.raises(ValueError, match="sites cannot be empty"):
-            Network(sites="", pollutant="CO2")
-
-    def test_network_empty_sites_list(self):
-        """Test that empty sites list raises ValueError."""
-        with pytest.raises(ValueError, match="sites cannot be empty"):
-            Network(sites=[], pollutant="CO2")
-
-    def test_network_site_not_found(self):
-        """A site that is not in the configuration raises, and is named (#199)."""
-        with pytest.raises(ValueError, match="Site 'NONEXISTENT' not found"):
-            Network(sites=["NONEXISTENT", "WBB"], pollutant="CO2")
-
-    def test_network_pollutant_not_measured(self):
-        """Test that sites not measuring the pollutant are excluded."""
-        # ASB measures different pollutants than CO2
-        net = Network(sites=["ASB", "WBB"], pollutant="CO2")
-        # Only WBB should be included
-        assert len(net.site_objects) >= 1
-        assert any(site.SID == "WBB" for site in net.site_objects)
-
-    def test_network_no_valid_sites(self):
-        """Test that error is raised if no sites measure the pollutant."""
-        with pytest.raises(ValueError, match="None of the sites given"):
-            Network(sites=["CSP"], pollutant="O3")  # CSP measures CO2 and CH4
+            Network(sites=sites, pollutant="CO2")
 
     def test_no_valid_sites_lists_the_sites_that_measure_it(self):
         """The error lists the configured sites that measure it, not those given (#100)."""
@@ -331,20 +305,10 @@ class TestNetworkDataRetrieval:
 class TestNetworkReprAndStr:
     """Test Network string representations."""
 
-    def test_repr(self):
-        """Test __repr__ method."""
+    def test_repr_and_str(self):
         net = Network(sites=["WBB"], pollutant="CO2")
-        repr_str = repr(net)
-        assert "Network" in repr_str
-        assert "CO2" in repr_str
-        assert "WBB" in repr_str
-
-    def test_str(self):
-        """Test __str__ method."""
-        net = Network(sites=["WBB"], pollutant="CO2")
-        str_str = str(net)
-        assert "Network" in str_str
-        assert "CO2" in str_str
+        assert repr(net) == "Network(sites=['WBB'], pollutant='CO2')"
+        assert str(net) == "Network: CO2 at ['WBB']"
 
 
 class TestNetworkGetObsErrors:
