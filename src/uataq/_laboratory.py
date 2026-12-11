@@ -51,8 +51,7 @@ class Laboratory:
         )
 
     def __repr__(self) -> str:
-        config = json.dumps(self.config, indent=4)
-        return f"Laboratory(config={config})"
+        return f"Laboratory({len(self.sites)} sites)"
 
     def __str__(self) -> Literal["UATAQ Laboratory"]:
         return "UATAQ Laboratory"

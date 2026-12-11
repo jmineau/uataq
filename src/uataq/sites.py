@@ -3,7 +3,6 @@ Classes and functions for working with UATAQ sites.
 """
 
 import datetime as dt
-import json
 import logging
 import warnings
 from collections import defaultdict
@@ -16,7 +15,7 @@ import pandas as pd
 
 from uataq import errors, instruments
 from uataq.filesystem.core import _parse_once
-from uataq.instruments import _read_plan, _span, _split_by_plan, _widen
+from uataq.instruments import Instrument, _read_plan, _span, _split_by_plan, _widen
 from uataq.pollutants import POLLUTANTS, concentration_columns
 from uataq.timerange import TimeRange, TimeRangeTypes
 
@@ -161,18 +160,17 @@ class Site:
         # Build pollutant: instruments lookup table, keyed by the uppercase
         # name like self.pollutants. Column names keep the declared case
         # ("NOx_ppb"), so remember it for filtering columns.
-        self.pollutant_instruments = defaultdict(list)
+        self.pollutant_instruments: dict[str, list[Instrument]] = {}
         self._declared_pollutants: dict[str, str] = {}
         for instrument in self.instruments:
             for pollutant in instrument.pollutants:
-                self.pollutant_instruments[pollutant.upper()].append(instrument)
+                self.pollutant_instruments.setdefault(pollutant.upper(), []).append(
+                    instrument
+                )
                 self._declared_pollutants[pollutant.upper()] = pollutant
 
     def __repr__(self):
-        cls = self.__class__.__name__
-        config = json.dumps(self.config, indent=4)
-        instruments = repr(self.instruments)
-        return f'{cls}(SID="{self.SID}", config={config}, instruments={instruments})'
+        return f"{self.__class__.__name__}(SID={self.SID!r}, instruments={self.instruments.names})"
 
     def __str__(self):
         return f"{self.__class__.__name__}: {self.SID}"
@@ -332,9 +330,8 @@ class Site:
 
         everything = _is_all(pollutants)
         if everything:
-            # In the config's order (self.pollutants is a set); the lookup is a
-            # defaultdict, so skip a key that only a miss left behind
-            pollutants = [p for p, found in self.pollutant_instruments.items() if found]
+            # In the config's order (self.pollutants is a set)
+            pollutants = list(self.pollutant_instruments)
         elif isinstance(pollutants, str):
             pollutants = [pollutants.upper()]
         elif isinstance(pollutants, set):  # no order of its own: sort it

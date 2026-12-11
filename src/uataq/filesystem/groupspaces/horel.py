@@ -271,15 +271,6 @@ class HorelFile(filesystem.DataFile, metaclass=ABCMeta):
         For an ES405 file: when the file's ES642-named columns are the ES405's
         (the instrument's config ``es642_column_dates`` for this group, set by
         ``MetOne_ES405._get_datafiles``). None takes none of them.
-
-    Methods
-    -------
-    usecols(col)
-        Check if a column should be used based on the instrument.
-    convert_nodata(data, nodata=-9999)
-        Convert NoData values to NaN.
-    coerce_numeric(data, exclude='Time_UTC')
-        Coerce columns to numeric.
     """
 
     date_slicer = slice(6, 13)
@@ -409,15 +400,6 @@ class HorelH5File(HorelFile):
         The time column name.
     instrument : str
         The instrument name.
-
-    Methods
-    -------
-    usecols(col)
-        Check if a column should be used based on the instrument.
-    convert_nodata(data, nodata=-9999)
-        Convert NoData values to NaN.
-    coerce_numeric(data, exclude='Time_UTC')
-        Coerce columns to numeric.
     """
 
     logger = "campbellsci"
@@ -484,17 +466,6 @@ class HorelCSVFile(HorelFile):
         The time column name.
     instrument : str
         The instrument name.
-
-    Methods
-    -------
-    usecols(col)
-        Check if a column should be used based on the instrument.
-    convert_nodata(data, nodata=-9999)
-        Convert NoData values to NaN.
-    coerce_numeric(data, exclude='Time_UTC')
-        Coerce columns to numeric.
-    parse()
-        Parse the CSV file and return a DataFrame.
     """
 
     logger = "horel-pipeline"
@@ -630,17 +601,6 @@ class HorelCSVFinalizedFile(HorelCSVFile):
         A list of patterns to filter columns.
     instrument : str
         The instrument name.
-
-    Methods
-    -------
-    usecols(col)
-        Check if a column should be used based on the instrument.
-    convert_nodata(data, nodata=-9999)
-        Convert NoData values to NaN.
-    coerce_numeric(data, exclude='Time_UTC')
-        Coerce columns to numeric.
-    parse()
-        Parse the CSV file, finalize the data, and return a DataFrame.
     """
 
     final_patterns = ["UTC", "Ambient", "ppb", "ugm3", "deg", "m_s", "msl"]
@@ -692,19 +652,6 @@ class HorelGroup(filesystem.GroupSpace):
         The group name.
     datafiles : dict[str, Type[DataFile]]
         A dictionary mapping datafile keys to DataFile classes.
-
-    Methods
-    -------
-    get_levels(SID, instrument)
-        Get the data levels for a given site and instrument.
-    get_highest_level(SID, instrument)
-        Get the highest data level for a given site and instrument.
-    get_files(SID, instrument, level, logger)
-        Get list of file paths for a given site, instrument, and level.
-    get_datafile_key(instrument, level, logger)
-        Get the datafile key based on the instrument, level, and logger.
-    get_datafiles(SID, instrument, level, logger, time_range, file_pattern=None)
-        Returns a list of data files for a given level and time range.
     """
 
     name = "horel"

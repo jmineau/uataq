@@ -1,17 +1,13 @@
 """
 UATAQ instruments as classes.
 
-Each instrument class is a subclass of the `Instrument` abstract base class and
-implements methods for reading and parsing data files.
-
-The `Instrument` class provides a common interface for all instrument classes
-and defines abstract methods that must be implemented by each subclass.
+Each instrument model is a subclass of `Instrument`, which reads and parses the
+data files. A subclass sets its `model` and `pollutants`, and overrides a method
+only where its files differ.
 """
 
 import datetime as dt
-import json
 import logging
-from abc import ABCMeta
 from collections.abc import Iterator, Mapping
 from itertools import pairwise
 from typing import Any, Literal
@@ -67,9 +63,9 @@ def _in_prose(words: list[str]) -> str:
     return f"{', '.join(head)} and {last}" if head else last
 
 
-class Instrument(metaclass=ABCMeta):
+class Instrument:
     """
-    Abstract base class for instrument objects.
+    Base class for instrument objects.
 
     Attributes
     ----------
@@ -167,12 +163,7 @@ class Instrument(metaclass=ABCMeta):
         return f"{self.name}@{self.SID}"
 
     def __repr__(self):
-        name = f", name='{self.name}" if self.name != self.model else ""
-        config = json.dumps(self.config, indent=4)
-        return (
-            f"{self.__class__.__name__}({self.SID}"
-            f"{name}, loggers={self._loggers}, config={config})"
-        )
+        return f"{self.__class__.__name__}(SID={self.SID!r}, name={self.name!r})"
 
     def resolve_group(self, group: GroupSelection = None) -> str:
         """
@@ -862,14 +853,7 @@ class InstrumentEnsemble:
         return list(self._instruments)
 
     def __repr__(self):
-        configs = json.dumps(
-            {n: i.config for n, i in self._instruments.items()}, indent=4
-        )
-        loggers = f", loggers={self._loggers}" if self._loggers else ""
-        return f'InstrumentEnsemble("{self.SID}", configs={configs}{loggers})'
-
-    def __str__(self):
-        return f"InstrumentEnsemble({self.SID}, instruments={self.names})"
+        return f"InstrumentEnsemble(SID={self.SID!r}, instruments={self.names})"
 
     def __getattr__(self, name: str) -> Instrument:
         # AttributeError, not KeyError, for hasattr, copy and pickle (#210);

@@ -47,7 +47,9 @@ class TestInstrumentEnsemble:
         assert "lgr_ugga" in ensemble.names
         assert "lgr_ugga" in ensemble and "nope" not in ensemble
         assert [i.name for i in ensemble] == ensemble.names
-        assert '"lgr_ugga"' in repr(ensemble)
+        assert repr(ensemble) == (
+            f"InstrumentEnsemble(SID='WBB', instruments={ensemble.names})"
+        )
 
     def test_a_missing_instrument_is_an_attribute_error(self, ensemble):
         """Not KeyError, so hasattr and getattr with a default work (#210)."""

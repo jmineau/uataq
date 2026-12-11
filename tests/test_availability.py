@@ -145,7 +145,7 @@ def fake_archive(monkeypatch):
             raise errors.ReaderError(level)
         return files[level]
 
-    monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)
+    monkeypatch.setattr(instruments.Instrument, "_get_datafiles", get_datafiles)
     monkeypatch.setattr(
         instruments.Instrument, "standardize_data", lambda self, group, data: data
     )
@@ -230,7 +230,7 @@ class TestGetAvailability:
             for _ in range(2)
         ]
         monkeypatch.setattr(
-            instruments.Instrument, "get_datafiles", lambda self, *a, **k: datafiles
+            instruments.Instrument, "_get_datafiles", lambda self, *a, **k: datafiles
         )
         with (
             patch("uataq.filesystem.core.cpu_count", return_value=2),
@@ -302,7 +302,7 @@ class TestRawOnlyConcentration:
                 raise errors.ReaderError(level)
             return files[level]
 
-        monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)
+        monkeypatch.setattr(instruments.Instrument, "_get_datafiles", get_datafiles)
         monkeypatch.setattr(
             instruments.Instrument, "standardize_data", lambda self, group, data: data
         )
@@ -337,7 +337,7 @@ class TestRawOnlyConcentration:
                 raise errors.ReaderError(level)
             return files[level]
 
-        monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)
+        monkeypatch.setattr(instruments.Instrument, "_get_datafiles", get_datafiles)
         net = Network(["WBB"], "CO2")
 
         assert net.get_availability(["2024-01-01", "2024-01-05"]).empty

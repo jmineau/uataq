@@ -512,7 +512,7 @@ class Network:
                     for level in levels:
                         try:
                             clipped = instrument.clip_to_active(time_range)
-                            datafiles = instrument.get_datafiles(group, level, clipped)
+                            datafiles = instrument._get_datafiles(group, level, clipped)
                         except (errors.ReaderError, ValueError) as e:
                             # This group doesn't keep this level, or has no files
                             # in range.

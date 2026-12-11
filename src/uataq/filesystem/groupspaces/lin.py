@@ -168,11 +168,6 @@ class LinDatFile(filesystem.DataFile):
         The instrument name, read from the file path.
     level : str
         The data level, read from the file path.
-
-    Methods
-    -------
-    parse()
-        Parse the data file.
     """
 
     logger = "campbellsci"
@@ -365,15 +360,6 @@ class LGR_UGGA_File(filesystem.DataFile):
         The file frequency.
     ext : str
         The file extension.
-
-    Methods
-    -------
-    get_meta(path)
-        Get meta data from UGGA file.
-    get_files(SID, instrument='lgr_ugga', level='raw', time_range=None)
-        Get list of UGGA files for a given site.
-    parse()
-        Parse files transferred directly from LGR software.
     """
 
     logger = "lgr_ugga"
@@ -689,11 +675,6 @@ class AirTrendFile(filesystem.DataFile):
         The file extension.
     config : dict
         The data configuration.
-
-    Methods
-    -------
-    parse()
-        Parse the data file.
     """
 
     logger = "air-trend"
@@ -813,21 +794,6 @@ class LinGroup(filesystem.GroupSpace):
         The group name.
     datafiles : dict[str, Type[DataFile]]
         A dictionary mapping datafile keys to DataFile classes.
-
-    Methods
-    -------
-    get_levels(SID, instrument)
-        Get the levels of data for a given site and instrument.
-    get_highest_level(SID, instrument)
-        Get the highest level of data for a given site and instrument.
-    data_path(SID, instrument, level)
-        Get the path to the data directory for a given site, instrument, and level.
-    get_files(SID, instrument, level, logger)
-        Get list of file paths for a given site, instrument, and level.
-    get_datafile_key(instrument, level, logger)
-        Get the datafile key based on the instrument, level, and logger.
-    get_datafiles(SID, instrument, level, logger, time_range, file_pattern)
-        Get list of data files for a given level and time range.
     """
 
     name = "lin"

@@ -985,10 +985,11 @@ class TestGetObsColumnOrder:
         assert list(obs.columns) == [*measured, "instrument"]
         assert len(measured) > 0
 
-    def test_all_skips_a_pollutant_that_was_only_looked_up(self, site):
-        """pollutant_instruments is a defaultdict: a miss leaves an empty key."""
+    def test_a_lookup_of_an_unmeasured_pollutant_adds_no_key(self, site):
         fresh = sites.Site(site.SID, site.config, site.instruments)
-        assert fresh.pollutant_instruments["CO2"] == []  # BUS01 measures no CO2
+        with pytest.raises(KeyError):
+            fresh.pollutant_instruments["CO2"]  # BUS01 measures no CO2
+        assert "CO2" not in fresh.pollutant_instruments
         with patch.object(
             sites.Site, "read_data", side_effect=self.read_data
         ) as read_data:
