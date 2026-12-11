@@ -10,6 +10,7 @@ from abc import ABCMeta, abstractmethod
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
+from numbers import Integral
 from pathlib import Path
 
 import pandas as pd
@@ -71,10 +72,12 @@ def worker_count(workers: int, n_items: int) -> int:
     ValueError
         If ``workers`` is not -1 or a positive integer.
     """
+    if not isinstance(workers, Integral) or (workers < 1 and workers != -1):
+        raise ValueError(
+            f"workers must be a positive integer or -1 (every core), got {workers!r}"
+        )
     cpus = cpu_count()
     requested = cpus if workers == -1 else int(workers)
-    if requested < 1:
-        raise ValueError(f"workers must be >= 1 or -1, got {workers!r}")
     return max(1, min(requested, cpus, n_items))
 
 

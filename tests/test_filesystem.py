@@ -5,6 +5,7 @@ Tests for filesystem utilities.
 import gzip
 from unittest.mock import patch
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -310,8 +311,9 @@ def test_worker_count():
         assert filesystem.worker_count(8, 2) == 2
         assert filesystem.worker_count(3, 100) == 3
         assert filesystem.worker_count(4, 0) == 1  # nothing to do: never Pool(0)
-        for bad in (0, -2):
-            with pytest.raises(ValueError, match="workers"):
+        assert filesystem.worker_count(np.int64(2), 100) == 2
+        for bad in (0, -2, "max", 2.5):
+            with pytest.raises(ValueError, match="workers .* -1"):
                 filesystem.worker_count(bad, 3)
 
 
