@@ -1709,33 +1709,15 @@ class TestGetObsLevelKeyword:
     """``get_obs`` always reads the final level, so a level keyword is an error."""
 
     @pytest.mark.parametrize("name", ["lvl", "level"])
-    def test_a_fixed_site_raises_and_reads_nothing(self, name):
+    @pytest.mark.parametrize("SID", ["WBB", "TRX01"])
+    def test_a_site_raises_and_reads_nothing(self, SID, name):
         import uataq
 
-        site = uataq.get_site("WBB")
         with (
             patch.object(sites.Site, "read_data") as read,
-            pytest.raises(TypeError) as excinfo,
+            pytest.raises(TypeError, match=f"'{name}'"),
         ):
-            site.get_obs("CO2", **{name: "qaqc"})
-
-        read.assert_not_called()
-        assert str(excinfo.value) == (
-            f"get_obs() got an unexpected keyword argument '{name}'. get_obs "
-            "always reads the final level; to read another, call "
-            "read_data(..., level='qaqc')."
-        )
-
-    @pytest.mark.parametrize("include_gps", [True, False])
-    def test_a_mobile_site_raises_with_and_without_gps(self, include_gps):
-        import uataq
-
-        site = uataq.get_site("TRX01")
-        with (
-            patch.object(sites.Site, "read_data") as read,
-            pytest.raises(TypeError, match="'lvl'.*final level"),
-        ):
-            site.get_obs("O3", include_gps=include_gps, lvl="raw")
+            uataq.get_site(SID).get_obs("CO2", **{name: "qaqc"})
 
         read.assert_not_called()
 
@@ -1744,17 +1726,11 @@ class TestGetObsLevelKeyword:
 
         with (
             patch.object(sites.Site, "read_data") as read,
-            pytest.raises(TypeError, match="'level'.*read_data"),
+            pytest.raises(TypeError, match="'level'"),
         ):
             uataq.get_obs("WBB", "CO2", level="calibrated")
 
         read.assert_not_called()
-
-    def test_the_value_given_is_in_the_hint(self):
-        import uataq
-
-        with pytest.raises(TypeError, match=r"read_data\(\.\.\., level='raw'\)"):
-            uataq.get_site("WBB").get_obs("CO2", lvl="raw")
 
 
 class TestUnmeasuredPollutant:

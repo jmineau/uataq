@@ -127,7 +127,7 @@ def get_obs(
     group: instruments.GroupSelection = None,
     time_range: TimeRange | TimeRangeTypes = None,
     workers: int = 1,
-    **kwargs,
+    include_gps: bool = True,
 ) -> pd.DataFrame:
     """
     Get observations from a site.
@@ -150,10 +150,9 @@ def get_obs(
         Default is None which gets all available data.
     workers : int
         The number of worker processes. Default is 1; -1 uses every available core.
-    kwargs
-        Additional keyword arguments to pass to the site's `get_obs` method.
-        The only one a site takes is ``include_gps`` (``False`` returns a
-        mobile site's rows without a position; see :ref:`input-include-gps`).
+    include_gps : bool
+        ``False`` returns a mobile site's rows without a position; a fixed site
+        ignores it. Default is True (see :ref:`input-include-gps`).
 
     Returns
     -------
@@ -187,10 +186,10 @@ def get_obs(
         with a key that is not an instrument at the site, or if ``time_range``
         is empty (``""`` or ``[]``) or starts after it ends.
     TypeError
-        If you pass ``level`` (``get_obs`` always reads the ``final`` level;
-        use :func:`uataq.read_data` to read another), any other keyword it does
-        not take (a misspelled ``time_range``, say), or a ``group`` that is not
-        a str, a mapping or None.
+        If you pass a keyword it does not take (``level``, say: ``get_obs``
+        always reads the ``final`` level, so use :func:`uataq.read_data` to
+        read another; or a misspelled ``time_range``), or a ``group`` that is
+        not a str, a mapping or None.
 
     Warns
     -----
@@ -209,7 +208,9 @@ def get_obs(
         pollutants has data the read raises ``ReaderError`` instead.
     """
     site = get_site(SID)
-    obs = site.get_obs(pollutants, format, group, time_range, workers, **kwargs)
+    obs = site.get_obs(
+        pollutants, format, group, time_range, workers, include_gps=include_gps
+    )
 
     return obs
 
@@ -221,7 +222,7 @@ def get_recent_obs(
     format: Literal["wide", "long"] = "wide",
     group: instruments.GroupSelection = None,
     workers: int = 1,
-    **kwargs,
+    include_gps: bool = True,
 ) -> pd.DataFrame:
     """
     Get recent observations from a site.
@@ -243,10 +244,9 @@ def get_recent_obs(
         automatically (see :ref:`input-group`).
     workers : int
         The number of worker processes. Default is 1; -1 uses every available core.
-    kwargs
-        Additional keyword arguments to pass to the site's `get_obs` method.
-        The only one a site takes is ``include_gps`` (``False`` returns a
-        mobile site's rows without a position; see :ref:`input-include-gps`).
+    include_gps : bool
+        ``False`` returns a mobile site's rows without a position; a fixed site
+        ignores it. Default is True (see :ref:`input-include-gps`).
 
     Returns
     -------
@@ -279,7 +279,9 @@ def get_recent_obs(
         range (see :func:`get_obs`).
     """
     site = get_site(SID)
-    obs = site.get_recent_obs(recent, pollutants, format, group, workers, **kwargs)
+    obs = site.get_recent_obs(
+        recent, pollutants, format, group, workers, include_gps=include_gps
+    )
 
     return obs
 
