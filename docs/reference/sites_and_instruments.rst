@@ -3,21 +3,22 @@
 Sites and instruments
 =====================
 
-The tables on this page are made from the package's
-:doc:`configuration </reference/config>` each time the documentation is built, so they
-always match the version of uataq they document. They say what the
-configuration says, not what the archive holds: an instrument's window (its
-``active_range``) is when it was installed, not when it recorded data. To see
-which days have data, use :doc:`/guides/find_sites_and_data`. The words in the headings are explained in the
-:ref:`glossary <glossary>` at the end of the page. Every site is in Utah, so the
-local time of all of them is ``America/Denver`` (see :ref:`first-data-utc`).
+The tables on this page are made from the package's :doc:`configuration
+</reference/config>` each time the documentation is built, so they always match
+the version of uataq they document. They say what the configuration says, not
+what the archive holds: an instrument's window (its ``active_range``) is when it
+was installed, not when it recorded data. To see which days have data, use
+:doc:`/guides/find_sites_and_data`. The words in the headings are explained in
+the :ref:`glossary <glossary>` at the end of the page. Every site is in Utah, so
+the local time of all of them is ``America/Denver`` (see :ref:`first-data-utc`).
 
 In both site tables:
 
 - **Active** is "yes" when at least one instrument at the site has no removal
-  date in the configuration. Otherwise it gives the date the last instrument
-  was removed. A site can stop sending data before its instruments are marked
-  removed, so check with :doc:`/guides/find_sites_and_data` before you plan on recent data.
+  date in the configuration. Otherwise it gives the date the last instrument was
+  removed. A site can stop sending data before its instruments are marked
+  removed, so check with :doc:`/guides/find_sites_and_data` before you plan on
+  recent data.
 - **Groups** are the research :term:`groups <group>` whose archives hold the
   site's data.
 - **Pollutants** are every pollutant measured at the site, by its instruments
