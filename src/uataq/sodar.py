@@ -16,7 +16,9 @@ SODAR stations are MesoWest stations, not UATAQ sites, so they are not part of
 the :doc:`configuration </reference/config>` and are read directly with :class:`Sodar`
 rather than through :func:`uataq.read_data`. Profiles are returned as an
 :class:`xarray.Dataset` with dimensions ``(Time_UTC, gate)``, where ``gate`` is the
-index of the range gate (the height is the ``HEIGHT`` variable).
+index of the range gate (the height is the ``Height_m`` variable). The wind
+direction and speed are ``Wind_Dir_deg`` and ``Wind_Speed_m_s``; the other
+variables keep their MesoWest names, with their unit in ``attrs["units"]``.
 
 Examples
 --------
@@ -50,6 +52,14 @@ _logger = logging.getLogger(__name__)
 
 #: Metadata log file name suffix (``{SID}_full_metadata_log.h5``).
 _METAFILE_SUFFIX = "_full_metadata_log.h5"
+
+#: The archive's short names of the variables uataq names with their unit, and
+#: their names in the dataset. ``HEIGHT`` is in meters above ground level.
+_RENAMES = {
+    "WD": "Wind_Dir_deg",
+    "WS": "Wind_Speed_m_s",
+    "HEIGHT": "Height_m",
+}
 
 
 def _archive_dir() -> str:
@@ -189,7 +199,10 @@ class Sodar:
         -------
         xarray.Dataset
             ``STATION_ID`` on ``Time_UTC`` and one ``(Time_UTC, gate)``
-            variable per profile field (e.g. ``HEIGHT``, ``WD``, ``WS``).
+            variable per profile field: ``Height_m``, ``Wind_Dir_deg`` and
+            ``Wind_Speed_m_s`` (the archive's ``HEIGHT``, ``WD`` and ``WS``),
+            and the rest under their archive names, each with its unit in
+            ``attrs["units"]``.
         """
         _logger.debug(f"Parsing {file}")
         h5 = tables.open_file(file, mode="r")
@@ -225,8 +238,11 @@ class Sodar:
             # Variables added to the log later are absent from older files
             if var in ds:
                 ds[var] = ds[var] / mult
+        for var, units in variables["UNITS"].items():
+            if var in ds and units:
+                ds[var].attrs["units"] = units
 
-        return ds
+        return ds.rename({k: v for k, v in _RENAMES.items() if k in ds})
 
     def read_data(
         self,
@@ -289,7 +305,7 @@ class Sodar:
         """
         Extract wind direction and speed at a given height.
 
-        The gate is matched against ``HEIGHT`` at every timestamp, so the
+        The gate is matched against ``Height_m`` at every timestamp, so the
         result is correct even if the range gates change within ``data``.
         Timestamps without a gate at ``height`` are dropped.
 
@@ -298,22 +314,22 @@ class Sodar:
         data : xarray.Dataset
             SODAR profiles from :meth:`read_data` or :meth:`parse`.
         height : float
-            Height of the range gate, in the units of ``HEIGHT`` (m AGL).
+            Height of the range gate, in meters above ground level.
 
         Returns
         -------
         pandas.DataFrame
-            ``direction`` and ``speed`` columns indexed by ``Time_UTC``.
+            ``Wind_Dir_deg`` and ``Wind_Speed_m_s`` columns indexed by ``Time_UTC``.
 
         Raises
         ------
         ValueError
             If no gate is at ``height`` anywhere in ``data``.
         """
-        is_height = data["HEIGHT"] == height
+        is_height = data["Height_m"] == height
         has_height = is_height.any("gate")
         if not bool(has_height.any()):
-            heights = data["HEIGHT"].values
+            heights = data["Height_m"].values
             available = np.unique(heights[np.isfinite(heights)]).tolist()
             raise ValueError(
                 f"No SODAR gate at height {height}. Available heights: {available}"
@@ -321,12 +337,11 @@ class Sodar:
 
         gate = is_height.argmax("gate")  # matching gate at each time
         winds = (
-            data[["WD", "WS"]]
+            data[["Wind_Dir_deg", "Wind_Speed_m_s"]]
             .isel(gate=gate)
             .where(has_height)
             .drop_vars("gate", errors="ignore")
             .to_dataframe()
         )
 
-        winds = winds.rename(columns={"WD": "direction", "WS": "speed"})
         return winds.dropna(how="all")

@@ -329,7 +329,10 @@ The SODAR archive
 - ``{SID}_{YYYY}_{MM}_sodar.h5``: the table ``/obsdata/observations``, with
   ``STATION_ID``, ``DATTIM`` (epoch seconds) and one ``(n_gates,)`` integer column
   per profile field (``HEIGHT``, ``WS``, ``WD``, ``MXWS``). ``-9999`` becomes NaN,
-  and each variable in the metadata log is divided by its ``MULT``.
+  and each variable in the metadata log is divided by its ``MULT``. The dataset
+  names ``HEIGHT``, ``WD`` and ``WS`` after uataq's other tables, ``Height_m``,
+  ``Wind_Dir_deg`` and ``Wind_Speed_m_s``, and gives each variable its unit from the
+  log (the log has none for ``HEIGHT``: meters above ground level).
 
 Stations seen: USDR1 to USDR5, WSLSA, WSMLI. Stray files
 (``USDR2_2018_12_sodar_p1.h5``, ``all_sodar_metadata.h5``, ``_Processed/``) do not

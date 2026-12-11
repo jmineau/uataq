@@ -26,6 +26,7 @@ from uataq.filesystem.groupspaces import horel
 from uataq.sodar import Sodar, list_stations
 
 MULT = 100  # archive stores WS/WD/MXWS as int(value * 100)
+UNITS = {"WS": b"m/s", "WD": b"degrees"}
 
 
 # -- synthetic archive helpers ------------------------------------------------
@@ -69,7 +70,15 @@ def write_metadata(mesowest_dir, SID, extra_vars=()):
     names = ["WS", "WD", "MXWS", *extra_vars]
     variables = np.array(
         [
-            (i + 1, name.encode(), b"", b"", name.lower().encode(), MULT, b"")
+            (
+                i + 1,
+                name.encode(),
+                b"",
+                UNITS.get(name, b""),
+                name.lower().encode(),
+                MULT,
+                b"",
+            )
             for i, name in enumerate(names)
         ],
         dtype=[
@@ -318,11 +327,15 @@ class TestParse:
         assert dict(ds.sizes) == {"Time_UTC": 2, "gate": 3}
         assert ds["gate"].values.tolist() == [0, 1, 2]
         assert (ds.indexes["Time_UTC"] == times).all()
-        assert set(ds.data_vars) == {"STATION_ID", "HEIGHT", "MXWS", "WD", "WS"}
+        names = {"STATION_ID", "Height_m", "MXWS", "Wind_Dir_deg", "Wind_Speed_m_s"}
+        assert set(ds.data_vars) == names
+        assert ds["Wind_Speed_m_s"].attrs["units"] == "m/s"
+        assert ds["Wind_Dir_deg"].attrs["units"] == "degrees"
+        assert "units" not in ds["MXWS"].attrs  # the log gives it none
         assert ds["STATION_ID"].dims == ("Time_UTC",)
-        np.testing.assert_allclose(ds["HEIGHT"].values[0], [40, 60, 80])
-        np.testing.assert_allclose(ds["WS"].values[0], [5.79, 5.82, np.nan])
-        np.testing.assert_allclose(ds["WD"].values[1], [90.0, np.nan, 270.0])
+        np.testing.assert_allclose(ds["Height_m"].values[0], [40, 60, 80])
+        np.testing.assert_allclose(ds["Wind_Speed_m_s"].values[0], [5.79, 5.82, np.nan])
+        np.testing.assert_allclose(ds["Wind_Dir_deg"].values[1], [90.0, np.nan, 270.0])
 
     def test_logged_variable_missing_from_file(self, mesowest_dir):
         """Variables in the metadata log but not in an (older) file are skipped."""
@@ -414,8 +427,8 @@ class TestReadData:
         )
         data = Sodar("USDR1").read_data()
         assert dict(data.sizes) == {"Time_UTC": 4, "gate": 3}
-        assert np.isnan(data["HEIGHT"].values[:2, 2]).all()
-        np.testing.assert_allclose(data["HEIGHT"].values[2:, 2], 90.0)
+        assert np.isnan(data["Height_m"].values[:2, 2]).all()
+        np.testing.assert_allclose(data["Height_m"].values[2:, 2], 90.0)
 
 
 # -- get_winds_at_height -----------------------------------------------------------
@@ -431,9 +444,9 @@ def profile(heights, wd, ws, times=None):
     )
     return xr.Dataset(
         {
-            "HEIGHT": (("Time_UTC", "gate"), heights),
-            "WD": (("Time_UTC", "gate"), np.asarray(wd, dtype=float)),
-            "WS": (("Time_UTC", "gate"), np.asarray(ws, dtype=float)),
+            "Height_m": (("Time_UTC", "gate"), heights),
+            "Wind_Dir_deg": (("Time_UTC", "gate"), np.asarray(wd, dtype=float)),
+            "Wind_Speed_m_s": (("Time_UTC", "gate"), np.asarray(ws, dtype=float)),
         },
         coords={"Time_UTC": times, "gate": np.arange(heights.shape[1])},
     )
@@ -450,10 +463,10 @@ class TestGetWindsAtHeight:
             ws=[[1, 2], [3, 4], [5, 6]],
         )
         winds = Sodar.get_winds_at_height(ds, 50.0)
-        assert list(winds.columns) == ["direction", "speed"]
+        assert list(winds.columns) == ["Wind_Dir_deg", "Wind_Speed_m_s"]
         assert winds.index.name == "Time_UTC"
-        assert winds["direction"].tolist() == [200.0, 210.0, 220.0]
-        assert winds["speed"].tolist() == [2.0, 4.0, 6.0]
+        assert winds["Wind_Dir_deg"].tolist() == [200.0, 210.0, 220.0]
+        assert winds["Wind_Speed_m_s"].tolist() == [2.0, 4.0, 6.0]
 
     def test_missing_height_raises_value_error(self):
         """A height with no gate raises a clear ValueError, not IndexError."""
@@ -475,11 +488,11 @@ class TestGetWindsAtHeight:
         # 90 m is absent from the first record but present later
         winds90 = Sodar.get_winds_at_height(ds, 90)
         assert winds90.index.tolist() == list(ds.indexes["Time_UTC"][1:])
-        assert winds90["speed"].tolist() == [4.0, 6.0]
+        assert winds90["Wind_Speed_m_s"].tolist() == [4.0, 6.0]
         # 50 m is gate 1 first, then gate 0
         winds50 = Sodar.get_winds_at_height(ds, 50)
-        assert winds50["speed"].tolist() == [2.0, 3.0, 5.0]
-        assert winds50["direction"].tolist() == [200.0, 300.0, 320.0]
+        assert winds50["Wind_Speed_m_s"].tolist() == [2.0, 3.0, 5.0]
+        assert winds50["Wind_Dir_deg"].tolist() == [200.0, 300.0, 320.0]
 
     def test_drops_all_nan_rows(self):
         """Timestamps with no valid winds at the height are dropped."""
@@ -497,15 +510,15 @@ class TestGetWindsAtHeight:
             np.tile([10.0, 50.0], (2, 1)), wd=[[1, 2], [3, 4]], ws=[[5, 6], [7, 8]]
         )
         winds = Sodar.get_winds_at_height(ds.drop_vars("gate"), 10)
-        assert winds["speed"].tolist() == [5.0, 7.0]
+        assert winds["Wind_Speed_m_s"].tolist() == [5.0, 7.0]
 
 
 def test_parse_then_winds_end_to_end(mesowest):
     """read_data() output feeds get_winds_at_height()."""
     data = Sodar("USDR1").read_data(time_range="2024-02-01")
     winds = Sodar.get_winds_at_height(data, 50)
-    assert winds["speed"].tolist() == [0.0, 1.0, 2.0, 3.0, 4.0, 5.0]
-    assert (winds["direction"] == 180.0).all()
+    assert winds["Wind_Speed_m_s"].tolist() == [0.0, 1.0, 2.0, 3.0, 4.0, 5.0]
+    assert (winds["Wind_Dir_deg"] == 180.0).all()
 
 
 # -- real CHPC archive (skipped off-cluster) ---------------------------------------
@@ -538,8 +551,8 @@ class TestRealArchive:
         times = data.indexes["Time_UTC"]
         assert times[0] >= pd.Timestamp("2019-06-01")
         assert times[-1] < pd.Timestamp("2019-06-02")
-        assert {"HEIGHT", "WD", "WS"} <= set(data.data_vars)
-        assert float(data["WS"].max()) < 100  # m/s after MULT scaling
+        assert {"Height_m", "Wind_Dir_deg", "Wind_Speed_m_s"} <= set(data.data_vars)
+        assert float(data["Wind_Speed_m_s"].max()) < 100  # m/s after MULT scaling
         winds = Sodar.get_winds_at_height(data, 100)
         assert not winds.empty
-        assert winds["direction"].dropna().between(0, 360).all()
+        assert winds["Wind_Dir_deg"].dropna().between(0, 360).all()
