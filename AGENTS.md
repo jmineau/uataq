@@ -140,7 +140,7 @@ What keeps CI green:
 one page; other pages link to it.** The front page (`docs/index.rst`) lists four
 sections, the navbar: Getting started, Guides, Reference (folders of `docs/`,
 each with an `index.rst` listing its pages in the order a student asks them),
-and Contributing. A new fact goes on the page that holds its kind; a new page
+and Development (`docs/development/`). A new fact goes on the page that holds its kind; a new page
 needs a question no page answers, and goes in one section's folder and index. A change that moves a fact or renames or retitles a page updates
 its row in the table in `docs/development/contributing.rst` ("Writing the docs").
 
