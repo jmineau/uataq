@@ -153,6 +153,14 @@ def table(request, tmp_path):
     return write_chpc(tmp_path) if request.param == "chpc" else write_zenodo(tmp_path)
 
 
+def test_a_table_read_in_chunks_gives_the_same_rows(table, monkeypatch):
+    """The real table takes many chunks: each merges its Picarro rows (#331)."""
+    whole = gsv.get_obs(path=table)
+    monkeypatch.setattr(gsv, "_CHUNK_ROWS", 2)
+    pd.testing.assert_frame_equal(gsv.get_obs(path=table), whole)
+    assert whole["CH4d_ppb"].notna().sum() == 3  # the Picarro's rows were read
+
+
 def test_ch4_columns_and_order(table):
     obs = gsv.get_obs("CH4", path=table)
 
