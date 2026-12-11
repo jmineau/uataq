@@ -270,6 +270,8 @@ class Sodar:
         ------
         uataq.errors.ReaderError
             If no files overlap ``time_range``.
+        uataq.errors.ParserError
+            If a file's ``/obsdata/observations`` is not a table.
         """
         time_range = TimeRange(time_range)
         files = self.get_files(time_range)
