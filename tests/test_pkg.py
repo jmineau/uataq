@@ -223,6 +223,8 @@ class TestLaboratory:
         assert type(site) is sites.Site
         assert site.SID == "TST"
         assert str(site) == "Site: TST"
+        assert repr(site) == "Site(SID='TST', instruments=['lgr_ugga'])"
+        assert repr(lab) == "Laboratory(3 sites)"
         # loggers and instruments move into the ensemble
         assert "instruments" not in site.config and "loggers" not in site.config
         assert site.instruments["lgr_ugga"].groups == ["lin"]
