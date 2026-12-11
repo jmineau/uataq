@@ -1,13 +1,13 @@
 Configuration
 =============
 
-uataq's configuration is one JSON file,
-`src/uataq/config.json <https://github.com/jmineau/uataq/blob/main/src/uataq/config.json>`_,
-with an entry for each site: its name and location, the research groups that log
-it, and its instruments with their dates. uataq reads it when it is imported, and
-:doc:`/reference/sites_and_instruments` shows it as tables. A change at a site is
-written in this file (see :doc:`/development/contributing`). This page lists its keys, then
-the environment variables that point uataq at the archives.
+uataq's configuration is one JSON file, `src/uataq/config.json
+<https://github.com/jmineau/uataq/blob/main/src/uataq/config.json>`_, with an
+entry for each site: its name and location, the research groups that log it, and
+its instruments with their dates. uataq reads it when it is imported, and
+:doc:`/reference/sites_and_instruments` shows it as tables. A change at a site
+is written in this file (see :doc:`/development/contributing`). This page lists
+its keys, then the environment variables that point uataq at the archives.
 
 Site keys
 ---------

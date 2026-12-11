@@ -9,9 +9,9 @@ When there is nothing to read
     October 2026, except under "Pollutant or site not found" and "A level asked
     of get_obs" (19 October 2026), under "A group that does not log the
     instrument" (2 December 2026) and under "Network surprises" (16 November
-    2026). The archive keeps growing, so
-    what a read returns will have moved on by the time you read this (:ref:`why the output
-    is recorded <recorded-examples>`).
+    2026). The archive keeps growing, so what a read returns will have moved on
+    by the time you read this (:ref:`why the output is recorded
+    <recorded-examples>`).
 
 The archive has gaps. Sites close, instruments are removed or break, and some
 months are missing. A read then raises an error or comes back empty. Each case
@@ -112,12 +112,12 @@ Zero rows, no error
     0
 
 The month has a file, but there are no rows on that day, at any level (``raw``
-too): the instrument recorded nothing. The read did not fail, so you get an empty
-table and a warning, ``uataq.errors.EmptyResultWarning``. ``get_recent_obs``
-warns the same way, and
-``get_network_obs`` warns for each site whose rows are empty, and so does ``get_obs`` at a mobile site
-whose rows found no GPS fix (see :ref:`mobile-no-gps`). To silence it, for a loop
-over days that may be empty:
+too): the instrument recorded nothing. The read did not fail, so you get an
+empty table and a warning, ``uataq.errors.EmptyResultWarning``.
+``get_recent_obs`` warns the same way, and ``get_network_obs`` warns for each
+site whose rows are empty, and so does ``get_obs`` at a mobile site whose rows
+found no GPS fix (see :ref:`mobile-no-gps`). To silence it, for a loop over days
+that may be empty:
 
 .. code-block:: python
 
@@ -156,9 +156,9 @@ One of several pollutants missing
 When you ask for several pollutants, the ones with data come back and the ones
 without are left out. A warning, ``uataq.errors.DroppedPollutantWarning``, names
 each of them and the instruments that gave none. To see why an instrument gave
-none, ask for that
-pollutant alone: the error is the one under `No data found`_. A read of several
-raises that error only when none of them has data. To silence the warning:
+none, ask for that pollutant alone: the error is the one under `No data found`_.
+A read of several raises that error only when none of them has data. To silence
+the warning:
 
 .. code-block:: python
 
@@ -305,12 +305,11 @@ A file that is not what the reader expects
 ------------------------------------------
 
 A file that cannot be read as the instrument's is skipped with a
-``uataq.errors.DataFileWarning`` that names it and says why, and the other months
-are still read. What
-counts as such a file, and what the read does for each case, is in
-:class:`~uataq.errors.DataFileWarning`. :func:`uataq.gsv.get_obs` and
-:class:`uataq.sodar.Sodar` raise :class:`~uataq.errors.ParserError` instead (see
-its page).
+``uataq.errors.DataFileWarning`` that names it and says why, and the other
+months are still read. What counts as such a file, and what the read does for
+each case, is in :class:`~uataq.errors.DataFileWarning`.
+:func:`uataq.gsv.get_obs` and :class:`uataq.sodar.Sodar` raise
+:class:`~uataq.errors.ParserError` instead (see its page).
 
 Network surprises
 -----------------
