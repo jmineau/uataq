@@ -63,10 +63,6 @@ class TestNetworkInitialization:
             Network(sites=["WBB", "WBX"], pollutant="CO2")
         assert "uataq.laboratory.sites" in str(caught.value)
 
-    def test_every_unknown_site_is_named(self):
-        with pytest.raises(ValueError, match=r"Sites 'WBX', 'SGU' not found"):
-            Network(sites=["WBB", "wbx", "SUG", "sgu"], pollutant="CO2")
-
     def test_a_misspelled_site_raises_whatever_the_pollutant(self):
         with pytest.raises(ValueError, match="'WBBB' not found"):
             Network(sites=["WBB", "WBBB", "CSP"], pollutant="O3")

@@ -81,7 +81,10 @@ class Laboratory:
         SID = SID.upper()
         config = deepcopy(self.config).get(SID)
         if config is None:
-            raise ValueError(f"Site '{SID}' not found in the configuration file.")
+            raise ValueError(
+                f"Site '{SID}' not found in the configuration file. "
+                "The site IDs are in uataq.laboratory.sites."
+            )
 
         # Get site class based on config
         is_mobile = config.get("is_mobile", False)

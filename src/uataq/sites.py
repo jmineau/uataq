@@ -338,7 +338,7 @@ class Site:
                     )
 
         if not data:
-            raise _no_data(f"{instruments}", level, self.SID, "; ".join(notes))
+            raise _no_data(", ".join(instruments), level, self.SID, "; ".join(notes))
 
         return data
 

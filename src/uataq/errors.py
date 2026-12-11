@@ -3,6 +3,13 @@ Custom exceptions and warnings for UATAQ.
 """
 
 
+def _when(time) -> str:
+    """Write a time as a date, with the time of day only when it has one."""
+    if (time.hour, time.minute, time.second, time.microsecond) == (0, 0, 0, 0):
+        return f"{time:%Y-%m-%d}"
+    return f"{time:%Y-%m-%d %H:%M:%S}"
+
+
 class DataFileInitializationError(Exception):
     """
     Raised when a data file cannot be set up.
@@ -50,11 +57,24 @@ class InactiveInstrumentError(ReaderError):
     Raised when the requested time range misses the instrument's installation.
 
     The range lies entirely outside the window in which the instrument was
-    installed at the site.
+    installed at the site, and the message says that window.
+
+    Parameters
+    ----------
+    instrument
+        The instrument, named as ``name@SID`` in the message.
+    installed : TimeRange
+        The ``(start, end)`` of its installation (``Instrument.active_range``).
+        An end of None means it is still installed.
     """
 
-    def __init__(self, instrument):
-        msg = f"{instrument} is inactive in given time_range"
+    def __init__(self, instrument, installed):
+        start, end = installed
+        until = "and is still installed" if end is None else f"until {_when(end)}"
+        msg = (
+            f"{instrument} was installed from {_when(start)} {until}; "
+            "the range asked for is outside it"
+        )
         super().__init__(msg)
 
 

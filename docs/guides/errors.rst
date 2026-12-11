@@ -77,10 +77,10 @@ Instrument inactive
 .. code-block:: pycon
 
     >>> wbb.get_obs("CO2", time_range="2010")
-    WARNING:uataq.sites:Not reading lgr_ugga@WBB: lgr_ugga@WBB is inactive in given time_range
+    WARNING:uataq.sites:Not reading lgr_ugga@WBB: lgr_ugga@WBB was installed from 2013-10-09 and is still installed; the range asked for is outside it
     Traceback (most recent call last):
       ...
-    uataq.errors.ReaderError: No final data found for CO2 at WBB: lgr_ugga not read: lgr_ugga@WBB is inactive in given time_range.
+    uataq.errors.ReaderError: No final data found for CO2 at WBB: lgr_ugga not read: lgr_ugga@WBB was installed from 2013-10-09 and is still installed; the range asked for is outside it.
 
 The instrument was not installed at the site in that range
 (:doc:`/reference/sites_and_instruments` lists every instrument's dates). A range
@@ -184,9 +184,9 @@ To go through many sites or months and skip the empty ones, catch the error:
     ...         print(sid, "has no CO2 data in June 2025")
     ...
     WBB 250687 rows
-    WARNING:uataq.sites:Not reading licor_6262@SUG: licor_6262@SUG is inactive in given time_range
+    WARNING:uataq.sites:Not reading licor_6262@SUG: licor_6262@SUG was installed from 2005-01-11 until 2022-02-12; the range asked for is outside it
     SUG 239760 rows
-    WARNING:uataq.sites:Not reading lgr_ugga@HDP: lgr_ugga@HDP is inactive in given time_range
+    WARNING:uataq.sites:Not reading lgr_ugga@HDP: lgr_ugga@HDP was installed from 2016-07-20 until 2025-02-08; the range asked for is outside it
     HDP has no CO2 data in June 2025
 
 The two ``WARNING`` lines are the log, which is on here. SUG's ``licor_6262`` was
@@ -209,7 +209,7 @@ Pollutant or site not found
     >>> uataq.get_obs("WBBB", "CO2", time_range="2025-06")
     Traceback (most recent call last):
       ...
-    ValueError: Site 'WBBB' not found in the configuration file.
+    ValueError: Site 'WBBB' not found in the configuration file. The site IDs are in uataq.laboratory.sites.
 
 The first message is for a name that no uataq instrument measures: a
 misspelling, or a molecule uataq does not read. The second is for a pollutant
@@ -278,7 +278,7 @@ A level the instrument does not have
     WARNING:uataq.sites:Error reading teledyne_t400@WBB data from lin groupspace: teledyne_t400@WBB has no calibrated level (it has raw, qaqc and final).
     Traceback (most recent call last):
       ...
-    uataq.errors.ReaderError: No calibrated data found for ['teledyne_t400'] at WBB: teledyne_t400 in lin groupspace: teledyne_t400@WBB has no calibrated level (it has raw, qaqc and final).
+    uataq.errors.ReaderError: No calibrated data found for teledyne_t400 at WBB: teledyne_t400 in lin groupspace: teledyne_t400@WBB has no calibrated level (it has raw, qaqc and final).
 
 Not every instrument has every level, and the message lists the ones this
 instrument has, from least to most processed. Only some instruments have
@@ -316,11 +316,11 @@ Network surprises
 .. code-block:: pycon
 
     >>> uataq.get_network_obs(["HDP"], "CO2", time_range="2025-06")
-    WARNING:uataq.sites:Not reading lgr_ugga@HDP: lgr_ugga@HDP is inactive in given time_range
-    WARNING:uataq.network:Error reading data from HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP is inactive in given time_range.
+    WARNING:uataq.sites:Not reading lgr_ugga@HDP: lgr_ugga@HDP was installed from 2016-07-20 until 2025-02-08; the range asked for is outside it
+    WARNING:uataq.network:Error reading data from HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP was installed from 2016-07-20 until 2025-02-08; the range asked for is outside it.
     Traceback (most recent call last):
       ...
-    uataq.errors.ReaderError: No data found for CO2 in any site. HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP is inactive in given time_range
+    uataq.errors.ReaderError: No data found for CO2 in any site. HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP was installed from 2016-07-20 until 2025-02-08; the range asked for is outside it
 
 None of the sites had data in the range. The error gives each site's reason, up
 to three sites and then "and N more"; the log has them all.
