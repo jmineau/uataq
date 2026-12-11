@@ -160,9 +160,9 @@ class Network:
 
     - A site ID may be in any case, and a site named twice (``"WBB"`` and
       ``"wbb"``) is read once.
-    - A site that does not exist raises a ``ValueError`` that names it (every
-      misspelled ID): a network that dropped it would return fewer sites than
-      you asked for and look complete.
+    - A site that does not exist raises a ``ValueError`` that names it: a
+      network that dropped it would return fewer sites than you asked for and
+      look complete.
     - A site that does not measure the pollutant is dropped without an error.
       ``sites`` lists the ones kept, and a loop over it reaches only those. If
       none is left, the ``ValueError`` names the sites you gave (only their
