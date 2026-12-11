@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=a17aede5"></script>
+    <script src="../_static/documentation_options.js?v=523cf6f9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
+  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -558,9 +558,11 @@ which instruments it has had:</p>
 the call on to a site object, which you can also get yourself:
 <code class="docutils literal notranslate"><span class="pre">uataq.get_obs(&quot;WBB&quot;,</span> <span class="pre">...)</span></code> is <code class="docutils literal notranslate"><span class="pre">uataq.get_site(&quot;WBB&quot;).get_obs(...)</span></code>, and the
 same for the other two. <code class="docutils literal notranslate"><span class="pre">uataq.laboratory.sites</span></code> lists every site ID, and
-<code class="docutils literal notranslate"><span class="pre">site.config</span></code> holds the site’s own keys (see <a class="reference internal" href="../reference/config.html"><span class="doc">Configuration</span></a>). <code class="docutils literal notranslate"><span class="pre">repr(site)</span></code>, which is what a notebook
-shows for <code class="docutils literal notranslate"><span class="pre">site</span></code>, prints the whole entry, with the <code class="docutils literal notranslate"><span class="pre">notes</span></code> of the instruments
-that have one: why its dates are what they are, and where its data end.</p>
+<code class="docutils literal notranslate"><span class="pre">site.config</span></code> holds the site’s own entry (see <a class="reference internal" href="../reference/config.html"><span class="doc">Configuration</span></a>), without
+its instruments. An instrument’s <code class="docutils literal notranslate"><span class="pre">notes</span></code>, when it has any, say why its dates are
+what they are and where its data end: <code class="docutils literal notranslate"><span class="pre">site.instruments[&quot;magee_ae33&quot;].config[&quot;notes&quot;]</span></code>.
+<code class="docutils literal notranslate"><span class="pre">repr(site)</span></code>, which is what a notebook shows for <code class="docutils literal notranslate"><span class="pre">site</span></code>,
+is only the site ID and its instruments.</p>
 <p>Pollutant names are upper case (<code class="docutils literal notranslate"><span class="pre">NOx</span></code> is <code class="docutils literal notranslate"><span class="pre">'NOX'</span></code> here), but you can type
 them in any case when you read data. To go the other way and find the sites that
 measure a pollutant, make a <a class="reference internal" href="../api/uataq.Network.html#uataq.Network" title="uataq.Network"><code class="xref py py-class docutils literal notranslate"><span class="pre">Network</span></code></a>. A <code class="docutils literal notranslate"><span class="pre">Network</span></code> is a list of sites

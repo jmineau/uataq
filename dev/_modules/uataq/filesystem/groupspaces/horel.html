@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../../_static/documentation_options.js?v=a17aede5"></script>
+    <script src="../../../../_static/documentation_options.js?v=523cf6f9"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
+  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -722,15 +722,6 @@
 <span class="sd">        For an ES405 file: when the file's ES642-named columns are the ES405's</span>
 <span class="sd">        (the instrument's config ``es642_column_dates`` for this group, set by</span>
 <span class="sd">        ``MetOne_ES405._get_datafiles``). None takes none of them.</span>
-
-<span class="sd">    Methods</span>
-<span class="sd">    -------</span>
-<span class="sd">    usecols(col)</span>
-<span class="sd">        Check if a column should be used based on the instrument.</span>
-<span class="sd">    convert_nodata(data, nodata=-9999)</span>
-<span class="sd">        Convert NoData values to NaN.</span>
-<span class="sd">    coerce_numeric(data, exclude='Time_UTC')</span>
-<span class="sd">        Coerce columns to numeric.</span>
 <span class="sd">    """</span>
 
     <span class="n">date_slicer</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">13</span><span class="p">)</span>
@@ -878,15 +869,6 @@
 <span class="sd">        The time column name.</span>
 <span class="sd">    instrument : str</span>
 <span class="sd">        The instrument name.</span>
-
-<span class="sd">    Methods</span>
-<span class="sd">    -------</span>
-<span class="sd">    usecols(col)</span>
-<span class="sd">        Check if a column should be used based on the instrument.</span>
-<span class="sd">    convert_nodata(data, nodata=-9999)</span>
-<span class="sd">        Convert NoData values to NaN.</span>
-<span class="sd">    coerce_numeric(data, exclude='Time_UTC')</span>
-<span class="sd">        Coerce columns to numeric.</span>
 <span class="sd">    """</span>
 
     <span class="n">logger</span> <span class="o">=</span> <span class="s2">"campbellsci"</span>
@@ -959,17 +941,6 @@
 <span class="sd">        The time column name.</span>
 <span class="sd">    instrument : str</span>
 <span class="sd">        The instrument name.</span>
-
-<span class="sd">    Methods</span>
-<span class="sd">    -------</span>
-<span class="sd">    usecols(col)</span>
-<span class="sd">        Check if a column should be used based on the instrument.</span>
-<span class="sd">    convert_nodata(data, nodata=-9999)</span>
-<span class="sd">        Convert NoData values to NaN.</span>
-<span class="sd">    coerce_numeric(data, exclude='Time_UTC')</span>
-<span class="sd">        Coerce columns to numeric.</span>
-<span class="sd">    parse()</span>
-<span class="sd">        Parse the CSV file and return a DataFrame.</span>
 <span class="sd">    """</span>
 
     <span class="n">logger</span> <span class="o">=</span> <span class="s2">"horel-pipeline"</span>
@@ -1111,17 +1082,6 @@
 <span class="sd">        A list of patterns to filter columns.</span>
 <span class="sd">    instrument : str</span>
 <span class="sd">        The instrument name.</span>
-
-<span class="sd">    Methods</span>
-<span class="sd">    -------</span>
-<span class="sd">    usecols(col)</span>
-<span class="sd">        Check if a column should be used based on the instrument.</span>
-<span class="sd">    convert_nodata(data, nodata=-9999)</span>
-<span class="sd">        Convert NoData values to NaN.</span>
-<span class="sd">    coerce_numeric(data, exclude='Time_UTC')</span>
-<span class="sd">        Coerce columns to numeric.</span>
-<span class="sd">    parse()</span>
-<span class="sd">        Parse the CSV file, finalize the data, and return a DataFrame.</span>
 <span class="sd">    """</span>
 
     <span class="n">final_patterns</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"UTC"</span><span class="p">,</span> <span class="s2">"Ambient"</span><span class="p">,</span> <span class="s2">"ppb"</span><span class="p">,</span> <span class="s2">"ugm3"</span><span class="p">,</span> <span class="s2">"deg"</span><span class="p">,</span> <span class="s2">"m_s"</span><span class="p">,</span> <span class="s2">"msl"</span><span class="p">]</span>
@@ -1179,19 +1139,6 @@
 <span class="sd">        The group name.</span>
 <span class="sd">    datafiles : dict[str, Type[DataFile]]</span>
 <span class="sd">        A dictionary mapping datafile keys to DataFile classes.</span>
-
-<span class="sd">    Methods</span>
-<span class="sd">    -------</span>
-<span class="sd">    get_levels(SID, instrument)</span>
-<span class="sd">        Get the data levels for a given site and instrument.</span>
-<span class="sd">    get_highest_level(SID, instrument)</span>
-<span class="sd">        Get the highest data level for a given site and instrument.</span>
-<span class="sd">    get_files(SID, instrument, level, logger)</span>
-<span class="sd">        Get list of file paths for a given site, instrument, and level.</span>
-<span class="sd">    get_datafile_key(instrument, level, logger)</span>
-<span class="sd">        Get the datafile key based on the instrument, level, and logger.</span>
-<span class="sd">    get_datafiles(SID, instrument, level, logger, time_range, file_pattern=None)</span>
-<span class="sd">        Returns a list of data files for a given level and time range.</span>
 <span class="sd">    """</span>
 
     <span class="n">name</span> <span class="o">=</span> <span class="s2">"horel"</span>

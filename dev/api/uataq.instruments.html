@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=a17aede5"></script>
+    <script src="../_static/documentation_options.js?v=523cf6f9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
+  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -700,10 +700,9 @@
   <section id="module-uataq.instruments">
 <span id="uataq-instruments"></span><h1>uataq.instruments<a class="headerlink" href="#module-uataq.instruments" title="Link to this heading">#</a></h1>
 <p>UATAQ instruments as classes.</p>
-<p>Each instrument class is a subclass of the <cite>Instrument</cite> abstract base class and
-implements methods for reading and parsing data files.</p>
-<p>The <cite>Instrument</cite> class provides a common interface for all instrument classes
-and defines abstract methods that must be implemented by each subclass.</p>
+<p>Each instrument model is a subclass of <cite>Instrument</cite>, which reads and parses the
+data files. A subclass sets its <cite>model</cite> and <cite>pollutants</cite>, and overrides a method
+only where its files differ.</p>
 <p class="rubric">Attributes</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
@@ -747,7 +746,7 @@ and defines abstract methods that must be implemented by each subclass.</p>
 <td><p>GPS receiver providing position, and speed and course where logged.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="uataq.instruments.Instrument.html#uataq.instruments.Instrument" title="uataq.instruments.Instrument"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Instrument</span></code></a></p></td>
-<td><p>Abstract base class for instrument objects.</p></td>
+<td><p>Base class for instrument objects.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="uataq.instruments.InstrumentEnsemble.html#uataq.instruments.InstrumentEnsemble" title="uataq.instruments.InstrumentEnsemble"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InstrumentEnsemble</span></code></a></p></td>
 <td><p>Container for an ensemble of instruments at a site.</p></td>

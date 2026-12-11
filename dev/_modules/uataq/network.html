@@ -40,7 +40,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=a17aede5"></script>
+    <script src="../../_static/documentation_options.js?v=523cf6f9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -61,7 +61,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev82+g5e2ed00bb" />
+  <meta name="docsearch:version" content="2026.11.2.dev86+gef609c558" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -968,7 +968,7 @@
                     <span class="k">for</span> <span class="n">level</span> <span class="ow">in</span> <span class="n">levels</span><span class="p">:</span>
                         <span class="k">try</span><span class="p">:</span>
                             <span class="n">clipped</span> <span class="o">=</span> <span class="n">instrument</span><span class="o">.</span><span class="n">clip_to_active</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
-                            <span class="n">datafiles</span> <span class="o">=</span> <span class="n">instrument</span><span class="o">.</span><span class="n">get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">clipped</span><span class="p">)</span>
+                            <span class="n">datafiles</span> <span class="o">=</span> <span class="n">instrument</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">clipped</span><span class="p">)</span>
                         <span class="k">except</span> <span class="p">(</span><span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                             <span class="c1"># This group doesn't keep this level, or has no files</span>
                             <span class="c1"># in range.</span>
