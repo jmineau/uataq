@@ -24,7 +24,7 @@ It accepts:
     The height above ground level of a fixed site's measurements, in meters.
 ``is_mobile``
     ``true`` for a site on a vehicle (a TRAX train or a bus), which
-    :func:`~uataq.get_site` returns as a :class:`~uataq.sites.MobileSite`. Omit it
+    :func:`~uataq.get_site` returns as a :class:`~uataq.MobileSite`. Omit it
     for a fixed site.
 ``is_active``
     ``false`` marks a site that has been taken down. Nothing reads it: whether a
@@ -103,7 +103,7 @@ to read the archive again.
    export UATAQ_HOREL_DIR=/path/to/horel-group
 
 uataq looks each variable up every time it needs a path, so setting it in Python
-after ``import uataq`` works too (``os.environ["LINGROUP_MEASUREMENTS_DIR"] = ...``),
-with one exception: uataq reads the pipeline's ``data_config.json`` once at
-import, so set ``LINGROUP_MEASUREMENTS_DIR`` before importing if the copy's
+after ``import uataq`` works too (``os.environ["LINGROUP_MEASUREMENTS_DIR"] =
+...``), with one exception: uataq reads the pipeline's ``data_config.json`` once
+at import, so set ``LINGROUP_MEASUREMENTS_DIR`` before importing if the copy's
 configuration differs.

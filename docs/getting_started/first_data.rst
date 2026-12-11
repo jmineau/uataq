@@ -52,10 +52,12 @@ Read a month
 It takes about a second. You get one table (a pandas ``DataFrame``) with a row
 about every 10 seconds. ``CO2d_ppm_cal`` is the calibrated CO2 dry mole fraction
 in ppm, ``CO2d_ppm_raw`` is the same measurement before calibration, and the
-``CH4d`` columns are the same for methane, and ``instrument`` names the instrument
-that logged the row. The column names are explained under :ref:`column-names`. A table wider than the terminal is shortened with ``...`` or
-wrapped over several lines (a job's output is 80 characters wide); the pandas
-settings that print every column are at the top of :ref:`the Columns page <wide-tables>`.
+``CH4d`` columns are the same for methane, and ``instrument`` names the
+instrument that logged the row. The column names are explained under
+:ref:`column-names`. A table wider than the terminal is shortened with ``...``
+or wrapped over several lines (a job's output is 80 characters wide); the pandas
+settings that print every column are at the top of :ref:`the Columns page
+<wide-tables>`.
 
 .. note::
 
@@ -219,9 +221,8 @@ shaded, for both gases. Save it as ``daily_cycle.py``:
     fig.savefig("wbb_daily_cycle.png", dpi=100, bbox_inches="tight")
 
 It needs matplotlib (see :ref:`install-extras`). Run it with ``python
-daily_cycle.py``. It took 11 seconds and 0.2 GB of memory, which is fine on a
-login node; for more data (a year, several sites), run it in a job (see
-:ref:`install-slurm`). It drew:
+daily_cycle.py``. It took 11 seconds and 0.2 GB of memory. What belongs on a
+login node and what in a job is on :ref:`install-slurm`. It drew:
 
 .. figure:: /_static/wbb_daily_cycle.png
    :alt: Median hourly CO2 and CH4 at WBB by hour of the local day in June

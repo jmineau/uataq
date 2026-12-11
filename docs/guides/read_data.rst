@@ -167,27 +167,12 @@ several pollutants at sites with different instruments have no common shape.
 Which sites a network keeps
 ---------------------------
 
-:func:`get_network_obs`, :class:`Network` and :meth:`Network.get_obs` share these
-rules:
-
-- **Naming sites.** A list of site IDs, or one ID as a string
-  (``Network("WBB", "CO2")`` is ``Network(["WBB"], "CO2")``), or ``"all"`` for
-  every site that measures the pollutant. Case does not matter, and a site named
-  twice (``"WBB"`` and ``"wbb"``) is read once.
-- **A site that does not exist** raises a ``ValueError`` that names it (every
-  misspelled ID), since a network that dropped it would return fewer sites than
-  you asked for and look complete.
-- **A site that does not measure the pollutant** is dropped without an error:
-  print the ``Network``, or read its ``sites`` attribute, to see the sites it
-  kept; a loop over ``net.sites`` reaches only those. If none is left you get the
-  last error, which names the sites you gave (only their number when there are
-  more than ten), then lists the sites in the configuration that measure the
-  pollutant, or says that none does.
-- **A site with nothing in the range**, no ``final`` data (such as a horel
-  vehicle in a month that is only ``raw``, see :ref:`mobile-raw-only`), is left
-  out without an error, and a ``DroppedPollutantWarning`` says which one and
-  why. ``sites="all"`` does not warn: most sites are expected to drop out. If no
-  site has data, the error is a ``ReaderError`` (see :doc:`/guides/errors`).
+:func:`get_network_obs`, :class:`Network` and :meth:`Network.get_obs` share the
+rules in the Notes of :class:`Network`. In short, a site that does not exist
+raises a ``ValueError``, and a site that does not measure the pollutant, or has
+no ``final`` data in the range, is dropped without an error. Print the
+``Network``, or read its ``sites`` attribute, to see the sites it kept; a loop
+over ``net.sites`` reaches only those.
 
 .. code-block:: pycon
 
@@ -277,16 +262,17 @@ node, and average to hourly means as you read each site, as above, so the
 table you keep stays small.
 
 ``workers`` reads an instrument's files in several processes at once (see
-:ref:`input-workers`). It helps most when there are many files, as at
-the ``raw`` level and in :meth:`Network.get_availability` (see
+:ref:`input-workers`). It helps most when there are many files, as at the
+``raw`` level and in :meth:`Network.get_availability` (see
 :doc:`/guides/find_sites_and_data`), and it also speeds up the ``final`` level.
 On a compute node on 29 October 2026, WBB's CO2 and CH4 for 2024 (2.8 million
-rows) took 3.4 seconds with one process, 2.3 with two, 1.3 with four and 1.0 with
-eight; six years of CO2 (16 million rows) took 21, 7.0 and 4.7 seconds with one,
-four and eight. Ask for no more processes than cores you were given. A script that uses more than one process needs the
-``__main__`` guard, or Python 3.14 stops with a ``RuntimeError`` about
-"bootstrapping" (Python 3.14 starts the workers with forkserver, and a script read
-from stdin cannot spawn them, so run a script file):
+rows) took 3.4 seconds with one process, 2.3 with two, 1.3 with four and 1.0
+with eight; six years of CO2 (16 million rows) took 21, 7.0 and 4.7 seconds with
+one, four and eight. Ask for no more processes than cores you were given. A
+script that uses more than one process needs the ``__main__`` guard, or Python
+3.14 stops with a ``RuntimeError`` about "bootstrapping" (Python 3.14 starts the
+workers with forkserver, and a script read from stdin cannot spawn them, so run
+a script file):
 
 .. code-block:: python
 

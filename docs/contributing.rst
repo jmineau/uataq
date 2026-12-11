@@ -148,9 +148,9 @@ change that moves a fact, or renames or retitles a page, updates its row here.
 
    * - Fact
      - Page
-   * - What UATAQ is, a first example, how to cite the data
+   * - What UATAQ is, the first call, how to cite the data
      - the front page (``docs/index.rst``)
-   * - Install, Jupyter on Open OnDemand, Slurm jobs, updating and pinning (the release tag is ``release_tag`` in ``docs/conf.py``)
+   * - Install, Jupyter on Open OnDemand, what to run on a login node and in a Slurm job, updating and pinning (the release tag is ``release_tag`` in ``docs/conf.py``)
      - :doc:`/getting_started/installation`
    * - A first read, UTC and local time, hourly means, what to write down
      - :doc:`/getting_started/first_data`
@@ -158,7 +158,7 @@ change that moves a fact, or renames or retitles a page, updates its row here.
      - :doc:`/getting_started/first_data`
    * - Which sites measure what, sites as objects, when a site has data, the newest data
      - :doc:`/guides/find_sites_and_data`
-   * - Several pollutants and sites, ``get_network_obs`` and what a ``Network`` keeps, ``read_data``, large reads
+   * - Several pollutants and sites, ``get_network_obs`` and what a ``Network`` keeps (the rules: the ``Network`` docstring), ``read_data``, large reads
      - :doc:`/guides/read_data`
    * - The SODAR wind profiles and the Street View cars: what they are and how to read them
      - the :mod:`uataq.sodar` and :mod:`uataq.gsv` module pages
@@ -170,7 +170,7 @@ change that moves a fact, or renames or retitles a page, updates its row here.
      - :doc:`/guides/errors`
    * - Sites, instruments, their dates, glossary
      - :doc:`/reference/sites_and_instruments`
-   * - Columns of each instrument and level, column names, the ``instrument`` column
+   * - Columns of each instrument and level, column names, the temperature, pressure and humidity prefixes, the ``instrument`` column
      - :doc:`/reference/columns`
    * - Arguments: site, instruments, pollutants, format, group, level, time range (every form), workers
      - :doc:`/reference/input_parameters`
@@ -222,7 +222,7 @@ own logger clock:
   columns. horel's qaqc and final files have no ``GTIM``: their ozone and
   particulate rows stay on logger time, and nothing in them can correct it.
 
-:meth:`~uataq.sites.MobileSite.locate` therefore joins each group's rows to that
+:meth:`~uataq.MobileSite.locate` therefore joins each group's rows to that
 group's own GPS on its own clock: lin's on ``Pi_Time``, horel's on ``Time_UTC``
 (there the instrument and GPS values are one record). Joining horel's rows to lin's
 GPS on the Pi clock would place them that many seconds along the track, and drop
@@ -287,6 +287,29 @@ file goes on to the end of the month with a copy of the main file's row once a
 minute, so ``HorelH5File.parse`` keeps a pilot file's rows only before the end in
 :data:`uataq.filesystem.groupspaces.horel.PILOT_PHASE`.
 
+.. _column-names-evidence:
+
+Column names: the evidence
+--------------------------
+
+The temperature, pressure and humidity columns are named after the air they
+measure, not the maker's word (:ref:`air-names`). Why, where the two differ:
+
+- The ``lgr_ugga``'s ``Instrument_T_C`` (raw ``AmbT``, "ambient temperature"): in
+  January 2020 at WBB it averages 35 C, 1.5 C above the cavity's, so it is the
+  analyzer's own reading.
+- The ``metone_es405``'s ``Ambient_P_hPa`` (raw ``PRES``, "internal barometric
+  pressure"): about 870 hPa in the Salt Lake Valley, where the pumped cell of
+  the ``2b_205`` reads 40 to 50 hPa lower.
+- The ``licor_6262``'s ``Room_T_C`` (raw ``Room_T_Avg``): the logger's thermistor
+  in the shelter; in January 2016 at SUG its minimum is 3.8 C.
+
+Not verified: the ``lgr_ugga``'s sensor position is inferred from the LGR process
+analyzer's manual, which calls the same reading "analyzer temperature"; no UGGA
+manual was found. The ``metone_es405``'s pressure agrees with outside pressure
+to within about 5 hPa, and its manual does not say where in the unit the sensor
+sits.
+
 Data availability internals
 ---------------------------
 
@@ -296,7 +319,7 @@ file existing says nothing about one pollutant (it can hold -9999 ozone for most
 a month while the raw 2B file is full).
 
 - A time bin counts for a level when any row in it has a non-null value in a column
-  :func:`~uataq.pollutants.concentration_columns` picks (``O3_ppb``,
+  :func:`~uataq.concentration_columns` picks (``O3_ppb``,
   ``CO2d_ppm_cal``, ``CO2d_ppm_raw``, ``BC6_ngm3``; not diagnostics such as
   ``O3_Meas_mV`` or ``O3_ppb_std``). ``_raw`` columns count (``raw=True``), as in
   ``Network.get_obs``: they are the only populated ones for TRX01's

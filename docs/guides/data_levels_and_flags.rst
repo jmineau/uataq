@@ -40,9 +40,6 @@ clean the data need to be for what you are doing, and on how much control you
 want over the QAQC. The pipeline describes the levels too, in its
 `README <https://github.com/uataq/data-pipeline#processing-levels>`_.
 
-The columns each level has, for the CO2 and CH4 analyzers and the other
-instruments, are on :doc:`/reference/columns`.
-
 .. _which-level:
 
 Which level a read gives
@@ -192,10 +189,10 @@ So ``QAQC_Flag >= 0`` alone keeps the tank rows. The ``final`` level is the
 The same holds for the ``licor_7000`` at SUG that day (7,992 rows). The
 ``final`` level follows the ``calibrated`` level's flags, which can differ from
 the ``qaqc`` level's because the calibration adds flags of its own. For the
-``licor_6262`` at SUG in June 2019, the calibration flagged 566 rows ``-4``
-(517 of them outside air; the other 49 measured tanks, which the rule drops
-anyway), and the rule above gives the 238,632 ``final`` rows from the ``calibrated`` level,
-but 239,149 from the ``qaqc`` level.
+``licor_6262`` at SUG in June 2019, the calibration flagged 566 rows ``-4`` (517
+of them outside air; the other 49 measured tanks, which the rule drops anyway),
+and the rule above gives the 238,632 ``final`` rows from the ``calibrated``
+level, but 239,149 from the ``qaqc`` level.
 
 .. _flags:
 
@@ -208,24 +205,21 @@ particle monitors. **Zero and positive flags pass; a negative flag fails**,
 and its number says why. The ``final`` level has no flag column: it holds only
 rows that passed.
 
-What each number means is on the pipeline's
-`QAQC flag page <https://github.com/uataq/data-pipeline/blob/main/QAQC_Flags.md>`_,
-grouped by instrument, with the calibration's own flags under *Calibration*. It
-names the columns as they are in the pipeline's files (see :doc:`/reference/columns`, "In every table"):
-its ``Flow_CCmin``, for example, is uataq's ``Flow_mLpm``, or ``Flow_Lpm`` for
-the ``2b_205``.
+What each number means is on the pipeline's `QAQC flag page
+<https://github.com/uataq/data-pipeline/blob/main/QAQC_Flags.md>`_, grouped by
+instrument, with the calibration's own flags under *Calibration*. It names the
+columns as they are in the pipeline's files (see :doc:`/reference/columns`, "In
+every table"): its ``Flow_CCmin``, for example, is uataq's ``Flow_mLpm``, or
+``Flow_Lpm`` for the ``2b_205``.
 
 The horel group's ozone (``2b_205``) and particle (``metone_es642``,
 ``metone_es405``) monitors mark a flagged row with 1, and uataq turns that into
 ``QAQC_Flag = -1``, so their flag is 0 (passes) or -1 (flagged). Their ``final``
 level is the ``qaqc`` rows that pass and have a value: an ozone or PM2.5
-concentration. The two particle monitors' own pressure and temperature
-(the ``metone_es642``'s ``Ambient_T_C`` and ``Ambient_P_hPa``, the
-``metone_es405``'s ``Ambient_P_hPa`` and ``Internal_T_C``; see :ref:`air-names`)
-are in ``qaqc``; ``final`` keeps the PM2.5 and the ``Ambient_*`` columns
-(as for the lin group's ``metone_es642``), not ``Internal_T_C``.
-For the ``2b_205`` on TRX01 on 1 June 2024 (its columns are on
-:doc:`/reference/columns`):
+concentration. The two particle monitors' own temperature and pressure columns
+are in ``qaqc`` (:ref:`air-names` names them); ``final`` keeps the PM2.5 and
+the ``Ambient_`` ones, not ``Internal_T_C``. For the ``2b_205`` on TRX01 on 1
+June 2024:
 
 .. code-block:: pycon
 
@@ -252,8 +246,8 @@ Some rows of the ``final`` level have a ``_raw`` value and an empty ``_cal``.
 There are two causes you can see in the data.
 
 **The instrument has no calibrated level.** The pipeline then fills only the
-``_raw`` columns. TRX01's second LGR name is the case: see
-:ref:`mobile-trx01-lgr`.
+``_raw`` columns. TRX01's second LGR name, ``lgr_ugga_manual_cal``, is the case:
+:ref:`mobile-trx01-lgr` says when it has data.
 
 **There was no calibration fit at that time** (``CO2d_n`` is 0). These rows are
 not flagged, so they are in the ``final`` level. A row gets a fit only after
