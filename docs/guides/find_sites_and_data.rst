@@ -64,9 +64,10 @@ which instruments it has had:
 the call on to a site object, which you can also get yourself:
 ``uataq.get_obs("WBB", ...)`` is ``uataq.get_site("WBB").get_obs(...)``, and the
 same for the other two. ``uataq.laboratory.sites`` lists every site ID, and
-``site.config`` holds the site's own keys (see :doc:`/reference/config`). ``repr(site)``, which is what a notebook
-shows for ``site``, prints the whole entry, with the ``notes`` of the instruments
-that have one: why its dates are what they are, and where its data end.
+``site.config`` holds the whole entry (see :doc:`/reference/config`), with the
+``notes`` of the instruments that have one: why its dates are what they are, and
+where its data end. ``repr(site)``, which is what a notebook shows for ``site``,
+is only the site ID and its instruments.
 
 Pollutant names are upper case (``NOx`` is ``'NOX'`` here), but you can type
 them in any case when you read data. To go the other way and find the sites that

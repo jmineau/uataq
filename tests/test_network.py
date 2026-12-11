@@ -717,7 +717,7 @@ class TestAvailabilityGroups:
             calls.append(group)
             return []
 
-        monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)
+        monkeypatch.setattr(instruments.Instrument, "_get_datafiles", get_datafiles)
         Network(["TRX01"], "O3", **network_kwargs).get_availability(
             ["2016-01-01", "2016-01-02"], levels=["raw"]
         )
@@ -741,7 +741,7 @@ class TestAvailabilityLevels:
             calls.append(level)
             return []
 
-        monkeypatch.setattr(instruments.Instrument, "get_datafiles", get_datafiles)
+        monkeypatch.setattr(instruments.Instrument, "_get_datafiles", get_datafiles)
         Network(["WBB"], "CO2").get_availability(
             ["2024-06-01", "2024-06-02"], levels=levels
         )

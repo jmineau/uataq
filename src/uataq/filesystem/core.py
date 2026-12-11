@@ -182,11 +182,6 @@ class DataFile(metaclass=ABCMeta):
         The file frequency.
     ext : str
         The file extension.
-
-    Methods
-    -------
-    parse()
-        Parse the data file.
     """
 
     logger: str
@@ -524,23 +519,6 @@ class GroupSpace(metaclass=ABCMeta):
         The group name.
     datafiles : dict[str, Type[DataFile]]
         A dictionary of datafile keys and DataFile classes.
-
-    Methods
-    -------
-    get_levels(SID, instrument)
-        Get the data levels a given site and instrument has.
-    get_highest_level(SID, instrument)
-        Get the highest data level for a given site and instrument.
-    raw_only_until(SID)
-        Get the last instant the group keeps only raw data at a site, if any.
-    get_files(SID, instrument, level, logger)
-        Get list of file paths for a given site, instrument, and level.
-    get_datafile_key(instrument, level, logger)
-        Get the datafile key based on the instrument, level, and logger.
-    get_datafile_class(instrument, level, logger)
-        Get the DataFile class based on the instrument, level, and logger.
-    get_datafiles(SID, instrument, level, logger, time_range, file_pattern)
-        Return a list of data files for a given level and time range.
     """
 
     name: str  # group name
