@@ -1,0 +1,5 @@
+uataq.MobileSite.locate
+=======================
+
+.. currentmodule:: uataq
+.. automethod:: MobileSite.locate

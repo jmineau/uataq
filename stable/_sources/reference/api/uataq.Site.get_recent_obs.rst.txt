@@ -1,0 +1,5 @@
+uataq.Site.get\_recent\_obs
+===========================
+
+.. currentmodule:: uataq
+.. automethod:: Site.get_recent_obs

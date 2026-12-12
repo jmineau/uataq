@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Input parameters &#8212; UATAQ 2026.11.1 documentation</title>
+    <title>Input parameters &#8212; UATAQ 2026.12.0</title>
   
   
   
@@ -26,48 +26,56 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c5defd60" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=141ae7bb"></script>
+    <script src="../_static/documentation_options.js?v=221dbd49"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'reference/input_parameters';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/uataq/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.11.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/uataq-icon-light.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Configuration" href="config.html" />
     <link rel="prev" title="Columns" href="columns.html" />
+  
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.1" />
+  <meta name="docsearch:version" content="2026.12.0" />
   
     
     <script src="../_static/searchtools.js"></script>
     <script src="../_static/language_data.js"></script>
     <script src="../searchindex.js"></script>
   
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UATAQ">
+  <meta property="og:title" content="Input parameters">
+  <meta property="og:description" content="Read UATAQ data">
+
   </head>
   <body data-default-mode="">
   
@@ -109,7 +117,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -128,8 +136,14 @@
   
   
   
+    
+    
+      
+    
+    
+    <img src="../_static/uataq-icon-light.svg" class="logo__image only-light" alt="UATAQ"/>
+    <img src="../_static/uataq-icon-dark.svg" class="logo__image only-dark pst-js-only" alt="UATAQ"/>
   
-    <p class="title logo__title">UATAQ 2026.11.1 documentation</p>
   
 </a></div>
     
@@ -165,8 +179,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -213,14 +227,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -255,7 +269,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -269,7 +283,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -307,8 +321,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -346,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -395,172 +409,227 @@
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Input parameters</a></li>
 <li class="toctree-l1"><a class="reference internal" href="config.html">Configuration</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="functions_and_modules.html">Functions and modules</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="../api/uataq.get_obs.html">uataq.get_obs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/uataq.read_data.html">uataq.read_data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/uataq.get_recent_obs.html">uataq.get_recent_obs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/uataq.get_network_obs.html">uataq.get_network_obs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/uataq.get_site.html">uataq.get_site</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/uataq.Network.html">uataq.Network</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.Network.get_availability.html">uataq.Network.get_availability</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.Network.get_obs.html">uataq.Network.get_obs</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.Network.plot_availability.html">uataq.Network.plot_availability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/uataq.get_obs.html">uataq.get_obs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/uataq.read_data.html">uataq.read_data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/uataq.get_recent_obs.html">uataq.get_recent_obs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/uataq.get_network_obs.html">uataq.get_network_obs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/uataq.get_site.html">uataq.get_site</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/uataq.laboratory.html">uataq.laboratory</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/uataq.Network.html">uataq.Network</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.Network.get_availability.html">uataq.Network.get_availability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.Network.get_obs.html">uataq.Network.get_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.Network.plot_availability.html">uataq.Network.plot_availability</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/uataq.sites.html">uataq.sites</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../api/uataq.sites.MobileSite.html">uataq.sites.MobileSite</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.sites.MobileSite.get_obs.html">uataq.sites.MobileSite.get_obs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.sites.MobileSite.locate.html">uataq.sites.MobileSite.locate</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.sites.MobileSite.merge_gps.html">uataq.sites.MobileSite.merge_gps</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.sites.MobileSite.plot.html">uataq.sites.MobileSite.plot</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/uataq.Site.html">uataq.Site</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.Site.get_obs.html">uataq.Site.get_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.Site.get_recent_obs.html">uataq.Site.get_recent_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.Site.read_data.html">uataq.Site.read_data</a></li>
 </ul>
 </details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../api/uataq.sites.Site.html">uataq.sites.Site</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.sites.Site.get_obs.html">uataq.sites.Site.get_obs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.sites.Site.get_recent_obs.html">uataq.sites.Site.get_recent_obs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.sites.Site.read_data.html">uataq.sites.Site.read_data</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/uataq.MobileSite.html">uataq.MobileSite</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.MobileSite.get_obs.html">uataq.MobileSite.get_obs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.MobileSite.locate.html">uataq.MobileSite.locate</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.MobileSite.merge_gps.html">uataq.MobileSite.merge_gps</a></li>
 </ul>
 </details></li>
+<li class="toctree-l2"><a class="reference internal" href="api/uataq.concentration_columns.html">uataq.concentration_columns</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/uataq.errors.html">uataq.errors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.errors.DataFileInitializationError.html">uataq.errors.DataFileInitializationError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.errors.DataFileWarning.html">uataq.errors.DataFileWarning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.errors.DroppedPollutantWarning.html">uataq.errors.DroppedPollutantWarning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.errors.EmptyResultWarning.html">uataq.errors.EmptyResultWarning</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.errors.InactiveInstrumentError.html">uataq.errors.InactiveInstrumentError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.errors.InstrumentNotFoundError.html">uataq.errors.InstrumentNotFoundError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.errors.InvalidGroupError.html">uataq.errors.InvalidGroupError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.errors.ParserError.html">uataq.errors.ParserError</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.errors.ReaderError.html">uataq.errors.ReaderError</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/uataq.pollutants.html">uataq.pollutants</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.pollutants.UNITS.html">uataq.pollutants.UNITS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.pollutants.POLLUTANTS.html">uataq.pollutants.POLLUTANTS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.pollutants.concentration_columns.html">uataq.pollutants.concentration_columns</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.pollutants.parse_column.html">uataq.pollutants.parse_column</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.pollutants.ConcentrationColumn.html">uataq.pollutants.ConcentrationColumn</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/uataq.errors.html">uataq.errors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.errors.DataFileInitializationError.html">uataq.errors.DataFileInitializationError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.errors.DroppedPollutantWarning.html">uataq.errors.DroppedPollutantWarning</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.errors.EmptyResultWarning.html">uataq.errors.EmptyResultWarning</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.errors.InactiveInstrumentError.html">uataq.errors.InactiveInstrumentError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.errors.InstrumentNotFoundError.html">uataq.errors.InstrumentNotFoundError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.errors.InvalidGroupError.html">uataq.errors.InvalidGroupError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.errors.ParserError.html">uataq.errors.ParserError</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.errors.PollutantNotMeasured.html">uataq.errors.PollutantNotMeasured</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.errors.ReaderError.html">uataq.errors.ReaderError</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/uataq.timerange.html">uataq.timerange</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.timerange.TimeObject.html">uataq.timerange.TimeObject</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.timerange.TimeRangeTuple.html">uataq.timerange.TimeRangeTuple</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.timerange.TimeRangeList.html">uataq.timerange.TimeRangeList</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.timerange.TimeRangeTypes.html">uataq.timerange.TimeRangeTypes</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../api/uataq.timerange.TimeRange.html">uataq.timerange.TimeRange</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.timerange.TimeRange.start.html">uataq.timerange.TimeRange.start</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.timerange.TimeRange.stop.html">uataq.timerange.TimeRange.stop</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.timerange.TimeRange.total_seconds.html">uataq.timerange.TimeRange.total_seconds</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.timerange.TimeRange.parse_iso.html">uataq.timerange.TimeRange.parse_iso</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/uataq.timerange.html">uataq.timerange</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.timerange.TimeObject.html">uataq.timerange.TimeObject</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.timerange.TimeRangeTuple.html">uataq.timerange.TimeRangeTuple</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.timerange.TimeRangeList.html">uataq.timerange.TimeRangeList</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.timerange.TimeRangeTypes.html">uataq.timerange.TimeRangeTypes</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.timerange.TimeRange.html">uataq.timerange.TimeRange</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.timerange.TimeRange.end.html">uataq.timerange.TimeRange.end</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.timerange.TimeRange.start.html">uataq.timerange.TimeRange.start</a></li>
 </ul>
 </details></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/uataq.sodar.html">uataq.sodar</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.sodar.NODATA.html">uataq.sodar.NODATA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.sodar.list_stations.html">uataq.sodar.list_stations</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../api/uataq.sodar.Sodar.html">uataq.sodar.Sodar</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.sodar.Sodar.model.html">uataq.sodar.Sodar.model</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.sodar.Sodar.species_measured.html">uataq.sodar.Sodar.species_measured</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.sodar.Sodar.get_files.html">uataq.sodar.Sodar.get_files</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.sodar.Sodar.get_winds_at_height.html">uataq.sodar.Sodar.get_winds_at_height</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.sodar.Sodar.parse.html">uataq.sodar.Sodar.parse</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.sodar.Sodar.read_data.html">uataq.sodar.Sodar.read_data</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/uataq.sodar.html">uataq.sodar</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.sodar.list_stations.html">uataq.sodar.list_stations</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.sodar.Sodar.html">uataq.sodar.Sodar</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.sodar.Sodar.get_files.html">uataq.sodar.Sodar.get_files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.sodar.Sodar.get_winds_at_height.html">uataq.sodar.Sodar.get_winds_at_height</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.sodar.Sodar.parse.html">uataq.sodar.Sodar.parse</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.sodar.Sodar.read_data.html">uataq.sodar.Sodar.read_data</a></li>
 </ul>
 </details></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/uataq.gsv.html">uataq.gsv</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.gsv.TABLE.html">uataq.gsv.TABLE</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.gsv.CARS.html">uataq.gsv.CARS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.gsv.POLLUTANTS.html">uataq.gsv.POLLUTANTS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.gsv.QC_FLAGS.html">uataq.gsv.QC_FLAGS</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.gsv.get_obs.html">uataq.gsv.get_obs</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/uataq.gsv.html">uataq.gsv</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.gsv.TABLE.html">uataq.gsv.TABLE</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.gsv.CARS.html">uataq.gsv.CARS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.gsv.TABLE_PICARRO.html">uataq.gsv.TABLE_PICARRO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.gsv.POLLUTANTS.html">uataq.gsv.POLLUTANTS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.gsv.QC_FLAGS.html">uataq.gsv.QC_FLAGS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.gsv.get_obs.html">uataq.gsv.get_obs</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/uataq.laboratory.html">uataq.laboratory</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/uataq.Laboratory.html">uataq.Laboratory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.Laboratory.get_site.html">uataq.Laboratory.get_site</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/uataq.Laboratory.html">uataq.Laboratory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.Laboratory.get_site.html">uataq.Laboratory.get_site</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/uataq.instruments.html">uataq.instruments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.GroupSelection.html">uataq.instruments.GroupSelection</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.ReadPlan.html">uataq.instruments.ReadPlan</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.catalog.html">uataq.instruments.catalog</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.configure_instrument.html">uataq.instruments.configure_instrument</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.BB_205.html">uataq.instruments.BB_205</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.BB_405.html">uataq.instruments.BB_405</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.CR1000.html">uataq.instruments.CR1000</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../api/uataq.instruments.GPS.html">uataq.instruments.GPS</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.GPS.estimate_max_gap.html">uataq.instruments.GPS.estimate_max_gap</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.GPS.estimate_window.html">uataq.instruments.GPS.estimate_window</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.GPS.estimate_motion.html">uataq.instruments.GPS.estimate_motion</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.GPS.read_data.html">uataq.instruments.GPS.read_data</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/uataq.instruments.html">uataq.instruments</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.instruments.GroupSelection.html">uataq.instruments.GroupSelection</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.instruments.ReadPlan.html">uataq.instruments.ReadPlan</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.instruments.catalog.html">uataq.instruments.catalog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.instruments.check_group.html">uataq.instruments.check_group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.instruments.configure_instrument.html">uataq.instruments.configure_instrument</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.BB_205.html">uataq.instruments.BB_205</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.BB_205.model.html">uataq.instruments.BB_205.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.BB_205.pollutants.html">uataq.instruments.BB_205.pollutants</a></li>
 </ul>
 </details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../api/uataq.instruments.Instrument.html">uataq.instruments.Instrument</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.Instrument.active_range.html">uataq.instruments.Instrument.active_range</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.Instrument.model.html">uataq.instruments.Instrument.model</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.Instrument.clip_to_active.html">uataq.instruments.Instrument.clip_to_active</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.Instrument.get_datafiles.html">uataq.instruments.Instrument.get_datafiles</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.Instrument.get_files.html">uataq.instruments.Instrument.get_files</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.Instrument.get_highest_lvl.html">uataq.instruments.Instrument.get_highest_lvl</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.Instrument.plan_reads.html">uataq.instruments.Instrument.plan_reads</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.Instrument.read_data.html">uataq.instruments.Instrument.read_data</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.Instrument.resolve_group.html">uataq.instruments.Instrument.resolve_group</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.Instrument.standardize_data.html">uataq.instruments.Instrument.standardize_data</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.BB_405.html">uataq.instruments.BB_405</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.BB_405.model.html">uataq.instruments.BB_405.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.BB_405.pollutants.html">uataq.instruments.BB_405.pollutants</a></li>
 </ul>
 </details></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.InstrumentEnsemble.html">uataq.instruments.InstrumentEnsemble</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.LGR_NO2.html">uataq.instruments.LGR_NO2</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.LGR_UGGA.html">uataq.instruments.LGR_UGGA</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.Licor_6262.html">uataq.instruments.Licor_6262</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.Licor_7000.html">uataq.instruments.Licor_7000</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.Magee_AE33.html">uataq.instruments.Magee_AE33</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.Met.html">uataq.instruments.Met</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../api/uataq.instruments.MetOne_ES405.html">uataq.instruments.MetOne_ES405</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.MetOne_ES405.get_datafiles.html">uataq.instruments.MetOne_ES405.get_datafiles</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.CR1000.html">uataq.instruments.CR1000</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.CR1000.model.html">uataq.instruments.CR1000.model</a></li>
 </ul>
 </details></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.MetOne_ES642.html">uataq.instruments.MetOne_ES642</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../api/uataq.instruments.SensorMixin.html">uataq.instruments.SensorMixin</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.instruments.SensorMixin.pollutants.html">uataq.instruments.SensorMixin.pollutants</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.GPS.html">uataq.instruments.GPS</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.GPS.model.html">uataq.instruments.GPS.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.GPS.estimate_motion.html">uataq.instruments.GPS.estimate_motion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.GPS.read_data.html">uataq.instruments.GPS.read_data</a></li>
 </ul>
 </details></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.Teledyne_T200.html">uataq.instruments.Teledyne_T200</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.Teledyne_T300.html">uataq.instruments.Teledyne_T300</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.Teledyne_T400.html">uataq.instruments.Teledyne_T400</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.Teledyne_T500u.html">uataq.instruments.Teledyne_T500u</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.instruments.Teom_1400ab.html">uataq.instruments.Teom_1400ab</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.Instrument.html">uataq.instruments.Instrument</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Instrument.active_range.html">uataq.instruments.Instrument.active_range</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Instrument.model.html">uataq.instruments.Instrument.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Instrument.pollutants.html">uataq.instruments.Instrument.pollutants</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Instrument.clip_to_active.html">uataq.instruments.Instrument.clip_to_active</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Instrument.get_datafiles.html">uataq.instruments.Instrument.get_datafiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Instrument.get_highest_level.html">uataq.instruments.Instrument.get_highest_level</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Instrument.plan_reads.html">uataq.instruments.Instrument.plan_reads</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Instrument.read_data.html">uataq.instruments.Instrument.read_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Instrument.resolve_group.html">uataq.instruments.Instrument.resolve_group</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Instrument.standardize_data.html">uataq.instruments.Instrument.standardize_data</a></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/uataq.filesystem.html">uataq.filesystem</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.filesystem.DEFAULT_GROUP.html">uataq.filesystem.DEFAULT_GROUP</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.filesystem.groups.html">uataq.filesystem.groups</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.filesystem.lvls.html">uataq.filesystem.lvls</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.filesystem.get_group.html">uataq.filesystem.get_group</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../api/uataq.filesystem.core.html">uataq.filesystem.core</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.filesystem.core.cpu_count.html">uataq.filesystem.core.cpu_count</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.filesystem.core.filter_datafiles.html">uataq.filesystem.core.filter_datafiles</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.filesystem.core.list_files.html">uataq.filesystem.core.list_files</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.filesystem.core.parse_datafiles.html">uataq.filesystem.core.parse_datafiles</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.filesystem.core.DataFile.html">uataq.filesystem.core.DataFile</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.filesystem.core.GroupSpace.html">uataq.filesystem.core.GroupSpace</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.InstrumentEnsemble.html">uataq.instruments.InstrumentEnsemble</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.InstrumentEnsemble.names.html">uataq.instruments.InstrumentEnsemble.names</a></li>
 </ul>
 </details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../api/uataq.filesystem.groupspaces.html">uataq.filesystem.groupspaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.filesystem.groupspaces.horel.html">uataq.filesystem.groupspaces.horel</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../api/uataq.filesystem.groupspaces.lin.html">uataq.filesystem.groupspaces.lin</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.LGR_NO2.html">uataq.instruments.LGR_NO2</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.LGR_NO2.model.html">uataq.instruments.LGR_NO2.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.LGR_NO2.pollutants.html">uataq.instruments.LGR_NO2.pollutants</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.LGR_UGGA.html">uataq.instruments.LGR_UGGA</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.LGR_UGGA.model.html">uataq.instruments.LGR_UGGA.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.LGR_UGGA.pollutants.html">uataq.instruments.LGR_UGGA.pollutants</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.Licor_6262.html">uataq.instruments.Licor_6262</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Licor_6262.model.html">uataq.instruments.Licor_6262.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Licor_6262.pollutants.html">uataq.instruments.Licor_6262.pollutants</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.Licor_7000.html">uataq.instruments.Licor_7000</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Licor_7000.model.html">uataq.instruments.Licor_7000.model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.Magee_AE33.html">uataq.instruments.Magee_AE33</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Magee_AE33.model.html">uataq.instruments.Magee_AE33.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Magee_AE33.pollutants.html">uataq.instruments.Magee_AE33.pollutants</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.Met.html">uataq.instruments.Met</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Met.model.html">uataq.instruments.Met.model</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.MetOne_ES405.html">uataq.instruments.MetOne_ES405</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.MetOne_ES405.model.html">uataq.instruments.MetOne_ES405.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.MetOne_ES405.pollutants.html">uataq.instruments.MetOne_ES405.pollutants</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.MetOne_ES642.html">uataq.instruments.MetOne_ES642</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.MetOne_ES642.model.html">uataq.instruments.MetOne_ES642.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.MetOne_ES642.pollutants.html">uataq.instruments.MetOne_ES642.pollutants</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.Teledyne_T200.html">uataq.instruments.Teledyne_T200</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Teledyne_T200.model.html">uataq.instruments.Teledyne_T200.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Teledyne_T200.pollutants.html">uataq.instruments.Teledyne_T200.pollutants</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.Teledyne_T300.html">uataq.instruments.Teledyne_T300</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Teledyne_T300.model.html">uataq.instruments.Teledyne_T300.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Teledyne_T300.pollutants.html">uataq.instruments.Teledyne_T300.pollutants</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.Teledyne_T400.html">uataq.instruments.Teledyne_T400</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Teledyne_T400.model.html">uataq.instruments.Teledyne_T400.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Teledyne_T400.pollutants.html">uataq.instruments.Teledyne_T400.pollutants</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.Teledyne_T500u.html">uataq.instruments.Teledyne_T500u</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Teledyne_T500u.model.html">uataq.instruments.Teledyne_T500u.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Teledyne_T500u.pollutants.html">uataq.instruments.Teledyne_T500u.pollutants</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.instruments.Teom_1400ab.html">uataq.instruments.Teom_1400ab</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Teom_1400ab.model.html">uataq.instruments.Teom_1400ab.model</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.instruments.Teom_1400ab.pollutants.html">uataq.instruments.Teom_1400ab.pollutants</a></li>
 </ul>
 </details></li>
 </ul>
 </details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="../api/uataq.gps.html">uataq.gps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.gps.EARTH_RADIUS_M.html">uataq.gps.EARTH_RADIUS_M</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.gps.bearing.html">uataq.gps.bearing</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.gps.estimate_speed_course.html">uataq.gps.estimate_speed_course</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.gps.gps_time_from_time_of_day.html">uataq.gps.gps_time_from_time_of_day</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../api/uataq.gps.haversine.html">uataq.gps.haversine</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/uataq.network.html">uataq.network</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.network.LEVEL_COLORS.html">uataq.network.LEVEL_COLORS</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.network.Network.html">uataq.network.Network</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.network.Network.get_availability.html">uataq.network.Network.get_availability</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.network.Network.get_obs.html">uataq.network.Network.get_obs</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.network.Network.plot_availability.html">uataq.network.Network.plot_availability</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/uataq.filesystem.html">uataq.filesystem</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.filesystem.DEFAULT_GROUP.html">uataq.filesystem.DEFAULT_GROUP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.filesystem.groups.html">uataq.filesystem.groups</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.filesystem.levels.html">uataq.filesystem.levels</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.filesystem.get_group.html">uataq.filesystem.get_group</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.filesystem.core.html">uataq.filesystem.core</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.filesystem.core.NODATA.html">uataq.filesystem.core.NODATA</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.filesystem.core.cpu_count.html">uataq.filesystem.core.cpu_count</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.filesystem.core.filter_datafiles.html">uataq.filesystem.core.filter_datafiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.filesystem.core.init_datafiles.html">uataq.filesystem.core.init_datafiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.filesystem.core.list_files.html">uataq.filesystem.core.list_files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.filesystem.core.parse_datafiles.html">uataq.filesystem.core.parse_datafiles</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.filesystem.core.worker_count.html">uataq.filesystem.core.worker_count</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.filesystem.core.DataFile.html">uataq.filesystem.core.DataFile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.filesystem.core.GroupSpace.html">uataq.filesystem.core.GroupSpace</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/uataq.filesystem.groupspaces.html">uataq.filesystem.groupspaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.filesystem.groupspaces.horel.html">uataq.filesystem.groupspaces.horel</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/uataq.filesystem.groupspaces.lin.html">uataq.filesystem.groupspaces.lin</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/uataq.gps.html">uataq.gps</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.gps.EARTH_RADIUS_M.html">uataq.gps.EARTH_RADIUS_M</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.gps.bearing.html">uataq.gps.bearing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.gps.estimate_speed_course.html">uataq.gps.estimate_speed_course</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.gps.gps_time_from_time_of_day.html">uataq.gps.gps_time_from_time_of_day</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/uataq.gps.haversine.html">uataq.gps.haversine</a></li>
 </ul>
 </details></li>
 </ul>
@@ -602,7 +671,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -628,15 +697,15 @@
   <section id="input-parameters">
 <h1>Input parameters<a class="headerlink" href="#input-parameters" title="Link to this heading">#</a></h1>
 <p>The reading functions share their arguments, and each one is described once,
-here. <a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a> and <a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> take most of them;
-<a class="reference internal" href="../api/uataq.get_recent_obs.html#uataq.get_recent_obs" title="uataq.get_recent_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_recent_obs()</span></code></a> and <a class="reference internal" href="../api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a> take the ones their pages
+here. <a class="reference internal" href="api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a> and <a class="reference internal" href="api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> take most of them;
+<a class="reference internal" href="api/uataq.get_recent_obs.html#uataq.get_recent_obs" title="uataq.get_recent_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_recent_obs()</span></code></a> and <a class="reference internal" href="api/uataq.get_network_obs.html#uataq.get_network_obs" title="uataq.get_network_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_network_obs()</span></code></a> take the ones their pages
 list.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">read_data</span></code></a>(SID[, instruments, group, lvl, ...])</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-obj docutils literal notranslate"><span class="pre">read_data</span></code></a>(SID[, instruments, group, level, ...])</p></td>
 <td><p>Read data from an instrument at a site.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_obs</span></code></a>(SID[, pollutants, format, group, ...])</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_obs</span></code></a>(SID[, pollutants, format, group, ...])</p></td>
 <td><p>Get observations from a site.</p></td>
 </tr>
 </tbody>
@@ -650,24 +719,25 @@ list.</p>
 </section>
 <section id="instruments">
 <span id="input-instruments"></span><h2>Instruments<a class="headerlink" href="#instruments" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">instruments</span></code> (<a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a>) is one instrument name, such as
+<p><code class="docutils literal notranslate"><span class="pre">instruments</span></code> (<a class="reference internal" href="api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a>) is one instrument name, such as
 <code class="docutils literal notranslate"><span class="pre">&quot;lgr_ugga&quot;</span></code>, a list of them, or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> (the default) for every instrument
 at the site. The names are the keys under the site’s <code class="docutils literal notranslate"><span class="pre">instruments</span></code> in the
-configuration; <a class="reference internal" href="sites_and_instruments.html"><span class="doc">Sites and instruments</span></a> lists them.</p>
+configuration; <a class="reference internal" href="sites_and_instruments.html"><span class="doc">Sites and instruments</span></a> lists them. Case does not
+matter, for <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> too.</p>
 </section>
 <section id="pollutants">
 <span id="input-pollutants"></span><h2>Pollutants<a class="headerlink" href="#pollutants" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">pollutants</span></code> (<a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>) is one pollutant, such as <code class="docutils literal notranslate"><span class="pre">&quot;CO2&quot;</span></code>, a list of
-them, or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> (the default) for every pollutant the site has measured.
-Case does not matter: <code class="docutils literal notranslate"><span class="pre">&quot;nox&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;NOx&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;NOX&quot;</span></code> all read NOx. A site’s
-<code class="docutils literal notranslate"><span class="pre">pollutants</span></code> spell it <code class="docutils literal notranslate"><span class="pre">'NOX'</span></code>, and the columns <code class="docutils literal notranslate"><span class="pre">NOx_ppb</span></code> (see
-<a class="reference internal" href="columns.html#column-names"><span class="std std-ref">Column names</span></a>). Each pollutant brings only its own columns: <code class="docutils literal notranslate"><span class="pre">&quot;NO&quot;</span></code> gives
-<code class="docutils literal notranslate"><span class="pre">NO_ppb</span></code> and not <code class="docutils literal notranslate"><span class="pre">NO2_ppb</span></code> or <code class="docutils literal notranslate"><span class="pre">NOx_ppb</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;PM1&quot;</span></code> gives <code class="docutils literal notranslate"><span class="pre">PM1_ugm3</span></code>
-and not <code class="docutils literal notranslate"><span class="pre">PM10_ugm3</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pollutants</span></code> (<a class="reference internal" href="api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>) is one pollutant, such as <code class="docutils literal notranslate"><span class="pre">&quot;CO2&quot;</span></code>, a list of
+them, or <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> (the default) for every pollutant the site has measured. Case
+does not matter, for <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code> too: <code class="docutils literal notranslate"><span class="pre">&quot;nox&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;NOx&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;NOX&quot;</span></code> all read
+NOx. A site’s <code class="docutils literal notranslate"><span class="pre">pollutants</span></code> spell it <code class="docutils literal notranslate"><span class="pre">'NOX'</span></code>, and the columns <code class="docutils literal notranslate"><span class="pre">NOx_ppb</span></code>
+(see <a class="reference internal" href="columns.html#column-names"><span class="std std-ref">Column names</span></a>). Each pollutant brings only its own columns: <code class="docutils literal notranslate"><span class="pre">&quot;NO&quot;</span></code>
+gives <code class="docutils literal notranslate"><span class="pre">NO_ppb</span></code> and not <code class="docutils literal notranslate"><span class="pre">NO2_ppb</span></code> or <code class="docutils literal notranslate"><span class="pre">NOx_ppb</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;PM1&quot;</span></code> gives
+<code class="docutils literal notranslate"><span class="pre">PM1_ugm3</span></code> and not <code class="docutils literal notranslate"><span class="pre">PM10_ugm3</span></code>.</p>
 </section>
 <section id="format">
 <span id="input-format"></span><h2>Format<a class="headerlink" href="#format" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">format</span></code> (<a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>) is the shape of the table. <code class="docutils literal notranslate"><span class="pre">&quot;wide&quot;</span></code> (the
+<p><code class="docutils literal notranslate"><span class="pre">format</span></code> (<a class="reference internal" href="api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a>) is the shape of the table. <code class="docutils literal notranslate"><span class="pre">&quot;wide&quot;</span></code> (the
 default) has a column for each concentration, such as <code class="docutils literal notranslate"><span class="pre">CO2d_ppm_cal</span></code> and
 <code class="docutils literal notranslate"><span class="pre">CH4d_ppm_cal</span></code>. <code class="docutils literal notranslate"><span class="pre">&quot;long&quot;</span></code> has one row per measurement, with the column name
 in <code class="docutils literal notranslate"><span class="pre">pollutant</span></code> and the measurement in <code class="docutils literal notranslate"><span class="pre">value</span></code>. <a class="reference internal" href="../guides/read_data.html"><span class="doc">Read data</span></a> shows
@@ -675,36 +745,43 @@ both.</p>
 </section>
 <section id="research-group">
 <span id="input-group"></span><h2>Research group<a class="headerlink" href="#research-group" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">group</span></code> is the research group whose archive is read: <code class="docutils literal notranslate"><span class="pre">&quot;lin&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;horel&quot;</span></code>
-(the keys of <code class="docutils literal notranslate"><span class="pre">uataq.filesystem.groups</span></code>), or a dictionary from instrument name
-to group, to choose for each instrument.</p>
+<p><code class="docutils literal notranslate"><span class="pre">group</span></code> is the research group whose archive is read: <code class="docutils literal notranslate"><span class="pre">&quot;lin&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;horel&quot;</span></code>,
+or a dictionary from instrument name
+to group, to choose for each instrument; its keys take any case, as instrument
+names do. Anything else (a list, say) raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>, a dictionary key
+that is not an instrument at the site (a misspelled <code class="docutils literal notranslate"><span class="pre">&quot;lgr-ugga&quot;</span></code>) raises a
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, and a group name that is neither group raises
+<code class="docutils literal notranslate"><span class="pre">uataq.errors.InvalidGroupError</span></code>.</p>
 <p>With <code class="docutils literal notranslate"><span class="pre">group=None</span></code> (the default), each instrument picks its own: the lin group
 when it operates the instrument, otherwise the group that does. When two groups’
 archives cover different periods (the instrument’s <code class="docutils literal notranslate"><span class="pre">group_dates</span></code> in the
 <a class="reference internal" href="config.html"><span class="doc">configuration</span></a>), a range that crosses the boundary is
-read from each group in turn, and the pieces are joined in time. TRX01’s ozone,
-for example, comes from lin through 27 October 2017 and from horel after that.
-Naming a group reads the whole range from that group.</p>
+split there. Each piece is read from the most preferred group whose window
+covers it, the default group first and then the order of the instrument’s
+<code class="docutils literal notranslate"><span class="pre">loggers</span></code>, and the pieces are joined in time (TRX01’s ozone is read from two
+groups: see <a class="reference internal" href="../guides/mobile_sites.html#mobile-ozone-groups"><span class="std std-ref">TRX01’s ozone from two groups</span></a>). Naming a group reads the whole range
+from that group.</p>
 </section>
 <section id="data-level">
 <span id="input-level"></span><h2>Data level<a class="headerlink" href="#data-level" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">lvl</span></code> (<a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a>) is the data level: <code class="docutils literal notranslate"><span class="pre">&quot;raw&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;qaqc&quot;</span></code>,
-<code class="docutils literal notranslate"><span class="pre">&quot;calibrated&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;final&quot;</span></code>. With none (the default), <a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a>
-reads the highest level the instrument has. <a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> takes no level: it
-always reads <code class="docutils literal notranslate"><span class="pre">final</span></code>. What each level holds, and how to choose one, is on
-<a class="reference internal" href="../guides/data_levels_and_flags.html"><span class="doc">Data levels and flags</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">level</span></code> (<a class="reference internal" href="api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a>) is the data level: <code class="docutils literal notranslate"><span class="pre">&quot;raw&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;qaqc&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;calibrated&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;final&quot;</span></code>. With none (the default), <a class="reference internal" href="api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a>
+reads the highest level the instrument has. Which level each function reads, and
+what each level holds, is on <a class="reference internal" href="../guides/data_levels_and_flags.html"><span class="doc">Data levels and flags</span></a>
+(<a class="reference internal" href="../guides/data_levels_and_flags.html#which-level"><span class="std std-ref">Which level a read gives</span></a>).</p>
 </section>
 <section id="time-range">
 <span id="input-time-range"></span><h2>Time range<a class="headerlink" href="#time-range" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">time_range</span></code> is the time to read, in UTC, like the times in the data. A range
-includes its start and stops before its stop. To read in local time, see
-<a class="reference internal" href="../getting_started/first_data.html#first-data-local-month"><span class="std std-ref">A month in local time</span></a>. It takes three forms.</p>
+includes both its start and its end: a sample at exactly the end is returned.
+To read in local time, see <a class="reference internal" href="../getting_started/first_data.html#first-data-local-month"><span class="std std-ref">A month in local time</span></a>. It takes three forms.</p>
 <dl>
 <dt><code class="docutils literal notranslate"><span class="pre">None</span></code> (the default)</dt><dd><p>Everything the archive holds.</p>
 </dd>
-<dt>A string</dt><dd><p>One period in ISO 8601, from its start to the start of the next one. It can
-name a year, a month, a day, an hour, a minute or a second, down to
-fractions of a second:</p>
+<dt>A string</dt><dd><p>One period in ISO 8601, from its start through its last instant, one
+nanosecond before the next period starts: <code class="docutils literal notranslate"><span class="pre">&quot;2020-01&quot;</span></code> is all of January
+and nothing of February. It can name a year, a month, a day, an hour, a
+minute or a second, down to fractions of a second:</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 40.0%" />
@@ -726,32 +803,37 @@ fractions of a second:</p>
 <td><p>1 January 2020</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;2020-01-01T12&quot;</span></code></p></td>
-<td><p>12:00 to 13:00 on 1 January 2020</p></td>
+<td><p>the hour from 12:00 on 1 January 2020</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;2020-01-01T12:30&quot;</span></code></p></td>
-<td><p>12:30 to 12:31</p></td>
+<td><p>the minute from 12:30</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;2020-01-01T12:30:45.5&quot;</span></code></p></td>
-<td><p>12:30:45.5 to 12:30:45.6 (one unit of the last digit given)</p></td>
+<td><p>the tenth of a second from 12:30:45.5 (one unit of the last digit given)</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>Dashes and colons may be left out (<code class="docutils literal notranslate"><span class="pre">&quot;20200101&quot;</span></code>), and a trailing <code class="docutils literal notranslate"><span class="pre">Z</span></code> or
-<code class="docutils literal notranslate"><span class="pre">+00:00</span></code> is accepted. Any other offset raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">+00:00</span></code> is accepted (any other offset: <a class="reference internal" href="#time-zones">Time zones</a>).</p>
 </dd>
-<dt>Two times</dt><dd><p>A list, tuple or slice of a start and a stop: <code class="docutils literal notranslate"><span class="pre">datetime</span></code> objects, pandas
-<code class="docutils literal notranslate"><span class="pre">Timestamp</span></code> objects or strings as above. A stop given as a string is the
-end of the period it names, so <code class="docutils literal notranslate"><span class="pre">[&quot;2020-01-01&quot;,</span> <span class="pre">&quot;2020-01-31&quot;]</span></code> includes all
-of 31 January. <code class="docutils literal notranslate"><span class="pre">None</span></code> for either end leaves that side open.</p>
+<dt>Two times</dt><dd><p>A list, tuple or slice of a start and an end: <code class="docutils literal notranslate"><span class="pre">datetime</span></code> objects, pandas
+<code class="docutils literal notranslate"><span class="pre">Timestamp</span></code> objects, <code class="docutils literal notranslate"><span class="pre">date</span></code> objects, NumPy <code class="docutils literal notranslate"><span class="pre">datetime64</span></code> or strings as
+above. An end given as a string or a <code class="docutils literal notranslate"><span class="pre">date</span></code> is the end of the day or
+period it names, so <code class="docutils literal notranslate"><span class="pre">[&quot;2020-01-01&quot;,</span> <span class="pre">&quot;2020-01-31&quot;]</span></code> and
+<code class="docutils literal notranslate"><span class="pre">[datetime.date(2020,</span> <span class="pre">1,</span> <span class="pre">1),</span> <span class="pre">datetime.date(2020,</span> <span class="pre">1,</span> <span class="pre">31)]</span></code> include all of
+31 January. <code class="docutils literal notranslate"><span class="pre">None</span></code> for either end leaves that side open. A start
+after the end raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>.</p>
 </dd>
 </dl>
+<p>An empty string, an empty list or any other form raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>: only
+<code class="docutils literal notranslate"><span class="pre">None</span></code> means everything.</p>
 <section id="time-zones">
 <h3>Time zones<a class="headerlink" href="#time-zones" title="Link to this heading">#</a></h3>
 <p>The output of the examples below is from runs on CHPC on 12 October 2026
 (<a class="reference internal" href="../getting_started/first_data.html#recorded-examples"><span class="std std-ref">why it is recorded</span></a>).</p>
-<p>Times have no time zone attached. A string with an offset other than <code class="docutils literal notranslate"><span class="pre">Z</span></code> or
-<code class="docutils literal notranslate"><span class="pre">+00:00</span></code> is an error that says so:</p>
+<p>Times are UTC with no time zone attached. A string with an offset other than
+<code class="docutils literal notranslate"><span class="pre">Z</span></code> or <code class="docutils literal notranslate"><span class="pre">+00:00</span></code> is an error that says so:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">uataq</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06-01T00:00-06:00"</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
@@ -759,34 +841,15 @@ of 31 January. <code class="docutils literal notranslate"><span class="pre">None
 <span class="gr">ValueError</span>: <span class="n">Invalid time string '2025-06-01T00:00-06:00'. Expected ISO 8601 in UTC, e.g. '2024', '2024-01', '2024-01-15', '2024-01-15T12:30:45'.</span>
 </pre></div>
 </div>
-<p>A pandas <code class="docutils literal notranslate"><span class="pre">Timestamp</span></code> must not carry a time zone either. One that does gives
-an error that does not say what to do:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">start</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2025-06-01"</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"America/Denver"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">stop</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="s2">"2025-07-01"</span><span class="p">,</span> <span class="n">tz</span><span class="o">=</span><span class="s2">"America/Denver"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="p">[</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">])</span>
-<span class="gt">Traceback (most recent call last):</span>
-<span class="w">  </span><span class="c">...</span>
-<span class="gr">TypeError</span>: <span class="n">Cannot compare tz-naive and tz-aware timestamps</span>
-</pre></div>
-</div>
-<p>The same happens with <code class="docutils literal notranslate"><span class="pre">tz=&quot;UTC&quot;</span></code>. Convert the times to UTC and take the time
-zone off:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">utc</span> <span class="o">=</span> <span class="p">[</span><span class="n">t</span><span class="o">.</span><span class="n">tz_convert</span><span class="p">(</span><span class="s2">"UTC"</span><span class="p">)</span><span class="o">.</span><span class="n">tz_localize</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">)]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">utc</span>
-<span class="go">[Timestamp('2025-06-01 06:00:00'), Timestamp('2025-07-01 06:00:00')]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="n">utc</span><span class="p">))</span>
-<span class="go">250685</span>
-</pre></div>
-</div>
-<p>That is June in Mountain time. <a class="reference internal" href="../getting_started/first_data.html#first-data-local-month"><span class="std std-ref">A month in local time</span></a> gets the same
-rows by converting a longer read and cutting it.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">datetime</span></code> or pandas <code class="docutils literal notranslate"><span class="pre">Timestamp</span></code> with a time zone is converted to UTC.</p>
 </section>
 <section id="where-a-range-ends">
 <h3>Where a range ends<a class="headerlink" href="#where-a-range-ends" title="Link to this heading">#</a></h3>
-<p>An end given as a <code class="docutils literal notranslate"><span class="pre">Timestamp</span></code> stops at that instant, so the same end given as
-a string gives a longer range:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2025-06-02T06"</span><span class="p">,</span> <span class="s2">"2025-06-03T06"</span><span class="p">])</span>
+<p>An end given as a <code class="docutils literal notranslate"><span class="pre">Timestamp</span></code> is that instant, and a sample exactly there is
+returned. The same end given as a string covers the whole period it names, so
+it gives a longer range:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="p">[</span><span class="s2">"2025-06-02T06"</span><span class="p">,</span> <span class="s2">"2025-06-03T06"</span><span class="p">])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
 <span class="go">Timestamp('2025-06-03 06:59:53')</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">b</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span>
@@ -798,57 +861,47 @@ a string gives a longer range:</p>
 </div>
 <p>So the string range is an hour longer. When you want an end at an exact time,
 give it as a <code class="docutils literal notranslate"><span class="pre">Timestamp</span></code>.</p>
+<p>Because both ends are included, two ranges that meet at an instant, <code class="docutils literal notranslate"><span class="pre">[a,</span> <span class="pre">b]</span></code>
+and <code class="docutils literal notranslate"><span class="pre">[b,</span> <span class="pre">c]</span></code>, both return a sample at <code class="docutils literal notranslate"><span class="pre">b</span></code>, and joining the two reads repeats
+that row. To cut a long read into pieces that share no row, give each piece as
+a string (<code class="docutils literal notranslate"><span class="pre">&quot;2025-06&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;2025-07&quot;</span></code> share nothing), or end each piece one
+nanosecond before the next starts: <code class="docutils literal notranslate"><span class="pre">[a,</span> <span class="pre">b</span> <span class="pre">-</span> <span class="pre">pd.Timedelta(1,</span> <span class="pre">&quot;ns&quot;)]</span></code>.</p>
 </section>
 </section>
-<section id="number-of-processes">
-<span id="input-num-processes"></span><h2>Number of processes<a class="headerlink" href="#number-of-processes" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">num_processes</span></code> is how many processes read an instrument’s files at once.
+<section id="workers">
+<span id="input-workers"></span><h2>Workers<a class="headerlink" href="#workers" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">workers</span></code> is how many processes read an instrument’s files at once.
 The default, 1, reads them one after another. A larger number uses at most one
-process per file, and <code class="docutils literal notranslate"><span class="pre">&quot;max&quot;</span></code> uses every core this process may run on (in a
+process per file, and <code class="docutils literal notranslate"><span class="pre">-1</span></code> uses every core this process may run on (in a
 Slurm job, the cores you asked for). Keep it at 1 on a login node, which you
 share with everyone logged in. A script that uses more than one process has its own
 setup: see <a class="reference internal" href="../guides/read_data.html#large-reads"><span class="std std-ref">A year or more</span></a>.</p>
 </section>
 <section id="recent">
 <span id="input-recent"></span><h2>Recent<a class="headerlink" href="#recent" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">recent</span></code> (<a class="reference internal" href="../api/uataq.get_recent_obs.html#uataq.get_recent_obs" title="uataq.get_recent_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_recent_obs()</span></code></a>) is how far back from now to read: a
+<p><code class="docutils literal notranslate"><span class="pre">recent</span></code> (<a class="reference internal" href="api/uataq.get_recent_obs.html#uataq.get_recent_obs" title="uataq.get_recent_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_recent_obs()</span></code></a>) is how far back from now to read: a
 <code class="docutils literal notranslate"><span class="pre">datetime.timedelta</span></code> or text pandas reads as a time span, such as <code class="docutils literal notranslate"><span class="pre">&quot;3D&quot;</span></code> or
 <code class="docutils literal notranslate"><span class="pre">&quot;12h&quot;</span></code>. The default is 10 days.</p>
 </section>
 <section id="file-pattern">
 <span id="input-file-pattern"></span><h2>File pattern<a class="headerlink" href="#file-pattern" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">file_pattern</span></code> (<a class="reference internal" href="../api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a>) keeps only the files whose path contains
+<p><code class="docutils literal notranslate"><span class="pre">file_pattern</span></code> (<a class="reference internal" href="api/uataq.read_data.html#uataq.read_data" title="uataq.read_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_data()</span></code></a>) keeps only the files whose path contains
 this text. It is a plain substring of the whole path, not a glob or a regular
 expression, so <code class="docutils literal notranslate"><span class="pre">&quot;*gprmc*&quot;</span></code> matches nothing and the read finds no files. The
 default, <code class="docutils literal notranslate"><span class="pre">None</span></code>, keeps every file.</p>
-<p>Its main use is to pick the NMEA sentence type of the lin group’s raw GPS
-files, which have a file for each (<code class="docutils literal notranslate"><span class="pre">2024-06-01_gprmc.csv</span></code> and
-<code class="docutils literal notranslate"><span class="pre">2024-06-01_gpgga.csv</span></code>). The <code class="docutils literal notranslate"><span class="pre">gprmc</span></code> file has the date, status, speed and
-course, and the <code class="docutils literal notranslate"><span class="pre">gpgga</span></code> file has the altitude, fix quality and number of
-satellites. By default both are read and joined (the output is from a run on
-CHPC on 30 October 2026):</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">uataq</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">gps</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"TRX01"</span><span class="p">,</span> <span class="s2">"gps"</span><span class="p">,</span> <span class="n">lvl</span><span class="o">=</span><span class="s2">"raw"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">)[</span><span class="s2">"gps"</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">gps</span><span class="o">.</span><span class="n">shape</span>
-<span class="go">(86400, 10)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">rmc</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="s2">"TRX01"</span><span class="p">,</span> <span class="s2">"gps"</span><span class="p">,</span> <span class="n">lvl</span><span class="o">=</span><span class="s2">"raw"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">,</span> <span class="n">file_pattern</span><span class="o">=</span><span class="s2">"gprmc"</span>
-<span class="gp">... </span><span class="p">)[</span><span class="s2">"gps"</span><span class="p">]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">rmc</span><span class="o">.</span><span class="n">shape</span>
-<span class="go">(86400, 9)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">gps</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">rmc</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
-<span class="go">['Altitude_msl', 'Fix_Quality', 'N_Satellites']</span>
-</pre></div>
-</div>
+<p>The lin group’s raw GPS files have one file a day for each NMEA sentence
+(<code class="docutils literal notranslate"><span class="pre">2024-06-01_gpgga.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">2024-06-01_gprmc.csv</span></code>). A read gets the
+<code class="docutils literal notranslate"><span class="pre">gpgga</span></code> files whatever the pattern, so <code class="docutils literal notranslate"><span class="pre">&quot;2024-06-01&quot;</span></code> keeps the <code class="docutils literal notranslate"><span class="pre">gpgga</span></code>
+file of that day.</p>
 </section>
 <section id="include-gps">
 <span id="input-include-gps"></span><h2>Include GPS<a class="headerlink" href="#include-gps" title="Link to this heading">#</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">include_gps</span></code> (a mobile site’s <a class="reference internal" href="../api/uataq.sites.MobileSite.get_obs.html#uataq.sites.MobileSite.get_obs" title="uataq.sites.MobileSite.get_obs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_obs()</span></code></a>, which
-<a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> passes it to) is <code class="docutils literal notranslate"><span class="pre">True</span></code> by default: each row gets the position
-of the vehicle, and a row the GPS cannot place is left out (see
-<a class="reference internal" href="../guides/mobile_sites.html#mobile-no-gps"><span class="std std-ref">Months with no GPS fix</span></a>). <code class="docutils literal notranslate"><span class="pre">include_gps=False</span></code> returns the measurements alone, as
-a plain <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>, with every row. A fixed site has no GPS and ignores it.
-For TRX01’s CO2 on 1 June 2024 (a run on CHPC on 30 October 2026):</p>
+<p><code class="docutils literal notranslate"><span class="pre">include_gps</span></code> (a parameter of <a class="reference internal" href="api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> and <a class="reference internal" href="api/uataq.get_recent_obs.html#uataq.get_recent_obs" title="uataq.get_recent_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_recent_obs()</span></code></a>, used
+at a mobile site) is <code class="docutils literal notranslate"><span class="pre">True</span></code> by default: each row gets the position of the
+vehicle, and a row the GPS cannot place is left out (see <a class="reference internal" href="../guides/mobile_sites.html#mobile-no-gps"><span class="std std-ref">Months with no GPS fix</span></a>).
+<code class="docutils literal notranslate"><span class="pre">include_gps=False</span></code> returns the measurements alone, as a plain <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>,
+with every row. A fixed site has no GPS and ignores it. For TRX01’s CO2 on 1 June
+2024 (a run on CHPC on 30 October 2026):</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">placed</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"TRX01"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">alone</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"TRX01"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-06-01"</span><span class="p">,</span> <span class="n">include_gps</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">placed</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">placed</span><span class="o">.</span><span class="n">shape</span>
@@ -895,7 +948,7 @@ For TRX01’s CO2 on 1 June 2024 (a run on CHPC on 30 October 2026):</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -918,7 +971,7 @@ For TRX01’s CO2 on 1 June 2024 (a run on CHPC on 30 October 2026):</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#where-a-range-ends">Where a range ends</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#number-of-processes">Number of processes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#workers">Workers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#recent">Recent</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#file-pattern">File pattern</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#include-gps">Include GPS</a></li>
@@ -947,8 +1000,8 @@ For TRX01’s CO2 on 1 June 2024 (a run on CHPC on 30 October 2026):</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -981,7 +1034,7 @@ For TRX01’s CO2 on 1 June 2024 (a run on CHPC on 30 October 2026):</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

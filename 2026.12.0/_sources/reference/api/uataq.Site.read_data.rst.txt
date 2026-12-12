@@ -1,0 +1,5 @@
+uataq.Site.read\_data
+=====================
+
+.. currentmodule:: uataq
+.. automethod:: Site.read_data

@@ -1,0 +1,26 @@
+uataq.timerange.TimeRange
+=========================
+
+.. currentmodule:: uataq.timerange
+
+.. autoclass:: TimeRange
+   :no-members:
+
+
+
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~TimeRange.end
+   ~TimeRange.start
+
+
+
+
+

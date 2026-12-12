@@ -1,0 +1,5 @@
+uataq.filesystem.core.GroupSpace.get\_levels
+============================================
+
+.. currentmodule:: uataq.filesystem.core
+.. automethod:: GroupSpace.get_levels

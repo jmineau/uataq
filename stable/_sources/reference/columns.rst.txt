@@ -6,12 +6,15 @@ Columns
 .. note::
 
     The output under each example on this page is from runs on CHPC on 12
-    October 2026 (:ref:`why it is recorded <recorded-examples>`).
+    October 2026, except the column lists of the ``lgr_ugga`` and
+    ``teledyne_t400`` ``qaqc`` levels (10 December 2026, after the temperature
+    columns were renamed). See :ref:`why it is recorded <recorded-examples>`.
 
 The columns you get depend on the **instrument** and on the **data level** you
-read (``raw``, ``qaqc``, ``calibrated`` or ``final``; see :ref:`data-levels`). This page says what the columns are, level by level,
-for the instruments you are most likely to use. Each section says which
-instrument and level its examples come from.
+read (``raw``, ``qaqc``, ``calibrated`` or ``final``; see :ref:`data-levels`).
+This page says what the columns are, level by level, for the instruments you are
+most likely to use. Each section says which instrument and level its examples
+come from.
 
 .. _wide-tables:
 
@@ -25,17 +28,21 @@ whatever the width of your terminal:
     >>> pd.set_option("display.width", 120)
     >>> pd.set_option("display.max_columns", None)
 
+.. _in-every-table:
+
 In every table
 --------------
 
 - The index is ``Time_UTC``, the time of the measurement in UTC, without a time
-  zone attached. :doc:`/getting_started/first_data` shows how to convert it to local time.
+  zone attached. :doc:`/getting_started/first_data` shows how to convert it to
+  local time.
 - The concentration columns follow one naming pattern for every instrument,
   level and research group: ``CO2d_ppm_cal``, ``O3_ppb``, ``PM2.5_ugm3`` and so
   on. `Column names`_ explains the pattern.
 - :func:`get_obs` and :func:`get_network_obs` add an ``instrument`` column after
   the concentration columns, a text column that names the instrument each row
-  came from. Take a mean with ``mean(numeric_only=True)`` to leave it out.
+  came from. A mean has none for it: take it with ``mean(numeric_only=True)``,
+  which leaves the column out (without it pandas raises a ``TypeError``).
 - uataq renames many of the instruments' other columns to common names, so
   that a quantity has the same name across instruments and groups. For example,
   the ``lgr_ugga``'s cavity pressure is ``Cavity_P_torr`` in the pipeline's
@@ -58,37 +65,98 @@ Concentration columns follow ``{pollutant}[d|channel]_{units}[_cal|_raw]``:
 .. code-block:: python
 
    import uataq
-   from uataq.pollutants import concentration_columns, parse_column
 
    obs = uataq.get_obs("WBB", "CO2", time_range="2024-01")
-   obs[concentration_columns("CO2", obs.columns)]  # CO2d_ppm_cal, not diagnostics
-   parse_column("CH4d_ppm_raw")  # pollutant='CH4', units='ppm', dry=True, calibration='raw'
+   obs[uataq.concentration_columns("CO2", obs.columns)]  # CO2d_ppm_cal, not diagnostics
 
-The two functions are documented on the :mod:`uataq.pollutants` page.
+:func:`~uataq.concentration_columns` is documented on its own page.
 
 ``_cal`` vs ``_raw``: in lin final data ``_cal`` is the calibrated value and
-``_raw`` the uncalibrated one, except for TRX01's ``lgr_ugga_manual_cal``. That
-exception, and the rows where ``_cal`` is empty, are explained under
-:ref:`when-cal-is-empty`.
+``_raw`` the uncalibrated one. For where that is not so, and for rows where
+``_cal`` is empty, see :ref:`when-cal-is-empty`.
 
 Labels, units and expected ranges for plotting are the same for every instrument,
 so uataq leaves them to `lair <https://github.com/jmineau/lair>`_, the group's
 atmospheric-science toolkit: ``lair.pollutants.get_pollutant("CH4").label()``.
 
+.. _air-names:
+
+Temperature, pressure and humidity columns
+------------------------------------------
+
+A column name says **what air it measures**, not what the maker calls it. The
+prefix is the place:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 80
+
+   * - Prefix
+     - The air or part it measures
+   * - ``Ambient_``
+     - The outside air: ``Ambient_T_C``, ``Ambient_RH_pct``, ``Ambient_P_hPa``.
+       The roof sensors of the horel group's trains and buses and the
+       ``met``'s ``Ambient_*`` are outside air, and so are the MetOne
+       samplers' own temperature and pressure (see below).
+   * - ``Room_``
+     - The air in the shelter: ``Room_T_C`` of the ``licor_6262``.
+   * - ``Instrument_``
+     - Inside the analyzer's case, not its sample: the ``lgr_ugga``'s
+       ``Instrument_T_C``, the Teledynes' ``Instrument_T_C`` (their box
+       temperature), the ``licor_6262``'s ``Instrument_T_C`` (its IRGA).
+   * - ``Internal_``
+     - Inside the sensor unit: the sample in the cell or cavity (``Internal_P_torr``,
+       ``Internal_T_C`` of the analyzers), and the MetOne particle monitors'
+       ``Internal_RH_pct``, taken inside the instrument. The cell's name in the pipeline's
+       files (``Cavity_*``) is ``Internal_*`` here.
+   * - ``Case_``, ``Box_``, ``Logger_``
+     - The ``met``'s case and enclosure, and the data logger's own panel
+       (``Logger_T_C``).
+
+Where the maker's word differs from this rule, uataq follows the rule (the
+evidence is in :ref:`column-names-evidence`):
+
+.. list-table::
+   :header-rows: 1
+   :widths: 22 22 56
+
+   * - Column
+     - The maker's word
+     - What it measures
+   * - ``Instrument_T_C`` of the ``lgr_ugga`` (raw ``AmbT``)
+     - "ambient temperature"
+     - The analyzer's own temperature.
+   * - ``Ambient_P_hPa`` of the ``metone_es405`` (raw ``PRES``)
+     - "internal barometric pressure"
+     - The pressure of the outside air.
+   * - ``Ambient_T_C`` and ``Ambient_P_hPa`` of the ``metone_es642``
+     - "ambient temperature", "ambient barometric pressure"
+     - The same, in both groups. Its humidity, taken inside the instrument
+       after the inlet heater, is ``Internal_RH_pct``.
+   * - ``Room_T_C`` of the ``licor_6262`` (raw ``Room_T_Avg``)
+     - Room temperature
+     - The logger's thermistor in the shelter: warm air, not outside air.
+
+The ``metone_es405``'s temperature stays ``Internal_T_C``: it is the unit's
+internal temperature, between the roof's and the enclosure's.
+
+:func:`read_data` returns one table for each instrument, so two instruments at a
+site that both have an ``Ambient_T_C`` (a train's roof sensor and its
+``metone_es642``) never share a column. Their ``Ambient_T_C`` are two sensors of
+the same air.
+
 The CO2 and CH4 analyzers
 -------------------------
 
-This section is about the lin group's greenhouse gas analyzers: the
-``lgr_ugga`` (a Los Gatos Research analyzer, which measures CO2 and CH4) and the
+This section is about the lin group's greenhouse gas analyzers: the ``lgr_ugga``
+(a Los Gatos Research analyzer, which measures CO2 and CH4) and the
 ``licor_6262`` and ``licor_7000`` (LI-COR analyzers, which measure CO2 only).
-They are the only instruments with a ``calibrated`` level. Each row is one
-record of the analyzer, about every 10 seconds. The examples read the
-``lgr_ugga`` at WBB on 2 June 2025 and the ``licor_7000`` at SUG on the same day.
+Each row is one record of the analyzer, about every 10 seconds. The examples
+read the ``lgr_ugga`` at WBB on 2 June 2025 and the ``licor_7000`` at SUG on the
+same day.
 
-
-What each level holds, and which rows ``final`` keeps, is on
+What each level is, and which rows ``final`` keeps, is on
 :doc:`/guides/data_levels_and_flags`.
-
 
 Final
 ^^^^^
@@ -134,7 +202,7 @@ Calibrated
 
 .. code-block:: pycon
 
-    >>> cal = uataq.read_data("WBB", "lgr_ugga", lvl="calibrated", time_range="2025-06-02")["lgr_ugga"]
+    >>> cal = uataq.read_data("WBB", "lgr_ugga", level="calibrated", time_range="2025-06-02")["lgr_ugga"]
     >>> cal.columns.tolist()
     ['CO2d_ppm_cal', 'CO2d_ppm_raw', 'CO2d_m', 'CO2d_b', 'CO2d_n', 'CO2d_rsq', 'CO2d_rmse', 'ID_CO2', 'CH4d_ppm_cal', 'CH4d_ppm_raw', 'CH4d_m', 'CH4d_b', 'CH4d_n', 'CH4d_rsq', 'CH4d_rmse', 'ID_CH4', 'QAQC_Flag']
     >>> cal[["CO2d_ppm_cal", "CO2d_ppm_raw", "CO2d_m", "CO2d_b", "CO2d_n", "CO2d_rsq", "CO2d_rmse"]].head(3)
@@ -189,9 +257,9 @@ QAQC
 
 .. code-block:: pycon
 
-    >>> qaqc = uataq.read_data("WBB", "lgr_ugga", lvl="qaqc", time_range="2025-06-02")["lgr_ugga"]
+    >>> qaqc = uataq.read_data("WBB", "lgr_ugga", level="qaqc", time_range="2025-06-02")["lgr_ugga"]
     >>> qaqc.columns.tolist()
-    ['CH4_ppm', 'CH4_ppm_sd', 'H2O_ppm', 'H2O_ppm_sd', 'CO2_ppm', 'CO2_ppm_sd', 'CH4d_ppm', 'CH4d_ppm_sd', 'CO2d_ppm', 'CO2d_ppm_sd', 'Internal_P_torr', 'Internal_P_torr_sd', 'Internal_T_C', 'Internal_T_C_sd', 'Ambient_T_C', 'Ambient_T_C_sd', 'RingDown0_us', 'RingDown0_us_sd', 'RingDown1_us', 'RingDown1_us_sd', 'Fit_Flag', 'ID', 'ID_CO2', 'ID_CH4', 'QAQC_Flag']
+    ['CH4_ppm', 'CH4_ppm_sd', 'H2O_ppm', 'H2O_ppm_sd', 'CO2_ppm', 'CO2_ppm_sd', 'CH4d_ppm', 'CH4d_ppm_sd', 'CO2d_ppm', 'CO2d_ppm_sd', 'Internal_P_torr', 'Internal_P_torr_sd', 'Internal_T_C', 'Internal_T_C_sd', 'Instrument_T_C', 'Instrument_T_C_sd', 'RingDown0_us', 'RingDown0_us_sd', 'RingDown1_us', 'RingDown1_us_sd', 'Fit_Flag', 'ID', 'ID_CO2', 'ID_CH4', 'QAQC_Flag']
 
 .. list-table::
    :header-rows: 1
@@ -216,7 +284,7 @@ QAQC
      - What the analyzer was sampling; see :ref:`analyzer-id`.
    * - ``QAQC_Flag``
      - The pipeline's flag; see :ref:`flags`.
-   * - ``Internal_*``, ``Ambient_T_C``, ``RingDown*``
+   * - ``Internal_*``, ``Instrument_T_C``, ``RingDown*``
      - The analyzer's own measurements of its state (cavity pressure and
        temperature, and so on), with their ``_sd``.
 
@@ -227,19 +295,39 @@ vapor reading, in parts per thousand (not ppm like ``H2O_ppm``, which the
 pipeline computes from the cavity's humidity and pressure).
 
 
+Raw
+^^^
+
+The analyzer's columns as they were logged, with ``ID`` but without ``ID_CO2``,
+``ID_CH4`` or ``QAQC_Flag``, which the pipeline adds at ``qaqc``:
+
+.. code-block:: pycon
+
+    >>> raw = uataq.read_data("WBB", "lgr_ugga", level="raw", time_range="2025-06-02")["lgr_ugga"]
+    >>> raw.columns.tolist() == [c for c in qaqc.columns if c not in ("ID_CO2", "ID_CH4", "QAQC_Flag")]
+    True
+    >>> len(raw)
+    8845
+
+The ``lgr_ugga`` clocks ran on Mountain time until 29 December 2015, when they
+were switched to UTC: uataq converts the times logged before that day to UTC and
+leaves out the rows of the day itself, as the pipeline does for ``qaqc``. Both
+passes through the hour that repeats when daylight saving ends (1 to 2 a.m.) are
+taken as daylight time, as in the pipeline.
+
 Other instruments
 -----------------
 
 The lin group's other instruments (the Teledyne analyzers, the 2B ozone
-monitor, the MetOne particle monitor, and so on) have no ``calibrated`` level
-and no ``_cal`` or ``_raw`` columns. Their ``qaqc`` level has the instrument's
+monitor, the MetOne particle monitor, and so on) have no ``_cal`` or ``_raw``
+columns. Their ``qaqc`` level has the instrument's
 columns and ``QAQC_Flag``; their ``final`` level keeps the rows that pass
 QAQC and only a few columns. For the ``teledyne_t400`` (ozone) at
 WBB on 2 June 2025:
 
 .. code-block:: pycon
 
-    >>> ozone = uataq.read_data("WBB", "teledyne_t400", lvl="qaqc", time_range="2025-06-02")["teledyne_t400"]
+    >>> ozone = uataq.read_data("WBB", "teledyne_t400", level="qaqc", time_range="2025-06-02")["teledyne_t400"]
     >>> ozone.columns.tolist()
     ['O3_ppb_std', 'O3_Meas_mV', 'O3_Ref_mV', 'O3_Gen_mV', 'O3_Drive_mV', 'Photo_Power_mV', 'Internal_P_inHgA', 'Flow_mLpm', 'Internal_T_C', 'Photo_Lamp_T_C', 'O3_Scrub_T_C', 'O3_Gen_T_C', 'Instrument_T_C', 'Slope', 'Offset', 'O3_ppb', 'Test_mV', 'QAQC_Flag']
     >>> uataq.read_data("WBB", "teledyne_t400", time_range="2025-06-02")["teledyne_t400"].columns.tolist()
@@ -260,7 +348,7 @@ group's. The ``qaqc`` level of the ozone monitor (``2b_205``) on TRX01 on 1 June
 
 .. code-block:: pycon
 
-    >>> o3 = uataq.read_data("TRX01", "2b_205", lvl="qaqc", group="horel", time_range="2024-06-01")["2b_205"]
+    >>> o3 = uataq.read_data("TRX01", "2b_205", level="qaqc", group="horel", time_range="2024-06-01")["2b_205"]
     >>> o3.columns.tolist()
     ['O3_ppb', 'Flow_Lpm', 'Internal_T_C', 'Internal_P_hPa', 'QAQC_Flag']
 
@@ -271,5 +359,5 @@ Next
 
 - :doc:`/guides/data_levels_and_flags`: what each level is for, what ``final``
   keeps, the flags, and the rows where ``_cal`` is empty.
-- :mod:`uataq.pollutants`: the functions that pick the concentration columns out of a
-  table and parse their names.
+- :func:`~uataq.concentration_columns`: picks the concentration columns
+  out of a table.

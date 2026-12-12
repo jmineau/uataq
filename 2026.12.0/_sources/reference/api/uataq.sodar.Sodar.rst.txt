@@ -1,0 +1,27 @@
+uataq.sodar.Sodar
+=================
+
+.. currentmodule:: uataq.sodar
+
+.. autoclass:: Sodar
+   :no-members:
+
+
+
+
+
+
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :toctree:
+
+   ~Sodar.get_files
+   ~Sodar.get_winds_at_height
+   ~Sodar.parse
+   ~Sodar.read_data
+
+
+

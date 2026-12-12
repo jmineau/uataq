@@ -1,0 +1,33 @@
+﻿uataq.sodar
+===========
+
+.. automodule:: uataq.sodar
+   :no-members:
+
+
+
+
+.. rubric:: Functions
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   list_stations
+
+
+
+.. rubric:: Classes
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   Sodar
+
+
+
+
+
+
+

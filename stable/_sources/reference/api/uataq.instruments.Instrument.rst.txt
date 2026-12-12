@@ -1,0 +1,40 @@
+uataq.instruments.Instrument
+============================
+
+.. currentmodule:: uataq.instruments
+
+.. autoclass:: Instrument
+   :no-members:
+
+
+
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~Instrument.active_range
+   ~Instrument.model
+   ~Instrument.pollutants
+
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :toctree:
+
+   ~Instrument.clip_to_active
+   ~Instrument.get_datafiles
+   ~Instrument.get_highest_level
+   ~Instrument.plan_reads
+   ~Instrument.read_data
+   ~Instrument.resolve_group
+   ~Instrument.standardize_data
+
+
+

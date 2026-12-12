@@ -1,0 +1,5 @@
+uataq.instruments.Instrument.get\_highest\_level
+================================================
+
+.. currentmodule:: uataq.instruments
+.. automethod:: Instrument.get_highest_level

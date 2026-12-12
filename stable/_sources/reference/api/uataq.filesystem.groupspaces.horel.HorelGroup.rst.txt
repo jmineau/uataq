@@ -1,0 +1,47 @@
+uataq.filesystem.groupspaces.horel.HorelGroup
+=============================================
+
+.. currentmodule:: uataq.filesystem.groupspaces.horel
+
+.. autoclass:: HorelGroup
+   :no-members:
+   :show-inheritance:
+
+
+
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~HorelGroup.datafiles
+   ~HorelGroup.name
+
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :toctree:
+
+   ~HorelGroup.get_datafile_key
+   ~HorelGroup.get_datafiles
+   ~HorelGroup.get_files
+   ~HorelGroup.get_highest_level
+   ~HorelGroup.get_levels
+   ~HorelGroup.raw_only_until
+   ~HorelGroup.standardize_data
+
+
+
+
+.. rubric:: Inherited
+
+
+From :class:`~.GroupSpace`: :py:obj:`~.GroupSpace.get_datafile_class`
+
+

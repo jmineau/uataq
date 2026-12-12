@@ -1,0 +1,6 @@
+uataq.network.LEVEL\_COLORS
+===========================
+
+.. currentmodule:: uataq.network
+
+.. autodata:: LEVEL_COLORS

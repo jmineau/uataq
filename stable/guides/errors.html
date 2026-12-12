@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>When there is nothing to read &#8212; UATAQ 2026.11.1 documentation</title>
+    <title>When there is nothing to read &#8212; UATAQ 2026.12.0</title>
   
   
   
@@ -26,48 +26,56 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c5defd60" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=141ae7bb"></script>
+    <script src="../_static/documentation_options.js?v=221dbd49"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'guides/errors';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/uataq/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.11.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/uataq-icon-light.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Reference" href="../reference/index.html" />
     <link rel="prev" title="Mobile sites" href="mobile_sites.html" />
+  
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.1" />
+  <meta name="docsearch:version" content="2026.12.0" />
   
     
     <script src="../_static/searchtools.js"></script>
     <script src="../_static/language_data.js"></script>
     <script src="../searchindex.js"></script>
   
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UATAQ">
+  <meta property="og:title" content="When there is nothing to read">
+  <meta property="og:description" content="Read UATAQ data">
+
   </head>
   <body data-default-mode="">
   
@@ -109,7 +117,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -128,8 +136,14 @@
   
   
   
+    
+    
+      
+    
+    
+    <img src="../_static/uataq-icon-light.svg" class="logo__image only-light" alt="UATAQ"/>
+    <img src="../_static/uataq-icon-dark.svg" class="logo__image only-dark pst-js-only" alt="UATAQ"/>
   
-    <p class="title logo__title">UATAQ 2026.11.1 documentation</p>
   
 </a></div>
     
@@ -165,8 +179,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -213,14 +227,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -255,7 +269,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -269,7 +283,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -307,8 +321,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -346,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -432,7 +446,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -461,16 +475,19 @@
 <p class="admonition-title">Note</p>
 <p>The output under each example on this page is from a run on CHPC on 15
 October 2026, except under “Pollutant or site not found” and “A level asked
-of get_obs” (19 October 2026) and under “A group that does not log the
-instrument” (30 October 2026). The archive keeps growing, so what a read
-returns will have moved on by the time you read this (<a class="reference internal" href="../getting_started/first_data.html#recorded-examples"><span class="std std-ref">why the output
-is recorded</span></a>).</p>
+of get_obs” (19 October 2026), under “A group that does not log the
+instrument” (2 December 2026) and under “Network surprises” (16 November
+2026). The archive keeps growing, so what a read returns will have moved on
+by the time you read this (<a class="reference internal" href="../getting_started/first_data.html#recorded-examples"><span class="std std-ref">why the output is recorded</span></a>).</p>
 </div>
 <p>The archive has gaps. Sites close, instruments are removed or break, and some
 months are missing. A read then raises an error or comes back empty. Each case
 below says what you see, what it means and what to do.</p>
-<p>First, turn on the log. The package reports why it skipped something as a
-warning, and Python shows nothing from a library unless you ask:</p>
+<p>A read that finds nothing raises an error, or comes back with a Python warning
+(<code class="docutils literal notranslate"><span class="pre">EmptyResultWarning</span></code>, <code class="docutils literal notranslate"><span class="pre">DroppedPollutantWarning</span></code> or <code class="docutils literal notranslate"><span class="pre">DataFileWarning</span></code>),
+and both show without any setup. The log says more: why an instrument or a file
+was skipped. Python shows nothing from a library unless you ask, so turn the
+log on:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 
 <span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">WARNING</span><span class="p">)</span>
@@ -512,45 +529,46 @@ When the message lists several instruments, <code class="docutils literal notran
 was looked for and not found, and <code class="docutils literal notranslate"><span class="pre">name</span> <span class="pre">not</span> <span class="pre">read:</span> <span class="pre">...</span></code> means it was skipped,
 with the reason.</p>
 <p>A file can hold no rows, so the periods are not the days with data. To see those,
-use <a class="reference internal" href="../api/uataq.Network.get_availability.html#uataq.Network.get_availability" title="uataq.Network.get_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_availability()</span></code></a>, and add <code class="docutils literal notranslate"><span class="pre">&quot;qaqc&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">lvls</span></code> to see
+use <a class="reference internal" href="../reference/api/uataq.Network.get_availability.html#uataq.Network.get_availability" title="uataq.Network.get_availability"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.get_availability()</span></code></a>, and add <code class="docutils literal notranslate"><span class="pre">&quot;qaqc&quot;</span></code> to <code class="docutils literal notranslate"><span class="pre">levels</span></code> to see
 whether the instrument measured at all.</p>
 </section>
 <section id="instrument-inactive">
 <h2>Instrument inactive<a class="headerlink" href="#instrument-inactive" title="Link to this heading">#</a></h2>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">wbb</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2010"</span><span class="p">)</span>
-<span class="go">WARNING:uataq.sites:Not reading lgr_ugga@WBB: lgr_ugga@WBB is inactive in given time_range</span>
+<span class="go">WARNING:uataq.sites:Not reading lgr_ugga@WBB: lgr_ugga@WBB was installed from 2013-10-09 and is still installed; the range asked for is outside it</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="w">  </span><span class="c">...</span>
-<span class="gr">uataq.errors.ReaderError</span>: <span class="n">No final data found for CO2 at WBB: lgr_ugga not read: lgr_ugga@WBB is inactive in given time_range.</span>
+<span class="gr">uataq.errors.ReaderError</span>: <span class="n">No final data found for CO2 at WBB: lgr_ugga not read: lgr_ugga@WBB was installed from 2013-10-09 and is still installed; the range asked for is outside it.</span>
 </pre></div>
 </div>
-<p>The instrument was not installed at the site in that range. Its window is its
-<code class="docutils literal notranslate"><span class="pre">active_range</span></code> (see <a class="reference internal" href="find_sites_and_data.html#sites-in-code"><span class="std std-ref">Which sites measure what</span></a>; <a class="reference internal" href="../reference/sites_and_instruments.html"><span class="doc">Sites and instruments</span></a>
-lists every instrument’s dates). A range that only touches the window, such
-as one that ends the day the instrument was installed, counts as outside it. A
-range that overlaps the window only in part is cut down to it, with no error.</p>
+<p>The instrument was not installed at the site in that range
+(<a class="reference internal" href="../reference/sites_and_instruments.html"><span class="doc">Sites and instruments</span></a> lists every instrument’s dates). A range
+that starts at or after the instrument’s removal date counts as outside the
+window. A range includes its end, so one that ends on the installation day
+is inside it. A range that overlaps the window only in part is cut down to it,
+with no error.</p>
 <p>Dates after a site was taken down give this error too: HDP after 7 February
 2025, and SUG’s CO2 after 22 August 2025. That includes
 <code class="docutils literal notranslate"><span class="pre">get_recent_obs(&quot;HDP&quot;,</span> <span class="pre">pollutants=&quot;CO2&quot;)</span></code>: nothing is recent at a site that
 stopped.</p>
 </section>
 <section id="zero-rows-no-error">
-<h2>Zero rows, no error<a class="headerlink" href="#zero-rows-no-error" title="Link to this heading">#</a></h2>
+<span id="zero-rows"></span><h2>Zero rows, no error<a class="headerlink" href="#zero-rows-no-error" title="Link to this heading">#</a></h2>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">wbb_obs</span> <span class="o">=</span> <span class="n">wbb</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-03"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wbb_obs</span><span class="p">))</span>
 <span class="go">206114</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">wbb</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2024-03-04"</span><span class="p">)))</span>
-<span class="go">&lt;stdin&gt;:1: EmptyResultWarning: No final data found for CO2 at WBB (2024-03-04 00:00:00 to 2024-03-05 00:00:00): the files for lgr_ugga exist but hold no data in that range.</span>
+<span class="go">&lt;stdin&gt;:1: EmptyResultWarning: No final data found for CO2 at WBB (2024-03-04 00:00:00 to 2024-03-04 23:59:59.999999999): the files for lgr_ugga exist but hold no data in that range.</span>
 <span class="go">0</span>
 </pre></div>
 </div>
 <p>The month has a file, but there are no rows on that day, at any level (<code class="docutils literal notranslate"><span class="pre">raw</span></code>
-too): the instrument recorded nothing. The read did not fail, so you get an empty
-table and a warning, <code class="docutils literal notranslate"><span class="pre">uataq.errors.EmptyResultWarning</span></code>. It is a Python warning,
-so it shows without the log. <code class="docutils literal notranslate"><span class="pre">get_recent_obs</span></code> and <code class="docutils literal notranslate"><span class="pre">get_network_obs</span></code> warn the
-same way when their table has no rows, and so does <code class="docutils literal notranslate"><span class="pre">get_obs</span></code> at a mobile site
-whose rows found no GPS fix (see <a class="reference internal" href="mobile_sites.html#mobile-no-gps"><span class="std std-ref">Months with no GPS fix</span></a>). To silence it, for a loop
-over days that may be empty:</p>
+too): the instrument recorded nothing. The read did not fail, so you get an
+empty table and a warning, <code class="docutils literal notranslate"><span class="pre">uataq.errors.EmptyResultWarning</span></code>.
+<code class="docutils literal notranslate"><span class="pre">get_recent_obs</span></code> warns the same way, and <code class="docutils literal notranslate"><span class="pre">get_network_obs</span></code> warns for each
+site whose rows are empty, and so does <code class="docutils literal notranslate"><span class="pre">get_obs</span></code> at a mobile site whose rows
+found no GPS fix (see <a class="reference internal" href="mobile_sites.html#mobile-no-gps"><span class="std std-ref">Months with no GPS fix</span></a>). To silence it, for a loop over days
+that may be empty:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">uataq</span>
@@ -575,17 +593,17 @@ over days that may be empty:</p>
 <h2>One of several pollutants missing<a class="headerlink" href="#one-of-several-pollutants-missing" title="Link to this heading">#</a></h2>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">both</span> <span class="o">=</span> <span class="n">wbb</span><span class="o">.</span><span class="n">get_obs</span><span class="p">([</span><span class="s2">"CO2"</span><span class="p">,</span> <span class="s2">"O3"</span><span class="p">],</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2021-08"</span><span class="p">)</span>
 <span class="go">WARNING:uataq.sites:Error reading lgr_ugga@WBB data from lin groupspace: No files found within the specified time range (files run from 2014-02 to 2026-10, with gaps).</span>
-<span class="go">&lt;stdin&gt;:1: DroppedPollutantWarning: No final data found for CO2 at WBB (2021-08-01 00:00:00 to 2021-09-01 00:00:00): lgr_ugga gave none, so the table leaves out CO2.</span>
+<span class="go">&lt;stdin&gt;:1: DroppedPollutantWarning: No final data found for CO2 at WBB (2021-08-01 00:00:00 to 2021-08-31 23:59:59.999999999): lgr_ugga gave none, so the table leaves out CO2.</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">both</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="go">['O3_ppb', 'instrument']</span>
 </pre></div>
 </div>
 <p>When you ask for several pollutants, the ones with data come back and the ones
 without are left out. A warning, <code class="docutils literal notranslate"><span class="pre">uataq.errors.DroppedPollutantWarning</span></code>, names
-each of them and the instruments that gave none. It is a Python warning, so it
-shows without the log. To see why an instrument gave none, ask for that
-pollutant alone: the error is the one under <a class="reference internal" href="#no-data-found">No data found</a>. A read of several
-raises that error only when none of them has data. To silence the warning:</p>
+each of them and the instruments that gave none. To see why an instrument gave
+none, ask for that pollutant alone: the error is the one under <a class="reference internal" href="#no-data-found">No data found</a>.
+A read of several raises that error only when none of them has data. To silence
+the warning:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">uataq</span>
@@ -608,9 +626,9 @@ give none, so check the columns you got.</p>
 <span class="gp">... </span>        <span class="nb">print</span><span class="p">(</span><span class="n">sid</span><span class="p">,</span> <span class="s2">"has no CO2 data in June 2025"</span><span class="p">)</span>
 <span class="gp">...</span>
 <span class="go">WBB 250687 rows</span>
-<span class="go">WARNING:uataq.sites:Not reading licor_6262@SUG: licor_6262@SUG is inactive in given time_range</span>
+<span class="go">WARNING:uataq.sites:Not reading licor_6262@SUG: licor_6262@SUG was installed from 2005-01-11 until 2022-02-12; the range asked for is outside it</span>
 <span class="go">SUG 239760 rows</span>
-<span class="go">WARNING:uataq.sites:Not reading lgr_ugga@HDP: lgr_ugga@HDP is inactive in given time_range</span>
+<span class="go">WARNING:uataq.sites:Not reading lgr_ugga@HDP: lgr_ugga@HDP was installed from 2016-07-20 until 2025-02-08; the range asked for is outside it</span>
 <span class="go">HDP has no CO2 data in June 2025</span>
 </pre></div>
 </div>
@@ -631,7 +649,7 @@ problem.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBBB"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06"</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="w">  </span><span class="c">...</span>
-<span class="gr">ValueError</span>: <span class="n">Site 'WBBB' not found in the configuration file.</span>
+<span class="gr">ValueError</span>: <span class="n">Site 'WBBB' not found in the configuration file. The site IDs are in uataq.laboratory.sites.</span>
 </pre></div>
 </div>
 <p>The first message is for a name that no uataq instrument measures: a
@@ -641,21 +659,24 @@ site does measure, spelled as in the columns. You can also print
 <code class="docutils literal notranslate"><span class="pre">sorted(site.pollutants)</span></code>. For a site, check the ID against
 <code class="docutils literal notranslate"><span class="pre">uataq.laboratory.sites</span></code>. The case does not matter for either.</p>
 <p><code class="docutils literal notranslate"><span class="pre">read_data</span></code> has a similar error when you name an instrument the site does not
-have (<code class="docutils literal notranslate"><span class="pre">InstrumentNotFoundError</span></code>, which lists the site’s instruments).</p>
+have (<code class="docutils literal notranslate"><span class="pre">InstrumentNotFoundError</span></code>, which lists the site’s instruments). It is a
+<code class="docutils literal notranslate"><span class="pre">KeyError</span></code>, as a missing key of <code class="docutils literal notranslate"><span class="pre">site.instruments</span></code> is.</p>
 </section>
 <section id="a-level-asked-of-get-obs">
 <h2>A level asked of get_obs<a class="headerlink" href="#a-level-asked-of-get-obs" title="Link to this heading">#</a></h2>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">lvl</span><span class="o">=</span><span class="s2">"qaqc"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06"</span><span class="p">)</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"qaqc"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06"</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="w">  </span><span class="c">...</span>
-<span class="gr">TypeError</span>: <span class="n">get_obs() got an unexpected keyword argument 'lvl'. get_obs always reads the final level; to read another, call read_data(..., lvl='qaqc').</span>
+<span class="gr">TypeError</span>: <span class="n">get_obs() got an unexpected keyword argument 'level'</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">get_obs</span></code> takes no level: it always reads <code class="docutils literal notranslate"><span class="pre">final</span></code>. <code class="docutils literal notranslate"><span class="pre">level=</span></code> raises the same
-error. To read another level, call <code class="docutils literal notranslate"><span class="pre">read_data</span></code>, which gives a dictionary with
-one table for each instrument:
-<code class="docutils literal notranslate"><span class="pre">uataq.read_data(&quot;WBB&quot;,</span> <span class="pre">&quot;lgr_ugga&quot;,</span> <span class="pre">lvl=&quot;qaqc&quot;,</span> <span class="pre">time_range=&quot;2025-06&quot;)</span></code>.
+<p><code class="docutils literal notranslate"><span class="pre">get_obs</span></code> takes no level: it always reads <code class="docutils literal notranslate"><span class="pre">final</span></code>. To read another level,
+call <code class="docutils literal notranslate"><span class="pre">read_data</span></code>, which gives a dictionary with one table for each instrument:
+<code class="docutils literal notranslate"><span class="pre">uataq.read_data(&quot;WBB&quot;,</span> <span class="pre">&quot;lgr_ugga&quot;,</span> <span class="pre">level=&quot;qaqc&quot;,</span> <span class="pre">time_range=&quot;2025-06&quot;)</span></code>.
 <a class="reference internal" href="data_levels_and_flags.html#data-levels"><span class="std std-ref">The four levels</span></a> says what each level is for.</p>
+<p>Python raises the same <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for any other keyword <code class="docutils literal notranslate"><span class="pre">get_obs</span></code> does not
+take. That catches a misspelled <code class="docutils literal notranslate"><span class="pre">time_rnge=</span></code>, which would otherwise have read
+the whole archive instead of the range you meant.</p>
 </section>
 <section id="a-group-that-does-not-log-the-instrument">
 <h2>A group that does not log the instrument<a class="headerlink" href="#a-group-that-does-not-log-the-instrument" title="Link to this heading">#</a></h2>
@@ -667,7 +688,7 @@ one table for each instrument:
 <span class="gp">&gt;&gt;&gt; </span><span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">group</span><span class="o">=</span><span class="s2">"hore1"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06"</span><span class="p">)</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="w">  </span><span class="c">...</span>
-<span class="gr">ValueError</span>: <span class="n">Invalid group: hore1</span>
+<span class="gr">uataq.errors.InvalidGroupError</span>: <span class="n">Invalid group: hore1</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">group</span></code> (see <a class="reference internal" href="../reference/input_parameters.html#input-group"><span class="std std-ref">Research group</span></a>) is <code class="docutils literal notranslate"><span class="pre">&quot;lin&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;horel&quot;</span></code>. The first error
@@ -676,26 +697,28 @@ instrument at WBB, and the horel group none. The second is for a name that is
 neither group. A site’s <code class="docutils literal notranslate"><span class="pre">groups</span></code> (<code class="docutils literal notranslate"><span class="pre">sorted(wbb.groups)</span></code> is <code class="docutils literal notranslate"><span class="pre">['lin']</span></code>, and
 the Groups column of <a class="reference internal" href="../reference/sites_and_instruments.html"><span class="doc">Sites and instruments</span></a> lists them) says
 which archives log it. Leave <code class="docutils literal notranslate"><span class="pre">group</span></code> out and each instrument picks its own.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">group</span></code> that is not a name or a dictionary of instrument names to group
+names (a list, say) raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>, and a dictionary with a key that is
+not an instrument at the site (<code class="docutils literal notranslate"><span class="pre">&quot;lgr-ugga&quot;</span></code> for <code class="docutils literal notranslate"><span class="pre">&quot;lgr_ugga&quot;</span></code>) raises a
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> that lists the site’s instruments. A key’s case does not matter.</p>
 </section>
 <section id="a-level-the-instrument-does-not-have">
 <h2>A level the instrument does not have<a class="headerlink" href="#a-level-the-instrument-does-not-have" title="Link to this heading">#</a></h2>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"teledyne_t400"</span><span class="p">,</span> <span class="n">lvl</span><span class="o">=</span><span class="s2">"calibrated"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06"</span><span class="p">)</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"teledyne_t400"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="s2">"calibrated"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06"</span><span class="p">)</span>
 <span class="go">WARNING:uataq.sites:Error reading teledyne_t400@WBB data from lin groupspace: teledyne_t400@WBB has no calibrated level (it has raw, qaqc and final).</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="w">  </span><span class="c">...</span>
-<span class="gr">uataq.errors.ReaderError</span>: <span class="n">No calibrated data found for ['teledyne_t400'] at WBB: teledyne_t400 in lin groupspace: teledyne_t400@WBB has no calibrated level (it has raw, qaqc and final).</span>
+<span class="gr">uataq.errors.ReaderError</span>: <span class="n">No calibrated data found for teledyne_t400 at WBB: teledyne_t400 in lin groupspace: teledyne_t400@WBB has no calibrated level (it has raw, qaqc and final).</span>
 </pre></div>
 </div>
 <p>Not every instrument has every level, and the message lists the ones this
-instrument has, from least to most processed. Only the lin group’s CO2 and CH4
-analyzers have a <code class="docutils literal notranslate"><span class="pre">calibrated</span></code> level, and not TRX01’s <code class="docutils literal notranslate"><span class="pre">lgr_ugga_manual_cal</span></code>
-(see <a class="reference internal" href="data_levels_and_flags.html#when-cal-is-empty"><span class="std std-ref">When _cal is empty</span></a>), so every other instrument, and every instrument in the
-horel archive, gives this error for it. Leave <code class="docutils literal notranslate"><span class="pre">lvl</span></code> out to read the highest
-level the instrument has.</p>
+instrument has, from least to most processed. Only some instruments have
+<code class="docutils literal notranslate"><span class="pre">calibrated</span></code> (<a class="reference internal" href="data_levels_and_flags.html#which-level"><span class="std std-ref">Which level a read gives</span></a>), so the others give this error for it.
+Leave <code class="docutils literal notranslate"><span class="pre">level</span></code> out to read the highest level the instrument has.</p>
 <p>When <code class="docutils literal notranslate"><span class="pre">read_data</span></code> names several instruments, one without the level is logged
 and left out, and the others are returned. The error is raised only when none
 has it:</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"lgr_ugga"</span><span class="p">,</span> <span class="s2">"teledyne_t400"</span><span class="p">],</span> <span class="n">lvl</span><span class="o">=</span><span class="s2">"calibrated"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06"</span><span class="p">)</span>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"lgr_ugga"</span><span class="p">,</span> <span class="s2">"teledyne_t400"</span><span class="p">],</span> <span class="n">level</span><span class="o">=</span><span class="s2">"calibrated"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06"</span><span class="p">)</span>
 <span class="go">WARNING:uataq.sites:Error reading teledyne_t400@WBB data from lin groupspace: teledyne_t400@WBB has no calibrated level (it has raw, qaqc and final).</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 <span class="go">['lgr_ugga']</span>
@@ -704,35 +727,29 @@ has it:</p>
 <p>A level that is not one of <code class="docutils literal notranslate"><span class="pre">raw</span></code>, <code class="docutils literal notranslate"><span class="pre">qaqc</span></code>, <code class="docutils literal notranslate"><span class="pre">calibrated</span></code> or <code class="docutils literal notranslate"><span class="pre">final</span></code> raises
 <code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">Invalid</span> <span class="pre">data</span> <span class="pre">level</span></code> and lists the four.</p>
 </section>
+<section id="a-file-that-is-not-what-the-reader-expects">
+<h2>A file that is not what the reader expects<a class="headerlink" href="#a-file-that-is-not-what-the-reader-expects" title="Link to this heading">#</a></h2>
+<p>A file that cannot be read as the instrument’s is skipped with a
+<code class="docutils literal notranslate"><span class="pre">uataq.errors.DataFileWarning</span></code> that names it and says why, and the other
+months are still read. What counts as such a file, and what the read does for
+each case, is in <a class="reference internal" href="../reference/api/uataq.errors.DataFileWarning.html#uataq.errors.DataFileWarning" title="uataq.errors.DataFileWarning"><code class="xref py py-class docutils literal notranslate"><span class="pre">DataFileWarning</span></code></a>.
+<a class="reference internal" href="../reference/api/uataq.gsv.get_obs.html#uataq.gsv.get_obs" title="uataq.gsv.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">uataq.gsv.get_obs()</span></code></a> and <a class="reference internal" href="../reference/api/uataq.sodar.Sodar.html#uataq.sodar.Sodar" title="uataq.sodar.Sodar"><code class="xref py py-class docutils literal notranslate"><span class="pre">uataq.sodar.Sodar</span></code></a> raise
+<a class="reference internal" href="../reference/api/uataq.errors.ParserError.html#uataq.errors.ParserError" title="uataq.errors.ParserError"><code class="xref py py-class docutils literal notranslate"><span class="pre">ParserError</span></code></a> instead (see its page).</p>
+</section>
 <section id="network-surprises">
 <h2>Network surprises<a class="headerlink" href="#network-surprises" title="Link to this heading">#</a></h2>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">uataq</span><span class="o">.</span><span class="n">get_network_obs</span><span class="p">([</span><span class="s2">"HDP"</span><span class="p">],</span> <span class="s2">"CO2"</span><span class="p">,</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06"</span><span class="p">)</span>
-<span class="go">WARNING:uataq.sites:Not reading lgr_ugga@HDP: lgr_ugga@HDP is inactive in given time_range</span>
-<span class="go">WARNING:uataq.network:Error reading data from HDP: No data found for ['lgr_ugga'] at HDP: lgr_ugga not read: lgr_ugga@HDP is inactive in given time_range.</span>
+<span class="go">WARNING:uataq.sites:Not reading lgr_ugga@HDP: lgr_ugga@HDP was installed from 2016-07-20 until 2025-02-08; the range asked for is outside it</span>
+<span class="go">WARNING:uataq.network:Error reading data from HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP was installed from 2016-07-20 until 2025-02-08; the range asked for is outside it.</span>
 <span class="gt">Traceback (most recent call last):</span>
 <span class="w">  </span><span class="c">...</span>
-<span class="gr">uataq.errors.ReaderError</span>: <span class="n">No data found for CO2 in any site.</span>
+<span class="gr">uataq.errors.ReaderError</span>: <span class="n">No data found for CO2 in any site. HDP: No final data found for CO2 at HDP: lgr_ugga not read: lgr_ugga@HDP was installed from 2016-07-20 until 2025-02-08; the range asked for is outside it</span>
 </pre></div>
 </div>
-<p>None of the sites had data in the range. The log says why for each site.</p>
-<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">Network</span><span class="p">([</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="s2">"WBBB"</span><span class="p">],</span> <span class="s2">"CO2"</span><span class="p">)</span>
-<span class="go">WARNING:uataq.network:Site 'WBBB' not found: Site 'WBBB' not found in the configuration file.</span>
-<span class="go">Network(sites=['WBB'], pollutant='CO2')</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">Network</span><span class="p">([</span><span class="s2">"CSP"</span><span class="p">],</span> <span class="s2">"O3"</span><span class="p">)</span>
-<span class="gt">Traceback (most recent call last):</span>
-<span class="w">  </span><span class="c">...</span>
-<span class="gr">ValueError</span>: <span class="n">None of the sites given (CSP) measure O3. Sites that measure it: BUS01, BUS02, BUS03, BUS04, BUS05, BUS06, BUS07, BUS08, BUS09, BUS10, BUS11, BUS12, BUS13, BUS14, BUS15, TRX01, TRX02, TRX03, WBB.</span>
-</pre></div>
-</div>
-<p>A misspelled site, or a site that does not measure the pollutant, is dropped from
-a <code class="docutils literal notranslate"><span class="pre">Network</span></code> without an error. The log warns about a misspelled site; a site
-that does not measure the pollutant is dropped without a warning. Print the
-<code class="docutils literal notranslate"><span class="pre">Network</span></code>, or read its <code class="docutils literal notranslate"><span class="pre">sites</span></code> attribute, to see the sites it kept; a loop
-over <code class="docutils literal notranslate"><span class="pre">net.sites</span></code> reaches only those. If none is left you get the second error,
-which names the sites you gave (only their number when there are more than
-ten), then lists the sites in the configuration that measure the pollutant, or
-says that none does. A site named twice, in any case (<code class="docutils literal notranslate"><span class="pre">&quot;WBB&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;wbb&quot;</span></code>), is
-read once.</p>
+<p>None of the sites had data in the range. The error gives each site’s reason, up
+to three sites and then “and N more”; the log has them all.</p>
+<p>What a network does with a site that has no data, or does not exist, is on
+<a class="reference internal" href="read_data.html#network-rules"><span class="std std-ref">Which sites a network keeps</span></a>.</p>
 <p>If the error is about <code class="docutils literal notranslate"><span class="pre">time_range</span></code> itself, see <a class="reference internal" href="../reference/input_parameters.html#input-time-range"><span class="std std-ref">Time range</span></a>.</p>
 </section>
 </section>
@@ -772,7 +789,7 @@ read once.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -792,6 +809,7 @@ read once.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-level-asked-of-get-obs">A level asked of get_obs</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-group-that-does-not-log-the-instrument">A group that does not log the instrument</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-level-the-instrument-does-not-have">A level the instrument does not have</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-file-that-is-not-what-the-reader-expects">A file that is not what the reader expects</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#network-surprises">Network surprises</a></li>
 </ul>
   </nav></div>
@@ -818,8 +836,8 @@ read once.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -852,7 +870,7 @@ read once.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

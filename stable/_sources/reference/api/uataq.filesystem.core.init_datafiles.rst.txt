@@ -1,0 +1,6 @@
+uataq.filesystem.core.init\_datafiles
+=====================================
+
+.. currentmodule:: uataq.filesystem.core
+
+.. autofunction:: init_datafiles

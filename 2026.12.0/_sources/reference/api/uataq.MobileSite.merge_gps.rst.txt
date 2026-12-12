@@ -1,0 +1,5 @@
+uataq.MobileSite.merge\_gps
+===========================
+
+.. currentmodule:: uataq
+.. automethod:: MobileSite.merge_gps

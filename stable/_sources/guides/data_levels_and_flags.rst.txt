@@ -28,7 +28,7 @@ From least to most processed:
     kept.
 ``calibrated``
     The ``qaqc`` rows calibrated against reference tanks, with the calibration
-    fit. Only the lin group's CO2 and CH4 analyzers have this level.
+    fit.
 ``final``
     The rows that pass, with the pipeline's default flags applied: flagged rows
     are dropped, and for the CO2 and CH4 analyzers so are the rows that measured
@@ -40,34 +40,6 @@ clean the data need to be for what you are doing, and on how much control you
 want over the QAQC. The pipeline describes the levels too, in its
 `README <https://github.com/uataq/data-pipeline#processing-levels>`_.
 
-For the CO2 and CH4 analyzers (the ``lgr_ugga``, ``licor_6262`` and
-``licor_7000``), each level holds:
-
-.. list-table::
-   :header-rows: 1
-   :widths: 15 85
-
-   * - Level
-     - What it has
-   * - ``final``
-     - The concentrations and ``H2O_ppm``, for the outside-air rows that passed
-       QAQC. No ``ID`` or flag columns.
-   * - ``calibrated``
-     - Every row, with the calibrated and uncalibrated concentrations, the
-       calibration fit, the ``ID_CO2`` (and ``ID_CH4``) columns and
-       ``QAQC_Flag``.
-   * - ``qaqc``
-     - Every row, with all of the analyzer's columns, ``ID``, ``ID_CO2`` (and
-       ``ID_CH4``), and ``QAQC_Flag``. Not calibrated.
-   * - ``raw``
-     - The analyzer's columns as they were logged, with ``ID`` but without
-       ``ID_CO2``, ``ID_CH4`` or ``QAQC_Flag``. The ``lgr_ugga`` clocks ran on
-       Mountain time until 29 December 2015, when they were switched to UTC:
-       uataq converts the times logged before that day to UTC and leaves out
-       the rows of the day itself, as the pipeline does for ``qaqc``. Both
-       passes through the hour that repeats when daylight saving ends
-       (1 to 2 a.m.) are taken as daylight time, as in the pipeline.
-
 .. _which-level:
 
 Which level a read gives
@@ -75,11 +47,12 @@ Which level a read gives
 
 - :func:`get_obs` and :func:`get_recent_obs` read ``final``. They take no level:
   one given raises an error (see :doc:`/guides/errors`).
-- :func:`get_network_obs` reads the highest level each instrument has. That is
-  ``final`` too, except at a horel vehicle with no finalized files at all, which
-  is read at ``raw``.
-- :func:`read_data` reads the level you give as ``lvl``. With none, it reads the
-  highest level the instrument has, ``final`` when it has one.
+- :func:`get_network_obs` reads each site with :func:`get_obs`, so it reads
+  ``final`` too (what it leaves out: :ref:`network-rules`).
+- :func:`read_data` reads the level you give as ``level``. With none, it reads the
+  highest level the instrument has, ``final`` when it has one. At TRX01 and
+  TRX02, the part of the range before 19 November 2018 (the pilot phase, which
+  has only ``raw``) is read at ``raw``.
 
 Not every instrument has every level. Only the lin group's CO2 and CH4
 analyzers have ``calibrated``, and TRX01's :term:`lgr_ugga_manual_cal` does not.
@@ -92,7 +65,7 @@ The same day at two levels
 --------------------------
 
 The examples below read the ``lgr_ugga`` at WBB on 2 June 2025. ``final`` is
-its highest level, so :func:`read_data` reads it with no ``lvl``:
+its highest level, so :func:`read_data` reads it with no ``level``:
 
 .. code-block:: pycon
 
@@ -109,7 +82,7 @@ columns that say what each row is:
 
 .. code-block:: pycon
 
-    >>> qaqc = uataq.read_data("WBB", "lgr_ugga", lvl="qaqc", time_range="2025-06-02")["lgr_ugga"]
+    >>> qaqc = uataq.read_data("WBB", "lgr_ugga", level="qaqc", time_range="2025-06-02")["lgr_ugga"]
     >>> len(qaqc)
     8845
     >>> qaqc["QAQC_Flag"].value_counts()
@@ -117,7 +90,7 @@ columns that say what each row is:
      0    8586
     -2     259
     Name: count, dtype: int64
-    >>> cal = uataq.read_data("WBB", "lgr_ugga", lvl="calibrated", time_range="2025-06-02")["lgr_ugga"]
+    >>> cal = uataq.read_data("WBB", "lgr_ugga", level="calibrated", time_range="2025-06-02")["lgr_ugga"]
 
 The 8,845 rows are the 8,390 final ones, 259 rows flagged ``-2`` (`Flags`_) and
 196 rows that measured calibration tanks (`What the analyzer was sampling`_).
@@ -169,7 +142,7 @@ same codes, and ``ID_CO2`` is equal to it. They have no ``ID_CH4``:
 
 .. code-block:: pycon
 
-    >>> licor = uataq.read_data("SUG", "licor_7000", lvl="qaqc", time_range="2025-06-02")["licor_7000"]
+    >>> licor = uataq.read_data("SUG", "licor_7000", level="qaqc", time_range="2025-06-02")["licor_7000"]
     >>> licor["ID"].value_counts()
     ID
     -10.00     7992
@@ -216,10 +189,10 @@ So ``QAQC_Flag >= 0`` alone keeps the tank rows. The ``final`` level is the
 The same holds for the ``licor_7000`` at SUG that day (7,992 rows). The
 ``final`` level follows the ``calibrated`` level's flags, which can differ from
 the ``qaqc`` level's because the calibration adds flags of its own. For the
-``licor_6262`` at SUG in June 2019, the calibration flagged 566 rows ``-4``
-(517 of them outside air; the other 49 measured tanks, which the rule drops
-anyway), and the rule above gives the 238,632 ``final`` rows from the ``calibrated`` level,
-but 239,149 from the ``qaqc`` level.
+``licor_6262`` at SUG in June 2019, the calibration flagged 566 rows ``-4`` (517
+of them outside air; the other 49 measured tanks, which the rule drops anyway),
+and the rule above gives the 238,632 ``final`` rows from the ``calibrated``
+level, but 239,149 from the ``qaqc`` level.
 
 .. _flags:
 
@@ -232,27 +205,25 @@ particle monitors. **Zero and positive flags pass; a negative flag fails**,
 and its number says why. The ``final`` level has no flag column: it holds only
 rows that passed.
 
-What each number means is on the pipeline's
-`QAQC flag page <https://github.com/uataq/data-pipeline/blob/main/QAQC_Flags.md>`_,
-grouped by instrument, with the calibration's own flags under *Calibration*. It
-names the columns as they are in the pipeline's files (see :doc:`/reference/columns`, "In every table"):
-its ``Flow_CCmin``, for example, is uataq's ``Flow_mLpm``, or ``Flow_Lpm`` for
-the ``2b_205``.
+What each number means is on the pipeline's `QAQC flag page
+<https://github.com/uataq/data-pipeline/blob/main/QAQC_Flags.md>`_, grouped by
+instrument, with the calibration's own flags under *Calibration*. It names the
+columns as they are in the pipeline's files (see :doc:`/reference/columns`, "In
+every table"): its ``Flow_CCmin``, for example, is uataq's ``Flow_mLpm``, or
+``Flow_Lpm`` for the ``2b_205``.
 
 The horel group's ozone (``2b_205``) and particle (``metone_es642``,
 ``metone_es405``) monitors mark a flagged row with 1, and uataq turns that into
 ``QAQC_Flag = -1``, so their flag is 0 (passes) or -1 (flagged). Their ``final``
 level is the ``qaqc`` rows that pass and have a value: an ozone or PM2.5
-concentration. The ``metone_es642``'s ``Ambient_T_C`` and ``Ambient_P_hPa``
-(the sampler's own temperature and pressure) stay in ``final``, but only on
-rows that have a PM2.5 value.
-For the ``2b_205`` on TRX01 on 1 June 2024:
+concentration. The two particle monitors' own temperature and pressure columns
+are in ``qaqc`` (:ref:`air-names` names them); ``final`` keeps the PM2.5 and
+the ``Ambient_`` ones, not ``Internal_T_C``. For the ``2b_205`` on TRX01 on 1
+June 2024:
 
 .. code-block:: pycon
 
-    >>> o3 = uataq.read_data("TRX01", "2b_205", lvl="qaqc", group="horel", time_range="2024-06-01")["2b_205"]
-    >>> o3.columns.tolist()
-    ['O3_ppb', 'Flow_Lpm', 'Internal_T_C', 'Internal_P_hPa', 'QAQC_Flag']
+    >>> o3 = uataq.read_data("TRX01", "2b_205", level="qaqc", group="horel", time_range="2024-06-01")["2b_205"]
     >>> o3["QAQC_Flag"].value_counts()
     QAQC_Flag
      0    39134
@@ -275,20 +246,8 @@ Some rows of the ``final`` level have a ``_raw`` value and an empty ``_cal``.
 There are two causes you can see in the data.
 
 **The instrument has no calibrated level.** The pipeline then fills only the
-``_raw`` columns. This is the case for TRX01's :term:`lgr_ugga_manual_cal`,
-whose ``_raw`` columns hold the value the LGR software calibrated, not an
-uncalibrated one:
-
-.. code-block:: pycon
-
-    >>> trax = uataq.read_data("TRX01", "lgr_ugga_manual_cal", time_range="2024-09-01")["lgr_ugga_manual_cal"]
-    >>> trax.notna().sum()
-    CO2d_ppm_cal       0
-    CO2d_ppm_raw    7200
-    CH4d_ppm_cal       0
-    CH4d_ppm_raw    7200
-    H2O_ppm         7200
-    dtype: int64
+``_raw`` columns. TRX01's second LGR name, ``lgr_ugga_manual_cal``, is the case:
+:ref:`mobile-trx01-lgr` says when it has data.
 
 **There was no calibration fit at that time** (``CO2d_n`` is 0). These rows are
 not flagged, so they are in the ``final`` level. A row gets a fit only after
@@ -308,7 +267,7 @@ three tanks, one after another. Here is the first row with each value of
 
 .. code-block:: pycon
 
-    >>> cal = uataq.read_data("WBB", "lgr_ugga", lvl="calibrated", time_range="2025-01-01T02")["lgr_ugga"]
+    >>> cal = uataq.read_data("WBB", "lgr_ugga", level="calibrated", time_range="2025-01-01T02")["lgr_ugga"]
     >>> cols = ["CO2d_ppm_raw", "CO2d_ppm_cal", "CO2d_n", "CO2d_b", "CO2d_rsq", "ID_CO2"]
     >>> cal.drop_duplicates("CO2d_n")[cols]
                          CO2d_ppm_raw  CO2d_ppm_cal  CO2d_n    CO2d_b  CO2d_rsq  ID_CO2

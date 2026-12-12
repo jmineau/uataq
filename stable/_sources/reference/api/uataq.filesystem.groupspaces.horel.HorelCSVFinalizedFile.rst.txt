@@ -1,0 +1,40 @@
+uataq.filesystem.groupspaces.horel.HorelCSVFinalizedFile
+========================================================
+
+.. currentmodule:: uataq.filesystem.groupspaces.horel
+
+.. autoclass:: HorelCSVFinalizedFile
+   :no-members:
+   :show-inheritance:
+
+
+
+
+
+
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :toctree:
+
+   ~HorelCSVFinalizedFile.parse
+
+
+
+
+.. rubric:: Inherited
+
+
+From :class:`~.HorelCSVFile`: :py:obj:`~.HorelCSVFile.ext`, :py:obj:`~.HorelCSVFile.logger`, :py:obj:`~.HorelCSVFile.time_col`
+
+
+
+From :class:`~.HorelFile`: :py:obj:`~.HorelFile.coerce_numeric`, :py:obj:`~.HorelFile.convert_nodata`, :py:obj:`~.HorelFile.date_slicer`, :py:obj:`~.HorelFile.file_freq`, :py:obj:`~.HorelFile.format_time`, :py:obj:`~.HorelFile.usecols`
+
+
+
+From :class:`~.DataFile`: :py:obj:`~.DataFile.is_own_file`
+
+

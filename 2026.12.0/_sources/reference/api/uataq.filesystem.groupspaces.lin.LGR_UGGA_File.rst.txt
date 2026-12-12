@@ -1,0 +1,47 @@
+uataq.filesystem.groupspaces.lin.LGR\_UGGA\_File
+================================================
+
+.. currentmodule:: uataq.filesystem.groupspaces.lin
+
+.. autoclass:: LGR_UGGA_File
+   :no-members:
+   :show-inheritance:
+
+
+
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~LGR_UGGA_File.ext
+   ~LGR_UGGA_File.file_freq
+   ~LGR_UGGA_File.logger
+   ~LGR_UGGA_File.max_utc_shift
+   ~LGR_UGGA_File.name_date_formats
+   ~LGR_UGGA_File.utc_clock_switch
+
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :toctree:
+
+   ~LGR_UGGA_File.get_files
+   ~LGR_UGGA_File.get_meta
+   ~LGR_UGGA_File.parse
+
+
+
+
+.. rubric:: Inherited
+
+
+From :class:`~.DataFile`: :py:obj:`~.DataFile.is_own_file`
+
+

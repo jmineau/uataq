@@ -1,0 +1,47 @@
+uataq.filesystem.core
+=====================
+
+.. automodule:: uataq.filesystem.core
+   :no-members:
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   NODATA
+
+
+
+.. rubric:: Functions
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   cpu_count
+   filter_datafiles
+   init_datafiles
+   list_files
+   parse_datafiles
+   worker_count
+
+
+
+.. rubric:: Classes
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   DataFile
+   GroupSpace
+
+
+
+
+
+
+

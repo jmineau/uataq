@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Your first data &#8212; UATAQ 2026.11.1 documentation</title>
+    <title>Your first data &#8212; UATAQ 2026.12.0</title>
   
   
   
@@ -26,48 +26,56 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c5defd60" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=141ae7bb"></script>
+    <script src="../_static/documentation_options.js?v=221dbd49"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/first_data';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/uataq/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.11.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/uataq-icon-light.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Guides" href="../guides/index.html" />
     <link rel="prev" title="Installation" href="installation.html" />
+  
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.1" />
+  <meta name="docsearch:version" content="2026.12.0" />
   
     
     <script src="../_static/searchtools.js"></script>
     <script src="../_static/language_data.js"></script>
     <script src="../searchindex.js"></script>
   
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UATAQ">
+  <meta property="og:title" content="Your first data">
+  <meta property="og:description" content="Read UATAQ data">
+
   </head>
   <body data-default-mode="">
   
@@ -109,7 +117,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -128,8 +136,14 @@
   
   
   
+    
+    
+      
+    
+    
+    <img src="../_static/uataq-icon-light.svg" class="logo__image only-light" alt="UATAQ"/>
+    <img src="../_static/uataq-icon-dark.svg" class="logo__image only-dark pst-js-only" alt="UATAQ"/>
   
-    <p class="title logo__title">UATAQ 2026.11.1 documentation</p>
   
 </a></div>
     
@@ -165,8 +179,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -213,14 +227,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -255,7 +269,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -269,7 +283,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -307,8 +321,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -346,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -429,7 +443,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -472,7 +486,7 @@ WBB (William Browning Building, on the University of Utah campus) in June 2025.<
 what the errors mean when there are none.</p>
 <section id="read-a-month">
 <h2>Read a month<a class="headerlink" href="#read-a-month" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> takes a site, the pollutants and a time range:</p>
+<p><a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> takes a site, the pollutants and a time range:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">uataq</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">obs</span> <span class="o">=</span> <span class="n">uataq</span><span class="o">.</span><span class="n">get_obs</span><span class="p">(</span><span class="s2">"WBB"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"CO2"</span><span class="p">,</span> <span class="s2">"CH4"</span><span class="p">],</span> <span class="n">time_range</span><span class="o">=</span><span class="s2">"2025-06"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">obs</span>
@@ -496,10 +510,18 @@ what the errors mean when there are none.</p>
 <p>It takes about a second. You get one table (a pandas <code class="docutils literal notranslate"><span class="pre">DataFrame</span></code>) with a row
 about every 10 seconds. <code class="docutils literal notranslate"><span class="pre">CO2d_ppm_cal</span></code> is the calibrated CO2 dry mole fraction
 in ppm, <code class="docutils literal notranslate"><span class="pre">CO2d_ppm_raw</span></code> is the same measurement before calibration, and the
-<code class="docutils literal notranslate"><span class="pre">CH4d</span></code> columns are the same for methane, and <code class="docutils literal notranslate"><span class="pre">instrument</span></code> names the instrument
-that logged the row. The column names are explained under <a class="reference internal" href="../reference/columns.html#column-names"><span class="std std-ref">Column names</span></a>. A table wider than the terminal is shortened with <code class="docutils literal notranslate"><span class="pre">...</span></code> or
-wrapped over several lines (a job’s output is 80 characters wide); the pandas
+<code class="docutils literal notranslate"><span class="pre">CH4d</span></code> columns are the same for methane, and <code class="docutils literal notranslate"><span class="pre">instrument</span></code> names the
+instrument that logged the row. The column names are explained under
+<a class="reference internal" href="../reference/columns.html#column-names"><span class="std std-ref">Column names</span></a>. A table wider than the terminal is shortened with <code class="docutils literal notranslate"><span class="pre">...</span></code>
+or wrapped over several lines (a job’s output is 80 characters wide); the pandas
 settings that print every column are at the top of <a class="reference internal" href="../reference/columns.html#wide-tables"><span class="std std-ref">the Columns page</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Warnings and the log.</strong> When a read finds nothing, or leaves something
+out, uataq says so with a Python <em>warning</em>, which prints with no setup. It
+also writes why to a <em>log</em>, which Python hides until you turn it on.
+<a class="reference internal" href="../guides/errors.html"><span class="doc">When there is nothing to read</span></a> shows both, and how to turn the log on.</p>
+</div>
 <p>The rows are the archive’s <code class="docutils literal notranslate"><span class="pre">final</span></code> level: the measurements of the outside air
 that passed quality control, ready to share. <a class="reference internal" href="../guides/data_levels_and_flags.html"><span class="doc">Data levels and flags</span></a>
 says what the other levels hold.</p>
@@ -580,8 +602,8 @@ time first, so that the hours and days are local:</p>
 </div>
 <p>Each row is the mean of one hour, labeled with the hour’s start: the first row
 is 00:00 to 00:59 on 1 June, local time. <code class="docutils literal notranslate"><span class="pre">&quot;D&quot;</span></code> in place of <code class="docutils literal notranslate"><span class="pre">&quot;h&quot;</span></code> gives daily
-means. <code class="docutils literal notranslate"><span class="pre">numeric_only=True</span></code> leaves out the <code class="docutils literal notranslate"><span class="pre">instrument</span></code> column, which is text
-and has no mean; without it pandas raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>.</p>
+means. <code class="docutils literal notranslate"><span class="pre">numeric_only=True</span></code> leaves out the text <code class="docutils literal notranslate"><span class="pre">instrument</span></code> column (see
+<a class="reference internal" href="../reference/columns.html#in-every-table"><span class="std std-ref">In every table</span></a>).</p>
 <p>An hour with only a few rows still gets a mean. To see how many rows each mean
 has, count them the same way:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">n</span> <span class="o">=</span> <span class="n">june</span><span class="p">[</span><span class="s2">"CO2d_ppm_cal"</span><span class="p">]</span><span class="o">.</span><span class="n">resample</span><span class="p">(</span><span class="s2">"h"</span><span class="p">)</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
@@ -629,10 +651,9 @@ shaded, for both gases. Save it as <code class="docutils literal notranslate"><s
 <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"wbb_daily_cycle.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">bbox_inches</span><span class="o">=</span><span class="s2">"tight"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>It needs matplotlib (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">matplotlib</span></code>). Run it with <code class="docutils literal notranslate"><span class="pre">python</span>
-<span class="pre">daily_cycle.py</span></code>. It took 11 seconds and 0.2 GB of memory, which is fine on a
-login node; for more data (a year, several sites), run it in a job (see
-<a class="reference internal" href="installation.html#install-slurm"><span class="std std-ref">Use uataq in a Slurm job</span></a>). It drew:</p>
+<p>It needs matplotlib (see <a class="reference internal" href="installation.html#install-extras"><span class="std std-ref">Plotting</span></a>). Run it with <code class="docutils literal notranslate"><span class="pre">python</span>
+<span class="pre">daily_cycle.py</span></code>. It took 11 seconds and 0.2 GB of memory. What belongs on a
+login node and what in a job is on <a class="reference internal" href="installation.html#install-slurm"><span class="std std-ref">Use uataq in a Slurm job</span></a>. It drew:</p>
 <figure class="align-default" id="id1">
 <img alt="Median hourly CO2 and CH4 at WBB by hour of the local day in June 2025. CO2 rises from about 434 ppm at midnight to a peak of 444.5 ppm at 8 in the morning and falls to about 428 ppm in the early evening. CH4 peaks at about 2.03 ppm at 8 in the morning and stays near 1.99 ppm the rest of the day." src="../_images/wbb_daily_cycle.png" />
 <figcaption>
@@ -649,7 +670,7 @@ six hours off.</p>
 <p>The table says which instrument each row came from, but not the rest. When you
 use the numbers, write down:</p>
 <ul>
-<li><p><strong>The instrument.</strong> <a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> reads every instrument at the site that
+<li><p><strong>The instrument.</strong> <a class="reference internal" href="../reference/api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> reads every instrument at the site that
 measures the pollutant, and the <code class="docutils literal notranslate"><span class="pre">instrument</span></code> column names the one that
 logged each row. At WBB that is one for CO2 and CH4, the <code class="docutils literal notranslate"><span class="pre">lgr_ugga</span></code> (a Los
 Gatos Research analyzer, which measures both):</p>
@@ -662,15 +683,15 @@ Gatos Research analyzer, which measures both):</p>
 or at the same time; the <code class="docutils literal notranslate"><span class="pre">instrument</span></code> column tells their rows apart (see
 <a class="reference internal" href="../guides/read_data.html"><span class="doc">Read data</span></a>).</p>
 </li>
-<li><p><strong>The data level</strong>: <code class="docutils literal notranslate"><span class="pre">final</span></code>, the level <a class="reference internal" href="../api/uataq.get_obs.html#uataq.get_obs" title="uataq.get_obs"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_obs()</span></code></a> always reads.</p></li>
+<li><p><strong>The data level</strong>: <code class="docutils literal notranslate"><span class="pre">final</span></code> (see <a class="reference internal" href="../guides/data_levels_and_flags.html#which-level"><span class="std std-ref">Which level a read gives</span></a>).</p></li>
 <li><p><strong>The research group</strong> whose archive it came from: <code class="docutils literal notranslate"><span class="pre">lin</span></code> for WBB. A read
 picks the group for you (see <a class="reference internal" href="../reference/input_parameters.html#input-group"><span class="std std-ref">Research group</span></a>).</p></li>
 <li><p><strong>The uataq version</strong>:</p>
 <div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">uataq</span><span class="o">.</span><span class="n">__version__</span>
-<span class="go">'2026.10.1.dev64+g5e521b7d0'</span>
+<span class="go">'2026.11.1'</span>
 </pre></div>
 </div>
-<p>Yours will differ. A version with <code class="docutils literal notranslate"><span class="pre">dev</span></code> in it is newer code than the last
+<p>Yours may differ. A version with <code class="docutils literal notranslate"><span class="pre">dev</span></code> in it is newer code than the last
 release. For results you will publish, install a release and note its
 number (see <a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>).</p>
 </li>
@@ -726,7 +747,7 @@ levels below it.</p></li>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -770,8 +791,8 @@ levels below it.</p></li>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -804,7 +825,7 @@ levels below it.</p></li>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

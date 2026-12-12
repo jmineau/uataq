@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>uataq.instruments &#8212; UATAQ 2026.11.1 documentation</title>
+    <title>uataq.instruments &#8212; UATAQ 2026.12.0</title>
   
   
   
@@ -25,46 +25,54 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=c5defd60" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=141ae7bb"></script>
+    <script src="../../_static/documentation_options.js?v=221dbd49"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/uataq/instruments';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/uataq/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.11.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/uataq-icon-light.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
+  
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.1" />
+  <meta name="docsearch:version" content="2026.12.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
     <script src="../../_static/language_data.js"></script>
     <script src="../../searchindex.js"></script>
   
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UATAQ">
+  <meta property="og:title" content="uataq.instruments">
+  <meta property="og:description" content="Read UATAQ data">
+
   </head>
   <body data-default-mode="">
   
@@ -106,7 +114,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -125,8 +133,14 @@
   
   
   
+    
+    
+      
+    
+    
+    <img src="../../_static/uataq-icon-light.svg" class="logo__image only-light" alt="UATAQ"/>
+    <img src="../../_static/uataq-icon-dark.svg" class="logo__image only-dark pst-js-only" alt="UATAQ"/>
   
-    <p class="title logo__title">UATAQ 2026.11.1 documentation</p>
   
 </a></div>
     
@@ -162,8 +176,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -210,14 +224,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -264,7 +278,7 @@
       
         
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
@@ -302,8 +316,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../../development/index.html">
+    Development
   </a>
 </li>
 
@@ -341,14 +355,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -403,7 +417,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -433,25 +447,22 @@
 <span></span><span class="sd">"""</span>
 <span class="sd">UATAQ instruments as classes.</span>
 
-<span class="sd">Each instrument class is a subclass of the `Instrument` abstract base class and</span>
-<span class="sd">implements methods for reading and parsing data files.</span>
-
-<span class="sd">The `Instrument` class provides a common interface for all instrument classes</span>
-<span class="sd">and defines abstract methods that must be implemented by each subclass.</span>
+<span class="sd">Each instrument model is a subclass of `Instrument`, which reads and parses the</span>
+<span class="sd">data files. A subclass sets its `model` and `pollutants`, and overrides a method</span>
+<span class="sd">only where its files differ.</span>
 <span class="sd">"""</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">dt</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABCMeta</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">pairwise</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">uataq</span><span class="w"> </span><span class="kn">import</span> <span class="n">errors</span><span class="p">,</span> <span class="n">filesystem</span><span class="p">,</span> <span class="n">gps</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">uataq.timerange</span><span class="w"> </span><span class="kn">import</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">TimeRangeTypes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">uataq.timerange</span><span class="w"> </span><span class="kn">import</span> <span class="n">_NS</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">TimeRangeTypes</span>
 
 <span class="c1">#: How a caller picks a research group. It is a name, a per-instrument</span>
 <span class="c1">#: mapping, or None for automatic selection. See</span>
@@ -465,6 +476,34 @@
 <span class="n">_logger</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
 
 
+<div class="viewcode-block" id="check_group">
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.check_group.html#uataq.instruments.check_group">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_group</span><span class="p">(</span><span class="n">group</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Check that ``group`` is a valid group selection.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If ``group`` is not a group name, a mapping of instrument name to group</span>
+<span class="sd">        name, or None, or a mapping's value is neither a group name nor None.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">group</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">return</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+            <span class="s2">"group must be a group name such as 'lin', a mapping of instrument "</span>
+            <span class="sa">f</span><span class="s2">"name to group name, or None, not </span><span class="si">{</span><span class="n">group</span><span class="si">!r}</span><span class="s2">."</span>
+        <span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">named</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">named</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">named</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"group must name each instrument's group with a str, but "</span>
+                <span class="sa">f</span><span class="s2">"group[</span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">] is </span><span class="si">{</span><span class="n">named</span><span class="si">!r}</span><span class="s2">."</span>
+            <span class="p">)</span></div>
+
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_in_prose</span><span class="p">(</span><span class="n">words</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Join words as prose: ``raw``, ``raw and qaqc``, ``raw, qaqc and final``."""</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">words</span><span class="p">:</span>
@@ -473,20 +512,18 @@
     <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">head</span><span class="p">)</span><span class="si">}</span><span class="s2"> and </span><span class="si">{</span><span class="n">last</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">head</span> <span class="k">else</span> <span class="n">last</span>
 
 
-<span class="c1"># TODO</span>
-<span class="c1"># TRX01 aeth &amp; no2 from horel-group</span>
-
-
 <div class="viewcode-block" id="Instrument">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.html#uataq.instruments.Instrument">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Instrument</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">ABCMeta</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.html#uataq.instruments.Instrument">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Instrument</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Abstract base class for instrument objects.</span>
+<span class="sd">    Base class for instrument objects.</span>
 
 <span class="sd">    Attributes</span>
 <span class="sd">    ----------</span>
 <span class="sd">    model : str</span>
 <span class="sd">        Model of the instrument.</span>
+<span class="sd">    pollutants : tuple[str, ...]</span>
+<span class="sd">        The pollutants the instrument measures; empty for one that measures none.</span>
 <span class="sd">    SID : str</span>
 <span class="sd">        Site ID where the instrument is installed.</span>
 <span class="sd">    name : str</span>
@@ -501,21 +538,18 @@
 <span class="sd">        Loggers used by the research groups to record data.</span>
 <span class="sd">    config : dict</span>
 <span class="sd">        Configuration settings for the instrument.</span>
-
-<span class="sd">    Methods</span>
-<span class="sd">    -------</span>
-<span class="sd">    get_files(group: str, lvl: str) -&gt; list[str]</span>
-<span class="sd">        Get list of file paths for a given level.</span>
-<span class="sd">    read_data(group: str, lvl: str, time_range: TimeRange, num_processes: int, file_pattern: str) -&gt; pd.DataFrame</span>
-<span class="sd">        Read and parse group data files for the given level and time range using multiple processes.</span>
 <span class="sd">    """</span>
 
     <span class="c1">#: Model of the instrument, the key of :data:`catalog` that names its class,</span>
     <span class="c1">#: such as ``"lgr_ugga"``. Each subclass sets its own.</span>
     <span class="n">model</span><span class="p">:</span> <span class="nb">str</span>
 
+    <span class="c1">#: The pollutants the instrument measures, such as ``("CO2", "CH4")``.</span>
+    <span class="c1">#: Empty for one that measures none, such as a datalogger or GPS.</span>
+    <span class="n">pollutants</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()</span>
+
 <div class="viewcode-block" id="Instrument.__init__">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.html#uataq.instruments.Instrument.__init__">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.html#uataq.instruments.Instrument.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">loggers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the Instrument object.</span>
@@ -548,17 +582,17 @@
 <span class="sd">        Parse a config key of windows by group into a TimeRange per group.</span>
 
 <span class="sd">        The key is ``group_dates``, or ``es642_column_dates`` for the ES405.</span>
-<span class="sd">        Each entry is ``group: [start, stop]``, a half-open ``[start, stop)``</span>
+<span class="sd">        Each entry is ``group: [start, end]``, a half-open ``[start, end)``</span>
 <span class="sd">        window. Either end may be null for unbounded (in practice, the</span>
 <span class="sd">        instrument's installation or removal). Dates are read as exact</span>
-<span class="sd">        instants, like ``installation_date``/``removal_date``: a stop of</span>
+<span class="sd">        instants, like ``installation_date``/``removal_date``: an end of</span>
 <span class="sd">        ``"2017-10-28"`` means ``2017-10-28 00:00``, not the end of that day.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
 <span class="sd">            If a group does not operate the instrument, an entry is not a</span>
-<span class="sd">            ``[start, stop]`` pair, or a window ends before it starts.</span>
+<span class="sd">            ``[start, end]`` pair, or a window ends before it starts.</span>
 <span class="sd">        """</span>
         <span class="n">windows</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="n">group</span><span class="p">,</span> <span class="n">dates</span> <span class="ow">in</span> <span class="p">(</span><span class="n">group_dates</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -569,29 +603,24 @@
                 <span class="p">)</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dates</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">dates</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">['</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2">'] for </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> must be [start, stop], got </span><span class="si">{</span><span class="n">dates</span><span class="si">!r}</span><span class="s2">."</span>
+                    <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">['</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2">'] for </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> must be [start, end], got </span><span class="si">{</span><span class="n">dates</span><span class="si">!r}</span><span class="s2">."</span>
                 <span class="p">)</span>
-            <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">if</span> <span class="n">d</span> <span class="k">else</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dates</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">start</span> <span class="o">&gt;=</span> <span class="n">stop</span><span class="p">:</span>
+            <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">if</span> <span class="n">d</span> <span class="k">else</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">dates</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">start</span> <span class="o">&gt;=</span> <span class="n">end</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">['</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2">'] for </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> ends before it starts: </span><span class="si">{</span><span class="n">dates</span><span class="si">!r}</span><span class="s2">."</span>
                 <span class="p">)</span>
-            <span class="n">windows</span><span class="p">[</span><span class="n">group</span><span class="p">]</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">stop</span><span class="p">)</span>
+            <span class="n">windows</span><span class="p">[</span><span class="n">group</span><span class="p">]</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">windows</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">@</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2">"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">", name='</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="k">else</span> <span class="s2">""</span>
-        <span class="n">config</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">(</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2">"</span>
-            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">, loggers=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loggers</span><span class="si">}</span><span class="s2">, config=</span><span class="si">{</span><span class="n">config</span><span class="si">}</span><span class="s2">)"</span>
-        <span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">(SID=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">!r}</span><span class="s2">, name=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">)"</span>
 
 <div class="viewcode-block" id="Instrument.resolve_group">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.resolve_group.html#uataq.instruments.Instrument.resolve_group">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.resolve_group.html#uataq.instruments.Instrument.resolve_group">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">resolve_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Pick which research group's data to read this instrument from.</span>
@@ -612,7 +641,10 @@
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        InvalidGroupError</span>
-<span class="sd">            If no registered groupspace operates this instrument.</span>
+<span class="sd">            If ``group`` names a group that is not registered, or no</span>
+<span class="sd">            registered groupspace operates this instrument.</span>
+<span class="sd">        TypeError</span>
+<span class="sd">            If ``group`` is not a str, a mapping or None.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
@@ -644,8 +676,10 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_named_group</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="n">GroupSelection</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Return the group the caller named for this instrument, or None for auto."""</span>
+        <span class="n">check_group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">):</span>
-            <span class="n">group</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">group</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()))</span>
+            <span class="c1"># Keys in any case, as instrument names are taken everywhere</span>
+            <span class="n">group</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="o">.</span><span class="n">lower</span><span class="p">():</span> <span class="n">g</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">group</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_preferred_groups</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -671,7 +705,7 @@
         <span class="k">return</span> <span class="n">candidates</span>
 
 <div class="viewcode-block" id="Instrument.plan_reads">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.plan_reads.html#uataq.instruments.Instrument.plan_reads">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.plan_reads.html#uataq.instruments.Instrument.plan_reads">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">plan_reads</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="n">GroupSelection</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -691,16 +725,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        list[tuple[str, TimeRange]]</span>
-<span class="sd">            ``(group, portion)`` pairs in time order. The portions are</span>
-<span class="sd">            half-open, do not overlap, and lie within the requested range</span>
-<span class="sd">            clipped to :attr:`active_range`. Usually a single pair.</span>
+<span class="sd">            ``(group, portion)`` pairs in time order. Each portion includes</span>
+<span class="sd">            its end, as every time range does; one ends the instant before</span>
+<span class="sd">            the next starts, so no two share a sample. They lie within the</span>
+<span class="sd">            requested range clipped to :attr:`active_range`. Usually a single</span>
+<span class="sd">            pair.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        InactiveInstrumentError</span>
 <span class="sd">            If the requested range misses the installation entirely.</span>
 <span class="sd">        InvalidGroupError</span>
-<span class="sd">            If no registered groupspace operates this instrument.</span>
+<span class="sd">            If ``group`` names a group that is not registered, or no</span>
+<span class="sd">            registered groupspace operates this instrument.</span>
 <span class="sd">        ReaderError</span>
 <span class="sd">            If no group's archive covers any of the requested range.</span>
 
@@ -720,7 +757,10 @@
             <span class="k">return</span> <span class="p">[(</span><span class="bp">self</span><span class="o">.</span><span class="n">resolve_group</span><span class="p">(</span><span class="n">group</span><span class="p">),</span> <span class="n">time_range</span><span class="p">)]</span>
 
         <span class="n">windows</span> <span class="o">=</span> <span class="p">{</span><span class="n">g</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">group_dates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">())</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">}</span>
-        <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="n">time_range</span>
+        <span class="c1"># The windows are half-open, [start, end), and the range includes its</span>
+        <span class="c1"># end: work half-open, ending the range one step after its end</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="n">time_range</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">last</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">last</span><span class="p">)</span> <span class="o">+</span> <span class="n">_NS</span>
         <span class="c1"># Cut the range at every window edge that falls inside it</span>
         <span class="n">cuts</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
             <span class="p">{</span>
@@ -729,12 +769,12 @@
                 <span class="k">for</span> <span class="n">edge</span> <span class="ow">in</span> <span class="n">window</span>
                 <span class="k">if</span> <span class="n">edge</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
                 <span class="ow">and</span> <span class="p">(</span><span class="n">start</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">edge</span> <span class="o">&gt;</span> <span class="n">start</span><span class="p">)</span>
-                <span class="ow">and</span> <span class="p">(</span><span class="n">stop</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">edge</span> <span class="o">&lt;</span> <span class="n">stop</span><span class="p">)</span>
+                <span class="ow">and</span> <span class="p">(</span><span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">edge</span> <span class="o">&lt;</span> <span class="n">end</span><span class="p">)</span>
             <span class="p">}</span>
         <span class="p">)</span>
 
-        <span class="n">plan</span><span class="p">:</span> <span class="n">ReadPlan</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="k">for</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">pairwise</span><span class="p">([</span><span class="n">start</span><span class="p">,</span> <span class="o">*</span><span class="n">cuts</span><span class="p">,</span> <span class="n">stop</span><span class="p">]):</span>
+        <span class="n">pieces</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># (group, lo, hi), half-open</span>
+        <span class="k">for</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">pairwise</span><span class="p">([</span><span class="n">start</span><span class="p">,</span> <span class="o">*</span><span class="n">cuts</span><span class="p">,</span> <span class="n">end</span><span class="p">]):</span>
             <span class="k">if</span> <span class="n">lo</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">hi</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">lo</span> <span class="o">&gt;=</span> <span class="n">hi</span><span class="p">:</span>
                 <span class="k">continue</span>
             <span class="n">chosen</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">g</span> <span class="k">for</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">candidates</span> <span class="k">if</span> <span class="n">_covers</span><span class="p">(</span><span class="n">windows</span><span class="p">[</span><span class="n">g</span><span class="p">],</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)),</span> <span class="kc">None</span><span class="p">)</span>
@@ -744,11 +784,16 @@
                     <span class="sa">f</span><span class="s2">"skipping that portion."</span>
                 <span class="p">)</span>
                 <span class="k">continue</span>
-            <span class="k">if</span> <span class="n">plan</span> <span class="ow">and</span> <span class="n">plan</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">chosen</span> <span class="ow">and</span> <span class="n">plan</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">stop</span> <span class="o">==</span> <span class="n">lo</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">pieces</span> <span class="ow">and</span> <span class="n">pieces</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="n">chosen</span> <span class="ow">and</span> <span class="n">pieces</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">lo</span><span class="p">:</span>
                 <span class="c1"># Adjoins the previous portion from the same group: extend it</span>
-                <span class="n">plan</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">plan</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">hi</span><span class="p">))</span>
+                <span class="n">pieces</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">chosen</span><span class="p">,</span> <span class="n">pieces</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">hi</span><span class="p">)</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">plan</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">chosen</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">lo</span><span class="p">,</span> <span class="n">stop</span><span class="o">=</span><span class="n">hi</span><span class="p">)))</span>
+                <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">chosen</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">))</span>
+        <span class="c1"># Each portion ends the instant before the next begins</span>
+        <span class="n">plan</span><span class="p">:</span> <span class="n">ReadPlan</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">lo</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span> <span class="k">if</span> <span class="n">hi</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">hi</span> <span class="o">-</span> <span class="n">_NS</span><span class="p">))</span>
+            <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="ow">in</span> <span class="n">pieces</span>
+        <span class="p">]</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">plan</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
@@ -778,17 +823,14 @@
 <span class="sd">        GroupSpace</span>
 <span class="sd">            The groupspace object.</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">group</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">groups</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">InvalidGroupError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> groupspace not found in filesystem"</span>
-            <span class="p">)</span>
-        <span class="k">elif</span> <span class="n">group</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">groups</span><span class="p">:</span>
+        <span class="n">filesystem</span><span class="o">.</span><span class="n">get_group</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">group</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">groups</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">InvalidGroupError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> group invalid for </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">groups</span><span class="p">[</span><span class="n">group</span><span class="p">]</span>
 
-<div class="viewcode-block" id="Instrument.get_highest_lvl">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.get_highest_lvl.html#uataq.instruments.Instrument.get_highest_lvl">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_highest_lvl</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<div class="viewcode-block" id="Instrument.get_highest_level">
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.get_highest_level.html#uataq.instruments.Instrument.get_highest_level">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_highest_level</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get the highest data level for the instrument.</span>
 
@@ -804,61 +846,32 @@
 <span class="sd">        """</span>
         <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"No level specified. Determining highest level..."</span><span class="p">)</span>
         <span class="n">groupspace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_groupspace</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">groupspace</span><span class="o">.</span><span class="n">get_highest_lvl</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">groupspace</span><span class="o">.</span><span class="n">get_highest_level</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_check_lvl</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_check_level</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Raise ReaderError, naming the levels it has, if the group keeps no ``lvl`` for this instrument.</span>
+<span class="sd">        Raise ReaderError, naming the levels it has, if the group keeps no ``level`` for this instrument.</span>
 
 <span class="sd">        Not every instrument has every level: the lin archive keeps no</span>
 <span class="sd">        ``calibrated`` folder for an instrument the pipeline does not</span>
 <span class="sd">        calibrate, and horel has no ``calibrated`` at all.</span>
 <span class="sd">        """</span>
-        <span class="n">have</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_groupspace</span><span class="p">(</span><span class="n">group</span><span class="p">)</span><span class="o">.</span><span class="n">get_lvls</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">lvl</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">have</span><span class="p">:</span>
+        <span class="n">have</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_groupspace</span><span class="p">(</span><span class="n">group</span><span class="p">)</span><span class="o">.</span><span class="n">get_levels</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">level</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">have</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> has no </span><span class="si">{</span><span class="n">lvl</span><span class="si">}</span><span class="s2"> level (it has </span><span class="si">{</span><span class="n">_in_prose</span><span class="p">(</span><span class="n">have</span><span class="p">)</span><span class="si">}</span><span class="s2">)."</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> has no </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2"> level (it has </span><span class="si">{</span><span class="n">_in_prose</span><span class="p">(</span><span class="n">have</span><span class="p">)</span><span class="si">}</span><span class="s2">)."</span>
             <span class="p">)</span>
 
-<div class="viewcode-block" id="Instrument.get_files">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.get_files.html#uataq.instruments.Instrument.get_files">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_files</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Get list of file paths for a given level.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        group : str</span>
-<span class="sd">            The research group whose data to retrieve.</span>
-<span class="sd">        lvl : str</span>
-<span class="sd">            The level of the data to retrieve.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        list[str]</span>
-<span class="sd">            A list of file paths.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ReaderError</span>
-<span class="sd">            If the group has no such level for the instrument. The message</span>
-<span class="sd">            says which levels it has.</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_lvl</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">)</span>
-        <span class="n">groupspace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_groupspace</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
-        <span class="n">logger</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loggers</span><span class="p">[</span><span class="n">group</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">groupspace</span><span class="o">.</span><span class="n">get_files</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">logger</span><span class="p">)</span></div>
-
-
 <div class="viewcode-block" id="Instrument.get_datafiles">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.get_datafiles.html#uataq.instruments.Instrument.get_datafiles">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.get_datafiles.html#uataq.instruments.Instrument.get_datafiles">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_datafiles</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span><span class="p">,</span>
-        <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get data files for the given level and time range from the groupspace.</span>
@@ -867,12 +880,15 @@
 <span class="sd">        ----------</span>
 <span class="sd">        group : str</span>
 <span class="sd">            The research group whose data to retrieve.</span>
-<span class="sd">        lvl : str</span>
+<span class="sd">        level : str</span>
 <span class="sd">            The level of the data to retrieve.</span>
 <span class="sd">        time_range : TimeRange | TimeRangeTypes</span>
-<span class="sd">            The time range of the data to retrieve.</span>
-<span class="sd">        pattern : str</span>
+<span class="sd">            The time range of the data to retrieve, clipped to</span>
+<span class="sd">            :attr:`active_range` first (:meth:`clip_to_active`).</span>
+<span class="sd">        file_pattern : str</span>
 <span class="sd">            A string pattern to filter the file paths.</span>
+<span class="sd">        **kwargs</span>
+<span class="sd">            Options of one model's files: :class:`GPS` takes ``sentence``.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -881,36 +897,51 @@
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
+<span class="sd">        InactiveInstrumentError</span>
+<span class="sd">            If the time range misses the installation (checked before the level).</span>
 <span class="sd">        ReaderError</span>
 <span class="sd">            If the group has no such level for the instrument (the message</span>
 <span class="sd">            says which levels it has), or no file is in the time range.</span>
 <span class="sd">        """</span>
-        <span class="n">time_range</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clip_to_active</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span>
+            <span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">clip_to_active</span><span class="p">(</span><span class="n">time_range</span><span class="p">),</span> <span class="n">file_pattern</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span>
+        <span class="p">)</span></div>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_lvl</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_datafiles</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
+        <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Get the files for a range already clipped to the installation; models override this."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_check_level</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
         <span class="n">groupspace</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_groupspace</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
         <span class="n">logger</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loggers</span><span class="p">[</span><span class="n">group</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">groupspace</span><span class="o">.</span><span class="n">get_datafiles</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">logger</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">pattern</span>
-        <span class="p">)</span></div>
-
+            <span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">logger</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span>
+        <span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">active_range</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TimeRange</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        When this instrument was installed at the site and when it was removed.</span>
 
-<span class="sd">        An instrument still installed has no stop. Built from the site</span>
-<span class="sd">        configuration's ``installation_date`` / ``removal_date``.</span>
+<span class="sd">        An instrument still installed has no end. Built from the site</span>
+<span class="sd">        configuration's ``installation_date`` / ``removal_date``. Unlike a</span>
+<span class="sd">        requested time range this window is half-open: the end is the</span>
+<span class="sd">        removal instant, which belongs to the replacement, not to this</span>
+<span class="sd">        instrument (:meth:`clip_to_active`).</span>
 <span class="sd">        """</span>
         <span class="n">removal_date</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"removal_date"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">TimeRange</span><span class="p">(</span>
             <span class="n">start</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"installation_date"</span><span class="p">]),</span>
-            <span class="n">stop</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">removal_date</span><span class="p">)</span> <span class="k">if</span> <span class="n">removal_date</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+            <span class="n">end</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">to_datetime</span><span class="p">(</span><span class="n">removal_date</span><span class="p">)</span> <span class="k">if</span> <span class="n">removal_date</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
         <span class="p">)</span>
 
 <div class="viewcode-block" id="Instrument.clip_to_active">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.clip_to_active.html#uataq.instruments.Instrument.clip_to_active">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.clip_to_active.html#uataq.instruments.Instrument.clip_to_active">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">clip_to_active</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TimeRange</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Narrow a requested time range to when this instrument was installed.</span>
@@ -924,15 +955,16 @@
 <span class="sd">        -------</span>
 <span class="sd">        TimeRange</span>
 <span class="sd">            The requested range intersected with :attr:`active_range`. Never</span>
-<span class="sd">            wider than what was asked for.</span>
+<span class="sd">            wider than what was asked for. A range reaching the removal date</span>
+<span class="sd">            ends one nanosecond before it, the last instant installed.</span>
 
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        InactiveInstrumentError</span>
 <span class="sd">            If the requested range does not overlap the active range at all.</span>
-<span class="sd">            Both are half-open, so a range that only touches it -- stopping at</span>
-<span class="sd">            the installation date, or starting at the removal date -- does</span>
-<span class="sd">            not overlap it.</span>
+<span class="sd">            The request includes its end and the active range excludes its</span>
+<span class="sd">            removal date, so a range starting at the removal date misses it,</span>
+<span class="sd">            while one ending at the installation date holds that instant.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
@@ -943,27 +975,26 @@
 <span class="sd">        them, but the installation and removal dates can.</span>
 <span class="sd">        """</span>
         <span class="n">time_range</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
-        <span class="n">start</span><span class="p">,</span> <span class="n">stop</span> <span class="o">=</span> <span class="n">time_range</span>
-        <span class="n">active_start</span><span class="p">,</span> <span class="n">active_stop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_range</span>
+        <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">time_range</span>
+        <span class="n">active_start</span><span class="p">,</span> <span class="n">active_end</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_range</span>
 
-        <span class="c1"># Both ranges are half-open, so [start, stop) and [active_start,</span>
-        <span class="c1"># active_stop) share no instant when one ends where the other begins:</span>
-        <span class="c1"># a request stopping at installation, or starting at removal, misses</span>
-        <span class="c1"># the installation and must not clip to an empty range (#37).</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">stop</span> <span class="o">&lt;=</span> <span class="n">active_start</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
-            <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">start</span> <span class="o">&gt;=</span> <span class="n">active_stop</span>
+        <span class="c1"># The request [start, end] includes its end; the installation</span>
+        <span class="c1"># [active_start, active_end) excludes its removal instant, which</span>
+        <span class="c1"># belongs to the replacement. A request starting at removal misses the</span>
+        <span class="c1"># installation and must not clip to an empty range (#37).</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">end</span> <span class="o">&lt;</span> <span class="n">active_start</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span>
+            <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">active_end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">start</span> <span class="o">&gt;=</span> <span class="n">active_end</span>
         <span class="p">):</span>
-            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">InactiveInstrumentError</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">InactiveInstrumentError</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">active_range</span><span class="p">)</span>
 
+        <span class="n">last</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">active_end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">active_end</span><span class="p">)</span> <span class="o">-</span> <span class="n">_NS</span>
         <span class="n">clipped</span> <span class="o">=</span> <span class="n">TimeRange</span><span class="p">(</span>
             <span class="n">start</span><span class="o">=</span><span class="nb">max</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">active_start</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">start</span> <span class="ow">and</span> <span class="n">active_start</span>
             <span class="k">else</span> <span class="p">(</span><span class="n">start</span> <span class="ow">or</span> <span class="n">active_start</span><span class="p">),</span>
-            <span class="n">stop</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">stop</span><span class="p">,</span> <span class="n">active_stop</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">stop</span> <span class="ow">and</span> <span class="n">active_stop</span>
-            <span class="k">else</span> <span class="p">(</span><span class="n">stop</span> <span class="ow">or</span> <span class="n">active_stop</span><span class="p">),</span>
+            <span class="n">end</span><span class="o">=</span><span class="nb">min</span><span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span> <span class="k">if</span> <span class="n">end</span> <span class="ow">and</span> <span class="n">last</span> <span class="k">else</span> <span class="p">(</span><span class="n">end</span> <span class="ow">or</span> <span class="n">last</span><span class="p">),</span>
         <span class="p">)</span>
-        <span class="k">if</span> <span class="p">(</span><span class="n">clipped</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">clipped</span><span class="o">.</span><span class="n">stop</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">):</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">clipped</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">clipped</span><span class="o">.</span><span class="n">end</span><span class="p">)</span> <span class="o">!=</span> <span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">):</span>
             <span class="n">_logger</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span>
                 <span class="sa">f</span><span class="s2">"Clipped </span><span class="si">{</span><span class="n">time_range</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">clipped</span><span class="si">}</span><span class="s2"> -- when </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> was installed."</span>
             <span class="p">)</span>
@@ -971,7 +1002,7 @@
 
 
 <div class="viewcode-block" id="Instrument.standardize_data">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.standardize_data.html#uataq.instruments.Instrument.standardize_data">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.standardize_data.html#uataq.instruments.Instrument.standardize_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">standardize_data</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Standardize the data across research groups.</span>
@@ -995,13 +1026,13 @@
 
 
 <div class="viewcode-block" id="Instrument.read_data">
-<a class="viewcode-back" href="../../api/uataq.instruments.Instrument.read_data.html#uataq.instruments.Instrument.read_data">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Instrument.read_data.html#uataq.instruments.Instrument.read_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read_data</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
         <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
@@ -1013,12 +1044,13 @@
 <span class="sd">        ----------</span>
 <span class="sd">        group : str</span>
 <span class="sd">            The research group whose data to read.</span>
-<span class="sd">        lvl : str</span>
+<span class="sd">        level : str</span>
 <span class="sd">            The level of the data to read.</span>
 <span class="sd">        time_range : TimeRange | TimeRangeTypes</span>
 <span class="sd">            The time range to read data. Default is None which reads all available data.</span>
-<span class="sd">        num_processes : int | 'max'</span>
-<span class="sd">            The number of processes to use for parallelization.</span>
+<span class="sd">        workers : int</span>
+<span class="sd">            The number of worker processes. 1 reads in this process; -1 uses every</span>
+<span class="sd">            available core.</span>
 <span class="sd">        file_pattern : str</span>
 <span class="sd">            A string pattern to filter the file paths.</span>
 
@@ -1030,46 +1062,175 @@
 <span class="sd">        Raises</span>
 <span class="sd">        ------</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If ``lvl`` is not one of the data levels in</span>
-<span class="sd">            :data:`uataq.filesystem.lvls`.</span>
+<span class="sd">            If ``level`` is not one of the data levels in</span>
+<span class="sd">            :data:`uataq.filesystem.levels`.</span>
 <span class="sd">        ReaderError</span>
 <span class="sd">            If the group has no such level for the instrument (the message</span>
 <span class="sd">            says which levels it has), or no file is in the time range.</span>
 <span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_data</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_read_data</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="o">**</span><span class="n">get_datafiles_kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Read and parse the files; the options go on to ``_get_datafiles``."""</span>
         <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Reading data for </span><span class="si">{</span><span class="bp">self</span><span class="si">}</span><span class="s2"> from the </span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> groupspace..."</span><span class="p">)</span>
 
-        <span class="c1"># Format lvl &amp; time_range</span>
-        <span class="n">lvl</span> <span class="o">=</span> <span class="n">lvl</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="n">lvl</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_highest_lvl</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">lvl</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">lvls</span><span class="p">:</span>
+        <span class="c1"># Format level &amp; time_range</span>
+        <span class="n">level</span> <span class="o">=</span> <span class="n">level</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">if</span> <span class="n">level</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_highest_level</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">level</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">levels</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"Invalid data level '</span><span class="si">{</span><span class="n">lvl</span><span class="si">}</span><span class="s2">'. Must be one of </span><span class="si">{</span><span class="n">filesystem</span><span class="o">.</span><span class="n">lvls</span><span class="si">}</span><span class="s2">."</span>
+                <span class="sa">f</span><span class="s2">"Invalid data level '</span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2">'. Must be one of </span><span class="si">{</span><span class="n">filesystem</span><span class="o">.</span><span class="n">levels</span><span class="si">}</span><span class="s2">."</span>
             <span class="p">)</span>
         <span class="c1"># Clip once, and use the clipped range for both file selection and the</span>
         <span class="c1"># row slice, so data logged after a swap cannot be read as this</span>
         <span class="c1"># instrument's (see clip_to_active).</span>
         <span class="n">time_range</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">clip_to_active</span><span class="p">(</span><span class="n">time_range</span><span class="p">)</span>
 
-        <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Getting </span><span class="si">{</span><span class="n">lvl</span><span class="si">}</span><span class="s2"> files..."</span><span class="p">)</span>
-        <span class="n">datafiles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
-        <span class="n">data</span> <span class="o">=</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">parse_datafiles</span><span class="p">(</span><span class="n">datafiles</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">)</span>
+        <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Getting </span><span class="si">{</span><span class="n">level</span><span class="si">}</span><span class="s2"> files..."</span><span class="p">)</span>
+        <span class="n">datafiles</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span>
+            <span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">,</span> <span class="o">**</span><span class="n">get_datafiles_kwargs</span>
+        <span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">filesystem</span><span class="o">.</span><span class="n">parse_datafiles</span><span class="p">(</span><span class="n">datafiles</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span><span class="p">)</span>
         <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"Mapping columns to UATAQ names..."</span><span class="p">)</span>
         <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">standardize_data</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
         <span class="n">_logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s2">"done."</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">data</span></div>
-</div>
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_covers</span><span class="p">(</span><span class="n">window</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Whether ``window`` covers ``[start, stop)``. A None end is unbounded."""</span>
-    <span class="n">window_start</span><span class="p">,</span> <span class="n">window_stop</span> <span class="o">=</span> <span class="n">window</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_covers</span><span class="p">(</span><span class="n">window</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Whether ``window`` covers ``[start, end)``. A None end is unbounded."""</span>
+    <span class="n">window_start</span><span class="p">,</span> <span class="n">window_end</span> <span class="o">=</span> <span class="n">window</span>
     <span class="n">starts_in</span> <span class="o">=</span> <span class="n">window_start</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="p">(</span><span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">window_start</span> <span class="o">&lt;=</span> <span class="n">start</span><span class="p">)</span>
-    <span class="n">stops_in</span> <span class="o">=</span> <span class="n">window_stop</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="p">(</span><span class="n">stop</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">stop</span> <span class="o">&lt;=</span> <span class="n">window_stop</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">starts_in</span> <span class="ow">and</span> <span class="n">stops_in</span>
+    <span class="n">ends_in</span> <span class="o">=</span> <span class="n">window_end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="p">(</span><span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">end</span> <span class="o">&lt;=</span> <span class="n">window_end</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">starts_in</span> <span class="ow">and</span> <span class="n">ends_in</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_by_level</span><span class="p">(</span>
+    <span class="n">instrument</span><span class="p">:</span> <span class="n">Instrument</span><span class="p">,</span> <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">portion</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Split a portion where a read with no level must change level.</span>
+
+<span class="sd">    A group may keep only raw data early in an installation (horel's pilot</span>
+<span class="sd">    phase). With no level, the part of the portion in that period is read at</span>
+<span class="sd">    ``raw`` and the rest at the highest level, which a site-wide choice would</span>
+<span class="sd">    drop. With a level, the portion is returned as it is.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">level</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="n">level</span><span class="p">,</span> <span class="n">portion</span><span class="p">)]</span>
+    <span class="n">raw_end</span> <span class="o">=</span> <span class="n">instrument</span><span class="o">.</span><span class="n">_get_groupspace</span><span class="p">(</span><span class="n">group</span><span class="p">)</span><span class="o">.</span><span class="n">raw_only_until</span><span class="p">(</span><span class="n">instrument</span><span class="o">.</span><span class="n">SID</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">raw_end</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="kc">None</span><span class="p">,</span> <span class="n">portion</span><span class="p">)]</span>
+    <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">portion</span>
+    <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">start</span> <span class="o">&gt;</span> <span class="n">raw_end</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[(</span><span class="kc">None</span><span class="p">,</span> <span class="n">portion</span><span class="p">)]</span>
+    <span class="n">steps</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span>
+            <span class="s2">"raw"</span><span class="p">,</span>
+            <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">raw_end</span> <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">min</span><span class="p">(</span><span class="n">end</span><span class="p">,</span> <span class="n">raw_end</span><span class="p">)),</span>
+        <span class="p">)</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">end</span> <span class="o">&gt;</span> <span class="n">raw_end</span><span class="p">:</span>
+        <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="kc">None</span><span class="p">,</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">raw_end</span> <span class="o">+</span> <span class="n">_NS</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">steps</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_plan</span><span class="p">(</span>
+    <span class="n">instrument</span><span class="p">:</span> <span class="n">Instrument</span><span class="p">,</span>
+    <span class="n">plan</span><span class="p">:</span> <span class="n">ReadPlan</span><span class="p">,</span>
+    <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Read each ``(group, portion)`` of a plan and concatenate them in time.</span>
+
+<span class="sd">    A portion that raises ReaderError is logged and skipped, so the others</span>
+<span class="sd">    are still returned.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ReaderError</span>
+<span class="sd">        If every portion fails. A single-portion plan re-raises its own error.</span>
+<span class="sd">    """</span>
+    <span class="n">steps</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">step_level</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">group</span><span class="p">,</span> <span class="n">portion</span> <span class="ow">in</span> <span class="n">plan</span>
+        <span class="k">for</span> <span class="n">step_level</span><span class="p">,</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">_by_level</span><span class="p">(</span><span class="n">instrument</span><span class="p">,</span> <span class="n">group</span><span class="p">,</span> <span class="n">portion</span><span class="p">,</span> <span class="n">level</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">group</span><span class="p">,</span> <span class="n">step_level</span><span class="p">,</span> <span class="n">step</span> <span class="o">=</span> <span class="n">steps</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">instrument</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">step_level</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
+
+    <span class="n">frames</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">failures</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">group</span><span class="p">,</span> <span class="n">step_level</span><span class="p">,</span> <span class="n">step</span> <span class="ow">in</span> <span class="n">steps</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">frames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="n">instrument</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">step_level</span><span class="p">,</span> <span class="n">step</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
+            <span class="p">)</span>
+        <span class="k">except</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+            <span class="n">_logger</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> data from </span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> for </span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">failures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">group</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">frames</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">instrument</span><span class="si">}</span><span class="s2"> data from any group: "</span> <span class="o">+</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">failures</span><span class="p">)</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">frames</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span><span class="o">.</span><span class="n">sort_index</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s2">"stable"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_split_by_plan</span><span class="p">(</span><span class="n">frame</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">plan</span><span class="p">:</span> <span class="n">ReadPlan</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Cut an instrument's frame back into the rows each portion of its plan read.</span>
+
+<span class="sd">    Returns one frame per ``(group, portion)`` of ``plan``, in the same order.</span>
+<span class="sd">    Reads slice rows to their portion, so a row belongs to the last portion</span>
+<span class="sd">    starting at or before it; cutting at the starts alone keeps every row.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">plan</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">frame</span><span class="p">]</span>
+    <span class="n">times</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+    <span class="n">pieces</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">portion</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">plan</span><span class="p">):</span>
+        <span class="n">keep</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">portion</span><span class="o">.</span><span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">keep</span> <span class="o">&amp;=</span> <span class="n">times</span> <span class="o">&gt;=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">portion</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
+        <span class="n">next_start</span> <span class="o">=</span> <span class="n">plan</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">start</span> <span class="k">if</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">&lt;</span> <span class="nb">len</span><span class="p">(</span><span class="n">plan</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">next_start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">keep</span> <span class="o">&amp;=</span> <span class="n">times</span> <span class="o">&lt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Timestamp</span><span class="p">(</span><span class="n">next_start</span><span class="p">)</span>
+        <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="n">keep</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">pieces</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_span</span><span class="p">(</span><span class="n">portions</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">TimeRange</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">TimeRange</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the smallest range covering every portion; a None bound is unbounded."""</span>
+    <span class="n">starts</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">start</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">portions</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">ends</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">end</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">portions</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">starts</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">starts</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">portions</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">ends</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ends</span><span class="p">)</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">portions</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_widen</span><span class="p">(</span><span class="n">span</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span> <span class="n">margin</span><span class="p">:</span> <span class="n">dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">TimeRange</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return ``span`` reaching ``margin`` further on each bounded side."""</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">span</span><span class="o">.</span><span class="n">start</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">span</span><span class="o">.</span><span class="n">start</span> <span class="o">-</span> <span class="n">margin</span>
+    <span class="n">end</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">span</span><span class="o">.</span><span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">span</span><span class="o">.</span><span class="n">end</span> <span class="o">+</span> <span class="n">margin</span>
+    <span class="k">return</span> <span class="n">TimeRange</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="configure_instrument">
-<a class="viewcode-back" href="../../api/uataq.instruments.configure_instrument.html#uataq.instruments.configure_instrument">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.configure_instrument.html#uataq.instruments.configure_instrument">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">configure_instrument</span><span class="p">(</span>
     <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">loggers</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Instrument</span><span class="p">:</span>
@@ -1114,7 +1275,7 @@
 
 
 <div class="viewcode-block" id="InstrumentEnsemble">
-<a class="viewcode-back" href="../../api/uataq.instruments.InstrumentEnsemble.html#uataq.instruments.InstrumentEnsemble">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.InstrumentEnsemble.html#uataq.instruments.InstrumentEnsemble">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">InstrumentEnsemble</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Container for an ensemble of instruments at a site.</span>
@@ -1123,8 +1284,6 @@
 <span class="sd">    ----------</span>
 <span class="sd">    SID : str</span>
 <span class="sd">        Site ID of the ensemble.</span>
-<span class="sd">    configs : dict[str, dict]</span>
-<span class="sd">        Dictionary of configuration settings for each instrument.</span>
 <span class="sd">    names : list[str]</span>
 <span class="sd">        List of instrument names in the ensemble.</span>
 <span class="sd">    loggers : set[str]</span>
@@ -1136,7 +1295,7 @@
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="InstrumentEnsemble.__init__">
-<a class="viewcode-back" href="../../api/uataq.instruments.InstrumentEnsemble.html#uataq.instruments.InstrumentEnsemble.__init__">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.InstrumentEnsemble.html#uataq.instruments.InstrumentEnsemble.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">configs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">loggers</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the InstrumentEnsemble object.</span>
@@ -1153,10 +1312,7 @@
 <span class="sd">            by group name.</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">SID</span> <span class="o">=</span> <span class="n">SID</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">configs</span> <span class="o">=</span> <span class="n">configs</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_loggers</span> <span class="o">=</span> <span class="n">loggers</span>
-
-        <span class="bp">self</span><span class="o">.</span><span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">configs</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 
         <span class="c1"># Configure instruments</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_instruments</span> <span class="o">=</span> <span class="p">{</span>
@@ -1172,55 +1328,39 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">loggers</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">instrument</span><span class="o">.</span><span class="n">loggers</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">groups</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">instrument</span><span class="o">.</span><span class="n">groups</span><span class="p">)</span>
 
-            <span class="c1"># duck-typed: only SensorMixin subclasses declare pollutants</span>
-            <span class="n">pollutants</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">instrument</span><span class="p">,</span> <span class="s2">"pollutants"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">pollutants</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">pollutants</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">pollutants</span><span class="p">)</span></div>
+            <span class="bp">self</span><span class="o">.</span><span class="n">pollutants</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">instrument</span><span class="o">.</span><span class="n">pollutants</span><span class="p">)</span></div>
 
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""The names of the instruments in the ensemble."""</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_instruments</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">configs</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">configs</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-        <span class="n">loggers</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">", loggers=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_loggers</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_loggers</span> <span class="k">else</span> <span class="s2">""</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s1">'InstrumentEnsemble("</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s1">", configs=</span><span class="si">{</span><span class="n">configs</span><span class="si">}{</span><span class="n">loggers</span><span class="si">}</span><span class="s1">)'</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"InstrumentEnsemble(</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">}</span><span class="s2">, instruments=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="si">}</span><span class="s2">)"</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"InstrumentEnsemble(SID=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">SID</span><span class="si">!r}</span><span class="s2">, instruments=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="si">}</span><span class="s2">)"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Instrument</span><span class="p">:</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_instruments</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="c1"># AttributeError, not KeyError, for hasattr, copy and pickle (#210);</span>
+        <span class="c1"># through __dict__, as copy calls this before __init__ has run</span>
+        <span class="n">instruments</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_instruments"</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">instruments</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">instruments</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"InstrumentEnsemble has no instrument </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Instrument</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_instruments</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__contains__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span>
+        <span class="k">return</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_instruments</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">Instrument</span><span class="p">]:</span>
         <span class="k">return</span> <span class="nb">iter</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_instruments</span><span class="o">.</span><span class="n">values</span><span class="p">())</span></div>
 
 
 
-<div class="viewcode-block" id="SensorMixin">
-<a class="viewcode-back" href="../../api/uataq.instruments.SensorMixin.html#uataq.instruments.SensorMixin">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">SensorMixin</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Mixin for instrument objects that measure a pollutant.</span>
-
-<span class="sd">    Attributes</span>
-<span class="sd">    ----------</span>
-<span class="sd">    pollutants : tuple[str, ...]</span>
-<span class="sd">        The pollutants the instrument measures.</span>
-<span class="sd">    """</span>
-
-    <span class="c1">#: The pollutants the instrument measures, such as ``("CO2", "CH4")``.</span>
-    <span class="c1">#: Each subclass sets its own.</span>
-    <span class="n">pollutants</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span></div>
-
-
-
 <div class="viewcode-block" id="BB_205">
-<a class="viewcode-back" href="../../api/uataq.instruments.BB_205.html#uataq.instruments.BB_205">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">BB_205</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.BB_205.html#uataq.instruments.BB_205">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BB_205</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""2B Technologies Model 205 ozone monitor (UV absorption)."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"2b_205"</span>
@@ -1229,8 +1369,8 @@
 
 
 <div class="viewcode-block" id="BB_405">
-<a class="viewcode-back" href="../../api/uataq.instruments.BB_405.html#uataq.instruments.BB_405">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">BB_405</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.BB_405.html#uataq.instruments.BB_405">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">BB_405</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""2B Technologies Model 405 nm NO/NO2/NOx monitor."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"2b_405"</span>
@@ -1239,7 +1379,7 @@
 
 
 <div class="viewcode-block" id="CR1000">
-<a class="viewcode-back" href="../../api/uataq.instruments.CR1000.html#uataq.instruments.CR1000">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.CR1000.html#uataq.instruments.CR1000">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CR1000</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Campbell Scientific CR1000 datalogger.</span>
@@ -1253,7 +1393,7 @@
 
 
 <div class="viewcode-block" id="GPS">
-<a class="viewcode-back" href="../../api/uataq.instruments.GPS.html#uataq.instruments.GPS">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.GPS.html#uataq.instruments.GPS">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">GPS</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    GPS receiver providing position, and speed and course where logged.</span>
@@ -1263,34 +1403,90 @@
 <span class="sd">    only ``GPGGA`` sentences record neither speed nor course; both are then</span>
 <span class="sd">    estimated from the positions (:func:`uataq.gps.estimate_speed_course`) and</span>
 <span class="sd">    flagged in ``Speed_Estimated`` / ``Course_Estimated``.</span>
+
+<span class="sd">    The lin group's raw files hold one file a day for each NMEA sentence. Only</span>
+<span class="sd">    the ``gpgga`` files (altitude, fix quality, number of satellites) are read</span>
+<span class="sd">    through :func:`uataq.read_data`; ``read_data(..., sentence="gprmc")`` on the</span>
+<span class="sd">    instrument object (``uataq.get_site("TRX01").instruments["gps"]``) reads the</span>
+<span class="sd">    ``gprmc`` files (date, status, speed, course) instead.</span>
 <span class="sd">    """</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"gps"</span>
 
-    <span class="c1">#: Samples on each side of the centered difference used to estimate speed</span>
-    <span class="c1">#: and course from positions. See :func:`uataq.gps.estimate_speed_course`.</span>
-    <span class="n">estimate_window</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_datafiles</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
+        <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">sentence</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"gpgga"</span><span class="p">,</span> <span class="s2">"gprmc"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"gpgga"</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get data files, taking the lin group's raw files of one NMEA sentence.</span>
 
-    <span class="c1">#: Longest interval between consecutive fixes that an estimate may span.</span>
-    <span class="n">estimate_max_gap</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"60s"</span>
+<span class="sd">        As :meth:`Instrument.get_datafiles`, which clips the range and calls</span>
+<span class="sd">        this. For lin's raw level the files are those of ``sentence``, and</span>
+<span class="sd">        ``file_pattern`` narrows them; elsewhere ``sentence`` is ignored.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        group : str</span>
+<span class="sd">            The research group whose data to retrieve.</span>
+<span class="sd">        level : str</span>
+<span class="sd">            The level of the data to retrieve.</span>
+<span class="sd">        time_range : TimeRange</span>
+<span class="sd">            The time range of the data to retrieve, already clipped.</span>
+<span class="sd">        file_pattern : str</span>
+<span class="sd">            A string pattern to filter the file paths.</span>
+<span class="sd">        sentence : {'gpgga', 'gprmc'}</span>
+<span class="sd">            The NMEA sentence of lin's raw files.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list[DataFile]</span>
+<span class="sd">            A list of data files.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``sentence`` is not ``'gpgga'`` or ``'gprmc'``.</span>
+<span class="sd">        ReaderError</span>
+<span class="sd">            If no file is in the time range, or none matches ``file_pattern``.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">sentence</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"gpgga"</span><span class="p">,</span> <span class="s2">"gprmc"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"sentence must be 'gpgga' or 'gprmc', not </span><span class="si">{</span><span class="n">sentence</span><span class="si">!r}</span><span class="s2">."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">group</span> <span class="o">!=</span> <span class="s2">"lin"</span> <span class="ow">or</span> <span class="n">level</span> <span class="o">!=</span> <span class="s2">"raw"</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
+        <span class="c1"># The groupspace's file_pattern slot picks the sentence; ours narrows after.</span>
+        <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">sentence</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">file_pattern</span><span class="p">:</span>
+            <span class="n">datafiles</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">datafiles</span> <span class="k">if</span> <span class="n">file_pattern</span> <span class="ow">in</span> <span class="n">f</span><span class="o">.</span><span class="n">path</span><span class="p">]</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">datafiles</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">errors</span><span class="o">.</span><span class="n">ReaderError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"No </span><span class="si">{</span><span class="n">sentence</span><span class="si">}</span><span class="s2"> files match the pattern </span><span class="si">{</span><span class="n">file_pattern</span><span class="si">!r}</span><span class="s2">."</span>
+                <span class="p">)</span>
+        <span class="k">return</span> <span class="n">datafiles</span>
 
 <div class="viewcode-block" id="GPS.read_data">
-<a class="viewcode-back" href="../../api/uataq.instruments.GPS.read_data.html#uataq.instruments.GPS.read_data">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.GPS.read_data.html#uataq.instruments.GPS.read_data">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">read_data</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="n">num_processes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
         <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">estimate_motion</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">sentence</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"gpgga"</span><span class="p">,</span> <span class="s2">"gprmc"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"gpgga"</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Read GPS data, with speed in m/s and course in degrees.</span>
 
 <span class="sd">        Extends :meth:`Instrument.read_data`. Recorded speed is</span>
 <span class="sd">        ``Speed_m_s`` (lin's files hold NMEA knots, converted here; horel's</span>
-<span class="sd">        are already m/s), and course is ``Course_deg``.</span>
+<span class="sd">        are already m/s), and course is ``Course_deg``; both are float64,</span>
+<span class="sd">        whatever type the files give, with a value that is not a number read</span>
+<span class="sd">        as NaN.</span>
 
 <span class="sd">        horel data is indexed by the CR1000 logger's clock, which runs ahead</span>
 <span class="sd">        of GPS time by a drifting 1-20 s. Where the receiver's time of day was</span>
@@ -1311,13 +1507,28 @@
 <span class="sd">            Fill missing speed and course from the positions. Default True.</span>
 <span class="sd">            Only reachable through the instrument object --</span>
 <span class="sd">            :func:`uataq.read_data` does not forward it.</span>
+<span class="sd">        sentence : {'gpgga', 'gprmc'}</span>
+<span class="sd">            The NMEA sentence files of the lin group's raw GPS: ``gpgga``</span>
+<span class="sd">            (position, altitude, fix quality; the default) or ``gprmc`` (date,</span>
+<span class="sd">            status, speed, course). ``file_pattern`` then narrows that</span>
+<span class="sd">            sentence's files. Other groups and levels ignore it. Only</span>
+<span class="sd">            reachable through the instrument object, like ``estimate_motion``.</span>
 
 <span class="sd">        See Also</span>
 <span class="sd">        --------</span>
 <span class="sd">        Instrument.read_data : Describes the other parameters.</span>
 <span class="sd">        """</span>
         <span class="c1"># Read GPS data</span>
-        <span class="n">data</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">read_data</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">num_processes</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_read_data</span><span class="p">(</span>
+            <span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">workers</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">,</span> <span class="n">sentence</span><span class="o">=</span><span class="n">sentence</span>
+        <span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Speed_kt"</span><span class="p">,</span> <span class="s2">"Speed_m_s"</span><span class="p">,</span> <span class="s2">"Course_deg"</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+                <span class="c1"># An all-NA column can come back as strings (the GPGGA-only</span>
+                <span class="c1"># years), and the horel CR1000 logger reads float32</span>
+                <span class="n">coerced</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">object</span><span class="p">),</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span><span class="p">)</span>
+                <span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">coerced</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="s2">"Speed_kt"</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
             <span class="c1"># convert knots to m/s</span>
@@ -1347,11 +1558,14 @@
 
 
 <div class="viewcode-block" id="GPS.estimate_motion">
-<a class="viewcode-back" href="../../api/uataq.instruments.GPS.estimate_motion.html#uataq.instruments.GPS.estimate_motion">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">estimate_motion</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.GPS.estimate_motion.html#uataq.instruments.GPS.estimate_motion">[docs]</a>
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">estimate_motion</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Fill missing ``Speed_m_s`` / ``Course_deg`` from the positions.</span>
+
+<span class="sd">        Both columns, where present, must be float64, as</span>
+<span class="sd">        :meth:`GPS.read_data` returns them.</span>
 
 <span class="sd">        Adds ``Speed_Estimated`` and ``Course_Estimated``, which are True</span>
 <span class="sd">        exactly where the value was derived from positions rather than</span>
@@ -1367,18 +1581,10 @@
             <span class="n">data</span><span class="o">.</span><span class="n">Latitude_deg</span><span class="p">,</span>
             <span class="n">data</span><span class="o">.</span><span class="n">Longitude_deg</span><span class="p">,</span>
             <span class="n">time</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">index</span><span class="p">,</span>
-            <span class="n">window</span><span class="o">=</span><span class="bp">cls</span><span class="o">.</span><span class="n">estimate_window</span><span class="p">,</span>
-            <span class="n">max_gap</span><span class="o">=</span><span class="bp">cls</span><span class="o">.</span><span class="n">estimate_max_gap</span><span class="p">,</span>
         <span class="p">)</span>
         <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Speed_m_s"</span><span class="p">,</span> <span class="s2">"Course_deg"</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">col</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">data</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
                 <span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
-            <span class="k">elif</span> <span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span> <span class="o">!=</span> <span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">:</span>
-                <span class="c1"># An all-NA column can come back as strings (the GPGGA-only</span>
-                <span class="c1"># years), and the horel CR1000 logger reads float32; neither</span>
-                <span class="c1"># can take the float64 fill values in place under pandas 3.</span>
-                <span class="n">coerced</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">object</span><span class="p">),</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"coerce"</span><span class="p">)</span>
-                <span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">coerced</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
             <span class="c1"># Positions only fill gaps; a recorded value always wins.</span>
             <span class="n">missing</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
             <span class="n">values</span> <span class="o">=</span> <span class="n">estimated</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
@@ -1390,8 +1596,8 @@
 
 
 <div class="viewcode-block" id="LGR_NO2">
-<a class="viewcode-back" href="../../api/uataq.instruments.LGR_NO2.html#uataq.instruments.LGR_NO2">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">LGR_NO2</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.LGR_NO2.html#uataq.instruments.LGR_NO2">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LGR_NO2</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Los Gatos Research NO2 analyzer (cavity-enhanced absorption)."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"lgr_no2"</span>
@@ -1400,8 +1606,8 @@
 
 
 <div class="viewcode-block" id="LGR_UGGA">
-<a class="viewcode-back" href="../../api/uataq.instruments.LGR_UGGA.html#uataq.instruments.LGR_UGGA">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">LGR_UGGA</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.LGR_UGGA.html#uataq.instruments.LGR_UGGA">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">LGR_UGGA</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Los Gatos Research Ultraportable Greenhouse Gas Analyzer.</span>
 
@@ -1414,8 +1620,8 @@
 
 
 <div class="viewcode-block" id="Licor_6262">
-<a class="viewcode-back" href="../../api/uataq.instruments.Licor_6262.html#uataq.instruments.Licor_6262">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Licor_6262</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Licor_6262.html#uataq.instruments.Licor_6262">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Licor_6262</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""LI-COR LI-6262 infrared CO2/H2O gas analyzer."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"licor_6262"</span>
@@ -1424,7 +1630,7 @@
 
 
 <div class="viewcode-block" id="Licor_7000">
-<a class="viewcode-back" href="../../api/uataq.instruments.Licor_7000.html#uataq.instruments.Licor_7000">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Licor_7000.html#uataq.instruments.Licor_7000">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Licor_7000</span><span class="p">(</span><span class="n">Licor_6262</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    LI-COR LI-7000 infrared CO2/H2O gas analyzer.</span>
@@ -1437,8 +1643,8 @@
 
 
 <div class="viewcode-block" id="Magee_AE33">
-<a class="viewcode-back" href="../../api/uataq.instruments.Magee_AE33.html#uataq.instruments.Magee_AE33">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Magee_AE33</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Magee_AE33.html#uataq.instruments.Magee_AE33">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Magee_AE33</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Magee Scientific AE33 aethalometer, measuring black carbon."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"magee_ae33"</span>
@@ -1447,7 +1653,7 @@
 
 
 <div class="viewcode-block" id="Met">
-<a class="viewcode-back" href="../../api/uataq.instruments.Met.html#uataq.instruments.Met">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Met.html#uataq.instruments.Met">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Met</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Temperature, humidity and pressure sensors logged by air-trend.</span>
@@ -1464,8 +1670,8 @@
 
 
 <div class="viewcode-block" id="MetOne_ES405">
-<a class="viewcode-back" href="../../api/uataq.instruments.MetOne_ES405.html#uataq.instruments.MetOne_ES405">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">MetOne_ES405</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.MetOne_ES405.html#uataq.instruments.MetOne_ES405">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MetOne_ES405</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Met One E-Sampler ES-405, reporting PM1, PM2.5, PM4 and PM10.</span>
 
@@ -1490,7 +1696,7 @@
     <span class="n">pollutants</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"PM1"</span><span class="p">,</span> <span class="s2">"PM2.5"</span><span class="p">,</span> <span class="s2">"PM4"</span><span class="p">,</span> <span class="s2">"PM10"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="MetOne_ES405.__init__">
-<a class="viewcode-back" href="../../api/uataq.instruments.MetOne_ES405.html#uataq.instruments.MetOne_ES405.__init__">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.MetOne_ES405.html#uataq.instruments.MetOne_ES405.__init__">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">SID</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">loggers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="nb">dict</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Initialize the ES-405, reading the configuration's ``es642_column_dates``.</span>
@@ -1512,31 +1718,30 @@
         <span class="p">)</span></div>
 
 
-<div class="viewcode-block" id="MetOne_ES405.get_datafiles">
-<a class="viewcode-back" href="../../api/uataq.instruments.MetOne_ES405.get_datafiles.html#uataq.instruments.MetOne_ES405.get_datafiles">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">get_datafiles</span><span class="p">(</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_get_datafiles</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">group</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">lvl</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
-        <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span> <span class="o">|</span> <span class="n">TimeRangeTypes</span><span class="p">,</span>
-        <span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">level</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">time_range</span><span class="p">:</span> <span class="n">TimeRange</span><span class="p">,</span>
+        <span class="n">file_pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">filesystem</span><span class="o">.</span><span class="n">DataFile</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Get data files for the given level and time range from the groupspace.</span>
 
-<span class="sd">        As :meth:`Instrument.get_datafiles`, and each file is told the group's</span>
-<span class="sd">        ``es642_column_dates``, so that it takes its ES-642-named columns as</span>
-<span class="sd">        this instrument's inside that window and ignores them outside it.</span>
+<span class="sd">        As :meth:`Instrument.get_datafiles`, which clips the range and calls</span>
+<span class="sd">        this, and each file is told the group's ``es642_column_dates``, so</span>
+<span class="sd">        that it takes its ES-642-named columns as this instrument's inside</span>
+<span class="sd">        that window and ignores them outside it.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        group : str</span>
 <span class="sd">            The research group whose data to retrieve.</span>
-<span class="sd">        lvl : str</span>
+<span class="sd">        level : str</span>
 <span class="sd">            The level of the data to retrieve.</span>
-<span class="sd">        time_range : TimeRange | TimeRangeTypes</span>
-<span class="sd">            The time range of the data to retrieve.</span>
-<span class="sd">        pattern : str</span>
+<span class="sd">        time_range : TimeRange</span>
+<span class="sd">            The time range of the data to retrieve, already clipped.</span>
+<span class="sd">        file_pattern : str</span>
 <span class="sd">            A string pattern to filter the file paths.</span>
 
 <span class="sd">        Returns</span>
@@ -1544,19 +1749,18 @@
 <span class="sd">        list[DataFile]</span>
 <span class="sd">            A list of data files.</span>
 <span class="sd">        """</span>
-        <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">lvl</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">pattern</span><span class="p">)</span>
+        <span class="n">datafiles</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_get_datafiles</span><span class="p">(</span><span class="n">group</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">time_range</span><span class="p">,</span> <span class="n">file_pattern</span><span class="p">)</span>
         <span class="n">window</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">es642_column_dates</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">group</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">datafile</span> <span class="ow">in</span> <span class="n">datafiles</span><span class="p">:</span>
             <span class="c1"># pyrefly: ignore[missing-attribute]</span>
             <span class="n">datafile</span><span class="o">.</span><span class="n">es642_column_dates</span> <span class="o">=</span> <span class="n">window</span>
         <span class="k">return</span> <span class="n">datafiles</span></div>
-</div>
 
 
 
 <div class="viewcode-block" id="MetOne_ES642">
-<a class="viewcode-back" href="../../api/uataq.instruments.MetOne_ES642.html#uataq.instruments.MetOne_ES642">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">MetOne_ES642</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.MetOne_ES642.html#uataq.instruments.MetOne_ES642">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">MetOne_ES642</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Met One E-Sampler ES-642, reporting PM2.5 only.</span>
 
@@ -1569,8 +1773,8 @@
 
 
 <div class="viewcode-block" id="Teledyne_T200">
-<a class="viewcode-back" href="../../api/uataq.instruments.Teledyne_T200.html#uataq.instruments.Teledyne_T200">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T200</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Teledyne_T200.html#uataq.instruments.Teledyne_T200">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T200</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Teledyne API T200 chemiluminescence NO/NO2/NOx analyzer."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"teledyne_t200"</span>
@@ -1579,8 +1783,8 @@
 
 
 <div class="viewcode-block" id="Teledyne_T300">
-<a class="viewcode-back" href="../../api/uataq.instruments.Teledyne_T300.html#uataq.instruments.Teledyne_T300">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T300</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Teledyne_T300.html#uataq.instruments.Teledyne_T300">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T300</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Teledyne API T300 gas-filter-correlation CO analyzer."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"teledyne_t300"</span>
@@ -1589,8 +1793,8 @@
 
 
 <div class="viewcode-block" id="Teledyne_T400">
-<a class="viewcode-back" href="../../api/uataq.instruments.Teledyne_T400.html#uataq.instruments.Teledyne_T400">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T400</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Teledyne_T400.html#uataq.instruments.Teledyne_T400">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T400</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Teledyne API T400 UV-absorption ozone analyzer."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"teledyne_t400"</span>
@@ -1599,8 +1803,8 @@
 
 
 <div class="viewcode-block" id="Teledyne_T500u">
-<a class="viewcode-back" href="../../api/uataq.instruments.Teledyne_T500u.html#uataq.instruments.Teledyne_T500u">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T500u</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Teledyne_T500u.html#uataq.instruments.Teledyne_T500u">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Teledyne_T500u</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Teledyne API T500U CAPS NO2 analyzer."""</span>
 
     <span class="n">model</span> <span class="o">=</span> <span class="s2">"teledyne_t500u"</span>
@@ -1609,8 +1813,8 @@
 
 
 <div class="viewcode-block" id="Teom_1400ab">
-<a class="viewcode-back" href="../../api/uataq.instruments.Teom_1400ab.html#uataq.instruments.Teom_1400ab">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Teom_1400ab</span><span class="p">(</span><span class="n">Instrument</span><span class="p">,</span> <span class="n">SensorMixin</span><span class="p">):</span>
+<a class="viewcode-back" href="../../reference/api/uataq.instruments.Teom_1400ab.html#uataq.instruments.Teom_1400ab">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Teom_1400ab</span><span class="p">(</span><span class="n">Instrument</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Thermo/R&amp;P TEOM 1400ab tapered-element oscillating microbalance.</span>
 
@@ -1622,25 +1826,11 @@
 
 
 
-<span class="c1">#: Instrument catalog</span>
+<span class="c1">#: Instrument catalog: each instrument class in this module, keyed by its ``model``.</span>
 <span class="n">catalog</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">type</span><span class="p">[</span><span class="n">Instrument</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"2b_205"</span><span class="p">:</span> <span class="n">BB_205</span><span class="p">,</span>
-    <span class="s2">"2b_405"</span><span class="p">:</span> <span class="n">BB_405</span><span class="p">,</span>
-    <span class="s2">"cr1000"</span><span class="p">:</span> <span class="n">CR1000</span><span class="p">,</span>
-    <span class="s2">"gps"</span><span class="p">:</span> <span class="n">GPS</span><span class="p">,</span>
-    <span class="s2">"lgr_no2"</span><span class="p">:</span> <span class="n">LGR_NO2</span><span class="p">,</span>
-    <span class="s2">"lgr_ugga"</span><span class="p">:</span> <span class="n">LGR_UGGA</span><span class="p">,</span>
-    <span class="s2">"licor_6262"</span><span class="p">:</span> <span class="n">Licor_6262</span><span class="p">,</span>
-    <span class="s2">"licor_7000"</span><span class="p">:</span> <span class="n">Licor_7000</span><span class="p">,</span>
-    <span class="s2">"magee_ae33"</span><span class="p">:</span> <span class="n">Magee_AE33</span><span class="p">,</span>
-    <span class="s2">"met"</span><span class="p">:</span> <span class="n">Met</span><span class="p">,</span>
-    <span class="s2">"metone_es405"</span><span class="p">:</span> <span class="n">MetOne_ES405</span><span class="p">,</span>
-    <span class="s2">"metone_es642"</span><span class="p">:</span> <span class="n">MetOne_ES642</span><span class="p">,</span>
-    <span class="s2">"teledyne_t200"</span><span class="p">:</span> <span class="n">Teledyne_T200</span><span class="p">,</span>
-    <span class="s2">"teledyne_t300"</span><span class="p">:</span> <span class="n">Teledyne_T300</span><span class="p">,</span>
-    <span class="s2">"teledyne_t400"</span><span class="p">:</span> <span class="n">Teledyne_T400</span><span class="p">,</span>
-    <span class="s2">"teledyne_t500u"</span><span class="p">:</span> <span class="n">Teledyne_T500u</span><span class="p">,</span>
-    <span class="s2">"teom_1400ab"</span><span class="p">:</span> <span class="n">Teom_1400ab</span><span class="p">,</span>
+    <span class="bp">cls</span><span class="o">.</span><span class="n">model</span><span class="p">:</span> <span class="bp">cls</span>
+    <span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="nb">globals</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">Instrument</span><span class="p">)</span> <span class="ow">and</span> <span class="bp">cls</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Instrument</span>
 <span class="p">}</span>
 </pre></div>
 
@@ -1671,8 +1861,8 @@
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -1705,7 +1895,7 @@
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

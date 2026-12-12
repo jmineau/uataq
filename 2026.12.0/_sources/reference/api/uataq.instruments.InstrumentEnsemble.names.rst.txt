@@ -1,0 +1,6 @@
+uataq.instruments.InstrumentEnsemble.names
+==========================================
+
+.. currentmodule:: uataq.instruments
+
+.. autoproperty:: InstrumentEnsemble.names

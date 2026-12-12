@@ -1,0 +1,6 @@
+uataq.filesystem.core.NODATA
+============================
+
+.. currentmodule:: uataq.filesystem.core
+
+.. autodata:: NODATA

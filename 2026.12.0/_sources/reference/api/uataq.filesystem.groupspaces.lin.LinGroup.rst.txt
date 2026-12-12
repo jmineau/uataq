@@ -1,0 +1,47 @@
+uataq.filesystem.groupspaces.lin.LinGroup
+=========================================
+
+.. currentmodule:: uataq.filesystem.groupspaces.lin
+
+.. autoclass:: LinGroup
+   :no-members:
+   :show-inheritance:
+
+
+
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~LinGroup.data_dir
+   ~LinGroup.datafiles
+   ~LinGroup.name
+
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :toctree:
+
+   ~LinGroup.data_path
+   ~LinGroup.get_datafile_key
+   ~LinGroup.get_datafiles
+   ~LinGroup.get_files
+   ~LinGroup.get_levels
+   ~LinGroup.standardize_data
+
+
+
+
+.. rubric:: Inherited
+
+
+From :class:`~.GroupSpace`: :py:obj:`~.GroupSpace.get_datafile_class`, :py:obj:`~.GroupSpace.get_highest_level`, :py:obj:`~.GroupSpace.raw_only_until`
+
+

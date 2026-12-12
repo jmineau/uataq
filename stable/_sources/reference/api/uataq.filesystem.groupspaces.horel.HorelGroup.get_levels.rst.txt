@@ -1,0 +1,5 @@
+uataq.filesystem.groupspaces.horel.HorelGroup.get\_levels
+=========================================================
+
+.. currentmodule:: uataq.filesystem.groupspaces.horel
+.. automethod:: HorelGroup.get_levels

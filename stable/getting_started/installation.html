@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Installation &#8212; UATAQ 2026.11.1 documentation</title>
+    <title>Installation &#8212; UATAQ 2026.12.0</title>
   
   
   
@@ -26,48 +26,56 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/plot_directive.css" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx_autodoc_typehints.css?v=057ac668" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=c5defd60" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=141ae7bb"></script>
+    <script src="../_static/documentation_options.js?v=221dbd49"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=f281be69"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'getting_started/installation';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://jmineau.github.io/uataq/switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.11.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '2026.12.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../_static/uataq-icon-light.svg"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Your first data" href="first_data.html" />
     <link rel="prev" title="Getting started" href="index.html" />
+  
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.1" />
+  <meta name="docsearch:version" content="2026.12.0" />
   
     
     <script src="../_static/searchtools.js"></script>
     <script src="../_static/language_data.js"></script>
     <script src="../searchindex.js"></script>
   
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UATAQ">
+  <meta property="og:title" content="Installation">
+  <meta property="og:description" content="Read UATAQ data">
+
   </head>
   <body data-default-mode="">
   
@@ -109,7 +117,7 @@
   
     <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
 <div class="bd-header__inner bd-page-width">
-  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
     <span class="fa-solid fa-bars"></span>
   </button>
   
@@ -128,8 +136,14 @@
   
   
   
+    
+    
+      
+    
+    
+    <img src="../_static/uataq-icon-light.svg" class="logo__image only-light" alt="UATAQ"/>
+    <img src="../_static/uataq-icon-dark.svg" class="logo__image only-dark pst-js-only" alt="UATAQ"/>
   
-    <p class="title logo__title">UATAQ 2026.11.1 documentation</p>
   
 </a></div>
     
@@ -165,8 +179,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -213,14 +227,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
       
@@ -255,7 +269,7 @@
   
 
   
-    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
       <span class="fa-solid fa-outdent"></span>
     </button>
   
@@ -269,7 +283,7 @@
       
       
       
-      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
@@ -307,8 +321,8 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../contributing.html">
-    Contributing
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
   </a>
 </li>
 
@@ -346,14 +360,14 @@
 
 <div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
   <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
-    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
   </button>
   <ul class="dropdown-menu dropdown-menu-end">
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
-    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
   </ul>
 </div></div>
         
@@ -429,7 +443,7 @@
     
     <li class="breadcrumb-item breadcrumb-home">
       <a href="../index.html" class="nav-link" aria-label="Home">
-        <i class="fa-solid fa-home"></i>
+        <i class="fa-solid fa-house"></i>
       </a>
     </li>
     
@@ -465,18 +479,15 @@ jobs go to a compute node through <em>Slurm</em>, CHPC’s job scheduler (see
 <section id="what-you-need">
 <h2>What you need<a class="headerlink" href="#what-you-need" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>A CHPC account in the</strong> <code class="docutils literal notranslate"><span class="pre">lin</span></code> <strong>group.</strong> The archive is stored in the Lin
-group’s space, and only members of the group can read it. The command
-<code class="docutils literal notranslate"><span class="pre">groups</span></code> lists your groups. If <code class="docutils literal notranslate"><span class="pre">lin</span></code> is not in the list, ask your advisor
-to have you added.</p></li>
+<li><p><strong>A CHPC account.</strong> The archive is stored in the Lin and Horel groups’ spaces,
+and any CHPC account can read it: you do not need to be in either group.</p></li>
 <li><p><strong>Python 3.11 or newer.</strong> The Python you get when you log in (<code class="docutils literal notranslate"><span class="pre">python3</span></code>) is
 version 3.6.8, which is too old, and <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> fails on it with an
 unhelpful error (see <a class="reference internal" href="#install-errors"><span class="std std-ref">If something goes wrong</span></a>). Step 2 loads a newer Python from
 CHPC.</p></li>
 </ul>
 <p>That is all. You do not set any environment variable: uataq already knows where
-the archive is. (To read a copy of it, set <code class="docutils literal notranslate"><span class="pre">LINGROUP_MEASUREMENTS_DIR</span></code> to the
-copy’s <code class="docutils literal notranslate"><span class="pre">measurements</span></code> folder; see <a class="reference internal" href="#install-archive-copy"><span class="std std-ref">Reading a copy of the archive</span></a>.)</p>
+the archive is. (To read a copy of it, see <a class="reference internal" href="../reference/config.html#env-vars"><span class="std std-ref">Environment variables</span></a>.)</p>
 </section>
 <section id="install">
 <h2>Install<a class="headerlink" href="#install" title="Link to this heading">#</a></h2>
@@ -512,9 +523,10 @@ files that go unused for 60 days.</p>
 </li>
 <li><p><strong>Install uataq.</strong> <code class="docutils literal notranslate"><span class="pre">pip</span></code> is Python’s installer. uataq is not on PyPI (the
 usual package index), so you point pip at its GitHub repository. The
-<code class="docutils literal notranslate"><span class="pre">&#64;v2026.11.1</span></code> at the end names a release, the newest when this page was
-written (<a class="reference internal" href="#install-update"><span class="std std-ref">Update uataq, or pin a version</span></a> shows how to find a newer one).</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/jmineau/uataq.git@v2026.11.1
+tag at the end of the address (<code class="docutils literal notranslate"><span class="pre">&#64;v2026.12.0</span></code>) names a release, the newest
+when this page was written (<a class="reference internal" href="#install-update"><span class="std std-ref">Update uataq, or pin a version</span></a> shows how to find a newer
+one).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/jmineau/uataq.git@v2026.12.0
 </pre></div>
 </div>
 <p>pip prints a long list while it works (about two minutes). The last line
@@ -559,12 +571,11 @@ with the modules <code class="docutils literal notranslate"><span class="pre">py
 <code class="docutils literal notranslate"><span class="pre">python/3.13.5</span></code> and <code class="docutils literal notranslate"><span class="pre">python/3.14.5</span></code>. For 3.14.5, CHPC wants
 <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">load</span> <span class="pre">gcc/13.4.0</span> <span class="pre">python/3.14.5</span></code>.</p>
 <p>If you already use conda, make an environment with Python 3.11 or newer and
-run the same <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> inside it. This works too, and the environment
+run step 4’s <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> inside it. This works too, and the environment
 takes 0.6 GB in <code class="docutils literal notranslate"><span class="pre">~/.conda/envs</span></code>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>module<span class="w"> </span>load<span class="w"> </span>miniforge3
 conda<span class="w"> </span>create<span class="w"> </span>-y<span class="w"> </span>-n<span class="w"> </span>uataq<span class="w"> </span><span class="nv">python</span><span class="o">=</span><span class="m">3</span>.12
 conda<span class="w"> </span>activate<span class="w"> </span>uataq
-pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/jmineau/uataq.git@v2026.11.1
 </pre></div>
 </div>
 </section>
@@ -599,14 +610,23 @@ and enter these two lines in the environment setup box:</p>
 are CHPC’s instructions for a custom environment; the environment itself was
 tested up to a Jupyter kernel that imports uataq.)</p>
 </section>
-<section id="update-uataq-or-pin-a-version">
-<span id="install-update"></span><h2>Update uataq, or pin a version<a class="headerlink" href="#update-uataq-or-pin-a-version" title="Link to this heading">#</a></h2>
-<p>The install above names a release by its tag, <code class="docutils literal notranslate"><span class="pre">&#64;v2026.11.1</span></code>. Each release
-has a tag of the form <code class="docutils literal notranslate"><span class="pre">vYYYY.M.PATCH</span></code>. <a class="reference external" href="https://github.com/jmineau/uataq/releases">The releases page</a> lists them, newest first. To
-update later, run the install again with <code class="docutils literal notranslate"><span class="pre">--upgrade</span></code> and the newest tag:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>git+https://github.com/jmineau/uataq.git@v2026.11.1
+<section id="plotting">
+<span id="install-extras"></span><h2>Plotting<a class="headerlink" href="#plotting" title="Link to this heading">#</a></h2>
+<p>uataq itself does not draw anything except <code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.plot_availability()</span></code>,
+which needs matplotlib. Install uataq with the <code class="docutils literal notranslate"><span class="pre">viz</span></code> extra to get it (<code class="docutils literal notranslate"><span class="pre">pip</span></code>
+needs the quotes around the name):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"uataq[viz] @ git+https://github.com/jmineau/uataq.git@v2026.12.0"</span>
 </pre></div>
 </div>
+<p>Without it, <code class="docutils literal notranslate"><span class="pre">plot_availability</span></code> raises an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> that says so. If
+uataq is already installed, <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">matplotlib</span></code> is enough.</p>
+</section>
+<section id="update-uataq-or-pin-a-version">
+<span id="install-update"></span><h2>Update uataq, or pin a version<a class="headerlink" href="#update-uataq-or-pin-a-version" title="Link to this heading">#</a></h2>
+<p>Step 4 names a release by its tag. Each release has a tag of the form
+<code class="docutils literal notranslate"><span class="pre">vYYYY.M.PATCH</span></code>. <a class="reference external" href="https://github.com/jmineau/uataq/releases">The releases page</a>
+lists them, newest first. To update later, run step 4’s command again with
+<code class="docutils literal notranslate"><span class="pre">--upgrade</span></code> (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--upgrade</span> <span class="pre">git+...</span></code>) and the newest tag.</p>
 <p>For results you will publish, keep the tag you installed and write the version
 down. <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">show</span> <span class="pre">uataq</span></code> prints the version you have:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>show<span class="w"> </span>uataq
@@ -619,9 +639,9 @@ describe (the version switcher in the header has a <code class="docutils literal
 <section id="use-uataq-in-a-slurm-job">
 <span id="install-slurm"></span><h2>Use uataq in a Slurm job<a class="headerlink" href="#use-uataq-in-a-slurm-job" title="Link to this heading">#</a></h2>
 <p>A login node is for light work, such as a year of one site’s CO2 and CH4 at the
-<code class="docutils literal notranslate"><span class="pre">final</span></code> level (how long that takes: <a class="reference internal" href="../guides/read_data.html#large-reads"><span class="std std-ref">A year or more</span></a>). For
-several years or many sites, the <code class="docutils literal notranslate"><span class="pre">raw</span></code> level, or reads in several processes,
-write a job script. The job only has to activate the environment:</p>
+<code class="docutils literal notranslate"><span class="pre">final</span></code> level (how long that takes: <a class="reference internal" href="../guides/read_data.html#large-reads"><span class="std std-ref">A year or more</span></a>). For several years or
+many sites, the <code class="docutils literal notranslate"><span class="pre">raw</span></code> level, or reads in several processes, write a job
+script. The job only has to activate the environment:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
 <span class="c1">#SBATCH --account=lin-np</span>
 <span class="c1">#SBATCH --partition=lin-np</span>
@@ -640,29 +660,6 @@ the Lin group’s own set of compute nodes. If <code class="docutils literal not
 <a class="reference external" href="https://www.chpc.utah.edu/documentation/software/slurm.php">CHPC’s Slurm guide</a>
 for the rest.</p>
 </section>
-<section id="reading-a-copy-of-the-archive">
-<span id="install-archive-copy"></span><h2>Reading a copy of the archive<a class="headerlink" href="#reading-a-copy-of-the-archive" title="Link to this heading">#</a></h2>
-<p>uataq reads the Lin group’s measurements from the group’s dedicated measurements
-space. To read a copy instead (a snapshot kept for a paper, or a test tree), set
-<code class="docutils literal notranslate"><span class="pre">LINGROUP_MEASUREMENTS_DIR</span></code> to the copy’s <code class="docutils literal notranslate"><span class="pre">measurements</span></code> folder, the one that
-holds <code class="docutils literal notranslate"><span class="pre">data</span></code> and <code class="docutils literal notranslate"><span class="pre">pipeline</span></code>. Unset or empty, it means the archive itself.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">LINGROUP_MEASUREMENTS_DIR</span><span class="o">=</span>/path/to/measurements
-</pre></div>
-</div>
-<p>uataq looks the variable up each time it needs a path, so setting it in Python
-after <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">uataq</span></code> works too (<code class="docutils literal notranslate"><span class="pre">os.environ[&quot;LINGROUP_MEASUREMENTS_DIR&quot;]</span> <span class="pre">=</span> <span class="pre">...</span></code>),
-with one exception: the pipeline’s configuration files (<code class="docutils literal notranslate"><span class="pre">data_config.json</span></code> and
-<code class="docutils literal notranslate"><span class="pre">site_config.csv</span></code>) are read once, when uataq is imported, so set the variable
-before the import if the copy’s configuration differs. A value that is not a
-directory raises <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> naming the variable.</p>
-<p>The Horel group’s root works the same way, through <code class="docutils literal notranslate"><span class="pre">UATAQ_HOREL_DIR</span></code>: unset or
-empty, it means the group’s own space; set, it is read each time a path is
-needed, and a value that is not a directory raises <code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> naming
-the variable.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">UATAQ_HOREL_DIR</span><span class="o">=</span>/path/to/horel-group
-</pre></div>
-</div>
-</section>
 <section id="if-something-goes-wrong">
 <span id="install-errors"></span><h2>If something goes wrong<a class="headerlink" href="#if-something-goes-wrong" title="Link to this heading">#</a></h2>
 <dl class="simple">
@@ -670,14 +667,10 @@ the variable.</p>
 <code class="docutils literal notranslate"><span class="pre">module</span> <span class="pre">load</span> <span class="pre">python</span></code>, delete the environment if you made it before that
 (<code class="docutils literal notranslate"><span class="pre">rm</span> <span class="pre">-rf</span> <span class="pre">~/venvs/uataq</span></code>), and redo steps 2 to 4.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> saying <code class="docutils literal notranslate"><span class="pre">LINGROUP_MEASUREMENTS_DIR</span></code> is not a directory</dt><dd><p>The variable is set to a path that does not exist. Fix the path, or run
-<code class="docutils literal notranslate"><span class="pre">unset</span> <span class="pre">LINGROUP_MEASUREMENTS_DIR</span></code> to read the archive itself.</p>
+<dt><code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> naming <code class="docutils literal notranslate"><span class="pre">LINGROUP_MEASUREMENTS_DIR</span></code> or <code class="docutils literal notranslate"><span class="pre">UATAQ_HOREL_DIR</span></code></dt><dd><p>See <a class="reference internal" href="../reference/config.html#env-vars"><span class="std std-ref">Environment variables</span></a>.</p>
 </dd>
-<dt><code class="docutils literal notranslate"><span class="pre">FileNotFoundError</span></code> saying <code class="docutils literal notranslate"><span class="pre">UATAQ_HOREL_DIR</span></code> is not a directory</dt><dd><p>The variable is set to a path that does not exist. Fix the path, or run
-<code class="docutils literal notranslate"><span class="pre">unset</span> <span class="pre">UATAQ_HOREL_DIR</span></code> to read the archive itself.</p>
-</dd>
-<dt>The <code class="docutils literal notranslate"><span class="pre">ls</span></code> in step 1, or the read in step 5, fails</dt><dd><p>You are probably not in the <code class="docutils literal notranslate"><span class="pre">lin</span></code> group yet. Run <code class="docutils literal notranslate"><span class="pre">groups</span></code> and see
-<a class="reference internal" href="#what-you-need">What you need</a>.</p>
+<dt>The <code class="docutils literal notranslate"><span class="pre">ls</span></code> in step 1, or the read in step 5, fails</dt><dd><p>You are probably not on CHPC: the archive is only there. Log in to a CHPC
+login node (see <a class="reference internal" href="#what-you-need">What you need</a>) and run the step again.</p>
 </dd>
 </dl>
 <p>The steps on this page were last checked in October 2026 on a Notchpeak login
@@ -720,7 +713,7 @@ node.</p>
             
             
               
-                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
@@ -739,9 +732,9 @@ node.</p>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#each-time-you-log-in">Each time you log in</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-uataq-in-jupyter">Use uataq in Jupyter</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting">Plotting</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#update-uataq-or-pin-a-version">Update uataq, or pin a version</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#use-uataq-in-a-slurm-job">Use uataq in a Slurm job</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-a-copy-of-the-archive">Reading a copy of the archive</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#if-something-goes-wrong">If something goes wrong</a></li>
 </ul>
   </nav></div>
@@ -768,8 +761,8 @@ node.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -802,7 +795,7 @@ node.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
 </p></div>
       
     </div>

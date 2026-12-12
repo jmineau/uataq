@@ -14,18 +14,15 @@ jobs go to a compute node through *Slurm*, CHPC's job scheduler (see
 What you need
 -------------
 
-* **A CHPC account in the** ``lin`` **group.** The archive is stored in the Lin
-  group's space, and only members of the group can read it. The command
-  ``groups`` lists your groups. If ``lin`` is not in the list, ask your advisor
-  to have you added.
+* **A CHPC account.** The archive is stored in the Lin and Horel groups' spaces,
+  and any CHPC account can read it: you do not need to be in either group.
 * **Python 3.11 or newer.** The Python you get when you log in (``python3``) is
   version 3.6.8, which is too old, and ``pip install`` fails on it with an
   unhelpful error (see :ref:`install-errors`). Step 2 loads a newer Python from
   CHPC.
 
 That is all. You do not set any environment variable: uataq already knows where
-the archive is. (To read a copy of it, set ``LINGROUP_MEASUREMENTS_DIR`` to the
-copy's ``measurements`` folder; see :ref:`install-archive-copy`.)
+the archive is. (To read a copy of it, see :ref:`env-vars`.)
 
 Install
 -------
@@ -67,12 +64,13 @@ Install
 
 4. **Install uataq.** ``pip`` is Python's installer. uataq is not on PyPI (the
    usual package index), so you point pip at its GitHub repository. The
-   ``@v2026.11.1`` at the end names a release, the newest when this page was
-   written (:ref:`install-update` shows how to find a newer one).
+   tag at the end of the address (``@|release_tag|``) names a release, the newest
+   when this page was written (:ref:`install-update` shows how to find a newer
+   one).
 
    .. code-block:: bash
 
-      pip install git+https://github.com/jmineau/uataq.git@v2026.11.1
+      pip install git+https://github.com/jmineau/uataq.git@|release_tag|
 
    pip prints a long list while it works (about two minutes). The last line
    that matters starts with ``Successfully installed``. A notice about a new
@@ -122,7 +120,7 @@ with the modules ``python/3.11.3`` (the default), ``python/3.12.12``,
 ``module load gcc/13.4.0 python/3.14.5``.
 
 If you already use conda, make an environment with Python 3.11 or newer and
-run the same ``pip install`` inside it. This works too, and the environment
+run step 4's ``pip install`` inside it. This works too, and the environment
 takes 0.6 GB in ``~/.conda/envs``:
 
 .. code-block:: bash
@@ -130,7 +128,6 @@ takes 0.6 GB in ``~/.conda/envs``:
    module load miniforge3
    conda create -y -n uataq python=3.12
    conda activate uataq
-   pip install git+https://github.com/jmineau/uataq.git@v2026.11.1
 
 Each time you log in
 --------------------
@@ -172,19 +169,31 @@ Your notebooks then run the environment's Python, with uataq. (The two lines
 are CHPC's instructions for a custom environment; the environment itself was
 tested up to a Jupyter kernel that imports uataq.)
 
+.. _install-extras:
+
+Plotting
+--------
+
+uataq itself does not draw anything except :meth:`Network.plot_availability`,
+which needs matplotlib. Install uataq with the ``viz`` extra to get it (``pip``
+needs the quotes around the name):
+
+.. code-block:: bash
+
+   pip install "uataq[viz] @ git+https://github.com/jmineau/uataq.git@|release_tag|"
+
+Without it, ``plot_availability`` raises an ``ImportError`` that says so. If
+uataq is already installed, ``pip install matplotlib`` is enough.
+
 .. _install-update:
 
 Update uataq, or pin a version
 ------------------------------
 
-The install above names a release by its tag, ``@v2026.11.1``. Each release
-has a tag of the form ``vYYYY.M.PATCH``. `The releases page
-<https://github.com/jmineau/uataq/releases>`_ lists them, newest first. To
-update later, run the install again with ``--upgrade`` and the newest tag:
-
-.. code-block:: bash
-
-   pip install --upgrade git+https://github.com/jmineau/uataq.git@v2026.11.1
+Step 4 names a release by its tag. Each release has a tag of the form
+``vYYYY.M.PATCH``. `The releases page <https://github.com/jmineau/uataq/releases>`_
+lists them, newest first. To update later, run step 4's command again with
+``--upgrade`` (``pip install --upgrade git+...``) and the newest tag.
 
 For results you will publish, keep the tag you installed and write the version
 down. ``pip show uataq`` prints the version you have:
@@ -203,9 +212,9 @@ Use uataq in a Slurm job
 ------------------------
 
 A login node is for light work, such as a year of one site's CO2 and CH4 at the
-``final`` level (how long that takes: :ref:`large-reads`). For
-several years or many sites, the ``raw`` level, or reads in several processes,
-write a job script. The job only has to activate the environment:
+``final`` level (how long that takes: :ref:`large-reads`). For several years or
+many sites, the ``raw`` level, or reads in several processes, write a job
+script. The job only has to activate the environment:
 
 .. code-block:: bash
 
@@ -226,36 +235,6 @@ the Lin group's own set of compute nodes. If ``sbatch`` refuses the account,
 `CHPC's Slurm guide <https://www.chpc.utah.edu/documentation/software/slurm.php>`_
 for the rest.
 
-.. _install-archive-copy:
-
-Reading a copy of the archive
------------------------------
-
-uataq reads the Lin group's measurements from the group's dedicated measurements
-space. To read a copy instead (a snapshot kept for a paper, or a test tree), set
-``LINGROUP_MEASUREMENTS_DIR`` to the copy's ``measurements`` folder, the one that
-holds ``data`` and ``pipeline``. Unset or empty, it means the archive itself.
-
-.. code-block:: bash
-
-   export LINGROUP_MEASUREMENTS_DIR=/path/to/measurements
-
-uataq looks the variable up each time it needs a path, so setting it in Python
-after ``import uataq`` works too (``os.environ["LINGROUP_MEASUREMENTS_DIR"] = ...``),
-with one exception: the pipeline's configuration files (``data_config.json`` and
-``site_config.csv``) are read once, when uataq is imported, so set the variable
-before the import if the copy's configuration differs. A value that is not a
-directory raises ``FileNotFoundError`` naming the variable.
-
-The Horel group's root works the same way, through ``UATAQ_HOREL_DIR``: unset or
-empty, it means the group's own space; set, it is read each time a path is
-needed, and a value that is not a directory raises ``FileNotFoundError`` naming
-the variable.
-
-.. code-block:: bash
-
-   export UATAQ_HOREL_DIR=/path/to/horel-group
-
 .. _install-errors:
 
 If something goes wrong
@@ -266,17 +245,12 @@ If something goes wrong
    ``module load python``, delete the environment if you made it before that
    (``rm -rf ~/venvs/uataq``), and redo steps 2 to 4.
 
-``FileNotFoundError`` saying ``LINGROUP_MEASUREMENTS_DIR`` is not a directory
-   The variable is set to a path that does not exist. Fix the path, or run
-   ``unset LINGROUP_MEASUREMENTS_DIR`` to read the archive itself.
-
-``FileNotFoundError`` saying ``UATAQ_HOREL_DIR`` is not a directory
-   The variable is set to a path that does not exist. Fix the path, or run
-   ``unset UATAQ_HOREL_DIR`` to read the archive itself.
+``FileNotFoundError`` naming ``LINGROUP_MEASUREMENTS_DIR`` or ``UATAQ_HOREL_DIR``
+   See :ref:`env-vars`.
 
 The ``ls`` in step 1, or the read in step 5, fails
-   You are probably not in the ``lin`` group yet. Run ``groups`` and see
-   `What you need`_.
+   You are probably not on CHPC: the archive is only there. Log in to a CHPC
+   login node (see `What you need`_) and run the step again.
 
 The steps on this page were last checked in October 2026 on a Notchpeak login
 node.

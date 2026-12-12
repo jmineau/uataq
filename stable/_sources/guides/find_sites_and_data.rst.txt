@@ -7,9 +7,11 @@ Find sites and data
 
     The examples under "Which sites measure what" use only the package's
     configuration and run when the documentation is built. The output of the
-    others is from runs on CHPC on 11 October 2026 (:ref:`why it is recorded <recorded-examples>`). The archive keeps
-    growing, so the dates at the end of the data, and how long a call takes,
-    will have moved on by the time you read this.
+    others is from runs on CHPC on 11 October 2026, except the availability
+    table (12 October) and the ``get_recent_obs`` examples (29 October); see
+    :ref:`why it is recorded <recorded-examples>`. The archive keeps growing, so
+    the dates at the end of the data, and how long a call takes, will have moved
+    on by the time you read this.
 
 Before you read data, find out what there is: which sites measure the pollutant
 you want, and when they have data. The tables on
@@ -60,18 +62,22 @@ which instruments it has had:
     site.instruments["teledyne_t400"].active_range
     type(site.instruments["teledyne_t400"]).__name__
 
-``uataq.laboratory.sites`` lists every site ID, and ``site.config`` holds the
-site's own keys (see :doc:`/reference/config`). ``repr(site)``, which is what a notebook
-shows for ``site``, prints the whole entry, with the ``notes`` of the instruments
-that have one: why its dates are what they are, and where its data end.
+``get_obs``, ``read_data`` and ``get_recent_obs`` take the site ID first and
+pass the call on to a site object, which you can also get yourself:
+``uataq.get_obs("WBB", ...)`` is ``uataq.get_site("WBB").get_obs(...)``, and the
+same for the other two. ``uataq.laboratory.sites`` lists every site ID, and
+``site.config`` holds the site's own entry (see :doc:`/reference/config`),
+without its instruments. An instrument's ``notes``, when it has any, say why its
+dates are what they are and where its data end:
+``site.instruments["magee_ae33"].config["notes"]``. ``repr(site)``, which is what
+a notebook shows for ``site``, is only the site ID and its instruments.
 
 Pollutant names are upper case (``NOx`` is ``'NOX'`` here), but you can type
 them in any case when you read data. To go the other way and find the sites that
 measure a pollutant, make a :class:`Network`. A ``Network`` is a list of sites
-and one pollutant, and it is how uataq asks a question across sites; ``"all"``
-is every site that measures the pollutant, and one site ID given as a string,
-``Network("WBB", "CO2")``, is the network of that site, the same as
-``Network(["WBB"], "CO2")``:
+and one pollutant, and it is how uataq asks a question across sites;
+``Network("all", "CH4")`` is every site that measures CH4 (the other ways to name
+sites, and what a network leaves out, are on :ref:`network-rules`):
 
 .. ipython:: python
 
@@ -85,9 +91,10 @@ the Uintah Basin, and TRX01 is a TRAX train. The site tables on
 The network's ``sites`` attribute lists the same sites by ID, so a loop over
 ``net.sites`` reaches only sites that measure the pollutant.
 
-An instrument's window, its ``active_range``, says when it was installed, not
-when it recorded data. That is why ``PM2.5`` is in WBB's list although both of
-WBB's PM2.5 instruments, ``metone_es642`` and ``teom_1400ab``, have an end date:
+An instrument's window is its ``active_range`` (see
+:doc:`/reference/sites_and_instruments`). ``PM2.5`` is in WBB's list although
+both of WBB's PM2.5 instruments, ``metone_es642`` and ``teom_1400ab``, have an
+end date:
 
 .. ipython:: python
 
@@ -111,34 +118,36 @@ time that has data:
 .. code-block:: pycon
 
     >>> net = Network(["WBB", "CSP", "HDP"], "CH4")
-    >>> avail = net.get_availability(["2024-01-01", None], freq="W", lvls=["final"])
+    >>> avail = net.get_availability(["2024-01-01", None], freq="W", levels=["final"])
     >>> avail
-       SID    lvl      start       stop
-    0  WBB  final 2024-01-01 2024-11-25
-    1  WBB  final 2024-12-02 2026-10-19
-    2  CSP  final 2024-01-01 2024-12-16
-    3  CSP  final 2024-12-30 2026-10-12
-    4  HDP  final 2024-01-01 2025-02-10
+       SID  level      start                           end
+    0  WBB  final 2024-01-01 2024-11-24 23:59:59.999999999
+    1  WBB  final 2024-12-02 2026-12-13 23:59:59.999999999
+    2  CSP  final 2024-01-01 2024-12-15 23:59:59.999999999
+    3  CSP  final 2024-12-30 2026-12-13 23:59:59.999999999
+    4  HDP  final 2024-01-01 2025-02-09 23:59:59.999999999
 
-Each row is one site (``SID``), one data level (``lvl``) and one stretch from
-``start`` up to, but not including, ``stop``. The times are UTC, like the data.
+Each row is one site (``SID``), one data level (``level``) and one stretch from
+``start`` to ``end``. Both are included, as in a ``time_range``, and ``end`` is
+the last instant of the last bin, so a row's ends read it back as they are:
+``[start, end]``. The times are UTC, like the data.
 Between two rows of the same site there is a gap with no data: WBB has none for
 the week starting 2024-11-25, and CSP has none for the two weeks starting
-2024-12-16. HDP's last row stops on 2025-02-10, and nothing follows it: HDP has
-no data after that. A site with no data in the range has no rows at all. A
-stop can fall after the day of the run (this one was on 12 October 2026): the
-last weekly bin, from 12 to 19 October, holds the data up to the run.
+2024-12-16. HDP's last row ends on 2025-02-09, and nothing follows it: HDP has
+no data after that. A site with no data in the range has no rows at all. An
+end can fall after the day of the run (this one was on 10 December 2026): the
+last weekly bin, from 7 to 13 December, holds the data up to the run.
 
 To get the first and last date for each site:
 
 .. code-block:: pycon
 
-    >>> avail.groupby("SID").agg(first=("start", "min"), last=("stop", "max"))
-             first       last
+    >>> avail.groupby("SID").agg(first=("start", "min"), last=("end", "max"))
+             first                          last
     SID
-    CSP 2024-01-01 2026-10-12
-    HDP 2024-01-01 2025-02-10
-    WBB 2024-01-01 2026-10-19
+    CSP 2024-01-01 2026-12-13 23:59:59.999999999
+    HDP 2024-01-01 2025-02-09 23:59:59.999999999
+    WBB 2024-01-01 2026-12-13 23:59:59.999999999
 
 ``last`` is the end of the final bin (see below), not the time of the last
 measurement. With weekly bins it can be up to a week later.
@@ -158,14 +167,14 @@ hides a short gap. WBB logged no CO2 at all on 4 March 2024. Daily bins
 .. code-block:: pycon
 
     >>> co2 = Network(["WBB"], "CO2")
-    >>> co2.get_availability("2024-03", lvls=["final"])
-       SID    lvl      start       stop
-    0  WBB  final 2024-03-01 2024-03-04
-    1  WBB  final 2024-03-05 2024-03-24
-    2  WBB  final 2024-03-25 2024-04-01
-    >>> co2.get_availability("2024-03", freq="W", lvls=["final"])
-       SID    lvl      start       stop
-    0  WBB  final 2024-02-26 2024-04-01
+    >>> co2.get_availability("2024-03", levels=["final"])
+       SID  level      start                           end
+    0  WBB  final 2024-03-01 2024-03-03 23:59:59.999999999
+    1  WBB  final 2024-03-05 2024-03-23 23:59:59.999999999
+    2  WBB  final 2024-03-25 2024-03-31 23:59:59.999999999
+    >>> co2.get_availability("2024-03", freq="W", levels=["final"])
+       SID  level      start                           end
+    0  WBB  final 2024-02-26 2024-03-31 23:59:59.999999999
 
 The weekly row starts on 2024-02-26 because weeks start on Monday. A bin at
 either end of the range can reach past it. ``freq`` is a pandas period alias:
@@ -182,19 +191,19 @@ has no final CO2 for August 2021:
 
 .. code-block:: pycon
 
-    >>> co2.get_availability("2021", freq="M", lvls=["qaqc", "final"])
-       SID    lvl      start       stop
-    0  WBB  final 2021-01-01 2021-08-01
-    1  WBB   qaqc 2021-08-01 2021-09-01
-    2  WBB  final 2021-09-01 2022-01-01
+    >>> co2.get_availability("2021", freq="M", levels=["qaqc", "final"])
+       SID  level      start                           end
+    0  WBB  final 2021-01-01 2021-07-31 23:59:59.999999999
+    1  WBB   qaqc 2021-08-01 2021-08-31 23:59:59.999999999
+    2  WBB  final 2021-09-01 2021-12-31 23:59:59.999999999
 
 :func:`get_obs` always reads the final level, so it has nothing to return for
 that month (see :doc:`/guides/errors`).
 
 A level has data in a bin when a row has a value in a ``_cal`` or a ``_raw``
 column (see :ref:`column-names`), the columns :meth:`Network.get_obs` returns.
-TRX01's ``lgr_ugga_manual_cal`` fills only ``_raw``, and its months
-count as ``final``.
+TRX01's :ref:`second LGR name <mobile-trx01-lgr>` fills only ``_raw``, and its
+months count as ``final``.
 
 How long it takes
 ^^^^^^^^^^^^^^^^^
@@ -202,38 +211,9 @@ How long it takes
 ``get_availability`` opens and reads every data file in the range. That is the
 only way to know a pollutant was measured: a file can exist and hold nothing for
 the pollutant you asked about. It is quick for a few sites and a short range, and
-slow for everything. These times are for WBB CO2, from one process on a CHPC
-compute node on 26 October 2026:
-
-.. list-table::
-   :header-rows: 1
-   :widths: 70 30
-
-   * - Call
-     - Time
-   * - Two years (2024 and 2025), all four levels, daily bins (the defaults)
-     - 146 s
-   * - The same, with ``lvls=["final"]``
-     - 8.3 s
-   * - The same, with ``lvls=["final"]`` and ``freq="W"``
-     - 8.3 s
-   * - The year 2025 alone, one level: ``final``, ``calibrated``, ``qaqc``, ``raw``
-     - 4 s, 10 s, 13 s, 31 s
-   * - The defaults again, with ``num_processes=4``
-     - 36 s
-
-So:
-
-- **Ask for the levels you need** with ``lvls``. The ``raw`` level has far more
-  files than the others and takes about seven times as long as ``final``.
-- **Give a time range.** With no ``time_range`` the call covers every year the
-  site has data.
-- **The bin size hardly matters** for the time. Pick it for the question.
-- **Use more processes for many sites.** ``num_processes`` spreads the files
-  over that many processes, and ``"max"`` uses every core you were given.
-  Checking CO2 at all 19 sites that measure it, every year, final level only,
-  took 73 s with ``num_processes=8`` (11 October 2026). Do this in a Slurm job, not on a login
-  node.
+slow for everything. Ask for the levels you need, give a time range, and use
+``workers`` in a Slurm job for many sites; the timings are in
+:meth:`Network.get_availability`.
 
 The script below makes the figure in the next section. It has the ``__main__``
 guard (see :ref:`large-reads`). Save it as ``availability.py``:
@@ -245,7 +225,7 @@ guard (see :ref:`large-reads`). Save it as ``availability.py``:
 
     def main():
         net = uataq.Network("all", "CO2")
-        avail = net.get_availability(freq="M", lvls=["qaqc", "final"], num_processes=8)
+        avail = net.get_availability(freq="M", levels=["qaqc", "final"], workers=8)
         ax = net.plot_availability(avail)
         ax.figure.savefig("co2_availability.png", dpi=100, bbox_inches="tight")
 
@@ -263,8 +243,8 @@ A picture
 
 :meth:`Network.plot_availability` draws the table: a row for each site, time
 along the bottom, and a bar wherever there is data, shaded by level. It needs
-matplotlib. Pass it the table you already have, so a change of style does not
-read the archive again.
+matplotlib (:ref:`install-extras`). Pass it the table you already have, so a
+change of style does not read the archive again.
 
 .. figure:: /_static/co2_availability.png
    :alt: Bars for each of 19 sites showing when it has CO2 data, mostly at the

@@ -1,0 +1,6 @@
+﻿uataq.concentration\_columns
+============================
+
+.. currentmodule:: uataq
+
+.. autofunction:: concentration_columns

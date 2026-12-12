@@ -1,0 +1,25 @@
+uataq.instruments.InstrumentEnsemble
+====================================
+
+.. currentmodule:: uataq.instruments
+
+.. autoclass:: InstrumentEnsemble
+   :no-members:
+
+
+
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~InstrumentEnsemble.names
+
+
+
+
+

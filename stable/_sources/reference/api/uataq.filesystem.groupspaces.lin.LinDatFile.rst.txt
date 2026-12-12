@@ -1,0 +1,39 @@
+uataq.filesystem.groupspaces.lin.LinDatFile
+===========================================
+
+.. currentmodule:: uataq.filesystem.groupspaces.lin
+
+.. autoclass:: LinDatFile
+   :no-members:
+   :show-inheritance:
+
+
+
+
+
+
+.. rubric:: Attributes
+
+.. autosummary::
+   :toctree:
+   :nosignatures:
+
+   ~LinDatFile.date_slicer
+   ~LinDatFile.ext
+   ~LinDatFile.file_freq
+   ~LinDatFile.logger
+
+
+
+.. rubric:: Methods
+
+.. autosummary::
+   :toctree:
+
+   ~LinDatFile.get_instrument_name
+   ~LinDatFile.get_level
+   ~LinDatFile.is_own_file
+   ~LinDatFile.parse
+
+
+
