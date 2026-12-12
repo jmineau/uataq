@@ -41,7 +41,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c638ae66"></script>
+    <script src="../_static/documentation_options.js?v=29fef51f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="2026.11.2.dev90+g06b511d91" />
+  <meta name="docsearch:version" content="2026.11.2.dev91+gf90c34c34" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -523,10 +523,10 @@ files that go unused for 60 days.</p>
 </li>
 <li><p><strong>Install uataq.</strong> <code class="docutils literal notranslate"><span class="pre">pip</span></code> is Python’s installer. uataq is not on PyPI (the
 usual package index), so you point pip at its GitHub repository. The
-tag at the end of the address (<code class="docutils literal notranslate"><span class="pre">&#64;v2026.11.1</span></code>) names a release, the newest
+tag at the end of the address (<code class="docutils literal notranslate"><span class="pre">&#64;v2026.12.0</span></code>) names a release, the newest
 when this page was written (<a class="reference internal" href="#install-update"><span class="std std-ref">Update uataq, or pin a version</span></a> shows how to find a newer
 one).</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/jmineau/uataq.git@v2026.11.1
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/jmineau/uataq.git@v2026.12.0
 </pre></div>
 </div>
 <p>pip prints a long list while it works (about two minutes). The last line
@@ -615,7 +615,7 @@ tested up to a Jupyter kernel that imports uataq.)</p>
 <p>uataq itself does not draw anything except <code class="xref py py-meth docutils literal notranslate"><span class="pre">Network.plot_availability()</span></code>,
 which needs matplotlib. Install uataq with the <code class="docutils literal notranslate"><span class="pre">viz</span></code> extra to get it (<code class="docutils literal notranslate"><span class="pre">pip</span></code>
 needs the quotes around the name):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"uataq[viz] @ git+https://github.com/jmineau/uataq.git@v2026.11.1"</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"uataq[viz] @ git+https://github.com/jmineau/uataq.git@v2026.12.0"</span>
 </pre></div>
 </div>
 <p>Without it, <code class="docutils literal notranslate"><span class="pre">plot_availability</span></code> raises an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> that says so. If
