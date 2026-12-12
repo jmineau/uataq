@@ -25,7 +25,7 @@ version_match = "dev" if (".dev" in release or "+" in release) else release
 
 #: The release the install commands name. A page writes it as ``|release_tag|``;
 #: change it here, and in README.md (which Sphinx does not read), at each release.
-release_tag = "v2026.11.1"
+release_tag = "v2026.12.0"
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration

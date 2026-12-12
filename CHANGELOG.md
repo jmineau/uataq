@@ -8,6 +8,56 @@ release (`just changelog` drafts them).
 
 ## [Unreleased]
 
+## [2026.12.0] - 2026-12-11
+
+This release renames and removes public names and changes some values a read returns. Every line marked **Breaking** or **Data change** can change what an existing script does.
+
+### Added
+
+- The Picarro's CH4 is in the Street View table (`uataq.gsv`). (#195)
+- `get_network_obs` warns when it leaves out a site you named. (#243)
+- A raw lin GPS read picks the NMEA sentence with `sentence=`. (#244)
+- `plot_availability` has a `viz` extra. (#263)
+- `get_recent_obs` takes `include_gps` and the worker count. (#313)
+- A `datetime.date` is accepted as an end of a time range. (#305)
+
+### Changed
+
+- **Breaking:** `lvl` and `lvls` are `level` and `levels` throughout: `read_data`, `Site.read_data`, `MobileSite.locate`, `Network.get_availability`; the network `zagl` column is `zagl_m`. (#260, #308)
+- **Breaking:** every time range includes its stop, `TimeRange.stop` is `TimeRange.end`, and the availability table's `stop` column is `end` and included. `TimeRange`'s `mask`, `overlaps` and `parse_iso` are private, and `total_seconds` is deleted. (#247, #309, #322, #347)
+- **Breaking:** unused readers and the site config fetch are removed, with `Sodar.model`, `Sodar.species_measured` and `errors.PollutantNotMeasured`. (#240)
+- **Breaking:** `Sodar.read_data` and `Sodar.get_files` drop `lvl`, so `time_range` moves up a position; the Sodar `mesowest_dir` argument and that of `list_stations` are dropped; Sodar's level dimension is `gate`, and its wind and height variables carry their units. (#248, #317, #318, #349)
+- **Breaking:** a network table is read through `Site.get_obs`, and `get_network_obs` takes its arguments in `Network`'s order (`group` before `time_range`). (#249, #265)
+- **Breaking:** `GPS.estimate_window` and `estimate_max_gap` are removed, and `GPS.estimate_motion` is a static method. (#253)
+- **Breaking:** `InstrumentEnsemble.names` comes from its instruments, and `InstrumentEnsemble.configs` is removed. (#255)
+- **Breaking:** one error type per case (a missing instrument raises `InstrumentNotFoundError`, a `KeyError`), `"all"` and group keys in any case, and a warning on skipped files. (#273)
+- **Breaking:** `uataq.DEFAULT_GROUP` and `MobileSite.plot` are removed.
+- **Breaking:** `Site`, `MobileSite` and `concentration_columns` are public, and `parse_column` is deleted. (#319)
+- **Breaking:** the worker count is `workers` everywhere: `-1` means every core, and 0 or a non-integer raises `ValueError`. (#252, #321)
+- **Breaking:** `merge_gps` drops its unused `obs_on` and `gps_on`. (#361)
+- **Breaking:** the ES-642's own temperature and pressure are named `Internal_*`, and temperature and pressure columns are named after the air they measure. (#242, #326)
+- **Breaking:** a misspelled keyword to `get_obs`, a `group` that is not a str, a mapping or None, a mapping key that names no instrument, and an empty or backwards `time_range` raise `TypeError` or `ValueError`; before, they were accepted and ignored. `Network` and `get_network_obs` raise `ValueError` for a site ID that is not in the configuration; before, it was logged and dropped. (#203)
+- **Breaking:** `file_pattern="gprmc"` on a raw lin GPS read no longer selects the `gprmc` files; use `sentence="gprmc"`. (#244)
+- **Data change:** `-9999` reads as NaN in air-trend and lin `.dat` files, and `GPS.read_data` always returns `Speed_m_s` or `Speed_kt` and `Course_deg` as float64. (#272)
+- **Data change:** times with an offset or `Z` in the lin, horel and Street View readers are converted to UTC. (#203)
+- **Data change:** horel's ES405 `Internal_P_hPa` is converted from mmHg to hPa at the raw and qaqc levels; the final level drops this column. (#256)
+- **Data change:** a lin read takes only the pipeline's monthly files (`YYYY_MM_<level>.dat`); other files in the folder are no longer read, and a file whose columns differ from the pipeline's list is skipped with a `DataFileWarning`.
+- `uataq.__all__` is the public API (with `laboratory`); the filesystem functions are internal, and their arguments changed (`file_pattern` everywhere). (#251, #259, #275, #282)
+- `Laboratory` takes the config dict, not a file path. (#254)
+- `get_obs` takes `include_gps` as a parameter instead of `**kwargs`. (#357)
+
+### Fixed
+
+- A file with a non-UTF-8 byte, or an air-trend suffix the configuration lacks, is skipped instead of raising. (#245)
+- A time-zone-aware `time_range` is converted to UTC. (#246)
+- A mobile-only network with no rows in the range returns an empty table. (#257)
+- The error says why when no site in a network has data. (#303)
+- `get_availability` parses files as a read does. (#312)
+- `uataq.gsv` and `uataq.sodar` are imported on first use. (#344)
+- The errors say when an instrument was installed and where the site IDs are. (#351)
+- The pilot phase is read at `raw` when a read has no level. (#343)
+- A `workers` that is not an integer is named in the error, with the meaning of `-1`. (#345)
+
 ## [2026.11.1] - 2026-11-13
 
 ### Added
