@@ -137,6 +137,7 @@ column_mapping: dict[str, dict[str, str]] = {
         "PS2B": "Internal_P_hPa",
         "2B_Internal_Air_Pressure": "Internal_P_hPa",
         "Ozone_Data_Flagged": "QAQC_Flag",
+        "OZSD": "O3_ppb_std",
     },
     "2b_405": {
         "NO1C": "NO_ppb",
@@ -166,6 +167,7 @@ column_mapping: dict[str, dict[str, str]] = {
         "TRNR": "Ambient_RH_pct",
         "Bus_Top_Relative_Humidity": "Ambient_RH_pct",
         "Train_Top_Relative_Humidity": "Ambient_RH_pct",
+        "PRES": "Ambient_P_hPa",
     },
     "gps": {
         "GTIM": "Instrument_Time",
